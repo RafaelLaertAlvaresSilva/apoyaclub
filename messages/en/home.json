@@ -10,7 +10,11 @@
     "tituloParte2": "We help you discover it, present it and manage it.",
     "cta": "Try 1 month free",
     "condiciones": "1 month free · then from €199/year · VAT included · No commitment",
-    "ctaSecundario": "See how it works"
+    "ctaSecundario": "See how it works",
+    "maqueta": {
+      "alt": "Club pages for different sports on ApoyaClub, seen on a computer and a phone: football, volleyball, basketball, rugby, handball and futsal.",
+      "pie": "This is how a business sees your club's page, whatever the sport. Example clubs."
+    }
   },
   "puertas": {
     "clubCta": "I'm a club",
@@ -903,6 +907,16 @@
     "reanudar": "Resume the video",
     "ponerSonido": "Turn sound on",
     "quitarSonido": "Turn sound off"
+  },
+  "presentacionEnVideo": {
+    "eyebrow": "In 30 seconds",
+    "titulo": "What ApoyaClub is, in half a minute",
+    "texto": "If you'd rather watch than read, here it is: what ApoyaClub does for your club and how to get started.",
+    "puntos": [
+      "100+ sponsorship ideas designed for your sport.",
+      "A tailored pitch deck for each business, in PDF or Word.",
+      "Tracking what you promise each sponsor."
+    ]
   },
   "funciones": {
     "ideasTitulo": "More than {ideas} sponsorship ideas",

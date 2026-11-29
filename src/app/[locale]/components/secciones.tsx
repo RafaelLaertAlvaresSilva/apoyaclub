@@ -2845,7 +2845,13 @@ export async function PuertasDelHero({ enColumna = false }: { enColumna?: boolea
 
   return (
     <div
-      className={`mt-10 grid gap-5 sm:grid-cols-2 ${enColumna ? "max-w-none" : "mx-auto max-w-3xl"}`}
+      className={`mt-10 grid gap-5 sm:grid-cols-2 ${
+        // En la portada, al lado de la maqueta del producto, la columna
+        // del texto no da para los dos botones uno al lado del otro sin
+        // que el de empresa se salga: a partir de `lg` van uno encima del
+        // otro, y en el móvil como siempre.
+        enColumna ? "mx-auto max-w-3xl lg:mx-0 lg:max-w-md lg:grid-cols-1" : "mx-auto max-w-3xl"
+      }`}
     >
       {puertas.map((puerta) => (
         <div key={puerta.href}>

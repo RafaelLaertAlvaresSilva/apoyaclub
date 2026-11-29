@@ -10,7 +10,11 @@
     "tituloParte2": "Te ayudamos a descubrirlo, presentarlo y gestionarlo.",
     "cta": "Prueba 1 mes gratis",
     "condiciones": "1 mes gratis · después, desde 199 €/año · IVA incluido · Sin permanencia",
-    "ctaSecundario": "Descubre cómo funciona"
+    "ctaSecundario": "Descubre cómo funciona",
+    "maqueta": {
+      "alt": "Páginas de clubes de distintos deportes en ApoyaClub, vistas en un ordenador y en un móvil: fútbol, voleibol, baloncesto, rugby, balonmano y fútbol sala.",
+      "pie": "Así ve una empresa la página de tu club, sea del deporte que sea. Clubes de ejemplo."
+    }
   },
   "puertas": {
     "clubCta": "Soy un club",
@@ -903,6 +907,16 @@
     "reanudar": "Reanudar el vídeo",
     "ponerSonido": "Poner el sonido",
     "quitarSonido": "Quitar el sonido"
+  },
+  "presentacionEnVideo": {
+    "eyebrow": "En 30 segundos",
+    "titulo": "Qué es ApoyaClub, contado en medio minuto",
+    "texto": "Si prefieres verlo antes que leerlo, aquí lo tienes: qué hace ApoyaClub por tu club y cómo empiezas.",
+    "puntos": [
+      "Más de 100 ideas de patrocinio pensadas para tu deporte.",
+      "Un dossier para cada empresa, en PDF o en Word.",
+      "El seguimiento de lo que prometes a cada patrocinador."
+    ]
   },
   "funciones": {
     "ideasTitulo": "Más de {ideas} ideas de patrocinio",

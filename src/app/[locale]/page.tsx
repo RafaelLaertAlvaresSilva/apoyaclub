@@ -4,6 +4,8 @@ import { Header } from "@/components/Header";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { grafoDeLaPortada } from "@/lib/datos-estructurados";
 import { SITE_URL } from "@/lib/site";
+import { MaquetaDelProducto } from "./components/MaquetaDelProducto";
+import { TextoDelVideo } from "./components/TextoDelVideo";
 import { VideoDeLaPortada } from "./components/VideoDeLaPortada";
 import { EntradaAlBajar } from "./components/EntradaAlBajar";
 import { CtaFijoSegunPlazas, FranjaSeisMeses, TarjetaSeisMeses } from "./components/AvisoSeisMeses";
@@ -97,21 +99,16 @@ export default async function Home() {
           <FondoDeHeroe archivo="/fondo-hero.webp" tono="claro" />
           <CintasDelHero />
 
-          {/* ============ DOS COLUMNAS: EL MENSAJE Y EL VÍDEO ============
-              Antes el mensaje iba centrado y a todo el ancho, y el vídeo
-              no estaba. La idea de ponerlos uno al lado del otro es que
-              quien entra vea las dos cosas sin bajar.
+          {/* ============ DOS COLUMNAS: EL MENSAJE Y EL PRODUCTO ============
+              A la izquierda qué es ApoyaClub y las dos puertas; a la
+              derecha, la página de un club en el portátil y el móvil.
+              Aquí antes iba el vídeo vertical, que parecía un anuncio de
+              Instagram (ver `MaquetaDelProducto`); ahora baja a su propia
+              sección, justo debajo.
 
-              La columna del vídeo es FIJA y estrecha (300 px), no la
-              mitad. El vídeo es vertical: a media columna mediría 818 px
-              de alto y empujaría los botones "Soy un club" y "Soy una
-              empresa" fuera de la pantalla de un portátil — justo lo que
-              este cambio quiere evitar.
-
-              Y hasta `lg` no hay dos columnas: en un teléfono se apilan,
-              con el mensaje arriba y el vídeo debajo. Al lado, en 390 px
-              de ancho, no caben ni uno ni otro. */}
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 text-center lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-14 lg:text-left">
+              Hasta `lg` no hay dos columnas: en un teléfono se apilan,
+              con el mensaje arriba y el producto debajo. */}
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 text-center lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 lg:text-left">
             <div className="min-w-0">
             {/* Qué es esto, antes que nada. Quien llega no sabe si
                 ApoyaClub es un patrocinador, un intermediario o una
@@ -154,6 +151,19 @@ export default async function Home() {
             <PuertasDelHero enColumna />
             </div>
 
+            <MaquetaDelProducto />
+          </div>
+        </section>
+
+        <TarjetaSeisMeses />
+        {/* ============ EL VÍDEO DE PRESENTACIÓN ============
+            Antes iba arriba, al lado del titular; aquí, en su propia
+            sección, con el texto a la izquierda y el vídeo a la derecha
+            como en Para clubes y Para empresas. Se sigue cargando solo
+            cuando aparece en pantalla. */}
+        <section className="border-b border-zinc-200 bg-white px-4 py-16 sm:px-6 sm:py-20">
+          <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
+            <TextoDelVideo />
             <VideoDeLaPortada
               src={VIDEO_DE_LA_PORTADA[locale] ?? VIDEO_DE_LA_PORTADA.es}
               poster="/portada-video-poster.webp"
@@ -161,8 +171,6 @@ export default async function Home() {
             />
           </div>
         </section>
-
-        <TarjetaSeisMeses />
         <SeccionVideo />
         <SeccionComoFunciona />
         <SeccionHerramientasClave />

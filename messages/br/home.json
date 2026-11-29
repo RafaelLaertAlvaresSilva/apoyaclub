@@ -10,7 +10,11 @@
     "tituloParte2": "Ajudamos você a descobri‑lo, apresentá‑lo e gerenciá‑lo.",
     "cta": "Experimente 1 mês grátis",
     "condiciones": "1 mês grátis · depois, a partir de R$ 590/ano · Sem fidelidade",
-    "ctaSecundario": "Descubra como funciona"
+    "ctaSecundario": "Descubra como funciona",
+    "maqueta": {
+      "alt": "Páginas de clubes de vários esportes no ApoyaClub, vistas em um computador e em um celular: futebol, vôlei, basquete, rúgbi, handebol e futsal.",
+      "pie": "É assim que uma empresa vê a página do seu clube, seja qual for o esporte. Clubes de exemplo."
+    }
   },
   "puertas": {
     "clubCta": "Sou um clube",
@@ -903,6 +907,16 @@
     "reanudar": "Retomar o vídeo",
     "ponerSonido": "Ligar o som",
     "quitarSonido": "Desligar o som"
+  },
+  "presentacionEnVideo": {
+    "eyebrow": "Em 30 segundos",
+    "titulo": "O que é o ApoyaClub, em meio minuto",
+    "texto": "Se você prefere ver antes de ler, aqui está: o que o ApoyaClub faz pelo seu clube e como começar.",
+    "puntos": [
+      "Mais de 100 ideias de patrocínio pensadas para o seu esporte.",
+      "Um dossiê para cada empresa, em PDF ou em Word.",
+      "O acompanhamento do que você promete a cada patrocinador."
+    ]
   },
   "funciones": {
     "ideasTitulo": "Mais de {ideas} ideias de patrocínio",
