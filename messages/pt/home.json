@@ -913,10 +913,25 @@
     "titulo": "O que é o ApoyaClub, em meio minuto",
     "texto": "Se preferes ver antes de ler, aqui o tens: o que o ApoyaClub faz pelo teu clube e como começas.",
     "puntos": [
-      "Mais de 100 ideias de patrocínio pensadas para o teu desporto.",
-      "Um dossier para cada empresa, em PDF ou em Word.",
-      "O acompanhamento do que prometes a cada patrocinador."
-    ]
+      {
+        "titulo": "0 % de comissão",
+        "detalle": "tu e a empresa negociais diretamente."
+      },
+      {
+        "titulo": "As empresas escrevem-te",
+        "detalle": "sem se registarem, e recebes um aviso no e-mail."
+      },
+      {
+        "titulo": "Nem tudo é dinheiro",
+        "detalle": "também material, um autocarro ou um serviço."
+      },
+      {
+        "titulo": "Sabes quantas pessoas te veem",
+        "detalle": "visitas à tua página e quantas abrem o teu contacto."
+      }
+    ],
+    "resalta": "meio minuto",
+    "boton": "Ver vídeo (30 segundos)"
   },
   "funciones": {
     "ideasTitulo": "Mais de {ideas} ideias de patrocínio",

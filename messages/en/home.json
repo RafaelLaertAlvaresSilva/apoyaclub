@@ -913,10 +913,25 @@
     "titulo": "What ApoyaClub is, in half a minute",
     "texto": "If you'd rather watch than read, here it is: what ApoyaClub does for your club and how to get started.",
     "puntos": [
-      "100+ sponsorship ideas designed for your sport.",
-      "A tailored pitch deck for each business, in PDF or Word.",
-      "Tracking what you promise each sponsor."
-    ]
+      {
+        "titulo": "0% commission",
+        "detalle": "you and the business deal directly."
+      },
+      {
+        "titulo": "Businesses write to you",
+        "detalle": "no sign-up needed, and you get an email alert."
+      },
+      {
+        "titulo": "It's not all money",
+        "detalle": "also kit, a bus or a service."
+      },
+      {
+        "titulo": "See how many people find you",
+        "detalle": "page visits and how many open your contact details."
+      }
+    ],
+    "resalta": "half a minute",
+    "boton": "Watch the video (30 seconds)"
   },
   "funciones": {
     "ideasTitulo": "More than {ideas} sponsorship ideas",

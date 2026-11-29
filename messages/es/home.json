@@ -913,10 +913,25 @@
     "titulo": "Qué es ApoyaClub, contado en medio minuto",
     "texto": "Si prefieres verlo antes que leerlo, aquí lo tienes: qué hace ApoyaClub por tu club y cómo empiezas.",
     "puntos": [
-      "Más de 100 ideas de patrocinio pensadas para tu deporte.",
-      "Un dossier para cada empresa, en PDF o en Word.",
-      "El seguimiento de lo que prometes a cada patrocinador."
-    ]
+      {
+        "titulo": "0 % de comisión",
+        "detalle": "tú y la empresa negociáis directamente."
+      },
+      {
+        "titulo": "Las empresas te escriben",
+        "detalle": "sin registrarse, y te llega un aviso al correo."
+      },
+      {
+        "titulo": "No todo es dinero",
+        "detalle": "también material, un autobús o un servicio."
+      },
+      {
+        "titulo": "Sabes cuánta gente te mira",
+        "detalle": "visitas a tu página y cuántos abren tu contacto."
+      }
+    ],
+    "resalta": "medio minuto",
+    "boton": "Ver vídeo (30 segundos)"
   },
   "funciones": {
     "ideasTitulo": "Más de {ideas} ideas de patrocinio",

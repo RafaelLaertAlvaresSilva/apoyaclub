@@ -1,4 +1,6 @@
 import { getTranslations } from "next-intl/server";
+import { BotonVerVideo } from "./BotonVerVideo";
+import { TituloConResalte } from "./secciones";
 
 /**
  * El texto de la sección del vídeo de presentación de la portada.
@@ -9,31 +11,70 @@ import { getTranslations } from "next-intl/server";
  * sección: aquí se ve como lo que es, una explicación para quien quiere
  * saber más, y no como un anuncio.
  *
+ * El 29/11/2026 Rafael pasó un boceto de esta sección: etiqueta con un
+ * play, «medio minuto» subrayado, cada punto con su icono y una línea en
+ * negrita más otra normal, un cuarto punto y un botón para ver el vídeo.
+ * Después pidió que los cuatro puntos fueran distintos de los de arriba.
+ *
  * El reproductor lo pone la propia portada (`page.tsx`), al lado de este
  * texto, igual que en Para clubes y Para empresas.
  */
 export async function TextoDelVideo() {
   const t = await getTranslations("home.presentacionEnVideo");
-  const puntos = t.raw("puntos") as string[];
+  const puntos = t.raw("puntos") as { titulo: string; detalle: string }[];
 
   return (
     <div className="text-center lg:text-left">
-      <p className="text-xs font-bold uppercase tracking-wider text-accion-tinta">{t("eyebrow")}</p>
-      <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-titular sm:text-4xl">{t("titulo")}</h2>
-      <p className="mx-auto mt-4 max-w-xl leading-relaxed text-zinc-600 lg:mx-0">{t("texto")}</p>
-      <ul className="mx-auto mt-6 flex max-w-md flex-col gap-3 text-left lg:mx-0">
-        {puntos.map((punto) => (
-          <li key={punto} className="flex items-start gap-3 text-zinc-700">
+      <p className="inline-flex items-center gap-2 rounded-full bg-brand-teal-light px-3 py-1 text-xs font-bold uppercase tracking-wider text-accion-tinta">
+        <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5" fill="currentColor">
+          <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" />
+        </svg>
+        {t("eyebrow")}
+      </p>
+      <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-titular sm:text-4xl">
+        <TituloConResalte texto={t("titulo")} resalta={t("resalta")} />
+      </h2>
+      <p className="mx-auto mt-6 max-w-xl leading-relaxed text-zinc-600 lg:mx-0">{t("texto")}</p>
+      <ul className="mx-auto mt-7 grid max-w-md gap-4 text-left lg:mx-0">
+        {puntos.map((punto, i) => (
+          <li key={punto.titulo} className="flex items-start gap-3">
             <span
               aria-hidden="true"
-              className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-lg bg-brand-teal-light text-sm font-bold text-accion-tinta"
+              className="flex size-10 flex-none items-center justify-center rounded-xl bg-brand-teal-light text-accion-tinta"
             >
-              ✓
+              {ICONOS[i % ICONOS.length]}
             </span>
-            <span className="leading-relaxed">{punto}</span>
+            <span className="leading-snug">
+              <span className="block font-bold text-titular">{punto.titulo}</span>
+              <span className="block text-sm text-zinc-600">{punto.detalle}</span>
+            </span>
           </li>
         ))}
       </ul>
+      <BotonVerVideo texto={t("boton")} />
     </div>
   );
 }
+
+/** Porcentaje, sobre, regalo y ojo, en el orden de los puntos. Son
+ * cosas que no salen ya en la cabecera de la portada (ideas, empresas,
+ * tareas, dossier): Rafael pidió que esta sección no las repitiera. */
+const ICONOS = [
+  <svg key="comision" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M19 5 5 19" />
+    <circle cx="7" cy="7" r="2.5" />
+    <circle cx="17" cy="17" r="2.5" />
+  </svg>,
+  <svg key="correo" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m3 7 9 6 9-6" />
+  </svg>,
+  <svg key="no-solo-dinero" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="8" width="18" height="4" rx="1" />
+    <path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" />
+  </svg>,
+  <svg key="visitas" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+  </svg>,
+];

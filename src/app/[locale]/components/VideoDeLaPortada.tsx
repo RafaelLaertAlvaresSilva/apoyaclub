@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+
+/** El nombre del evento con el que `BotonVerVideo` pide ver el vídeo. */
+export const EVENTO_VER_VIDEO = "apoyaclub:ver-video";
 import { useTranslations } from "next-intl";
 
 /**
@@ -120,6 +123,26 @@ export function VideoDeLaPortada({
    * dura. `duration` es NaN hasta que llegan los metadatos, y una
    * barra cuyo máximo es NaN no se puede arrastrar.
    */
+  /**
+   * El botón «Ver vídeo» de al lado (`BotonVerVideo`) pide verlo desde el
+   * principio y con sonido. Va por un evento de la ventana porque el
+   * botón y el vídeo son piezas separadas de la portada.
+   */
+  useEffect(() => {
+    function verDesdeElPrincipio() {
+      const elemento = video.current;
+      if (!elemento) return;
+      elemento.scrollIntoView({ behavior: "smooth", block: "center" });
+      elemento.currentTime = 0;
+      elemento.muted = false;
+      setConSonido(true);
+      paradoAMano.current = false;
+      void elemento.play().catch(() => {});
+    }
+    window.addEventListener(EVENTO_VER_VIDEO, verDesdeElPrincipio);
+    return () => window.removeEventListener(EVENTO_VER_VIDEO, verDesdeElPrincipio);
+  }, []);
+
   function sincronizar(elemento: HTMLVideoElement) {
     setMomento(elemento.currentTime);
     if (Number.isFinite(elemento.duration)) setDuracion(elemento.duration);
