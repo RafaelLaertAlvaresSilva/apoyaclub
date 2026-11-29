@@ -8,6 +8,7 @@ import { VideoDeLaPortada } from "../components/VideoDeLaPortada";
 import { MenuDeSecciones } from "../components/MenuDeSecciones";
 import { EntradaAlBajar } from "../components/EntradaAlBajar";
 import { SeccionComoFuncionaEmpresa } from "../components/ComoFuncionaEmpresa";
+import { CalculadoraRentabilidad } from "../components/CalculadoraRentabilidad";
 import { SeccionClientesEmpresa } from "../components/ClientesEmpresa";
 import { SeccionColaborarEmpresa } from "../components/ColaborarEmpresa";
 import { SeccionCuentaEmpresa } from "../components/CuentaEmpresa";
@@ -43,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /* Los nombres de cada apartado están en `home.paraEmpresas.menu`, por idioma. */
-const SECCIONES_IDS = ["beneficios", "clientes", "empresas", "como", "colaborar", "cuenta", "faq"] as const;
+const SECCIONES_IDS = ["beneficios", "clientes", "calculadora", "empresas", "como", "colaborar", "cuenta", "faq"] as const;
 
 /**
  * El vídeo para empresas y colaboradores, con la voz en el idioma de la
@@ -137,6 +138,10 @@ export default async function ParaEmpresasPage() {
         {/* Lo que más le importa a un negocio pequeño: que el club le
             trae clientes (29/11/2026). */}
         <SeccionClientesEmpresa />
+
+        {/* Con sus números, cuántos clientes necesita para que el
+            patrocinio le salga gratis (30/11/2026). */}
+        <CalculadoraRentabilidad />
 
         <SeccionBuscadorEmpresas />
 

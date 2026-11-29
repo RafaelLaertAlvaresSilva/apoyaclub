@@ -886,6 +886,7 @@
     "menu": {
       "beneficios": "Por qué te interesa",
       "clientes": "Te trae clientes",
+      "calculadora": "Calculadora",
       "empresas": "Qué puedes patrocinar",
       "como": "Cómo funciona",
       "colaborar": "Formas de colaborar",
@@ -923,6 +924,44 @@
       ],
       "cierre": "Busca un club cerca de tu negocio y propónselo.",
       "cta": "Ver clubes cerca de mí"
+    },
+    "calculadora": {
+      "eyebrow": "Haz la cuenta",
+      "titulo": "¿Cuántos clientes necesitas para que te salga gratis?",
+      "texto": "Pon tus números y mira cuántas compras tienen que llegar a través del club para cubrir lo que cuesta el patrocinio.",
+      "paraQuienTitulo": "Para quién es",
+      "paraQuien": "Para cualquier negocio que piense en patrocinar a un club: una tienda, un bar, una clínica, una academia, un taller… Sirve sobre todo si vas a ofrecer una ventaja a la gente del club (un descuento, un código), porque entonces esos clientes se pueden contar. Y si eres un club, úsala con la empresa delante: le enseñas el patrocinio con sus propios números.",
+      "comoTitulo": "Cómo usarla",
+      "comoPasos": [
+        "Pon lo que cuesta el patrocinio que estás mirando (sale en la oportunidad del club).",
+        "Pon lo que gasta de media un cliente cada vez que compra, y qué parte te queda limpia. Si no lo sabes exacto, pon una cifra prudente.",
+        "Si vas a hacer un descuento a la gente del club, ponlo también: se resta de lo que te queda.",
+        "Si sabes cuántas familias tiene el club (sale en su página), ponlo y verás qué parte de ellas te hace falta."
+      ],
+      "coste": "Lo que cuesta el patrocinio",
+      "costeAyuda": "Por toda la temporada o el periodo que dure.",
+      "ticket": "Lo que gasta un cliente",
+      "ticketAyuda": "De media, cada vez que compra.",
+      "margen": "Lo que te queda limpio",
+      "margenAyuda": "Tu margen: de cada 100 que cobras, cuánto te queda.",
+      "descuento": "Descuento para el club",
+      "descuentoAyuda": "Opcional. Si no haces descuento, déjalo en 0.",
+      "meses": "Cuánto dura",
+      "mesesAyuda": "Meses del patrocinio. Una temporada suelen ser unos 10.",
+      "mesesSufijo": "meses",
+      "familias": "Familias del club",
+      "familiasAyuda": "Opcional. Lo ves en la página del club.",
+      "resultadoTitulo": "Te sale gratis si…",
+      "resultadoClientes": "{n, plural, one {# cliente del club} other {# clientes del club}} al mes",
+      "resultadoClientesPie": "te compran una vez al mes mientras dura el patrocinio.",
+      "porCompra": "Lo que te deja cada compra",
+      "comprasNecesarias": "Compras para cubrirlo",
+      "comprasValor": "{n, plural, one {# compra} other {# compras}}",
+      "resultadoFamilias": "Es el {porcentaje} % de las familias del club.",
+      "despues": "Todo lo que venga a partir de ahí es ganancia, sin contar la visibilidad de tu marca.",
+      "vacio": "Rellena lo que cuesta el patrocinio, lo que gasta un cliente y lo que te queda limpio, y aquí verás la cuenta.",
+      "descuentoDemasiado": "Con ese descuento no te queda nada por compra: prueba con un descuento más pequeño.",
+      "aviso": "Es una cuenta orientativa hecha con tus datos. No es una garantía de que vayan a venir esos clientes."
     }
   },
   "video": {

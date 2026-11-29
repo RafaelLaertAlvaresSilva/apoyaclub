@@ -886,6 +886,7 @@
     "menu": {
       "beneficios": "Why it's worth it",
       "clientes": "Brings customers",
+      "calculadora": "Calculator",
       "empresas": "What you can sponsor",
       "como": "How it works",
       "colaborar": "Ways to help",
@@ -923,6 +924,44 @@
       ],
       "cierre": "Find a club near your business and suggest it.",
       "cta": "See clubs near me"
+    },
+    "calculadora": {
+      "eyebrow": "Do the maths",
+      "titulo": "How many customers do you need for it to pay for itself?",
+      "texto": "Enter your numbers and see how many purchases need to come through the club to cover the cost of the sponsorship.",
+      "paraQuienTitulo": "Who it's for",
+      "paraQuien": "For any business thinking about sponsoring a club: a shop, a café, a clinic, a tutoring centre, a garage… It's most useful if you'll offer the club's people a perk (a discount, a code), because then those customers can be counted. And if you're a club, use it with the business in front of you: show them the sponsorship with their own numbers.",
+      "comoTitulo": "How to use it",
+      "comoPasos": [
+        "Enter what the sponsorship costs (it's on the club's opportunity).",
+        "Enter what a customer spends on average per purchase, and how much of it you keep. If you're not sure, use a cautious figure.",
+        "If you'll give the club's people a discount, enter it too: it comes off what you keep.",
+        "If you know how many families the club has (it's on their page), enter it to see what share of them you need."
+      ],
+      "coste": "Sponsorship cost",
+      "costeAyuda": "For the whole season or however long it lasts.",
+      "ticket": "What a customer spends",
+      "ticketAyuda": "On average, per purchase.",
+      "margen": "What you keep",
+      "margenAyuda": "Your margin: out of every 100 you charge, how much you keep.",
+      "descuento": "Discount for the club",
+      "descuentoAyuda": "Optional. Leave it at 0 if there's no discount.",
+      "meses": "How long it lasts",
+      "mesesAyuda": "Months of sponsorship. A season is usually about 10.",
+      "mesesSufijo": "months",
+      "familias": "Club families",
+      "familiasAyuda": "Optional. You'll see it on the club's page.",
+      "resultadoTitulo": "It pays for itself if…",
+      "resultadoClientes": "{n, plural, one {# club customer} other {# club customers}} a month",
+      "resultadoClientesPie": "buy from you once a month while the sponsorship lasts.",
+      "porCompra": "What each purchase leaves you",
+      "comprasNecesarias": "Purchases to cover it",
+      "comprasValor": "{n, plural, one {# purchase} other {# purchases}}",
+      "resultadoFamilias": "That's {porcentaje}% of the club's families.",
+      "despues": "Everything after that is profit, before counting your brand's visibility.",
+      "vacio": "Fill in the sponsorship cost, what a customer spends and what you keep, and the maths will appear here.",
+      "descuentoDemasiado": "With that discount you keep nothing per purchase: try a smaller discount.",
+      "aviso": "This is an estimate based on your own figures. It doesn't guarantee those customers will come."
     }
   },
   "video": {
