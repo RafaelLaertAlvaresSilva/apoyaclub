@@ -2153,16 +2153,19 @@ function NotaDelPrecio({ texto }: { texto: string }) {
       </p>
       <svg
         aria-hidden="true"
-        viewBox="0 0 120 90"
+        viewBox="0 0 420 94"
         fill="none"
         stroke="currentColor"
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="ml-auto mt-2 h-16 w-28 text-titular"
+        className="absolute right-6 top-full mt-1 h-20 w-[28rem] text-titular xl:w-[34rem]"
       >
-        <path d="M108 8c4 30-12 58-44 70" />
-        <path d="M80 76l-16 2 4-16" />
+        {/* Antes bajaba recta a «Mensual». Rafael (29/11/2026): que
+            señale «Temporada», la del medio, que es la que se
+            recomienda. Por eso cruza hacia la izquierda. */}
+        <path d="M410 6C416 46 330 60 130 60C80 60 52 68 42 88" />
+        <path d="M32 70l10 18 16-12" />
       </svg>
     </div>
   );
