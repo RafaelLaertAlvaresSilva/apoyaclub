@@ -25,6 +25,8 @@ export async function registrarClub(
   const password = String(formData.get("password") ?? "");
   const confirmarPassword = String(formData.get("confirmarPassword") ?? "");
   const aceptaTerminos = formData.get("aceptaTerminos") === "on";
+  // Opcional y desmarcado: permiso para enseñar su escudo en la portada.
+  const escudoEnPortada = formData.get("escudoEnPortada") === "on";
   // Viene de apoyaclub.com/6mesesgratis (la campaña): 6 meses gratis si
   // quedan plazas. Se comprueba aquí, no en el navegador.
   const quierePiloto = formData.get("piloto") === "1";
@@ -87,12 +89,18 @@ export async function registrarClub(
           // Aquí y no en `user_metadata` por lo mismo que el piloto: es
           // lo que decide qué representante lo lleva (y cobra por él).
           pais,
+          // Todavía no hay fila del club: la base de datos lo copia a
+          // `clubs.escudo_en_portada` cuando se crea (migración 0062).
+          ...(escudoEnPortada ? { escudo_en_portada: true } : {}),
         },
       });
       // Registro del consentimiento (Fase 11): se hace con el cliente
       // admin porque, con la confirmación de email activada, todavía
       // no hay sesión (RLS bloquearía el insert con el cliente normal).
       await registrarConsentimiento(admin, data.user.id, CONSENT_TYPES.termsAndPrivacy, LEGAL_VERSIONS.terms);
+      if (escudoEnPortada) {
+        await registrarConsentimiento(admin, data.user.id, CONSENT_TYPES.clubLogoShowcase, LEGAL_VERSIONS.clubLogoShowcase);
+      }
       // Aviso a info@. Solo si la cuenta es nueva: con un correo ya
       // registrado, Supabase devuelve un usuario sin identidades.
       if ((data.user.identities?.length ?? 0) > 0) {

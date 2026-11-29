@@ -535,7 +535,9 @@
     "primerEquipoRaqueta": "Competição ou sócios",
     "canteraRaqueta": "Escolinha (crianças)",
     "verEjemplo": "Veja como fica a página de um clube do seu esporte",
-    "verEjemploAyuda": "Um clube de exemplo, já preenchido: é assim que as empresas vão ver."
+    "verEjemploAyuda": "Um clube de exemplo, já preenchido: é assim que as empresas vão ver.",
+    "escudoEnPortada": "Mostrar meu escudo no site do ApoyaClub",
+    "escudoEnPortadaAyuda": "Seu escudo e seu nome podem aparecer na página inicial, entre os clubes que usam o ApoyaClub, com um link para a sua página. Você pode retirar quando quiser."
   },
   "perfil2": {
     "accionesSocialesEducativasO": "Ações sociais, educativas ou solidárias do clube: o que o torna mais do que um resultado esportivo.",

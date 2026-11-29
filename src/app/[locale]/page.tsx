@@ -5,6 +5,7 @@ import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { grafoDeLaPortada } from "@/lib/datos-estructurados";
 import { SITE_URL } from "@/lib/site";
 import { MaquetaDelProducto } from "./components/MaquetaDelProducto";
+import { ClubesQueUsanApoyaClub } from "./components/ClubesQueUsanApoyaClub";
 import { FondoDelVideo, TextoDelVideo } from "./components/TextoDelVideo";
 import { VideoDeLaPortada } from "./components/VideoDeLaPortada";
 import { EntradaAlBajar } from "./components/EntradaAlBajar";
@@ -159,6 +160,7 @@ export default async function Home() {
         </section>
 
         <TarjetaSeisMeses />
+        <ClubesQueUsanApoyaClub />
         {/* ============ EL VÍDEO DE PRESENTACIÓN ============
             Antes iba arriba, al lado del titular; aquí, en su propia
             sección, con el texto a la izquierda y el vídeo a la derecha

@@ -1243,5 +1243,9 @@
     },
     "frase": "«Cada club tiene algo que ofrecer, y cerca de cada club hay una empresa que quiere ayudar. Mi trabajo es que se encuentren.»",
     "firma": "Rafael Alvares, creador de ApoyaClub"
+  },
+  "clubesQueUsan": {
+    "titulo": "Clubes que ya usan ApoyaClub",
+    "escudoDe": "Escudo de {club}"
   }
 }

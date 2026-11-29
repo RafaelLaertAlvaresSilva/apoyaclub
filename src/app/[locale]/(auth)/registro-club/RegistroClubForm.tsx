@@ -125,6 +125,21 @@ export function RegistroClubForm({
           </span>
         </label>
 
+        {/* Opcional y desmarcado: sin permiso no se enseña el escudo de
+            nadie en la portada (migración 0062). Se puede cambiar luego
+            en el panel. */}
+        <label className="flex items-start gap-2 text-sm text-zinc-600">
+          <input
+            type="checkbox"
+            name="escudoEnPortada"
+            className="mt-0.5 h-4 w-4 rounded border-zinc-300 text-teal-600 focus:ring-accion-tinta"
+          />
+          <span>
+            {t("escudoEnPortada")}
+            <span className="mt-0.5 block text-xs text-zinc-500">{t("escudoEnPortadaAyuda")}</span>
+          </span>
+        </label>
+
         <AvisoError mensaje={estado?.error} />
 
         <BotonEnviar>{t("boton")}</BotonEnviar>

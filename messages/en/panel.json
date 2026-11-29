@@ -535,7 +535,9 @@
     "primerEquipoRaqueta": "Competition or members",
     "canteraRaqueta": "School (children)",
     "verEjemplo": "See what a club page in your sport looks like",
-    "verEjemploAyuda": "An example club, already filled in: this is how companies will see it."
+    "verEjemploAyuda": "An example club, already filled in: this is how companies will see it.",
+    "escudoEnPortada": "Show my crest on the ApoyaClub website",
+    "escudoEnPortadaAyuda": "Your crest and name may appear on the home page, among the clubs using ApoyaClub, with a link to your page. You can remove it any time."
   },
   "perfil2": {
     "accionesSocialesEducativasO": "The club’s social, educational or charity work: what makes it more than a sports result.",

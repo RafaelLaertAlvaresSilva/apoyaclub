@@ -46,6 +46,8 @@ export type ClubRow = {
   contact_email?: string | null;
   contact_hours?: string | null;
   contact_public_consent: boolean | null;
+  /** Opcional: solo en la tabla, no en la vista pública (migración 0062). */
+  escudo_en_portada?: boolean | null;
   verified: boolean | null;
   top_category: string | null;
   top_category_male: string | null;
@@ -140,6 +142,7 @@ export function clubRowToProfile(row: ClubRow): ClubProfile {
     contactEmail: row.contact_email ?? null,
     contactHours: row.contact_hours ?? null,
     contactPublicConsent: row.contact_public_consent ?? false,
+    escudoEnPortada: row.escudo_en_portada ?? false,
     verified: row.verified ?? false,
     topCategory: row.top_category,
     topCategoryMale: row.top_category_male,

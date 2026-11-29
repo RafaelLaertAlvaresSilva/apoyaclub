@@ -103,6 +103,9 @@ export type ClubProfile = {
   /** Cuándo atiende el club. Texto libre: "L-V de 17 a 21 h". */
   contactHours: string | null;
   contactPublicConsent: boolean;
+  /** Autoriza a enseñar su escudo en la portada (migración 0062). Solo
+   * lo tiene la fila del propio club, no la vista pública. */
+  escudoEnPortada?: boolean;
 
   // Fase 12: insignia pública de "verificado", la decide un admin.
   verified: boolean;

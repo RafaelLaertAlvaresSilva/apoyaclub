@@ -207,8 +207,41 @@ export async function guardarIdentidad(
 
   if (error) return fallo("guardarIdentidad", error, t("podidoGuardarIntentaloNuevo"));
 
+  await guardarEscudoEnPortada(supabase, user.id, leerBooleano(formData, "escudoEnPortada"));
+
   revalidatePath(RUTA_PANEL);
   return { ok: true };
+}
+
+/**
+ * El permiso para enseñar el escudo del club en la portada (migración
+ * 0062). Va aparte del `upsert` de la identidad a propósito: al crear
+ * la fila, la base de datos lo pone a `true` si el club lo autorizó al
+ * registrarse, y el `upsert` lo pisaría. Cada vez que se da (no estaba
+ * y ahora sí), queda apuntado con su fecha en `consent_records`.
+ *
+ * Si falla, no se avisa: el resto de la identidad sí se ha guardado.
+ */
+async function guardarEscudoEnPortada(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  clubId: string,
+  quiere: boolean,
+): Promise<void> {
+  const { data: previo } = await supabase
+    .from("clubs")
+    .select("escudo_en_portada")
+    .eq("id", clubId)
+    .maybeSingle<{ escudo_en_portada: boolean | null }>();
+  if (!previo || Boolean(previo.escudo_en_portada) === quiere) return;
+
+  const { error } = await supabase.from("clubs").update({ escudo_en_portada: quiere }).eq("id", clubId);
+  if (error) {
+    console.error("[escudo en portada] No se ha podido guardar:", error);
+    return;
+  }
+  if (quiere) {
+    await registrarConsentimiento(supabase, clubId, CONSENT_TYPES.clubLogoShowcase, LEGAL_VERSIONS.clubLogoShowcase);
+  }
 }
 
 /**

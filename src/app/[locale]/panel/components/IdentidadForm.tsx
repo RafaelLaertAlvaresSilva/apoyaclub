@@ -397,6 +397,21 @@ export function IdentidadForm({
               <span className="mt-0.5 block text-xs text-zinc-600">{t("mostrarContactoAyuda")}</span>
             </span>
           </label>
+
+          {/* Desmarcado salvo que el club lo haya autorizado (migración
+              0062): sin permiso no se enseña su escudo en la portada. */}
+          <label className="flex items-start gap-2 rounded-lg bg-teal-50 p-3 text-sm text-zinc-700">
+            <input
+              type="checkbox"
+              name="escudoEnPortada"
+              defaultChecked={perfil?.escudoEnPortada ?? false}
+              className="mt-0.5 h-4 w-4 rounded border-zinc-300 text-teal-600 focus:ring-accion-tinta"
+            />
+            <span>
+              <span className="font-medium text-zinc-900">{t("escudoEnPortada")}</span>
+              <span className="mt-0.5 block text-xs text-zinc-600">{t("escudoEnPortadaAyuda")}</span>
+            </span>
+          </label>
         </BloquePlegable>
 
         <AvisoError mensaje={estado && "error" in estado ? estado.error : null} />

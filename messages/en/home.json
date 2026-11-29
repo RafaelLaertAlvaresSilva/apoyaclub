@@ -1243,5 +1243,9 @@
     },
     "frase": "“Every club has something to offer, and near every club there's a business that wants to help. My job is to bring them together.”",
     "firma": "Rafael Alvares, founder of ApoyaClub"
+  },
+  "clubesQueUsan": {
+    "titulo": "Clubs already using ApoyaClub",
+    "escudoDe": "{club} crest"
   }
 }
