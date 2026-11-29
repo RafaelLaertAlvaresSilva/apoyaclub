@@ -155,9 +155,13 @@ export function FondoDeHeroe({
    * resplandor. La de la portada tiene ahí las gradas, que son
    * uniformes, y aguanta con menos.
    */
-  velo?: "normal" | "fuerte";
+  velo?: "normal" | "fuerte" | "izquierda";
 }) {
-  const fuerte = velo === "fuerte";
+  // «izquierda» es para la portada, desde que el texto va a la izquierda
+  // y la maqueta del producto a la derecha (28/11/2026): el velo en
+  // círculo dejaba el balón de la foto justo detrás de los botones.
+  const izquierda = velo === "izquierda";
+  const fuerte = velo === "fuerte" || izquierda;
   const opacidad = tono === "claro" ? "opacity-75 sm:opacity-80" : "opacity-30 sm:opacity-40";
   const veloMovil = tono === "claro" ? (fuerte ? "bg-white/58" : "bg-white/40") : "bg-white/65";
   // La foto clara es casi blanca: si el velo aprieta tanto como en la
@@ -166,8 +170,9 @@ export function FondoDeHeroe({
   // El fuerte, además de apretar más en el centro, abre la elipse: el
   // texto de estas portadas baja hasta los botones, y una mancha
   // estrecha dejaba fuera justo las dos últimas líneas.
-  const veloOrdenador =
-    tono === "claro"
+  const veloOrdenador = izquierda
+    ? "bg-[linear-gradient(90deg,rgba(255,255,255,0.9)_0%,rgba(255,255,255,0.8)_40%,rgba(255,255,255,0.35)_62%,rgba(255,255,255,0.1)_100%)]"
+    : tono === "claro"
       ? fuerte
         ? "bg-[radial-gradient(ellipse_72%_70%_at_50%_45%,rgba(255,255,255,0.86),rgba(255,255,255,0.52)_62%,rgba(255,255,255,0)_100%)]"
         : "bg-[radial-gradient(ellipse_60%_55%_at_50%_42%,rgba(255,255,255,0.62),rgba(255,255,255,0.28)_60%,rgba(255,255,255,0)_100%)]"

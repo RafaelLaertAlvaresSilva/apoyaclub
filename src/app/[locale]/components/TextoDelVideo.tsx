@@ -56,6 +56,36 @@ export async function TextoDelVideo() {
   );
 }
 
+/**
+ * El fondo de la sección del vídeo. Rafael la veía «tan blanca» al
+ * bajar de la cabecera (29/11/2026): un degradado verde muy suave hacia
+ * la derecha, un halo detrás del móvil, una rejilla de puntos y una
+ * cinta verde como las de la cabecera. Todo detrás del texto.
+ */
+export function FondoDelVideo() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+      {/* Rejilla de puntos, que se apaga hacia la izquierda. */}
+      <div
+        className="absolute inset-0 text-brand-teal-dark/15"
+        style={{
+          backgroundImage: "radial-gradient(currentColor 1.2px, transparent 1.2px)",
+          backgroundSize: "22px 22px",
+          maskImage: "linear-gradient(90deg, transparent 15%, #000 70%)",
+          WebkitMaskImage: "linear-gradient(90deg, transparent 15%, #000 70%)",
+        }}
+      />
+      {/* Halo detrás del móvil. */}
+      <div className="absolute left-1/2 top-1/2 size-[30rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-teal/25 blur-3xl lg:left-[72%]" />
+      {/* Cinta abajo a la izquierda. */}
+      <svg viewBox="0 0 400 200" className="absolute -bottom-6 -left-10 hidden h-44 w-96 sm:block" fill="none">
+        <path d="M-10 190C90 120 220 110 410 150" stroke="currentColor" strokeWidth="26" strokeLinecap="round" className="text-brand-teal/20" />
+        <path d="M-10 160C100 100 230 90 410 120" stroke="currentColor" strokeWidth="4" strokeLinecap="round" className="text-brand-teal-dark/25" />
+      </svg>
+    </div>
+  );
+}
+
 /** Porcentaje, sobre, regalo y ojo, en el orden de los puntos. Son
  * cosas que no salen ya en la cabecera de la portada (ideas, empresas,
  * tareas, dossier): Rafael pidió que esta sección no las repitiera. */

@@ -5,7 +5,7 @@ import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { grafoDeLaPortada } from "@/lib/datos-estructurados";
 import { SITE_URL } from "@/lib/site";
 import { MaquetaDelProducto } from "./components/MaquetaDelProducto";
-import { TextoDelVideo } from "./components/TextoDelVideo";
+import { FondoDelVideo, TextoDelVideo } from "./components/TextoDelVideo";
 import { VideoDeLaPortada } from "./components/VideoDeLaPortada";
 import { EntradaAlBajar } from "./components/EntradaAlBajar";
 import { CtaFijoSegunPlazas, FranjaSeisMeses, TarjetaSeisMeses } from "./components/AvisoSeisMeses";
@@ -96,7 +96,7 @@ export default async function Home() {
         {/* ============ HERO ============ */}
         <section className="relative overflow-hidden border-b border-zinc-200 bg-gradient-to-b from-white to-zinc-50 px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-16">
           {/* ============ EL FONDO ============ */}
-          <FondoDeHeroe archivo="/fondo-hero.webp" tono="claro" />
+          <FondoDeHeroe archivo="/fondo-hero.webp" tono="claro" velo="izquierda" />
           <CintasDelHero />
 
           {/* ============ DOS COLUMNAS: EL MENSAJE Y EL PRODUCTO ============
@@ -164,8 +164,9 @@ export default async function Home() {
             sección, con el texto a la izquierda y el vídeo a la derecha
             como en Para clubes y Para empresas. Se sigue cargando solo
             cuando aparece en pantalla. */}
-        <section className="border-b border-zinc-200 bg-white px-4 py-16 sm:px-6 sm:py-20">
-          <div className="mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
+        <section className="relative isolate overflow-hidden border-b border-zinc-200 bg-gradient-to-br from-white via-white to-brand-teal-light/45 px-4 py-16 sm:px-6 sm:py-20">
+          <FondoDelVideo />
+          <div className="relative mx-auto grid max-w-5xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16">
             <TextoDelVideo />
             <VideoDeLaPortada
               src={VIDEO_DE_LA_PORTADA[locale] ?? VIDEO_DE_LA_PORTADA.es}
