@@ -648,7 +648,16 @@
     "desdeAnio": "since {anio}",
     "cerrar": "Close",
     "avisoOcultoPorElClub": "You have hidden your club: your page and opportunities are not shown on the website.",
-    "avisoOcultoPorElClubEnlace": "Show it again"
+    "avisoOcultoPorElClubEnlace": "Show it again",
+    "invitarRed": {
+      "titulo": "Invite your sponsors to the business network",
+      "texto": "Businesses that support sport find each other on ApoyaClub and share perks. It's free for them and one more thank-you from you. Send them this message yourself, from your WhatsApp or email.",
+      "mensaje": "Hi! Thanks for supporting our club.\nWe thought you might be interested: ApoyaClub has a network of businesses that support sport, where they find each other and share perks. It's free:\n{enlace}",
+      "copiar": "Copy message",
+      "copiado": "Copied!",
+      "whatsapp": "Open in WhatsApp",
+      "nota": "Businesses you send the thank-you email to from here already get the invitation inside it."
+    }
   },
   "oportunidades": {
     "aQuePublicoO": "Which audience or goal this opportunity speaks to. You can tick several.",

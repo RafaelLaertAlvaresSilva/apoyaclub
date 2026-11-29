@@ -604,7 +604,16 @@
     "desdeAnio": "desde {anio}",
     "cerrar": "Cerrar",
     "avisoOcultoPorElClub": "Has ocultado tu club: tu página y tus oportunidades no se ven en la web.",
-    "avisoOcultoPorElClubEnlace": "Volver a mostrarlo"
+    "avisoOcultoPorElClubEnlace": "Volver a mostrarlo",
+    "invitarRed": {
+      "titulo": "Invita a tus patrocinadores a la red de empresas",
+      "texto": "Las empresas que apoyan el deporte se encuentran en ApoyaClub y se ofrecen ventajas entre ellas. Es gratis para ellas y es un detalle más que les das por apoyaros. Mándales este mensaje tú, desde tu WhatsApp o tu correo.",
+      "mensaje": "¡Hola! Gracias por apoyar a nuestro club.\nOs lo pasamos por si os interesa: en ApoyaClub hay una red de empresas que apoyan el deporte, donde se encuentran entre ellas y se ofrecen ventajas. Es gratis:\n{enlace}",
+      "copiar": "Copiar mensaje",
+      "copiado": "¡Copiado!",
+      "whatsapp": "Abrir en WhatsApp",
+      "nota": "A las empresas a las que mandes el agradecimiento desde aquí, la invitación ya les llega dentro del correo."
+    }
   },
   "primerosPasos": {
     "titulo": "Empieza por aquí",

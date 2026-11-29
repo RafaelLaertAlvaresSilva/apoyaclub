@@ -20,6 +20,7 @@ import {
 } from "../actions";
 import { Campo, SeccionCard, clasesInput, clasesTextarea } from "./SeccionCard";
 import { ImageUploader } from "./ImageUploader";
+import { InvitarALaRed } from "./InvitarALaRed";
 import { useIntlLocale } from "@/i18n/use-intl-locale";
 
 /**
@@ -88,6 +89,8 @@ export function PatrocinadoresForm({
           ))}
         </div>
       )}
+
+      {patrocinadores.length > 0 && <InvitarALaRed />}
 
       {/* La key cambia cuando se añade un patrocinador (revalidatePath
           refresca `patrocinadores`), lo que remonta el formulario y limpia

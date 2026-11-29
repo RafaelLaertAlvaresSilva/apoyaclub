@@ -648,7 +648,16 @@
     "desdeAnio": "desde {anio}",
     "cerrar": "Fechar",
     "avisoOcultoPorElClub": "Você ocultou o seu clube: a sua página e as suas oportunidades não aparecem no site.",
-    "avisoOcultoPorElClubEnlace": "Mostrar de novo"
+    "avisoOcultoPorElClubEnlace": "Mostrar de novo",
+    "invitarRed": {
+      "titulo": "Convide seus patrocinadores para a rede de empresas",
+      "texto": "As empresas que apoiam o esporte se encontram no ApoyaClub e oferecem vantagens entre si. É grátis para elas e é mais um gesto seu por apoiarem vocês. Envie esta mensagem você mesmo, pelo seu WhatsApp ou e-mail.",
+      "mensaje": "Olá! Obrigado por apoiar o nosso clube.\nCompartilhamos caso interesse: no ApoyaClub existe uma rede de empresas que apoiam o esporte, onde elas se encontram e oferecem vantagens entre si. É grátis:\n{enlace}",
+      "copiar": "Copiar mensagem",
+      "copiado": "Copiado!",
+      "whatsapp": "Abrir no WhatsApp",
+      "nota": "Para as empresas a quem você enviar o agradecimento daqui, o convite já chega dentro do e-mail."
+    }
   },
   "oportunidades": {
     "aQuePublicoO": "A que público ou objetivo se dirige esta oportunidade. Pode marcar vários.",
