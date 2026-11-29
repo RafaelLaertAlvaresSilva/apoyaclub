@@ -295,6 +295,10 @@ export async function guardarFichaEmpresa(
   const contacto = await leerContacto(formData);
   if ("error" in contacto) return { error: contacto.error };
 
+  // La red de empresas (migración 0063). Para salir en ella la ficha
+  // tiene que ser pública: se enciende el directorio a la vez.
+  const enRed = formData.get("enRed") === "on";
+
   const { error } = await sesion.supabase
     .from("companies")
     .update({
@@ -304,7 +308,10 @@ export async function guardarFichaEmpresa(
       province: normalizarProvincia(leerTexto(formData, "provincia")),
       website: leerTexto(formData, "web"),
       description: leerTexto(formData, "descripcion")?.slice(0, 600) ?? null,
-      open_to_sponsor: formData.get("enElDirectorio") === "on",
+      open_to_sponsor: formData.get("enElDirectorio") === "on" || enRed,
+      en_red: enRed,
+      red_ofrece: leerTexto(formData, "redOfrece")?.slice(0, 200) ?? null,
+      red_ventaja: leerTexto(formData, "redVentaja")?.slice(0, 160) ?? null,
       alerts_enabled: formData.get("quiereAvisos") === "on",
       // Ya subido: lo que llega es la dirección pública, no el archivo.
       logo_url: leerTexto(formData, "logoUrl"),
@@ -316,5 +323,6 @@ export async function guardarFichaEmpresa(
 
   revalidatePath(RUTA_EMPRESA);
   revalidatePath("/empresas");
+  revalidatePath("/red-de-empresas");
   return { ok: true };
 }

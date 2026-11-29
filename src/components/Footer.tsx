@@ -27,6 +27,7 @@ const ENLACES_EMPRESAS = [
   { href: "/patrocinar", clave: "porDeporte" },
   { href: "/para-empresas#como", clave: "comoFunciona" },
   { href: "/para-empresas", clave: "accesoGratuito" },
+  { href: "/red-de-empresas", clave: "redDeEmpresas" },
   { href: "/registro-empresa", clave: "publicarOferta" },
 ] as const;
 

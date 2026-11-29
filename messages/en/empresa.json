@@ -80,7 +80,19 @@
     "loQueOfrezco": "What I offer",
     "traidos": "We've moved {n, plural, one {what you had saved} other {the # things you had saved}} in this browser to your account. You'll now see them from any device.",
     "quitar": "Remove",
-    "avisoModoPruebas": "Your business is in test mode: you can use your dashboard as usual, but your profile and what you offer are not shown in the directory."
+    "avisoModoPruebas": "Your business is in test mode: you can use your dashboard as usual, but your profile and what you offer are not shown in the directory.",
+    "red": {
+      "titulo": "Business network",
+      "descripcion": "Businesses that support sport are each other's customers. This is where they find you.",
+      "quieroEstar": "I want to be in the business network",
+      "quieroEstarAyuda": "Your profile appears in the network of businesses that support sport, and other businesses can contact you. Your profile becomes public for this.",
+      "ofrece": "What you offer other businesses",
+      "ofreceAyuda": "In one sentence. It's what other businesses will see.",
+      "ofreceEjemplo": "Insurance for shops and freelancers",
+      "ventaja": "Perk for the network (optional)",
+      "ventajaAyuda": "A discount or a little extra for businesses in the network.",
+      "ventajaEjemplo": "10% off for network members"
+    }
   },
   "baja": {
     "titulo": "Stop receiving alerts",

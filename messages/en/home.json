@@ -885,11 +885,44 @@
     },
     "menu": {
       "beneficios": "Why it's worth it",
+      "clientes": "Brings customers",
       "empresas": "What you can sponsor",
       "como": "How it works",
       "colaborar": "Ways to help",
       "cuenta": "Free account",
       "faq": "Questions"
+    },
+    "clientes": {
+      "eyebrow": "What matters most to your business",
+      "titulo": "Sponsorship can bring you customers too",
+      "resalta": "customers",
+      "texto": "A local club is hundreds of families who shop in your area every week. A club can offer you more than a logo: a way to reach those families, and to count the results.",
+      "formas": [
+        {
+          "titulo": "Discount for members and families",
+          "texto": "You give the club's people a special price and the club announces it in its family group, on social media and at the venue. You don't put in money: you put in margin."
+        },
+        {
+          "titulo": "A club code",
+          "texto": "Every customer who arrives with the club's code is one you can count. That's how you know if the sponsorship works for you."
+        },
+        {
+          "titulo": "Vouchers at matches",
+          "texto": "Handed out at the venue: people walking through your door with the voucher in hand."
+        },
+        {
+          "titulo": "Member card perks",
+          "texto": "A group of local shops gives perks to anyone showing the club card. You join a neighbourhood circuit, with the club vouching for you."
+        }
+      ],
+      "comoTitulo": "How it works",
+      "pasos": [
+        "You agree with the club what perk you offer and for how long.",
+        "The club announces it to its families, members and followers.",
+        "You count how many customers arrive with the code or voucher."
+      ],
+      "cierre": "Find a club near your business and suggest it.",
+      "cta": "See clubs near me"
     }
   },
   "video": {

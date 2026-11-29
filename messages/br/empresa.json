@@ -80,7 +80,19 @@
     "loQueOfrezco": "O que ofereço",
     "traidos": "Trouxemos para a sua conta {n, plural, one {o que você tinha salvo} other {as # coisas que você tinha salvas}} neste navegador. Agora você vai vê-las em qualquer dispositivo.",
     "quitar": "Remover",
-    "avisoModoPruebas": "A sua empresa está em modo de testes: você pode usar o painel normalmente, mas o seu perfil e o que você oferece não aparecem no diretório."
+    "avisoModoPruebas": "A sua empresa está em modo de testes: você pode usar o painel normalmente, mas o seu perfil e o que você oferece não aparecem no diretório.",
+    "red": {
+      "titulo": "Rede de empresas",
+      "descripcion": "As empresas que apoiam o esporte são clientes umas das outras. Aqui elas encontram você.",
+      "quieroEstar": "Quero estar na rede de empresas",
+      "quieroEstarAyuda": "Sua ficha aparece na rede de empresas que apoiam o esporte e outras empresas podem escrever para você. Para isso sua ficha fica pública.",
+      "ofrece": "O que você oferece a outras empresas",
+      "ofreceAyuda": "Em uma frase. É o que os outros negócios vão ver.",
+      "ofreceEjemplo": "Seguros para lojas e autônomos",
+      "ventaja": "Vantagem para a rede (opcional)",
+      "ventajaAyuda": "Um desconto ou um mimo para as empresas da rede.",
+      "ventajaEjemplo": "10 % para empresas da rede"
+    }
   },
   "baja": {
     "titulo": "Deixar de receber avisos",

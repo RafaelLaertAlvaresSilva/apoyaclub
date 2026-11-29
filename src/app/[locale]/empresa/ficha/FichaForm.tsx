@@ -20,6 +20,10 @@ export type DatosFicha = {
   descripcion: string;
   enElDirectorio: boolean;
   quiereAvisos: boolean;
+  /** La red de empresas (migración 0063). */
+  enRed: boolean;
+  redOfrece: string;
+  redVentaja: string;
   logoUrl: string | null;
   contacto: ContactoEmpresa;
 };
@@ -32,7 +36,15 @@ export type DatosFicha = {
  * descripción antes de dejarla hacer nada es la forma más rápida de que
  * cierre la pestaña.
  */
-export function FichaForm({ datos, userId }: { datos: DatosFicha; userId: string }) {
+export function FichaForm({
+  datos,
+  userId,
+  desdeRed = false,
+}: {
+  datos: DatosFicha;
+  userId: string;
+  desdeRed?: boolean;
+}) {
   const t = useTranslations("empresa.panel");
   const [estado, formAction] = useActionState(guardarFichaEmpresa, null);
 
@@ -41,8 +53,52 @@ export function FichaForm({ datos, userId }: { datos: DatosFicha; userId: string
   // subida, no el archivo.
   const [logoUrl, setLogoUrl] = useState(datos.logoUrl ?? "");
 
+  // La red de empresas (migración 0063): para que las empresas de
+  // ApoyaClub se encuentren entre ellas, que son clientes unas de otras.
+  // Si llega desde la red, va la primera y con la casilla marcada.
+  const bloqueRed = (
+    <SeccionCard titulo={t("red.titulo")} descripcion={t("red.descripcion")}>
+      <div className="flex flex-col gap-4">
+        <label className="flex items-start gap-3 text-sm">
+          <input
+            type="checkbox"
+            name="enRed"
+            defaultChecked={datos.enRed || desdeRed}
+            className="mt-0.5 h-4 w-4 rounded border-zinc-300 text-teal-600 focus:ring-accion-tinta"
+          />
+          <span>
+            <span className="block font-medium text-zinc-900">{t("red.quieroEstar")}</span>
+            <span className="mt-1 block text-zinc-500">{t("red.quieroEstarAyuda")}</span>
+          </span>
+        </label>
+
+        <Campo etiqueta={t("red.ofrece")} ayuda={t("red.ofreceAyuda")}>
+          <input
+            name="redOfrece"
+            maxLength={200}
+            defaultValue={datos.redOfrece}
+            placeholder={t("red.ofreceEjemplo")}
+            className={clasesInput}
+          />
+        </Campo>
+
+        <Campo etiqueta={t("red.ventaja")} ayuda={t("red.ventajaAyuda")}>
+          <input
+            name="redVentaja"
+            maxLength={160}
+            defaultValue={datos.redVentaja}
+            placeholder={t("red.ventajaEjemplo")}
+            className={clasesInput}
+          />
+        </Campo>
+      </div>
+    </SeccionCard>
+  );
+
   return (
     <form action={formAction} className="flex flex-col gap-6">
+      {desdeRed && bloqueRed}
+
       <SeccionCard titulo={t("empresa")} descripcion={t("veClubAntesEscribirte")}>
         <div className="flex flex-col gap-4">
           {/* Lo primero que ve un club en el directorio. Una ficha sin
@@ -179,6 +235,8 @@ export function FichaForm({ datos, userId }: { datos: DatosFicha; userId: string
           </span>
         </label>
       </SeccionCard>
+
+      {!desdeRed && bloqueRed}
 
       <SeccionCard
         titulo={t("avisosCorreo")}

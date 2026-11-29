@@ -93,7 +93,9 @@
     "texto": "{club} has created its sponsorship page and included you among the businesses that support it. Thank you for being there: without businesses like yours, many grassroots clubs wouldn’t make it to the end of the season.",
     "texto2": "On its page you can see how you appear, with your logo and your sponsor category. It’s public, so you can share it too.",
     "boton": "See the club’s page",
-    "pieMotivo": "You’re receiving this email because {club} has listed you as one of its sponsors and provided this address. It’s sent by the club through ApoyaClub, the tool it uses to manage its page. This is a one-off notice: we won’t write to you again. If you’d rather be removed from its page, reply to this email and the club will take care of it."
+    "pieMotivo": "You’re receiving this email because {club} has listed you as one of its sponsors and provided this address. It’s sent by the club through ApoyaClub, the tool it uses to manage its page. This is a one-off notice: we won’t write to you again. If you’d rather be removed from its page, reply to this email and the club will take care of it.",
+    "red": "There's also a network of businesses that support sport, where they find each other and share perks. You can join for free:",
+    "redEnlace": "See the business network"
   },
   "necesidadesQueEncajan": {
     "asunto": "{cuantas, plural, one {A club is looking for what you offer} other {# clubs are looking for what you offer}}",

@@ -8,7 +8,7 @@ import { BotonEnviar } from "@/components/BotonEnviar";
 import { CLASES_CAMPO_ACCESO, CampoContrasena } from "@/components/CampoContrasena";
 import { registrarEmpresa } from "./actions";
 
-export function RegistroEmpresaForm() {
+export function RegistroEmpresaForm({ desdeRed = false }: { desdeRed?: boolean }) {
   const t = useTranslations("auth.registroEmpresa");
   const tComun = useTranslations("auth.comun");
   const [estado, formAction] = useActionState(registrarEmpresa, null);
@@ -33,6 +33,7 @@ export function RegistroEmpresaForm() {
       </p>
 
       <form action={formAction} className="space-y-4">
+        {desdeRed && <input type="hidden" name="desde" value="red" />}
         <div>
           <label htmlFor="nombre" className="mb-1 block text-sm font-medium text-zinc-700">
             {t("nombre")}

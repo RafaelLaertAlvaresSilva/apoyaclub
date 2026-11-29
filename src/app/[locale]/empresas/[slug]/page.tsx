@@ -24,12 +24,15 @@ type FilaEmpresaPublica = {
   website: string | null;
   description: string | null;
   logo_url: string | null;
+  en_red: boolean | null;
+  red_ofrece: string | null;
+  red_ventaja: string | null;
 };
 
 async function obtenerEmpresa(slug: string): Promise<FilaEmpresaPublica | null> {
   const { data } = await createPublicClient()
     .from("company_public_profiles")
-    .select("id, slug, name, sector, city, province, website, description, logo_url")
+    .select("id, slug, name, sector, city, province, website, description, logo_url, en_red, red_ofrece, red_ventaja")
     .eq("slug", slug)
     .maybeSingle<FilaEmpresaPublica>();
 
@@ -120,6 +123,30 @@ export default async function PaginaEmpresa({ params }: { params: Promise<{ slug
             <section className="rounded-2xl border border-zinc-200 bg-white p-6">
               <h2 className="text-lg font-semibold text-zinc-900">{t("quienesSon")}</h2>
               <p className="mt-2 whitespace-pre-line text-zinc-700">{empresa.description}</p>
+            </section>
+          )}
+
+          {/* La red de empresas (migración 0063): lo que ofrece a otros
+              negocios y la ventaja para la red. */}
+          {empresa.en_red && (empresa.red_ofrece || empresa.red_ventaja) && (
+            <section className="mt-6 rounded-2xl border border-brand-teal/30 bg-white p-6">
+              <p className="text-xs font-bold uppercase tracking-wider text-accion-tinta">{t("red.etiqueta")}</p>
+              {empresa.red_ofrece && (
+                <>
+                  <h2 className="mt-2 text-lg font-semibold text-zinc-900">{t("red.ofreceAEmpresas")}</h2>
+                  <p className="mt-1 text-zinc-700">{empresa.red_ofrece}</p>
+                </>
+              )}
+              {empresa.red_ventaja && (
+                <p className="mt-3 inline-flex rounded-full bg-brand-teal-light px-3 py-1 text-sm font-semibold text-accion-tinta">
+                  {t("red.ventaja")}: {empresa.red_ventaja}
+                </p>
+              )}
+              <p className="mt-3 text-sm">
+                <Link href="/red-de-empresas" className="font-medium text-accion-tinta hover:underline">
+                  {t("red.verLaRed")}
+                </Link>
+              </p>
             </section>
           )}
 

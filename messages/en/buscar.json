@@ -111,6 +111,12 @@
       "sinDatosConWeb": "This business hasn't published its contact details. <enlace>Write to them through their website</enlace>.",
       "sinNada": "This business hasn't published any way to contact it yet.",
       "preguntarPor": "Ask for:"
+    },
+    "red": {
+      "etiqueta": "Business network",
+      "ofreceAEmpresas": "What it offers other businesses",
+      "ventaja": "Network perk",
+      "verLaRed": "See the business network →"
     }
   },
   "guardados": {
@@ -183,5 +189,31 @@
     "copiar": "Copy the message",
     "copiado": "Copied",
     "mensajeInvitacion": "Hi, I'm looking for clubs to sponsor on ApoyaClub. If you publish what you offer there, I can find you and write to you directly: {url}"
+  },
+  "redDeEmpresas": {
+    "metaTitulo": "Network of businesses that support sport",
+    "metaDescripcion": "Businesses that sponsor sports clubs and offer services and perks to each other. Find the ones near you.",
+    "etiqueta": "Business network",
+    "titulo": "Businesses that support sport, and support each other",
+    "resalta": "support each other",
+    "texto": "The accountant, the insurer, the printer, the garage… Businesses that sponsor sport in your area are each other's customers. Here each one says what it offers other businesses and, if it wants, a perk for network members.",
+    "ventajas": [
+      "Free",
+      "Local businesses find you",
+      "Perks between network members"
+    ],
+    "cta": "Add your business",
+    "ctaPie": "Free. Create your profile and tick «I want to be in the business network».",
+    "buscar": "Search",
+    "buscarEjemplo": "Sector, service or town",
+    "provincia": "Region",
+    "todas": "All",
+    "filtrar": "Filter",
+    "ofrece": "Offers:",
+    "ventaja": "Network perk",
+    "verFicha": "See profile and contact",
+    "sinResultados": "No businesses match that filter",
+    "vacioTitulo": "The network is just starting",
+    "vacioTexto": "Be one of the first: add your business for free and other local businesses that support sport will see you."
   }
 }

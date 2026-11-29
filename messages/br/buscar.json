@@ -111,6 +111,12 @@
       "sinDatosConWeb": "Esta empresa não publicou os seus contatos. <enlace>Escreva pelo site dela</enlace>.",
       "sinNada": "Esta empresa ainda não publicou nenhuma forma de contato.",
       "preguntarPor": "Falar com:"
+    },
+    "red": {
+      "etiqueta": "Rede de empresas",
+      "ofreceAEmpresas": "O que oferece a outras empresas",
+      "ventaja": "Vantagem para a rede",
+      "verLaRed": "Ver a rede de empresas →"
     }
   },
   "guardados": {
@@ -183,5 +189,31 @@
     "copiar": "Copiar a mensagem",
     "copiado": "Copiado",
     "mensajeInvitacion": "Oi, estou procurando clubes para patrocinar na ApoyaClub. Se vocês publicarem lá o que oferecem, posso encontrar vocês e escrever direto: {url}"
+  },
+  "redDeEmpresas": {
+    "metaTitulo": "Rede de empresas que apoiam o esporte",
+    "metaDescripcion": "Empresas que patrocinam clubes esportivos e que oferecem serviços e vantagens entre si. Encontre as da sua região.",
+    "etiqueta": "Rede de empresas",
+    "titulo": "Empresas que apoiam o esporte, e se apoiam entre si",
+    "resalta": "se apoiam entre si",
+    "texto": "O contador, o seguro, a gráfica, a oficina… As empresas que patrocinam esporte na sua região são clientes umas das outras. Aqui cada uma diz o que oferece a outros negócios e, se quiser, uma vantagem para os da rede.",
+    "ventajas": [
+      "Grátis",
+      "Empresas da sua região encontram você",
+      "Vantagens entre empresas da rede"
+    ],
+    "cta": "Cadastre sua empresa",
+    "ctaPie": "Grátis. Crie sua ficha e marque «Quero estar na rede de empresas».",
+    "buscar": "Buscar",
+    "buscarEjemplo": "Setor, serviço ou cidade",
+    "provincia": "Estado",
+    "todas": "Todos",
+    "filtrar": "Filtrar",
+    "ofrece": "Oferece:",
+    "ventaja": "Vantagem para a rede",
+    "verFicha": "Ver ficha e contatar",
+    "sinResultados": "Não há empresas com esse filtro",
+    "vacioTitulo": "A rede está começando",
+    "vacioTexto": "Seja uma das primeiras: cadastre sua empresa grátis e os outros negócios que apoiam o esporte na sua região vão ver você."
   }
 }

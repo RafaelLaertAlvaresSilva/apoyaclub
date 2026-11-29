@@ -111,6 +111,12 @@
       "sinDatosConWeb": "Esta empresa no ha publicado sus datos de contacto. <enlace>Escríbele por su web</enlace>.",
       "sinNada": "Esta empresa todavía no ha publicado ninguna forma de contacto.",
       "preguntarPor": "Preguntar por:"
+    },
+    "red": {
+      "etiqueta": "Red de empresas",
+      "ofreceAEmpresas": "Lo que ofrece a otras empresas",
+      "ventaja": "Ventaja para la red",
+      "verLaRed": "Ver la red de empresas →"
     }
   },
   "guardados": {
@@ -183,5 +189,31 @@
     "copiar": "Copiar el mensaje",
     "copiado": "Copiado",
     "mensajeInvitacion": "Hola, estoy buscando clubes para patrocinar en ApoyaClub. Si publicáis allí lo que ofrecéis, os puedo encontrar y escribir directamente: {url}"
+  },
+  "redDeEmpresas": {
+    "metaTitulo": "Red de empresas que apoyan el deporte",
+    "metaDescripcion": "Empresas que patrocinan clubes deportivos y que se ofrecen servicios y ventajas entre ellas. Encuentra las de tu zona.",
+    "etiqueta": "Red de empresas",
+    "titulo": "Empresas que apoyan el deporte, y se apoyan entre ellas",
+    "resalta": "se apoyan entre ellas",
+    "texto": "La gestoría, el seguro, la imprenta, el taller… Las empresas que patrocinan deporte en tu zona son clientes unas de otras. Aquí cada una dice qué ofrece a otros negocios y, si quiere, una ventaja para los de la red.",
+    "ventajas": [
+      "Gratis",
+      "Te encuentran empresas de tu zona",
+      "Ventajas entre empresas de la red"
+    ],
+    "cta": "Apunta tu empresa",
+    "ctaPie": "Gratis. Crea tu ficha y marca «Quiero estar en la red de empresas».",
+    "buscar": "Buscar",
+    "buscarEjemplo": "Sector, servicio o pueblo",
+    "provincia": "Provincia",
+    "todas": "Todas",
+    "filtrar": "Filtrar",
+    "ofrece": "Ofrece:",
+    "ventaja": "Ventaja para la red",
+    "verFicha": "Ver ficha y contactar",
+    "sinResultados": "No hay empresas con ese filtro",
+    "vacioTitulo": "La red está empezando",
+    "vacioTexto": "Sé de las primeras: apunta tu empresa gratis y te verán los demás negocios que apoyan el deporte en tu zona."
   }
 }

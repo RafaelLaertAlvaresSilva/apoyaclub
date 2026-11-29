@@ -474,12 +474,16 @@ export async function enviarEmailAvisoPatrocinador({
   empresaEmail,
   clubNombre,
   urlFicha,
+  urlRed,
   responderA,
   idioma,
 }: {
   empresaEmail: string;
   clubNombre: string;
   urlFicha: string;
+  /** La red de empresas (migración 0063): se le invita en el mismo
+   * correo, que es el único que recibe. */
+  urlRed?: string;
   /** Correo del club, para que la empresa le conteste a él. */
   responderA?: string;
   /** El idioma del destinatario ("es", "pt", "en"). Sin él, español. */
@@ -498,7 +502,10 @@ export async function enviarEmailAvisoPatrocinador({
       titulo: t("avisoPatrocinador.titulo", { club: clubNombre }),
       cuerpo: [
         `<p style="margin:0 0 16px;">${t("avisoPatrocinador.texto", { club: clubNombre })}</p>`,
-        `<p style="margin:0 0 24px;">${t("avisoPatrocinador.texto2")}</p>`,
+        `<p style="margin:0 0 16px;">${t("avisoPatrocinador.texto2")}</p>`,
+        urlRed
+          ? `<p style="margin:0 0 24px;">${t("avisoPatrocinador.red")} <a href="${urlRed}" style="color:#047857;font-weight:600;">${t("avisoPatrocinador.redEnlace")}</a></p>`
+          : "",
       ].join(""),
       botonTexto: t("avisoPatrocinador.boton"),
       botonUrl: urlFicha,

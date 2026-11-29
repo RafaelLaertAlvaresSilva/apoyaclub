@@ -885,11 +885,44 @@
     },
     "menu": {
       "beneficios": "Por qué te interesa",
+      "clientes": "Te trae clientes",
       "empresas": "Qué puedes patrocinar",
       "como": "Cómo funciona",
       "colaborar": "Formas de colaborar",
       "cuenta": "Cuenta gratuita",
       "faq": "Preguntas"
+    },
+    "clientes": {
+      "eyebrow": "Lo que más le importa a tu negocio",
+      "titulo": "Patrocinar también te trae clientes",
+      "resalta": "clientes",
+      "texto": "Un club de barrio son cientos de familias que compran cada semana en tu zona. Un club no solo te puede ofrecer un logo: te puede ofrecer llegar a ellas, y que lo puedas contar.",
+      "formas": [
+        {
+          "titulo": "Descuento para socios y familias",
+          "texto": "Haces un precio especial a la gente del club y el club lo anuncia en su grupo de familias, en redes y en el pabellón. No pones dinero: pones margen."
+        },
+        {
+          "titulo": "Un código del club",
+          "texto": "Cada cliente que llega con el código del club es uno que puedes contar. Así sabes si el patrocinio te funciona."
+        },
+        {
+          "titulo": "Vales en los partidos",
+          "texto": "Se reparten en el pabellón o en el campo: gente que entra por tu puerta con el vale en la mano."
+        },
+        {
+          "titulo": "Ventajas con el carnet de socio",
+          "texto": "Un grupo de comercios da ventajas a quien enseña el carnet del club. Entras en un circuito del barrio, con el club como aval."
+        }
+      ],
+      "comoTitulo": "Así se hace",
+      "pasos": [
+        "Acuerdas con el club qué ventaja das y durante cuánto tiempo.",
+        "El club la anuncia a sus familias, socios y seguidores.",
+        "Cuentas cuántos clientes llegan con el código o el vale."
+      ],
+      "cierre": "Busca un club cerca de tu negocio y propónselo.",
+      "cta": "Ver clubes cerca de mí"
     }
   },
   "video": {

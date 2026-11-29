@@ -26,9 +26,18 @@ type FilaEmpresa = {
   contact_public_consent: boolean;
   alerts_enabled: boolean;
   logo_url: string | null;
+  en_red: boolean | null;
+  red_ofrece: string | null;
+  red_ventaja: string | null;
 };
 
-export default async function FichaEmpresaPage() {
+export default async function FichaEmpresaPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ [clave: string]: string | string[] | undefined }>;
+}) {
+  // ?red=1: llega desde la red de empresas (migración 0063).
+  const desdeRed = (await searchParams).red === "1";
   const t = await getTranslations("empresa.panel");
   const supabase = await createClient();
   const {
@@ -43,7 +52,7 @@ export default async function FichaEmpresaPage() {
   const { data: empresa } = await supabase
     .from("companies")
     .select(
-      "name, sector, city, province, website, description, open_to_sponsor, contact_name, contact_email, contact_phone, contact_public_consent, alerts_enabled, logo_url",
+      "name, sector, city, province, website, description, open_to_sponsor, contact_name, contact_email, contact_phone, contact_public_consent, alerts_enabled, logo_url, en_red, red_ofrece, red_ventaja",
     )
     .eq("id", user.id)
     .maybeSingle<FilaEmpresa>();
@@ -62,6 +71,7 @@ export default async function FichaEmpresaPage() {
 
       <FichaForm
         userId={user.id}
+        desdeRed={desdeRed}
         datos={{
           nombre: empresa?.name ?? "",
           sector: empresa?.sector ?? "",
@@ -71,6 +81,9 @@ export default async function FichaEmpresaPage() {
           descripcion: empresa?.description ?? "",
           enElDirectorio: empresa?.open_to_sponsor ?? false,
           quiereAvisos: empresa?.alerts_enabled ?? true,
+          enRed: empresa?.en_red ?? false,
+          redOfrece: empresa?.red_ofrece ?? "",
+          redVentaja: empresa?.red_ventaja ?? "",
           logoUrl: empresa?.logo_url ?? null,
           contacto: {
             nombre: empresa?.contact_name ?? null,

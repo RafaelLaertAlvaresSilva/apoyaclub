@@ -885,11 +885,44 @@
     },
     "menu": {
       "beneficios": "Por que te interessa",
+      "clientes": "Traz clientes",
       "empresas": "O que você pode patrocinar",
       "como": "Como funciona",
       "colaborar": "Formas de colaborar",
       "cuenta": "Conta gratuita",
       "faq": "Perguntas"
+    },
+    "clientes": {
+      "eyebrow": "O que mais interessa ao seu negócio",
+      "titulo": "Patrocinar também traz clientes para você",
+      "resalta": "clientes",
+      "texto": "Um clube de bairro são centenas de famílias que fazem compras toda semana na sua região. Um clube não oferece só um logo: pode oferecer chegar até elas, e que você possa medir isso.",
+      "formas": [
+        {
+          "titulo": "Desconto para sócios e famílias",
+          "texto": "Você faz um preço especial para o pessoal do clube e o clube divulga no grupo das famílias, nas redes e no ginásio. Você não põe dinheiro: põe margem."
+        },
+        {
+          "titulo": "Um código do clube",
+          "texto": "Cada cliente que chega com o código do clube é um que você pode contar. Assim você sabe se o patrocínio funciona."
+        },
+        {
+          "titulo": "Cupons nos jogos",
+          "texto": "São distribuídos no ginásio ou no campo: gente que entra pela sua porta com o cupom na mão."
+        },
+        {
+          "titulo": "Vantagens com a carteirinha de sócio",
+          "texto": "Um grupo de lojas dá vantagens a quem mostrar a carteirinha do clube. Você entra num circuito do bairro, com o clube como aval."
+        }
+      ],
+      "comoTitulo": "Como funciona",
+      "pasos": [
+        "Você combina com o clube qual vantagem oferece e por quanto tempo.",
+        "O clube divulga para as famílias, sócios e seguidores.",
+        "Você conta quantos clientes chegam com o código ou o cupom."
+      ],
+      "cierre": "Procure um clube perto do seu negócio e proponha.",
+      "cta": "Ver clubes perto de mim"
     }
   },
   "video": {

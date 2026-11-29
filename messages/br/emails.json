@@ -93,7 +93,9 @@
     "texto": "O {club} criou a sua página de patrocínio e incluiu vocês entre as empresas que o apoiam. Obrigado por estarem aí: sem empresas como a de vocês, muitos clubes de base não chegariam ao fim da temporada.",
     "texto2": "Na página vocês podem ver como aparecem, com o seu logotipo e a sua categoria de patrocinador. Ela é pública, então vocês também podem compartilhá-la.",
     "boton": "Ver a página do clube",
-    "pieMotivo": "Vocês recebem este e-mail porque o {club} indicou vocês como patrocinador e informou este endereço. Ele é enviado pelo clube através do ApoyaClub, a ferramenta com que o clube gerencia a sua página. É um aviso único: não voltaremos a escrever para vocês. Se preferirem ser retirados da página, respondam a este e-mail e o clube cuida disso."
+    "pieMotivo": "Vocês recebem este e-mail porque o {club} indicou vocês como patrocinador e informou este endereço. Ele é enviado pelo clube através do ApoyaClub, a ferramenta com que o clube gerencia a sua página. É um aviso único: não voltaremos a escrever para vocês. Se preferirem ser retirados da página, respondam a este e-mail e o clube cuida disso.",
+    "red": "Também existe uma rede de empresas que apoiam o esporte, onde elas se encontram e oferecem vantagens entre si. Vocês podem se cadastrar grátis:",
+    "redEnlace": "Ver a rede de empresas"
   },
   "necesidadesQueEncajan": {
     "asunto": "{cuantas, plural, one {Um clube procura o que você oferece} other {# clubes procuram o que você oferece}}",

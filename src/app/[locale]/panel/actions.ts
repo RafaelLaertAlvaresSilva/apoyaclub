@@ -1211,6 +1211,7 @@ async function enviarAvisoAPatrocinador(
     empresaEmail: patrocinador.contact_email,
     clubNombre: club.name,
     urlFicha: `${SITE_URL}/${idioma}/club/${club.slug}`,
+    urlRed: `${SITE_URL}/${idioma}/red-de-empresas`,
     responderA: club.contact_email ?? user.email ?? undefined,
   });
 

@@ -37,6 +37,8 @@ export async function registrarEmpresa(
   const password = String(formData.get("password") ?? "");
   const confirmarPassword = String(formData.get("confirmarPassword") ?? "");
   const aceptaTerminos = formData.get("aceptaTerminos") === "on";
+  // Llega desde la red de empresas (migración 0063).
+  const desdeRed = formData.get("desde") === "red";
 
   if (!nombre) return { error: tValidacion("nombreEmpresa") };
   if (!email) return { error: tValidacion("correo") };
@@ -67,7 +69,7 @@ export async function registrarEmpresa(
       // servicio: en user_metadata lo podría cambiar el propio usuario
       // y ascenderse a club.
       await admin.auth.admin.updateUserById(data.user.id, {
-        app_metadata: { role: "empresa" },
+        app_metadata: { role: "empresa", ...(desdeRed ? { desde_red: true } : {}) },
       });
 
       // La ficha se crea ya, con el nombre puesto. El disparador de la

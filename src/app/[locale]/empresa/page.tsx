@@ -5,6 +5,7 @@ import { redirect } from "@/i18n/navigation";
 import { getLocale } from "next-intl/server";
 import { CerrarSesionBoton } from "@/components/CerrarSesionBoton";
 import { obtenerOfertasDeLaEmpresa } from "@/lib/empresas";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { EmpresaNav } from "./components/EmpresaNav";
 import { OfertasManager } from "./components/OfertasManager";
@@ -44,6 +45,23 @@ export default async function EmpresaPage() {
   if (!user) {
     const locale = await getLocale();
     return redirect({ href: "/login", locale });
+  }
+
+  // La empresa que se apuntó desde la red de empresas (migración 0063)
+  // entra la primera vez directo en su ficha, en el apartado de la red:
+  // aquí, en «Lo que ofrezco», que es la parte pensada para los clubes,
+  // se perdía. Solo una vez: la marca se borra al usarla.
+  if (user.app_metadata?.desde_red) {
+    try {
+      await createAdminClient().auth.admin.updateUserById(user.id, {
+        app_metadata: { ...user.app_metadata, desde_red: false },
+      });
+    } catch {
+      // Si no se puede borrar, la próxima vez vuelve a ir a la ficha;
+      // no es grave.
+    }
+    const locale = await getLocale();
+    return redirect({ href: "/empresa/ficha?red=1", locale });
   }
 
   const [{ data: empresa }, ofertas] = await Promise.all([
