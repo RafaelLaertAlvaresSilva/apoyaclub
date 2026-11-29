@@ -53,7 +53,7 @@ export async function MaquetaDelProducto() {
         />
       </div>
 
-      <figcaption className="mt-5 pr-[36%] text-left text-xs text-zinc-500">{t("pie")}</figcaption>
+      <figcaption className="mt-5 pr-[42%] text-left text-xs text-zinc-500">{t("pie")}</figcaption>
     </figure>
   );
 }

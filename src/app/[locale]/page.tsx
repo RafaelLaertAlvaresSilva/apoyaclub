@@ -108,7 +108,7 @@ export default async function Home() {
 
               Hasta `lg` no hay dos columnas: en un teléfono se apilan,
               con el mensaje arriba y el producto debajo. */}
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 text-center lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 lg:text-left">
+          <div className="relative mx-auto grid max-w-6xl items-center gap-10 text-center lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-14 lg:text-left 2xl:max-w-7xl 2xl:grid-cols-[minmax(0,1fr)_26rem]">
             <div className="min-w-0">
             {/* Qué es esto, antes que nada. Quien llega no sabe si
                 ApoyaClub es un patrocinador, un intermediario o una
@@ -129,7 +129,10 @@ export default async function Home() {
                 * las cuatro pastillas de aquí abajo, pero en prosa y
                 * peor. Dos listas seguidas de las mismas cosas no
                 * convencen el doble: cansan. */}
-            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-titular sm:text-4xl lg:text-5xl">
+            {/* En pantallas grandes (2xl), la frase cabe en una sola línea:
+                Rafael lo pidió el 29/11/2026, y por eso ahí la maqueta de
+                la derecha es un poco más estrecha (26rem). */}
+            <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-titular sm:text-4xl lg:text-5xl 2xl:whitespace-nowrap">
               <TituloConResalte texto={t("hero.tituloParte1")} resalta={t("hero.tituloResalta")} />
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-xl font-bold leading-snug text-accion-tinta sm:text-2xl lg:mx-0">
