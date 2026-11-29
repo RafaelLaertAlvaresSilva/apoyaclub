@@ -184,7 +184,7 @@ export default async function Home() {
             justo antes de ver lo que cuesta estar dentro. */}
         <SeccionSector />
         <SeccionPrecio compacta />
-        <SeccionCtaFinal />
+        <SeccionCtaFinal conEmpresas />
       </main>
 
       <EntradaAlBajar />

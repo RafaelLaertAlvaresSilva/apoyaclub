@@ -2437,31 +2437,79 @@ export async function SeccionFaq({ limite }: { limite?: number } = {}) {
    CTA FINAL Y CONTACTO
    ============================================================ */
 
-export async function SeccionCtaFinal() {
+/**
+ * El bloque azul del final. Era solo azul liso con un botón; Rafael pidió
+ * (29/11/2026) que tuviera más vida: la foto del pabellón muy apagada
+ * detrás, las cintas verdes de la cabecera y «mostrarlo» subrayado como
+ * en el titular. En la portada lleva además la salida para empresas
+ * (`conEmpresas`), que la portada es de los dos; en «Para clubes», no.
+ */
+export async function SeccionCtaFinal({ conEmpresas = false }: { conEmpresas?: boolean } = {}) {
   const t = await getTranslations("home");
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-brand-navy to-brand-navy-dark px-4 py-24 text-center sm:px-6 sm:py-28">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-teal/15 blur-3xl"
-      />
+    <section className="relative isolate overflow-hidden bg-brand-navy-dark px-4 py-24 text-center sm:px-6 sm:py-28">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <Image
+          src="/fondo-clubes.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover opacity-20 mix-blend-luminosity"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-navy/90 via-brand-navy-dark/85 to-brand-navy-dark/95" />
+        <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-brand-teal/25 blur-3xl" />
+        <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-brand-teal/15 blur-3xl" />
+        <svg viewBox="0 0 400 300" className="absolute -left-12 -top-8 hidden h-64 w-96 sm:block" fill="none">
+          <defs>
+            <linearGradient id="cinta-final-arriba" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stopColor="#14b8a6" />
+              <stop offset="100%" stopColor="#2dd4bf" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M-20 170C60 80 170 30 400 -10" stroke="url(#cinta-final-arriba)" strokeWidth="30" strokeLinecap="round" opacity="0.7" />
+          <path d="M-20 215C80 120 200 70 380 40" stroke="url(#cinta-final-arriba)" strokeWidth="6" strokeLinecap="round" opacity="0.5" />
+        </svg>
+        <svg viewBox="0 0 400 300" className="absolute -bottom-10 -right-12 hidden h-64 w-96 sm:block" fill="none">
+          <defs>
+            <linearGradient id="cinta-final-abajo" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#14b8a6" />
+              <stop offset="100%" stopColor="#2dd4bf" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M420 130C340 220 230 270 0 310" stroke="url(#cinta-final-abajo)" strokeWidth="30" strokeLinecap="round" opacity="0.7" />
+          <path d="M420 85C320 180 200 230 20 262" stroke="url(#cinta-final-abajo)" strokeWidth="6" strokeLinecap="round" opacity="0.5" />
+        </svg>
+      </div>
+
       <div className="relative mx-auto max-w-2xl">
-        <h2 className="text-3xl font-extrabold leading-tight text-sobre-color sm:text-4xl">
+        <h2 className="text-3xl font-extrabold leading-tight text-sobre-color sm:text-5xl">
           {t("ctaFinal.tituloLinea1")}
           <br />
-          {t("ctaFinal.tituloLinea2")}
+          <span className="text-brand-teal-light">
+            <TituloConResalte texto={t("ctaFinal.tituloLinea2")} resalta={t("ctaFinal.resalta")} />
+          </span>
         </h2>
-        <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-sobre-color/80">
+        <p className="mx-auto mt-7 max-w-xl text-lg leading-relaxed text-sobre-color/80">
           {t("ctaFinal.subtexto")}
         </p>
-        <Link
-          href="/registro-club"
-          className="mt-9 inline-flex items-center justify-center rounded-full bg-brand-teal-dark px-10 py-4 text-lg font-bold text-sobre-color shadow-lg shadow-brand-teal/40 transition-colors hover:bg-brand-teal"
-        >
-          {t("ctaFinal.cta")}
-        </Link>
-        <p className="mt-4 text-base text-sobre-color/75">{t("ctaFinal.condiciones")}</p>
+        <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link
+            href="/registro-club"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-teal-dark px-9 py-4 text-lg font-bold text-sobre-color shadow-lg shadow-brand-teal/40 transition-colors hover:bg-brand-teal sm:w-auto"
+          >
+            {t("ctaFinal.cta")} <span aria-hidden="true">→</span>
+          </Link>
+          {conEmpresas && (
+            <Link
+              href="/para-empresas"
+              className="inline-flex w-full items-center justify-center rounded-full border-2 border-sobre-color/40 px-8 py-[14px] text-lg font-bold text-sobre-color transition-colors hover:border-sobre-color hover:bg-sobre-color/10 sm:w-auto"
+            >
+              {t("puertas.empresaCta")}
+            </Link>
+          )}
+        </div>
+        <p className="mt-5 text-base text-sobre-color/75">{t("ctaFinal.condiciones")}</p>
       </div>
     </section>
   );
