@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Header } from "@/components/Header";
 import { Link } from "@/i18n/navigation";
 import { paisDelIdioma } from "@/lib/paises";
-import { MESES_PILOTO, PLAZAS_PILOTO, origenDeCampana, plazasPilotoLibres } from "@/lib/piloto";
+import { MESES_PILOTO, PLAZAS_PILOTO, origenDeCampana, plazasPilotoLibres, sonLasUltimasPlazas } from "@/lib/piloto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { FondoDeHeroe } from "../components/secciones";
 import { EntradaAlBajar } from "../components/EntradaAlBajar";
@@ -62,9 +62,33 @@ export default async function PilotoPage({
         grande ? "px-10 py-4 text-lg" : "px-8 py-3 text-base"
       }`}
     >
-      {completo ? t("ctaCompleto") : t("cta")}
+      {completo ? t("ctaCompleto") : `${t("cta")} →`}
     </Link>
   );
+
+  // Las plazas, con prisa pero sin mentir (Rafael, 1/12/2026): un
+  // punto naranja que late, «Plazas limitadas · Por orden de
+  // inscripción» y lo que se pierde si se cubren. El número solo sale
+  // cuando de verdad son las últimas (`sonLasUltimasPlazas`).
+  const estadoDePlazas =
+    libres === null ? null : completo ? (
+      <p className="mx-auto mt-7 inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-5 py-2 text-sm font-bold text-amber-900">
+        {t("completo")}
+      </p>
+    ) : (
+      <div className="mt-7 flex flex-col items-center gap-2 lg:items-start">
+        <p className="inline-flex items-center gap-2.5 rounded-full border border-orange-300 bg-orange-50 px-5 py-2 text-sm font-bold text-orange-900 shadow-sm">
+          <span aria-hidden="true" className="relative flex size-2.5">
+            <span className="absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75 motion-safe:animate-ping" />
+            <span className="relative inline-flex size-2.5 rounded-full bg-orange-500" />
+          </span>
+          {sonLasUltimasPlazas(libres)
+            ? t("plazasQuedan", { n: libres, total: PLAZAS_PILOTO })
+            : t("plazasLimitadasLargo")}
+        </p>
+        <p className="text-sm text-zinc-600">{t("alCubrirse")}</p>
+      </div>
+    );
 
   return (
     <div className="flex flex-1 flex-col bg-zinc-50">
@@ -92,18 +116,7 @@ export default async function PilotoPage({
               {t("texto", { plazas: PLAZAS_PILOTO, meses: MESES_PILOTO })}
             </p>
 
-            {libres !== null && (
-              <p
-                className={`mx-auto mt-7 inline-flex items-center gap-2 rounded-full border px-5 py-2 text-sm font-bold ${
-                  completo
-                    ? "border-amber-300 bg-amber-50 text-amber-900"
-                    : "border-teal-300 bg-white text-teal-800 shadow-sm"
-                }`}
-              >
-                {!completo && <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-teal-500" />}
-                {completo ? t("completo") : t("plazasQuedan", { n: libres, total: PLAZAS_PILOTO })}
-              </p>
-            )}
+            {estadoDePlazas}
 
             <div className="mt-8 flex flex-col items-center gap-3 lg:items-start">
               {boton(true)}
@@ -167,6 +180,7 @@ export default async function PilotoPage({
           </section>
 
           <section className="flex flex-col items-center gap-3 text-center">
+            {estadoDePlazas && <div className="-mt-4 mb-2 flex justify-center [&>div]:items-center">{estadoDePlazas}</div>}
             {boton(true)}
             <p className="text-sm text-zinc-600">
               {t.rich("dudas", {

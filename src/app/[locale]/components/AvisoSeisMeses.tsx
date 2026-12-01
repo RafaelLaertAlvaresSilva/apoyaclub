@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { paisDelIdioma } from "@/lib/paises";
-import { MESES_PILOTO, PLAZAS_PILOTO, plazasPilotoLibres } from "@/lib/piloto";
+import { MESES_PILOTO, PLAZAS_PILOTO, plazasPilotoLibres, sonLasUltimasPlazas } from "@/lib/piloto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { CtaFijoMovil } from "./CtaFijoMovil";
 import { TarjetaCerrable } from "./TarjetaCerrable";
@@ -69,8 +69,14 @@ export async function FranjaSeisMeses() {
         ·
       </span>
       <span className="text-[15px]">
-        <span className="hidden sm:inline">{t("plazasQuedan", { n: libres, total: PLAZAS_PILOTO })}</span>
-        <span className="sm:hidden">{t("plazasCorto", { n: libres })}</span>
+        {sonLasUltimasPlazas(libres) ? (
+          <>
+            <span className="hidden sm:inline">{t("plazasQuedan", { n: libres, total: PLAZAS_PILOTO })}</span>
+            <span className="sm:hidden">{t("plazasCorto", { n: libres })}</span>
+          </>
+        ) : (
+          t("plazasLimitadas")
+        )}
       </span>
       {/* En el teléfono basta con la frase y la flecha: el botón con
           texto haría la franja de dos líneas. */}
@@ -134,7 +140,11 @@ export async function CtaFijoSegunPlazas() {
       <CtaFijoMovil
         href={ENLACE}
         texto={tHome("ctaFijo.seisMeses", { meses: MESES_PILOTO })}
-        condiciones={tHome("ctaFijo.seisMesesCondiciones", { n: libres })}
+        condiciones={
+          sonLasUltimasPlazas(libres)
+            ? tHome("ctaFijo.seisMesesCondiciones", { n: libres })
+            : tHome("ctaFijo.seisMesesCondicionesLimitadas")
+        }
       />
     );
   }

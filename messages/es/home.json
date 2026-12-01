@@ -678,7 +678,8 @@
   "ctaFijo": {
     "texto": "Prueba 1 mes gratis",
     "seisMeses": "Consigue {meses} meses gratis",
-    "seisMesesCondiciones": "{n, plural, one {Queda # plaza} other {Quedan # plazas}} · Sin tarjeta · Sin permanencia"
+    "seisMesesCondiciones": "{n, plural, one {Última plaza} other {Últimas # plazas}} · Sin tarjeta · Sin permanencia",
+    "seisMesesCondicionesLimitadas": "Plazas limitadas · Sin tarjeta · Sin permanencia"
   },
   "paraClubes": {
     "meta": {
@@ -1142,9 +1143,9 @@
     "etiqueta": "6 meses gratis · Solo 20 clubes",
     "titulo": "{meses} meses gratis para tu club",
     "texto": "Buscamos {plazas} clubes de cualquier deporte para probar ApoyaClub antes que nadie. Tienes la herramienta completa durante {meses} meses, sin tarjeta. A cambio, solo te pedimos que nos cuentes qué te funciona y qué no.",
-    "plazasQuedan": "{n, plural, one {Queda # plaza} other {Quedan # plazas}} de {total}",
+    "plazasQuedan": "{n, plural, one {Última plaza: queda #} other {Últimas plazas: quedan #}} de {total}",
     "completo": "Las plazas de los 6 meses gratis ya están cubiertas. Puedes empezar igualmente con el mes gratis de siempre.",
-    "cta": "Quiero mi plaza",
+    "cta": "Reservar mi plaza",
     "ctaCompleto": "Empezar con 1 mes gratis",
     "condiciones": "Sin tarjeta · Sin permanencia · Todos los deportes",
     "queTeLlevas": {
@@ -1154,7 +1155,7 @@
         "texto": "Una página profesional con tus equipos, tu cantera y tu público, lista para enseñar a cualquier empresa."
       },
       "oportunidades": {
-        "titulo": "Ofertas de patrocinio con precio",
+        "titulo": "Ofertas de patrocinio a tu medida",
         "texto": "Más de 100 ideas de patrocinio para crear tus ofertas en minutos: camiseta, vallas, redes, torneos…"
       },
       "dossier": {
@@ -1183,19 +1184,22 @@
     },
     "pasos": {
       "titulo": "Cómo apuntarte",
-      "paso1": "Pulsa «Quiero mi plaza» y crea la cuenta de tu club.",
+      "paso1": "Pulsa «Reservar mi plaza» y crea la cuenta de tu club. Te lleva 2 minutos.",
       "paso2": "Confirma tu correo y rellena la ficha de tu club.",
       "paso3": "Listo: tienes {meses} meses para probarlo todo."
     },
     "despues": {
       "titulo": "¿Y cuando acaben los {meses} meses?",
-      "texto": "Si te quedas, tienes el precio Fundador: 199 € al año, IVA incluido, congelado de por vida mientras sigas de alta. Si no, no se cobra nada: no hace falta tarjeta para empezar."
+      "texto": "Si te quedas, tienes el precio Fundador (solo 50 plazas): 199 € al año, IVA incluido, congelado de por vida mientras sigas de alta. Si no, no se cobra nada: no hace falta tarjeta para empezar."
     },
     "dudas": "¿Dudas? Escríbeme a <correo>info@apoyaclub.com</correo>. Rafael, creador de ApoyaClub.",
     "tarjetaAlt": "{meses} meses gratis para los primeros {plazas} clubes: acceso completo a la plataforma a cambio de contarnos qué te funciona. Ir a apoyaclub.com/6mesesgratis",
     "franjaCorta": "{meses} meses gratis",
-    "plazasCorto": "{n, plural, one {Queda # plaza} other {Quedan # plazas}}",
-    "cerrarTarjeta": "Cerrar"
+    "plazasCorto": "{n, plural, one {Última plaza} other {Últimas # plazas}}",
+    "cerrarTarjeta": "Cerrar",
+    "plazasLimitadas": "Plazas limitadas",
+    "plazasLimitadasLargo": "Plazas limitadas · Por orden de inscripción",
+    "alCubrirse": "Cuando se cubran, se vuelve al mes gratis de siempre."
   },
   "quienes": {
     "meta": {

@@ -678,7 +678,8 @@
   "ctaFijo": {
     "texto": "Experimenta 1 mês grátis",
     "seisMeses": "Ganha {meses} meses grátis",
-    "seisMesesCondiciones": "{n, plural, one {Resta # vaga} other {Restam # vagas}} · Sem cartão · Sem fidelização"
+    "seisMesesCondiciones": "{n, plural, one {Última vaga} other {Últimas # vagas}} · Sem cartão · Sem fidelização",
+    "seisMesesCondicionesLimitadas": "Vagas limitadas · Sem cartão · Sem fidelização"
   },
   "paraClubes": {
     "meta": {
@@ -1142,9 +1143,9 @@
     "etiqueta": "6 meses grátis · Só 20 clubes",
     "titulo": "{meses} meses grátis para o teu clube",
     "texto": "Procuramos {plazas} clubes de qualquer modalidade para experimentar o ApoyaClub antes de toda a gente. Tens a ferramenta completa durante {meses} meses, sem cartão. Em troca, só te pedimos que nos contes o que funciona e o que não funciona.",
-    "plazasQuedan": "{n, plural, one {Resta # vaga} other {Restam # vagas}} de {total}",
+    "plazasQuedan": "{n, plural, one {Última vaga: resta #} other {Últimas vagas: restam #}} de {total}",
     "completo": "As vagas dos 6 meses grátis já estão preenchidas. Podes começar na mesma com o mês grátis habitual.",
-    "cta": "Quero a minha vaga",
+    "cta": "Reservar a minha vaga",
     "ctaCompleto": "Começar com 1 mês grátis",
     "condiciones": "Sem cartão · Sem fidelização · Todas as modalidades",
     "queTeLlevas": {
@@ -1154,7 +1155,7 @@
         "texto": "Uma página profissional com as tuas equipas, a tua formação e o teu público, pronta para mostrar a qualquer empresa."
       },
       "oportunidades": {
-        "titulo": "Ofertas de patrocínio com preço",
+        "titulo": "Ofertas de patrocínio à tua medida",
         "texto": "Mais de 100 ideias de patrocínio para criares as tuas ofertas em minutos: camisola, painéis, redes, torneios…"
       },
       "dossier": {
@@ -1183,19 +1184,22 @@
     },
     "pasos": {
       "titulo": "Como te inscreves",
-      "paso1": "Carrega em «Quero a minha vaga» e cria a conta do teu clube.",
+      "paso1": "Carrega em «Reservar a minha vaga» e cria a conta do teu clube. Demora 2 minutos.",
       "paso2": "Confirma o teu e-mail e preenche a ficha do teu clube.",
       "paso3": "Pronto: tens {meses} meses para experimentar tudo."
     },
     "despues": {
       "titulo": "E quando acabarem os {meses} meses?",
-      "texto": "Se ficares, tens o preço Fundador: 199 € por ano, IVA incluído, congelado para sempre enquanto continuares inscrito. Se não, não é cobrado nada: não precisas de cartão para começar."
+      "texto": "Se ficares, tens o preço Fundador (só 50 vagas): 199 € por ano, IVA incluído, congelado para sempre enquanto continuares inscrito. Se não, não é cobrado nada: não precisas de cartão para começar."
     },
     "dudas": "Dúvidas? Escreve-me para <correo>info@apoyaclub.com</correo>. Rafael, criador do ApoyaClub.",
     "tarjetaAlt": "{meses} meses grátis para os primeiros {plazas} clubes: acesso completo à plataforma em troca de nos contares o que funciona. Ir para apoyaclub.com/6mesesgratis",
     "franjaCorta": "{meses} meses grátis",
-    "plazasCorto": "{n, plural, one {Resta # vaga} other {Restam # vagas}}",
-    "cerrarTarjeta": "Fechar"
+    "plazasCorto": "{n, plural, one {Última vaga} other {Últimas # vagas}}",
+    "cerrarTarjeta": "Fechar",
+    "plazasLimitadas": "Vagas limitadas",
+    "plazasLimitadasLargo": "Vagas limitadas · Por ordem de inscrição",
+    "alCubrirse": "Quando estiverem preenchidas, volta o mês grátis de sempre."
   },
   "quienes": {
     "meta": {

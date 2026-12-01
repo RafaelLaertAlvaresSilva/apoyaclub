@@ -14,6 +14,19 @@ import type { Pais } from "@/lib/paises";
  */
 export const PLAZAS_PILOTO = 20;
 
+/**
+ * Con más plazas libres que esto, la web dice «Plazas limitadas» sin
+ * número; con estas o menos, «Últimas plazas: quedan N». Rafael,
+ * 1/12/2026: «Quedan 15 de 20» no metía prisa, y «Últimas plazas» con
+ * 15 libres no habría sido verdad.
+ */
+export const ULTIMAS_PLAZAS = 5;
+
+/** Si ya se dice cuántas quedan (son las últimas). */
+export function sonLasUltimasPlazas(libres: number): boolean {
+  return libres > 0 && libres <= ULTIMAS_PLAZAS;
+}
+
 /** Meses gratis del piloto. Tiene que coincidir con la migración 0057. */
 export const MESES_PILOTO = 6;
 

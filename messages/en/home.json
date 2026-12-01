@@ -678,7 +678,8 @@
   "ctaFijo": {
     "texto": "Try 1 month free",
     "seisMeses": "Get {meses} months free",
-    "seisMesesCondiciones": "{n, plural, one {# place left} other {# places left}} · No card · No commitment"
+    "seisMesesCondiciones": "{n, plural, one {Last place} other {Last # places}} · No card · No commitment",
+    "seisMesesCondicionesLimitadas": "Limited places · No card · No commitment"
   },
   "paraClubes": {
     "meta": {
@@ -1142,9 +1143,9 @@
     "etiqueta": "6 months free · Only 20 clubs",
     "titulo": "{meses} months free for your club",
     "texto": "We're looking for {plazas} clubs from any sport to try ApoyaClub before anyone else. You get the full tool for {meses} months, no card needed. In return, all we ask is that you tell us what works for you and what doesn't.",
-    "plazasQuedan": "{n, plural, one {# place left} other {# places left}} out of {total}",
+    "plazasQuedan": "{n, plural, one {Last place: # left} other {Last places: # left}} out of {total}",
     "completo": "All places for the 6 months free have been taken. You can still start with the usual free month.",
-    "cta": "I want my place",
+    "cta": "Book my place",
     "ctaCompleto": "Start with 1 month free",
     "condiciones": "No card · No commitment · All sports",
     "queTeLlevas": {
@@ -1154,7 +1155,7 @@
         "texto": "A professional page with your teams, your youth sections and your audience, ready to show any business."
       },
       "oportunidades": {
-        "titulo": "Priced sponsorship offers",
+        "titulo": "Sponsorship offers tailored to you",
         "texto": "Over 100 sponsorship ideas to create your offers in minutes: shirts, boards, social media, tournaments…"
       },
       "dossier": {
@@ -1183,19 +1184,22 @@
     },
     "pasos": {
       "titulo": "How to join",
-      "paso1": "Tap “I want my place” and create your club account.",
+      "paso1": "Tap “Book my place” and create your club account. It takes 2 minutes.",
       "paso2": "Confirm your email and fill in your club profile.",
       "paso3": "Done: you have {meses} months to try everything."
     },
     "despues": {
       "titulo": "And when the {meses} months are over?",
-      "texto": "If you stay, you get the Founder price: €199 a year, VAT included, locked in for life as long as you stay subscribed. If not, nothing is charged: you don't need a card to start."
+      "texto": "If you stay, you get the Founder price (only 50 places): €199 a year, VAT included, locked in for life as long as you stay subscribed. If not, nothing is charged: you don't need a card to start."
     },
     "dudas": "Questions? Email me at <correo>info@apoyaclub.com</correo>. Rafael, creator of ApoyaClub.",
     "tarjetaAlt": "{meses} months free for the first {plazas} clubs: full access to the platform in exchange for telling us what works for you. Go to apoyaclub.com/6mesesgratis",
     "franjaCorta": "{meses} months free",
-    "plazasCorto": "{n, plural, one {# place left} other {# places left}}",
-    "cerrarTarjeta": "Close"
+    "plazasCorto": "{n, plural, one {Last place} other {Last # places}}",
+    "cerrarTarjeta": "Close",
+    "plazasLimitadas": "Limited places",
+    "plazasLimitadasLargo": "Limited places · First come, first served",
+    "alCubrirse": "Once they're gone, it's back to the usual free month."
   },
   "quienes": {
     "meta": {
