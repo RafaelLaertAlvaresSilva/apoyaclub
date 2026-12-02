@@ -1656,6 +1656,102 @@
       "faltaEmpresa": "The company is missing.",
       "completaIdentidad": "Fill in the club's identity first.",
       "sinAccionesEmpresa": "There are no activities recorded for that company yet."
+    },
+    "contrato": {
+      "aCompletar": "[to be completed]",
+      "parte": "{nombre}, with tax ID {nif} and registered address at {domicilio}, represented by {representante}, acting as {cargo} (hereinafter, {papel}).",
+      "papelClub": "the Club",
+      "papelEmpresa": "the Sponsor",
+      "reunidosCierre": "Both parties declare that they have the capacity to enter into this agreement and, to that end,",
+      "numeroClausula": "{n}. {titulo}",
+      "apartados": {
+        "reunidos": "PARTIES",
+        "exponen": "RECITALS",
+        "clausulas": "TERMS"
+      },
+      "titulo": {
+        "dinero": "Sports sponsorship agreement",
+        "servicio": "In-kind sports sponsorship agreement"
+      },
+      "aviso": {
+        "titulo": "TEMPLATE FOR GUIDANCE ONLY. HAVE A LAWYER OR ACCOUNTANT REVIEW IT BEFORE SENDING.",
+        "texto": "This document is only a starting point. Before sending it to the business, the club must review it with a lawyer or an accountant, fill in anything missing and adapt it to its situation and to the applicable law.",
+        "apoyaclub": "ApoyaClub has not reviewed this agreement, does not provide legal advice, is not a party to it and accepts no responsibility for its content or use.",
+        "pie": "Template for guidance only, generated with ApoyaClub. The club must have it reviewed by a lawyer or accountant before sending. Delete this notice once reviewed."
+      },
+      "exponen": {
+        "club": "I. The Club is a sports organisation that carries out sporting activities, with teams, athletes and supporters, and has spaces and channels where it can give visibility to other organisations.",
+        "empresa": {
+          "dinero": "II. The Sponsor wishes to support the Club's sporting activity with a financial contribution, in return for the Club promoting its name, brand or products.",
+          "servicio": "II. The Sponsor wishes to support the Club's sporting activity by providing the services or goods described in this agreement, in return for the Club promoting its name, brand or products."
+        },
+        "acuerdan": "III. For these purposes, the parties agree to enter into this sponsorship agreement, governed by the following terms."
+      },
+      "objeto": {
+        "titulo": "Purpose",
+        "dinero": "The purpose of this agreement is the sponsorship of the Club by the Sponsor, who undertakes to make the financial contribution in clause 2; the Club undertakes to provide the benefits in clause 3.",
+        "servicio": "The purpose of this agreement is the sponsorship of the Club by the Sponsor, who undertakes to provide the services or goods in clause 2; the Club undertakes to provide the benefits in clause 3."
+      },
+      "aportacionDinero": {
+        "titulo": "Sponsor's contribution",
+        "importe": "The Sponsor will pay the Club {importe} {impuestos}.",
+        "impuestos": {
+          "incluidos": "(taxes included)",
+          "aparte": "plus any applicable taxes"
+        },
+        "pagoUnico": "Payment will be made in a single instalment by {fecha}.",
+        "pagoPlazos": "Payment will be made in the following instalments: {plazos}.",
+        "cuenta": "Payment will be made by bank transfer to the account the Club indicates in writing, against the corresponding invoice or receipt."
+      },
+      "aportacionServicio": {
+        "titulo": "Sponsor's contribution",
+        "queAporta": "The Sponsor will provide the Club, free of charge, with the following: {servicio}.",
+        "entrega": "Delivery terms: {entrega}.",
+        "valor": "For information only, the parties estimate the value of this contribution at {valor}.",
+        "sinValor": "The parties may set the approximate value of this contribution in writing if needed for accounting or tax purposes.",
+        "calidad": "The Sponsor guarantees that the services or goods provided are in good condition and fit for their intended use."
+      },
+      "contraprestaciones": {
+        "titulo": "Club's commitments",
+        "intro": "In return for the Sponsor's contribution, the Club undertakes to:"
+      },
+      "duracion": {
+        "titulo": "Term",
+        "texto": "This agreement will be in force from {inicio} to {fin}.",
+        "renovacion": "It will not renew automatically. If the parties wish to continue, they will agree so in writing before it ends."
+      },
+      "marcas": {
+        "titulo": "Use of names, trademarks and logos",
+        "licencia": "Each party authorises the other to use its name, trademark and logo solely for the purposes of this agreement and while it is in force. Each party retains ownership of its trademarks.",
+        "aprobacion": "The Club will show the Sponsor how its brand will appear on kit, signage or other materials before producing them, and the Sponsor will supply its logos in a suitable format."
+      },
+      "imagen": {
+        "titulo": "Images of athletes",
+        "menores": "The Club will only use images of athletes, especially minors, when it has the necessary consent from the athletes or their parents or legal guardians.",
+        "patrocinador": "The Sponsor may not use images of the Club's athletes in its advertising without the Club's prior written consent, which in turn requires the consents mentioned above."
+      },
+      "exclusividad": {
+        "titulo": "Exclusivity",
+        "si": "While this agreement is in force, the Club will not sign sponsorship agreements with other businesses in the following sector: {sector}.",
+        "no": "This agreement is not exclusive: the Club may have other sponsors, including from the same sector as the Sponsor."
+      },
+      "incumplimiento": {
+        "titulo": "Breach and termination",
+        "aviso": "If either party fails to comply, the other will notify it in writing and give it 15 days to remedy the breach.",
+        "resolucion": "If it has not been remedied within that period, the complying party may terminate the agreement. In that case, the parties will agree in good faith on the share of the contribution and benefits corresponding to the time already completed."
+      },
+      "datos": {
+        "titulo": "Data protection",
+        "texto": "Each party will process any personal data received from the other solely to perform this agreement and in accordance with the applicable data protection law."
+      },
+      "ley": {
+        "titulo": "Governing law and jurisdiction",
+        "texto": "This agreement is governed by the law of the country where the Club is based. The parties submit to the courts of {ciudad}, unless the law provides otherwise."
+      },
+      "lugarYFecha": "{ciudad}, ____ ________________ ______.",
+      "firma": "{etiqueta}: {nombre}\nSigned: {representante}",
+      "firmaEtiquetaClub": "For the Club",
+      "firmaEtiquetaEmpresa": "For the Sponsor"
     }
   },
   "idiomaDelPais": {
@@ -1744,6 +1840,95 @@
         "inicio": "Back to home",
         "consejo": "The companies that respond most are the local ones: the club parents' businesses, the café next door, the garage you always use."
       }
+    }
+  },
+  "contrato": {
+    "cabecera": {
+      "panel": "Sponsors",
+      "titulo": "Prepare an agreement",
+      "texto": "A sponsorship agreement template, filled in with your details, to download in Word or PDF."
+    },
+    "aviso": {
+      "titulo": "This is a template for guidance only: have a lawyer or accountant review it before sending.",
+      "texto": "Your club is responsible for reviewing the agreement with a lawyer or accountant before sending it to the business: filling in anything missing, checking every clause and adapting it to your situation.",
+      "apoyaclub": "ApoyaClub does not review the agreement, does not give legal advice and is not a party to the agreement between the club and the business."
+    },
+    "tipo": {
+      "titulo": "What does the business provide?",
+      "dinero": "Money",
+      "dineroAyuda": "The business pays the club an amount.",
+      "servicio": "A service or goods",
+      "servicioAyuda": "The business provides something other than money: kit, the team bus, physio, food…"
+    },
+    "club": {
+      "titulo": "Your club"
+    },
+    "empresa": {
+      "titulo": "The business",
+      "ayuda": "Choose one of your sponsors or type another name."
+    },
+    "nombre": "Name",
+    "nif": "Tax ID",
+    "nifAyuda": "Optional. If left blank, it will say “[to be completed]”.",
+    "domicilio": "Address",
+    "representante": "Who signs",
+    "representanteAyudaClub": "Usually the chair or president.",
+    "cargo": "Position",
+    "cargoEjemploClub": "Chair",
+    "cargoEjemploEmpresa": "Manager",
+    "aportacion": {
+      "titulo": {
+        "dinero": "The money",
+        "servicio": "The service or goods"
+      },
+      "importe": "Amount",
+      "importeAyuda": "Write it as it is, with the currency.",
+      "impuestos": "Taxes",
+      "impuestosIncluidos": "Taxes included",
+      "impuestosAparte": "Plus any applicable taxes",
+      "pago": "How it's paid",
+      "pagoUnico": "In one payment",
+      "pagoPlazos": "In instalments",
+      "fechaPago": "Pay by",
+      "plazos": "Instalments",
+      "plazosAyuda": "For example: “€600 in October and €600 in February”.",
+      "servicio": "What the business provides",
+      "servicioAyuda": "For example: “30 full kits for the academy” or “the bus to away games”.",
+      "entrega": "When and how it's delivered",
+      "entregaAyuda": "For example: “by 15 September, at the sports hall”.",
+      "valor": "Approximate value (optional)",
+      "valorAyuda": "For information only; accountants sometimes need it."
+    },
+    "contraprestaciones": {
+      "titulo": "What the club gives in return",
+      "etiqueta": "One item per line",
+      "ayuda": "What you commit to: logo on the shirt, social media posts, the banner at the venue…",
+      "ejemplo": "Logo on the under-13 team shirt\nThree Instagram posts during the season\nBanner at the venue for home games",
+      "usarTareas": "Use what I've noted in Tasks for this business ({n})"
+    },
+    "condiciones": {
+      "titulo": "Term and other conditions",
+      "inicio": "From",
+      "fin": "To",
+      "exclusividad": "Sector exclusivity (optional)",
+      "exclusividadAyuda": "If the club won't have another sponsor from that sector, write it: “insurance”, “supermarkets”… Otherwise leave it blank.",
+      "ciudad": "City",
+      "ciudadAyuda": "Where it's signed and whose courts apply."
+    },
+    "confirmar": "I understand this is a template for guidance only and that the club will have it reviewed by a lawyer or accountant before sending it to the business. ApoyaClub does not review it.",
+    "descargarWord": "Download Word",
+    "descargarPdf": "Download PDF",
+    "consejoWord": "Word is better: it's the one you can change with your lawyer or accountant. Anything you leave blank will say “[to be completed]”.",
+    "enlace": {
+      "titulo": "Closed a deal? Prepare the agreement",
+      "texto": "A sponsorship agreement template with your details, in Word or PDF, to review with your lawyer or accountant.",
+      "boton": "Prepare agreement"
+    },
+    "escudo": {
+      "poner": "Put the club crest in the top-right corner of the contract",
+      "ayuda": "It's the one you uploaded in Identity.",
+      "sinEscudo": "If you upload the club crest, it will appear in the top-right corner of the contract.",
+      "subir": "Upload crest in Identity →"
     }
   }
 }

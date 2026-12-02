@@ -25,6 +25,7 @@ export async function generateMetadata() {
  */
 export default async function PatrocinadoresPage() {
   const t = await getTranslations("panel.patrocinadores");
+  const tContrato = await getTranslations("panel.contrato");
   const supabase = await createClient();
   const {
     data: { user },
@@ -72,11 +73,27 @@ export default async function PatrocinadoresPage() {
           })}
         </div>
       ) : (
-        <PatrocinadoresForm
+        <>
+          {/* El modelo de contrato (2/12/2026): el club lo prepara aquí y
+              lo revisa con su abogado o gestor antes de mandarlo. */}
+          <div className="flex flex-col gap-3 rounded-xl border border-teal-200 bg-teal-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="font-bold text-zinc-900">{tContrato("enlace.titulo")}</p>
+              <p className="mt-1 text-sm text-zinc-600">{tContrato("enlace.texto")}</p>
+            </div>
+            <Link
+              href="/panel/patrocinadores/contrato"
+              className="flex-none self-start rounded-lg bg-accion px-4 py-2 text-sm font-semibold text-sobre-color hover:bg-accion-fuerte sm:self-auto"
+            >
+              {tContrato("enlace.boton")}
+            </Link>
+          </div>
+          <PatrocinadoresForm
           userId={user.id}
           patrocinadores={patrocinadores}
           documentos={documentos}
-        />
+          />
+        </>
       )}
     </div>
   );

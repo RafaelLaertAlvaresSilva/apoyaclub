@@ -1656,6 +1656,102 @@
       "faltaEmpresa": "Falta a empresa.",
       "completaIdentidad": "Completa primeiro a identidade do clube.",
       "sinAccionesEmpresa": "Ainda não há ações registadas para essa empresa."
+    },
+    "contrato": {
+      "aCompletar": "[a preencher]",
+      "parte": "{nombre}, com NIF/NIPC {nif} e sede em {domicilio}, aqui representada por {representante}, na qualidade de {cargo} (doravante, {papel}).",
+      "papelClub": "o Clube",
+      "papelEmpresa": "o Patrocinador",
+      "reunidosCierre": "Ambas as partes reconhecem ter capacidade para celebrar este contrato e, para esse efeito,",
+      "numeroClausula": "{n}. {titulo}",
+      "apartados": {
+        "reunidos": "PARTES",
+        "exponen": "CONSIDERANDOS",
+        "clausulas": "CLÁUSULAS"
+      },
+      "titulo": {
+        "dinero": "Contrato de patrocínio desportivo",
+        "servicio": "Contrato de patrocínio desportivo em espécie"
+      },
+      "aviso": {
+        "titulo": "MODELO ORIENTATIVO. REVÊ-O COM UM ADVOGADO OU UM CONTABILISTA ANTES DE O ENVIARES.",
+        "texto": "Este documento é apenas um ponto de partida. Antes de o enviar à empresa, o clube tem de o rever com um advogado ou um contabilista, preencher o que falta e adaptá-lo ao seu caso e à legislação aplicável.",
+        "apoyaclub": "O ApoyaClub não reviu este contrato, não presta aconselhamento jurídico nem é parte do acordo, e não se responsabiliza pelo seu conteúdo nem pela sua utilização.",
+        "pie": "Modelo orientativo gerado com o ApoyaClub. O clube deve revê-lo com um advogado ou um contabilista antes de o enviar. Apaga este aviso quando estiver revisto."
+      },
+      "exponen": {
+        "club": "I. O Clube é uma entidade desportiva que desenvolve atividades desportivas, com equipas, atletas e adeptos, e dispõe de espaços e canais onde pode dar visibilidade a outras entidades.",
+        "empresa": {
+          "dinero": "II. O Patrocinador pretende apoiar a atividade desportiva do Clube com uma contribuição financeira, em troca de o Clube divulgar o seu nome, a sua marca ou os seus produtos.",
+          "servicio": "II. O Patrocinador pretende apoiar a atividade desportiva do Clube fornecendo os serviços ou o material descritos neste contrato, em troca de o Clube divulgar o seu nome, a sua marca ou os seus produtos."
+        },
+        "acuerdan": "III. Para esse efeito, as partes acordam celebrar o presente contrato de patrocínio, que se rege pelas cláusulas seguintes."
+      },
+      "objeto": {
+        "titulo": "Objeto",
+        "dinero": "O objeto deste contrato é o patrocínio do Clube pelo Patrocinador, que se compromete a fazer a contribuição financeira da cláusula 2; o Clube compromete-se a dar as contrapartidas da cláusula 3.",
+        "servicio": "O objeto deste contrato é o patrocínio do Clube pelo Patrocinador, que se compromete a fornecer os serviços ou o material da cláusula 2; o Clube compromete-se a dar as contrapartidas da cláusula 3."
+      },
+      "aportacionDinero": {
+        "titulo": "Contribuição do Patrocinador",
+        "importe": "O Patrocinador entregará ao Clube o montante de {importe} {impuestos}.",
+        "impuestos": {
+          "incluidos": "(impostos incluídos)",
+          "aparte": "acrescido dos impostos aplicáveis"
+        },
+        "pagoUnico": "O pagamento será feito de uma só vez até {fecha}.",
+        "pagoPlazos": "O pagamento será feito nas seguintes prestações: {plazos}.",
+        "cuenta": "O pagamento será feito por transferência para a conta bancária que o Clube indicar por escrito, contra a fatura ou o documento que corresponda."
+      },
+      "aportacionServicio": {
+        "titulo": "Contribuição do Patrocinador",
+        "queAporta": "O Patrocinador fornecerá ao Clube, sem custos para este, o seguinte: {servicio}.",
+        "entrega": "Prazo e forma de entrega: {entrega}.",
+        "valor": "Apenas para efeitos informativos, as partes estimam o valor desta contribuição em {valor}.",
+        "sinValor": "As partes poderão fixar por escrito o valor aproximado desta contribuição, se precisarem para efeitos contabilísticos ou fiscais.",
+        "calidad": "O Patrocinador garante que os serviços ou o material fornecidos estão em bom estado e são adequados ao uso previsto."
+      },
+      "contraprestaciones": {
+        "titulo": "Contrapartidas do Clube",
+        "intro": "Em troca da contribuição do Patrocinador, o Clube compromete-se ao seguinte:"
+      },
+      "duracion": {
+        "titulo": "Duração",
+        "texto": "Este contrato vigora de {inicio} a {fin}.",
+        "renovacion": "Não se renova automaticamente. Se as partes quiserem continuar, acordá-lo-ão por escrito antes do seu termo."
+      },
+      "marcas": {
+        "titulo": "Uso de nomes, marcas e logótipos",
+        "licencia": "Cada parte autoriza a outra a usar o seu nome, a sua marca e o seu logótipo apenas para o previsto neste contrato e enquanto estiver em vigor. Cada parte mantém a propriedade das suas marcas.",
+        "aprobacion": "O Clube mostrará ao Patrocinador como a sua marca vai aparecer em equipamentos, cartazes ou outros suportes antes de os produzir, e o Patrocinador fornecerá os seus logótipos no formato adequado."
+      },
+      "imagen": {
+        "titulo": "Imagens de atletas",
+        "menores": "O Clube só usará imagens de atletas, em especial de menores, quando tiver as autorizações necessárias dos atletas ou dos seus pais ou representantes legais.",
+        "patrocinador": "O Patrocinador não poderá usar imagens de atletas do Clube na sua publicidade sem autorização prévia e por escrito do Clube, que deverá, por sua vez, ter as autorizações referidas."
+      },
+      "exclusividad": {
+        "titulo": "Exclusividade",
+        "si": "Enquanto este contrato vigorar, o Clube não celebrará acordos de patrocínio com outras empresas do seguinte setor: {sector}.",
+        "no": "Este contrato não é exclusivo: o Clube pode ter outros patrocinadores, incluindo do mesmo setor que o Patrocinador."
+      },
+      "incumplimiento": {
+        "titulo": "Incumprimento e resolução",
+        "aviso": "Se uma das partes não cumprir o acordado, a outra comunicá-lo-á por escrito e dará um prazo de 15 dias para corrigir.",
+        "resolucion": "Se, decorrido esse prazo, não tiver sido corrigido, a parte cumpridora poderá resolver o contrato. Nesse caso, as partes acordarão de boa-fé a parte da contribuição e das contrapartidas correspondente ao tempo já cumprido."
+      },
+      "datos": {
+        "titulo": "Proteção de dados",
+        "texto": "Cada parte tratará os dados pessoais que receber da outra apenas para cumprir este contrato e de acordo com a legislação de proteção de dados aplicável."
+      },
+      "ley": {
+        "titulo": "Lei aplicável e foro",
+        "texto": "Este contrato rege-se pela lei portuguesa. Para qualquer litígio, as partes elegem o foro da comarca de {ciudad}, salvo disposição legal em contrário."
+      },
+      "lugarYFecha": "{ciudad}, ____ de ________________ de ______.",
+      "firma": "{etiqueta}: {nombre}\nAss.: {representante}",
+      "firmaEtiquetaClub": "Pelo Clube",
+      "firmaEtiquetaEmpresa": "Pelo Patrocinador"
     }
   },
   "idiomaDelPais": {
@@ -1744,6 +1840,95 @@
         "inicio": "Voltar ao início",
         "consejo": "As empresas que mais respondem são as próximas: a dos pais do clube, a do café ao lado, a da oficina de sempre."
       }
+    }
+  },
+  "contrato": {
+    "cabecera": {
+      "panel": "Patrocinadores",
+      "titulo": "Preparar contrato",
+      "texto": "Um modelo de contrato de patrocínio, preenchido com os teus dados, para descarregar em Word ou em PDF."
+    },
+    "aviso": {
+      "titulo": "É um modelo orientativo: revê-o com um advogado ou um contabilista antes de o enviares.",
+      "texto": "Quem tem de rever o contrato é o teu clube, com um advogado ou um contabilista, antes de o enviar à empresa: preencher o que falta, verificar cada cláusula e adaptá-la ao vosso caso.",
+      "apoyaclub": "O ApoyaClub não revê o contrato, não presta aconselhamento jurídico nem é parte do acordo entre o clube e a empresa."
+    },
+    "tipo": {
+      "titulo": "O que dá a empresa?",
+      "dinero": "Dinheiro",
+      "dineroAyuda": "A empresa paga um montante ao clube.",
+      "servicio": "Um serviço ou material",
+      "servicioAyuda": "A empresa dá algo que não é dinheiro: equipamentos, o autocarro, fisioterapia, comida…"
+    },
+    "club": {
+      "titulo": "O teu clube"
+    },
+    "empresa": {
+      "titulo": "A empresa",
+      "ayuda": "Podes escolher um dos teus patrocinadores ou escrever outro nome."
+    },
+    "nombre": "Nome",
+    "nif": "NIF / NIPC",
+    "nifAyuda": "Opcional. Se o deixares vazio, aparece «[a preencher]».",
+    "domicilio": "Morada",
+    "representante": "Quem assina",
+    "representanteAyudaClub": "Normalmente o presidente ou a presidente.",
+    "cargo": "Cargo",
+    "cargoEjemploClub": "Presidente",
+    "cargoEjemploEmpresa": "Gerente",
+    "aportacion": {
+      "titulo": {
+        "dinero": "O dinheiro",
+        "servicio": "O serviço ou material"
+      },
+      "importe": "Montante",
+      "importeAyuda": "Escreve-o tal como é, com a moeda.",
+      "impuestos": "Impostos",
+      "impuestosIncluidos": "Impostos incluídos",
+      "impuestosAparte": "Acrescido dos impostos aplicáveis",
+      "pago": "Como se paga",
+      "pagoUnico": "De uma só vez",
+      "pagoPlazos": "Em várias prestações",
+      "fechaPago": "Pagar até",
+      "plazos": "Prestações",
+      "plazosAyuda": "Por exemplo: «600 € em outubro e 600 € em fevereiro».",
+      "servicio": "O que dá a empresa",
+      "servicioAyuda": "Por exemplo: «30 equipamentos completos para a escola» ou «o autocarro para os jogos fora».",
+      "entrega": "Quando e como entrega",
+      "entregaAyuda": "Por exemplo: «até 15 de setembro, no pavilhão».",
+      "valor": "Valor aproximado (opcional)",
+      "valorAyuda": "Apenas informativo; às vezes o contabilista pede-o para as contas."
+    },
+    "contraprestaciones": {
+      "titulo": "O que o clube dá em troca",
+      "etiqueta": "Uma coisa por linha",
+      "ayuda": "O que se comprometem a fazer: o logótipo na camisola, publicações nas redes, a lona no pavilhão…",
+      "ejemplo": "Logótipo na camisola da equipa de infantis\nTrês publicações no Instagram durante a época\nLona no pavilhão nos jogos em casa",
+      "usarTareas": "Usar o que tenho em Tarefas para esta empresa ({n})"
+    },
+    "condiciones": {
+      "titulo": "Duração e outras condições",
+      "inicio": "De",
+      "fin": "Até",
+      "exclusividad": "Exclusividade de setor (opcional)",
+      "exclusividadAyuda": "Se o clube não terá outro patrocinador desse setor, escreve-o: «seguros», «supermercados»… Se não, deixa vazio.",
+      "ciudad": "Cidade",
+      "ciudadAyuda": "Onde se assina e qual o foro."
+    },
+    "confirmar": "Entendo que é um modelo orientativo e que o clube o vai rever com um advogado ou um contabilista antes de o enviar à empresa. O ApoyaClub não o revê.",
+    "descargarWord": "Descarregar em Word",
+    "descargarPdf": "Descarregar em PDF",
+    "consejoWord": "Melhor o Word: é o que podem alterar com o vosso advogado ou contabilista. O que não preencheres aparece como «[a preencher]».",
+    "enlace": {
+      "titulo": "Fechaste um acordo? Prepara o contrato",
+      "texto": "Um modelo de contrato de patrocínio com os teus dados, em Word ou PDF, para reveres com o teu advogado ou contabilista.",
+      "boton": "Preparar contrato"
+    },
+    "escudo": {
+      "poner": "Colocar o emblema do clube no canto superior direito do contrato",
+      "ayuda": "É o que tens carregado em Identidade.",
+      "sinEscudo": "Se carregares o emblema do clube, aparecerá no canto superior direito do contrato.",
+      "subir": "Carregar emblema em Identidade →"
     }
   }
 }

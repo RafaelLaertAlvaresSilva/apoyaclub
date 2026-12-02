@@ -60,7 +60,7 @@ export function localeValido(valor: string | null | undefined): AppLocale {
 
 export async function textosDeDocumento(
   idioma: string | null | undefined,
-  documento: "dossier" | "informe",
+  documento: "dossier" | "informe" | "contrato",
   /** El país del club, para que sus precios salgan en su moneda. */
   paisDelClub?: string | null,
 ): Promise<TextosDocumento> {
