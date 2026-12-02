@@ -3093,3 +3093,77 @@ export function Tic({ className, tamano = 16 }: { className?: string; tamano?: n
     </svg>
   );
 }
+
+const ICONOS_EMPRESAS_PORTADA: { icono: React.ReactNode; fondo: string }[] = [
+  {
+    icono: <path d="M12 21s-7-4.4-7-11a7 7 0 0 1 14 0c0 6.6-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />,
+    fondo: "bg-brand-teal-dark",
+  },
+  { icono: <path d="M4 7h16M4 12h10M4 17h7M17 15l2 2 3-4" />, fondo: "bg-brand-navy" },
+  { icono: <path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7a3 3 0 1 1 3-3c0 1.7-3 3-3 3zM12 7a3 3 0 1 0-3-3c0 1.7 3 3 3 3z" />, fondo: "bg-amber-500" },
+];
+
+/**
+ * La franja «¿Tienes una empresa?» de la portada, justo después de la
+ * primera pantalla (Rafael, 2/12/2026): la portada hablaba solo a los
+ * clubes y tiene que verse que las empresas también vienen aquí, a
+ * buscar clubes, y que es gratis. Lleva la misma maqueta animada del
+ * buscador que /para-empresas y dos botones: al buscador de verdad y a
+ * la página para empresas.
+ */
+export async function SeccionEmpresasEnPortada() {
+  const t = await getTranslations("home");
+  const puntos = t.raw("portadaEmpresas.puntos") as { titulo: string; texto: string }[];
+
+  return (
+    <section className="relative isolate overflow-hidden border-b border-zinc-200 bg-gradient-to-b from-amber-50/70 via-white to-zinc-50 px-4 py-16 sm:px-6 sm:py-20">
+      <div aria-hidden className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-amber-200/30 blur-3xl" />
+      <div className="relative mx-auto max-w-6xl">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-bold uppercase tracking-wider text-amber-700">{t("portadaEmpresas.eyebrow")}</p>
+          <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-titular sm:text-4xl">
+            {t("portadaEmpresas.titulo")}
+            {/* En otra línea y aparte: «patrocinar, gratis» se leía
+                como que el patrocinio era gratis (Rafael, 2/12/2026). */}
+            <span className="mt-1 block text-accion-tinta">{t("portadaEmpresas.tituloGratis")}</span>
+          </h2>
+          <p className="mt-4 text-lg leading-relaxed text-zinc-600">{t("portadaEmpresas.texto")}</p>
+        </div>
+
+        <ul className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-3">
+          {puntos.map((punto, indice) => (
+            <li key={punto.titulo} className="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-sm ring-1 ring-zinc-200">
+              <span
+                className={`flex h-11 w-11 flex-none items-center justify-center rounded-xl text-sobre-color ${ICONOS_EMPRESAS_PORTADA[indice]?.fondo ?? "bg-brand-teal-dark"}`}
+              >
+                <IconoDeFranja>{ICONOS_EMPRESAS_PORTADA[indice]?.icono}</IconoDeFranja>
+              </span>
+              <span>
+                <span className="block font-bold leading-tight text-titular">{punto.titulo}</span>
+                <span className="mt-0.5 block text-sm text-zinc-600">{punto.texto}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <DemoDelBuscador />
+
+        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <Link
+            href="/buscar"
+            className="inline-flex items-center justify-center rounded-xl bg-accion px-6 py-3.5 text-base font-bold text-sobre-color shadow-lg shadow-brand-teal/25 hover:bg-accion-fuerte"
+          >
+            {t("portadaEmpresas.botonBuscar")}
+          </Link>
+          <Link
+            href="/para-empresas"
+            className="inline-flex items-center justify-center rounded-xl border border-zinc-300 bg-white px-6 py-3.5 text-base font-semibold text-titular hover:border-zinc-400"
+          >
+            {t("portadaEmpresas.botonMas")}
+          </Link>
+        </div>
+        <p className="mt-3 text-center text-sm text-zinc-500">{t("portadaEmpresas.nota")}</p>
+      </div>
+    </section>
+  );
+}

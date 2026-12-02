@@ -12,8 +12,14 @@
     "condiciones": "1 mês grátis · depois, desde 199 €/ano · IVA incluído · Sem fidelização",
     "ctaSecundario": "Descobre como funciona",
     "maqueta": {
-      "alt": "Páginas de clubes de vários desportos no ApoyaClub, vistas num computador e num telemóvel: futebol, voleibol, basquetebol, râguebi, andebol e futsal.",
-      "pie": "É assim que uma empresa vê a página do teu clube, seja qual for o desporto. Clubes de exemplo."
+      "alt": "Num computador e num telemóvel vão passando páginas de clubes de vários desportos e o buscador com que as empresas encontram clubes para patrocinar.",
+      "pie": "Os clubes mostram a sua página; as empresas usam o buscador gratuitamente para encontrar clubes para patrocinar. Clubes de exemplo.",
+      "rotulos": {
+        "club": "O clube",
+        "clubTexto": "A sua página para patrocinadores",
+        "empresa": "A empresa",
+        "empresaTexto": "Procura clubes · Grátis"
+      }
     }
   },
   "puertas": {
@@ -1324,5 +1330,28 @@
   "clubesQueUsan": {
     "titulo": "Clubes que já usam o ApoyaClub",
     "escudoDe": "Emblema de {club}"
+  },
+  "portadaEmpresas": {
+    "eyebrow": "Tem uma empresa?",
+    "titulo": "Encontre um clube para patrocinar",
+    "tituloGratis": "Pesquisar é grátis",
+    "texto": "No ApoyaClub encontram-se os clubes de formação e as empresas que os querem apoiar. Pesquise por zona, desporto e orçamento, e fale diretamente com o clube.",
+    "puntos": [
+      {
+        "titulo": "Clubes perto de si",
+        "texto": "Pesquise por cidade, desporto e orçamento"
+      },
+      {
+        "titulo": "Sabe o que recebe",
+        "texto": "Cada clube explica o que oferece e quanto custa"
+      },
+      {
+        "titulo": "Grátis, sem registo",
+        "texto": "Sem quotas nem comissões: fala diretamente com o clube"
+      }
+    ],
+    "botonBuscar": "Procurar clubes para patrocinar →",
+    "botonMas": "Como funciona para empresas",
+    "nota": "A maqueta acima usa clubes de amostra."
   }
 }

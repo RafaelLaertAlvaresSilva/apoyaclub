@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * Las imágenes de la pantalla del portátil y del móvil de la portada,
@@ -22,6 +22,8 @@ export function PantallasQueCambian({
   desfase = 0,
   cadaMs = 2200,
   className,
+  rotulos,
+  claseRotulo = "",
 }: {
   imagenes: string[];
   ancho: number;
@@ -31,6 +33,10 @@ export function PantallasQueCambian({
   desfase?: number;
   cadaMs?: number;
   className: string;
+  /** Una etiqueta por imagen (o null), que cambia a la vez que ella. */
+  rotulos?: (ReactNode | null)[];
+  /** Dónde va la etiqueta respecto a la pantalla. */
+  claseRotulo?: string;
 }) {
   const [actual, setActual] = useState(desfase % imagenes.length);
   const [todas, setTodas] = useState(false);
@@ -58,14 +64,14 @@ export function PantallasQueCambian({
     };
   }, [imagenes.length, cadaMs]);
 
-  return (
+  const pantalla = (
     <div ref={caja} className={`relative overflow-hidden ${className}`} style={{ aspectRatio: `${ancho} / ${alto}` }}>
       {imagenes.map((src, i) => {
         const primera = i === desfase % imagenes.length;
         if (!primera && !todas) return null;
         return (
           <Image
-            key={src}
+            key={`${i}-${src}`}
             src={src}
             alt=""
             width={ancho}
@@ -78,6 +84,27 @@ export function PantallasQueCambian({
           />
         );
       })}
+    </div>
+  );
+
+  if (!rotulos) return pantalla;
+
+  return (
+    <div className="relative">
+      {pantalla}
+      {rotulos.map((rotulo, i) =>
+        rotulo ? (
+          <div
+            key={i}
+            aria-hidden={i !== actual}
+            className={`pointer-events-none absolute z-10 transition-opacity duration-700 ${claseRotulo} ${
+              i === actual ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            {rotulo}
+          </div>
+        ) : null,
+      )}
     </div>
   );
 }

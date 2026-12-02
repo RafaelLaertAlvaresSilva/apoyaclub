@@ -12,8 +12,14 @@
     "condiciones": "1 month free · then from €199/year · VAT included · No commitment",
     "ctaSecundario": "See how it works",
     "maqueta": {
-      "alt": "Club pages for different sports on ApoyaClub, seen on a computer and a phone: football, volleyball, basketball, rugby, handball and futsal.",
-      "pie": "This is how a business sees your club's page, whatever the sport. Example clubs."
+      "alt": "A computer and a phone cycle through club pages from different sports and the search tool companies use to find clubs to sponsor.",
+      "pie": "Clubs show their page; companies use the search tool for free to find clubs to sponsor. Example clubs.",
+      "rotulos": {
+        "club": "The club",
+        "clubTexto": "Its page for sponsors",
+        "empresa": "The company",
+        "empresaTexto": "Finds clubs · Free"
+      }
     }
   },
   "puertas": {
@@ -1324,5 +1330,28 @@
   "clubesQueUsan": {
     "titulo": "Clubs already using ApoyaClub",
     "escudoDe": "{club} crest"
+  },
+  "portadaEmpresas": {
+    "eyebrow": "Do you run a business?",
+    "titulo": "Find a club to sponsor",
+    "tituloGratis": "Searching is free",
+    "texto": "ApoyaClub is where grassroots clubs and the companies that want to support them meet. Search by area, sport and budget, and talk to the club directly.",
+    "puntos": [
+      {
+        "titulo": "Clubs near you",
+        "texto": "Search by city, sport and budget"
+      },
+      {
+        "titulo": "Know what you get",
+        "texto": "Each club explains what it offers and what it costs"
+      },
+      {
+        "titulo": "Free, no sign-up",
+        "texto": "No fees or commission: you talk directly to the club"
+      }
+    ],
+    "botonBuscar": "Search clubs to sponsor →",
+    "botonMas": "How it works for companies",
+    "nota": "The mock-up above uses sample clubs."
   }
 }

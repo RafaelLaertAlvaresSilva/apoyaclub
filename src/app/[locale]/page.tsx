@@ -16,6 +16,7 @@ import {
   FuncionesDestacadas,
   SeccionComoFunciona,
   SeccionCtaFinal,
+  SeccionEmpresasEnPortada,
   SeccionHerramientasClave,
   PuertasDelHero,
   TituloConResalte,
@@ -161,6 +162,7 @@ export default async function Home() {
 
         <TarjetaSeisMeses />
         <ClubesQueUsanApoyaClub />
+        <SeccionEmpresasEnPortada />
         {/* ============ EL VÍDEO DE PRESENTACIÓN ============
             Antes iba arriba, al lado del titular; aquí, en su propia
             sección, con el texto a la izquierda y el vídeo a la derecha
