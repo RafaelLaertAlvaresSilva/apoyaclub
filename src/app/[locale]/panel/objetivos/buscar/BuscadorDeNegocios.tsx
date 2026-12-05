@@ -1,0 +1,282 @@
+"use client";
+
+import { useLocale, useTranslations } from "next-intl";
+import { useState, useTransition } from "react";
+import { Link } from "@/i18n/navigation";
+import {
+  MAXIMO_TIPOS_POR_BUSQUEDA,
+  MEZCLA_RECOMENDADA,
+  TIPOS_DE_NEGOCIO,
+  type Negocio,
+  type ResultadoPorTipo,
+  type TipoDeNegocio,
+} from "@/lib/buscar-empresas";
+import { apuntarNegocioEncontrado } from "../actions";
+
+type Props = {
+  /** Si se puede buscar (hay clave de Google o es una prueba). */
+  disponible: boolean;
+  quedan: number;
+  ciudad: string | null;
+  /** Para la vista previa: otra dirección que devuelva datos de prueba. */
+  urlApi?: string;
+};
+
+const VISIBLES = 6;
+
+const COLORES = [
+  "bg-amber-100 text-amber-900 border-amber-300",
+  "bg-sky-100 text-sky-900 border-sky-300",
+  "bg-emerald-100 text-emerald-900 border-emerald-300",
+  "bg-rose-100 text-rose-900 border-rose-300",
+];
+
+function Estrellas({ nota }: { nota: number }) {
+  return (
+    <span className="inline-flex items-center gap-1 font-semibold text-zinc-800">
+      <span aria-hidden className="text-amber-500">
+        ★
+      </span>
+      {nota.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+    </span>
+  );
+}
+
+function TarjetaNegocio({ negocio, sector }: { negocio: Negocio; sector: string }) {
+  const t = useTranslations("panel.buscarEmpresas");
+  const [estado, setEstado] = useState<"nada" | "apuntado" | "error">("nada");
+  const [pendiente, empezar] = useTransition();
+
+  return (
+    <li className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
+      <div>
+        <p className="font-bold leading-tight text-zinc-900">{negocio.nombre}</p>
+        <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-600">
+          {negocio.nota !== null && (
+            <span>
+              <Estrellas nota={negocio.nota} />{" "}
+              <span className="text-zinc-500">({t("resenas", { n: negocio.resenas })})</span>
+            </span>
+          )}
+          {negocio.distanciaKm !== null && (
+            <span>{t("distancia", { km: negocio.distanciaKm.toLocaleString("es-ES") })}</span>
+          )}
+        </p>
+        {negocio.direccion && <p className="mt-1 text-sm text-zinc-500">{negocio.direccion}</p>}
+      </div>
+      <div className="mt-auto flex flex-wrap gap-2">
+        {negocio.telefono && (
+          <a
+            href={`tel:${negocio.telefono.replace(/\s+/g, "")}`}
+            className="inline-flex items-center gap-1.5 rounded-lg bg-accion px-3 py-1.5 text-sm font-semibold text-sobre-color hover:bg-accion-fuerte"
+          >
+            📞 {negocio.telefono}
+          </a>
+        )}
+        <button
+          type="button"
+          disabled={pendiente || estado === "apuntado"}
+          onClick={() =>
+            empezar(async () => {
+              const r = await apuntarNegocioEncontrado({
+                nombre: negocio.nombre,
+                sector,
+                telefono: negocio.telefono,
+                direccion: negocio.direccion,
+              });
+              setEstado("ok" in r ? "apuntado" : "error");
+            })
+          }
+          className="rounded-lg border border-teal-300 bg-teal-50 px-3 py-1.5 text-sm font-semibold text-teal-800 hover:bg-teal-100 disabled:opacity-70"
+        >
+          {estado === "apuntado" ? t("apuntado") : t("apuntar")}
+        </button>
+        {negocio.enlaceMapa && (
+          <a
+            href={negocio.enlaceMapa}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg border border-zinc-300 px-3 py-1.5 text-sm font-semibold text-zinc-700 hover:border-zinc-400"
+          >
+            {t("verMapa")}
+          </a>
+        )}
+      </div>
+      {estado === "error" && <p className="text-xs text-red-700">{t("errores.apuntar")}</p>}
+    </li>
+  );
+}
+
+function GrupoDeNegocios({ resultado, color }: { resultado: ResultadoPorTipo; color: string }) {
+  const t = useTranslations("panel.buscarEmpresas");
+  const [todos, setTodos] = useState(false);
+  const icono = TIPOS_DE_NEGOCIO.find((x) => x.id === resultado.tipo)?.icono;
+  const nombre = t(`tipos.${resultado.tipo}.nombre`);
+  const lista = todos ? resultado.negocios : resultado.negocios.slice(0, VISIBLES);
+
+  return (
+    <section>
+      <h3 className="flex items-center gap-3 text-lg font-bold text-zinc-900">
+        <span className={`flex size-9 items-center justify-center rounded-lg border text-lg ${color}`}>{icono}</span>
+        {nombre}
+        <span className="text-sm font-medium text-zinc-500">{t("encontrados", { n: resultado.negocios.length })}</span>
+      </h3>
+      {resultado.negocios.length === 0 ? (
+        <p className="mt-3 text-sm text-zinc-600">{t("ninguno")}</p>
+      ) : (
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {lista.map((negocio) => (
+            <TarjetaNegocio key={negocio.id} negocio={negocio} sector={nombre} />
+          ))}
+        </ul>
+      )}
+      {!todos && resultado.negocios.length > VISIBLES && (
+        <button
+          type="button"
+          onClick={() => setTodos(true)}
+          className="mt-3 text-sm font-semibold text-teal-800 underline"
+        >
+          {t("verMas", { n: resultado.negocios.length - VISIBLES })}
+        </button>
+      )}
+    </section>
+  );
+}
+
+/**
+ * La pantalla de «Buscar negocios cerca de mi club» (Rafael, 3/12/2026).
+ * Ver `lib/buscar-empresas.ts`.
+ */
+export function BuscadorDeNegocios({ disponible, quedan: quedanAlEmpezar, ciudad, urlApi }: Props) {
+  const t = useTranslations("panel.buscarEmpresas");
+  const locale = useLocale();
+  const [elegidos, setElegidos] = useState<TipoDeNegocio[]>([]);
+  const [resultados, setResultados] = useState<ResultadoPorTipo[] | null>(null);
+  const [prueba, setPrueba] = useState(false);
+  const [quedan, setQuedan] = useState(quedanAlEmpezar);
+  const [error, setError] = useState<string | null>(null);
+  const [buscando, setBuscando] = useState(false);
+
+  function alternar(tipo: TipoDeNegocio) {
+    setElegidos((actuales) =>
+      actuales.includes(tipo)
+        ? actuales.filter((x) => x !== tipo)
+        : actuales.length >= MAXIMO_TIPOS_POR_BUSQUEDA
+          ? actuales
+          : [...actuales, tipo],
+    );
+  }
+
+  async function buscar() {
+    setBuscando(true);
+    setError(null);
+    try {
+      const respuesta = await fetch(urlApi ?? `/${locale}/panel/objetivos/buscar/api`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ tipos: elegidos }),
+      });
+      const datos = (await respuesta.json()) as {
+        resultados?: ResultadoPorTipo[];
+        quedan?: number;
+        prueba?: boolean;
+        error?: string;
+      };
+      if (!respuesta.ok || !datos.resultados) {
+        setError(datos.error ?? t("errores.google"));
+      } else {
+        setResultados(datos.resultados);
+        setPrueba(Boolean(datos.prueba));
+      }
+      if (typeof datos.quedan === "number") setQuedan(datos.quedan);
+    } catch {
+      setError(t("errores.google"));
+    } finally {
+      setBuscando(false);
+    }
+  }
+
+  if (!disponible) {
+    return (
+      <div className="rounded-xl border-2 border-amber-300 bg-amber-50 p-5 text-amber-900">
+        <p className="font-bold">{t("pronto.titulo")}</p>
+        <p className="mt-1 text-sm">{t("pronto.texto")}</p>
+      </div>
+    );
+  }
+
+  const llenos = elegidos.length >= MAXIMO_TIPOS_POR_BUSQUEDA;
+
+  return (
+    <div className="flex flex-col gap-8">
+      <section className="tonal tonal-auto rounded-xl border border-(--tono-borde) border-l-[6px] border-l-(--tono-fuerte) bg-white p-5 shadow-sm sm:p-6">
+        <h2 className="text-lg font-bold text-zinc-900">{t("elige.titulo")}</h2>
+        <p className="mt-1 text-sm text-zinc-600">
+          {t("elige.texto", { maximo: MAXIMO_TIPOS_POR_BUSQUEDA, ciudad: ciudad ?? t("tuZona") })}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          {TIPOS_DE_NEGOCIO.map((tipo) => {
+            const activo = elegidos.includes(tipo.id);
+            return (
+              <button
+                key={tipo.id}
+                type="button"
+                aria-pressed={activo}
+                disabled={!activo && llenos}
+                onClick={() => alternar(tipo.id)}
+                className={`inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-semibold transition-colors disabled:opacity-40 ${
+                  activo
+                    ? "border-teal-600 bg-teal-600 text-sobre-color"
+                    : "border-zinc-200 bg-white text-zinc-800 hover:border-zinc-300"
+                }`}
+              >
+                <span aria-hidden>{tipo.icono}</span>
+                {t(`tipos.${tipo.id}.nombre`)}
+              </button>
+            );
+          })}
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={buscar}
+            disabled={elegidos.length === 0 || buscando || quedan < elegidos.length}
+            className="rounded-lg bg-accion px-5 py-2.5 font-semibold text-sobre-color hover:bg-accion-fuerte disabled:opacity-50"
+          >
+            {buscando ? t("buscando") : t("buscar")}
+          </button>
+          <button
+            type="button"
+            onClick={() => setElegidos([...MEZCLA_RECOMENDADA])}
+            className="rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-700 hover:border-zinc-400"
+          >
+            ✨ {t("mezcla")}
+          </button>
+          <span className="text-sm text-zinc-500">{t("quedan", { n: quedan })}</span>
+        </div>
+        {error && <p className="mt-3 text-sm font-semibold text-red-700">{error}</p>}
+      </section>
+
+      {resultados && (
+        <div className="flex flex-col gap-8">
+          {prueba && (
+            <p className="rounded-lg bg-zinc-100 px-4 py-2 text-sm font-semibold text-zinc-700">{t("datosDePrueba")}</p>
+          )}
+          <div className="rounded-xl border border-teal-200 bg-teal-50 p-4 text-sm text-teal-900">
+            <p className="font-bold">{t("consejo.titulo")}</p>
+            <p className="mt-1">{t("consejo.texto")}</p>
+            <p className="mt-2">
+              <Link href="/panel/dossier" className="font-semibold underline">
+                {t("consejo.dossier")}
+              </Link>
+            </p>
+          </div>
+          {resultados.map((resultado, i) => (
+            <GrupoDeNegocios key={resultado.tipo} resultado={resultado} color={COLORES[i % COLORES.length]} />
+          ))}
+          <p className="text-xs text-zinc-500">{t("fuente")}</p>
+        </div>
+      )}
+    </div>
+  );
+}

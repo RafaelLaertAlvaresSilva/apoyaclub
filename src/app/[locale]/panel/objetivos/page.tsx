@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { getLocale } from "next-intl/server";
-import { redirect } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { calcularAlcance, cifrasDelInforme } from "@/lib/alcance";
 import { intlLocaleDe } from "@/config/locales";
 import { reunirDatosDeAlcance } from "@/lib/alcance-datos";
@@ -32,6 +32,7 @@ export async function generateMetadata() {
  */
 export default async function ObjetivosPage() {
   const t = await getTranslations("panel.objetivos");
+  const tBuscar = await getTranslations("panel.buscarEmpresas");
   const supabase = await createClient();
   const {
     data: { user },
@@ -84,6 +85,20 @@ export default async function ObjetivosPage() {
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
       <CabeceraDePagina icono="objetivos" etiqueta={t("cabecera.panel")} titulo={t("cabecera.titulo")} texto={t("cabecera.texto")} />
 
+      {/* Buscar negocios cerca (Rafael, 3/12/2026): para el club que no
+          sabe a quién llamar, una lista de su zona sacada de Google. */}
+      <div className="flex flex-col gap-3 rounded-xl border border-teal-200 bg-teal-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="font-bold text-zinc-900">{tBuscar("enlace.titulo")}</p>
+          <p className="mt-1 text-sm text-zinc-600">{tBuscar("enlace.texto")}</p>
+        </div>
+        <Link
+          href="/panel/objetivos/buscar"
+          className="flex-none self-start rounded-lg bg-accion px-4 py-2 text-sm font-semibold text-sobre-color hover:bg-accion-fuerte sm:self-auto"
+        >
+          {tBuscar("enlace.boton")}
+        </Link>
+      </div>
 
       <ListaDeObjetivos prospectos={prospectos} hoy={hoyParaElFormulario()} club={club} />
     </div>

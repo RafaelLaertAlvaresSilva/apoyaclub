@@ -1277,7 +1277,24 @@
       "titulo": "A quem escrever",
       "texto": "A tua lista de empresas: a quem querem ligar, quem da vossa gente as conhece e quando é altura de voltar a tentar. O que se perde quase sempre não é um «não», é um «liga-me em setembro» que ninguém registou."
     },
-    "tuClub": "o teu clube"
+    "tuClub": "o teu clube",
+    "excel": {
+      "tuLista": "A sua lista ({total, plural, one {# empresa} other {# empresas}})",
+      "boton": "Descarregar em Excel",
+      "hoja": "A quem escrever",
+      "archivo": "a-quem-escrever",
+      "columnas": {
+        "empresa": "Empresa",
+        "sector": "Atividade",
+        "telefono": "Telefone ou email",
+        "contacto": "Com quem falar",
+        "estado": "Estado",
+        "volverALlamar": "Voltar a ligar",
+        "origen": "De onde vem",
+        "notas": "Notas",
+        "apuntada": "Registada em"
+      }
+    }
   },
   "renovaciones": {
     "estados": {
@@ -1929,6 +1946,106 @@
       "ayuda": "É o que tens carregado em Identidade.",
       "sinEscudo": "Se carregares o emblema do clube, aparecerá no canto superior direito do contrato.",
       "subir": "Carregar emblema em Identidade →"
+    }
+  },
+  "buscarEmpresas": {
+    "cabecera": {
+      "panel": "Painel do clube",
+      "titulo": "Procurar negócios perto do teu clube",
+      "texto": "Escolhe que tipo de negócios queres e mostramos-te os da tua zona, com telefone e classificação do Google, para fazeres o primeiro contacto."
+    },
+    "volver": "Voltar a A quem escrever",
+    "tuZona": "a tua zona",
+    "enlace": {
+      "titulo": "Não sabes a quem ligar?",
+      "texto": "Procura cafés, oficinas, óticas e outros negócios perto do teu clube, com o telefone.",
+      "boton": "Procurar negócios perto →"
+    },
+    "elige": {
+      "titulo": "Que negócios queres procurar?",
+      "texto": "Marca até {maximo} tipos. Procuramos perto de {ciudad}."
+    },
+    "buscar": "Procurar perto do meu clube",
+    "buscando": "A procurar…",
+    "mezcla": "Mistura recomendada",
+    "quedan": "Restam-te {n} pesquisas este mês (cada tipo conta como uma).",
+    "resenas": "{n} avaliações",
+    "distancia": "a {km} km",
+    "encontrados": "· {n} encontrados",
+    "ninguno": "Não encontrámos negócios deste tipo por perto.",
+    "verMas": "Ver mais {n}",
+    "apuntar": "＋ Guardar em A quem escrever",
+    "apuntado": "✓ Guardado",
+    "verMapa": "Ver no Google Maps",
+    "datosDePrueba": "Dados de teste: nomes e telefones inventados para mostrar o ecrã.",
+    "consejo": {
+      "titulo": "Como fazer o primeiro contacto",
+      "texto": "Melhor uma chamada curta ou passar pela loja do que um e-mail sem aviso. Diz quem és, de que clube, e pergunta se te deixam mostrar o dossier em dois minutos. O que guardares fica em A quem escrever para o seguimento.",
+      "dossier": "Preparar o dossier para um negócio →"
+    },
+    "fuente": "Dados do Google Maps. As classificações e os telefones são os que cada negócio publica no Google.",
+    "pronto": {
+      "titulo": "Muito em breve",
+      "texto": "Estamos a ativar a pesquisa de negócios perto do teu clube. Entretanto, podes guardar à mão em A quem escrever os negócios que conheces."
+    },
+    "errores": {
+      "sesion": "A tua sessão expirou. Volta a entrar.",
+      "sinTipos": "Escolhe pelo menos um tipo de negócio.",
+      "noActivado": "A pesquisa ainda não está ativada.",
+      "tope": "Este mês já fizeste as {maximo} pesquisas. Restam-te {quedan}.",
+      "sinCiudad": "Indica a cidade do teu clube em Identidade para poderes procurar perto.",
+      "google": "Não conseguimos procurar agora. Tenta daqui a pouco.",
+      "apuntar": "Não foi possível guardar. Tenta outra vez."
+    },
+    "tipos": {
+      "cafeterias": {
+        "nombre": "Cafés",
+        "consulta": "cafés"
+      },
+      "bares": {
+        "nombre": "Bares",
+        "consulta": "bares"
+      },
+      "restaurantes": {
+        "nombre": "Restaurantes",
+        "consulta": "restaurantes"
+      },
+      "pizzerias": {
+        "nombre": "Pizzarias",
+        "consulta": "pizzarias"
+      },
+      "opticas": {
+        "nombre": "Óticas",
+        "consulta": "ópticas"
+      },
+      "talleres": {
+        "nombre": "Oficinas",
+        "consulta": "oficinas de automóveis"
+      },
+      "inmobiliarias": {
+        "nombre": "Imobiliárias",
+        "consulta": "agências imobiliárias"
+      },
+      "constructoras": {
+        "nombre": "Construtoras",
+        "consulta": "empresas de construção"
+      },
+      "gimnasios": {
+        "nombre": "Ginásios",
+        "consulta": "ginásios"
+      },
+      "fisioterapia": {
+        "nombre": "Fisioterapia",
+        "consulta": "clínicas de fisioterapia"
+      },
+      "peluquerias": {
+        "nombre": "Cabeleireiros",
+        "consulta": "cabeleireiros"
+      },
+      "supermercados": {
+        "nombre": "Supermercados",
+        "consulta": "supermercados"
+      }
     }
   }
 }

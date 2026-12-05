@@ -1277,7 +1277,24 @@
       "titulo": "Who to contact",
       "texto": "Your list of businesses: who you want to call, who among your people knows them and when to try again. What usually gets lost isn’t a “no”, it’s a “call me in September” that nobody wrote down."
     },
-    "tuClub": "your club"
+    "tuClub": "your club",
+    "excel": {
+      "tuLista": "Your list ({total, plural, one {# business} other {# businesses}})",
+      "boton": "Download as Excel",
+      "hoja": "Who to contact",
+      "archivo": "who-to-contact",
+      "columnas": {
+        "empresa": "Business",
+        "sector": "What they do",
+        "telefono": "Phone or email",
+        "contacto": "Who to talk to",
+        "estado": "Status",
+        "volverALlamar": "Call back on",
+        "origen": "Where it comes from",
+        "notas": "Notes",
+        "apuntada": "Added on"
+      }
+    }
   },
   "renovaciones": {
     "estados": {
@@ -1929,6 +1946,106 @@
       "ayuda": "It's the one you uploaded in Identity.",
       "sinEscudo": "If you upload the club crest, it will appear in the top-right corner of the contract.",
       "subir": "Upload crest in Identity →"
+    }
+  },
+  "buscarEmpresas": {
+    "cabecera": {
+      "panel": "Club dashboard",
+      "titulo": "Find businesses near your club",
+      "texto": "Choose the kinds of business you want and we'll show you the ones in your area, with their phone number and Google rating, so you can make first contact."
+    },
+    "volver": "Back to Who to contact",
+    "tuZona": "your area",
+    "enlace": {
+      "titulo": "Not sure who to call?",
+      "texto": "Find cafés, garages, opticians and other businesses near your club, with their phone number.",
+      "boton": "Find businesses nearby →"
+    },
+    "elige": {
+      "titulo": "Which businesses do you want to find?",
+      "texto": "Pick up to {maximo} types. We search near {ciudad}."
+    },
+    "buscar": "Search near my club",
+    "buscando": "Searching…",
+    "mezcla": "Recommended mix",
+    "quedan": "You have {n} searches left this month (each type counts as one).",
+    "resenas": "{n} reviews",
+    "distancia": "{km} km away",
+    "encontrados": "· {n} found",
+    "ninguno": "We didn't find businesses of this type nearby.",
+    "verMas": "Show {n} more",
+    "apuntar": "＋ Add to Who to contact",
+    "apuntado": "✓ Added",
+    "verMapa": "View on Google Maps",
+    "datosDePrueba": "Test data: made-up names and phone numbers to show the screen.",
+    "consejo": {
+      "titulo": "How to make first contact",
+      "texto": "A short call or popping into the shop works better than an unannounced email. Say who you are and which club, and ask if you can show them the pack in two minutes. Whatever you add stays in Who to contact for follow-up.",
+      "dossier": "Prepare the pack for a business →"
+    },
+    "fuente": "Data from Google Maps. Ratings and phone numbers are those each business publishes on Google.",
+    "pronto": {
+      "titulo": "Coming soon",
+      "texto": "We're switching on the search for businesses near your club. In the meantime, you can add the businesses you know by hand in Who to contact."
+    },
+    "errores": {
+      "sesion": "Your session has expired. Please log in again.",
+      "sinTipos": "Choose at least one type of business.",
+      "noActivado": "Search isn't switched on yet.",
+      "tope": "You've used all {maximo} searches this month. {quedan} left.",
+      "sinCiudad": "Add your club's town in Identity so we can search nearby.",
+      "google": "We couldn't search right now. Try again shortly.",
+      "apuntar": "Couldn't add it. Please try again."
+    },
+    "tipos": {
+      "cafeterias": {
+        "nombre": "Cafés",
+        "consulta": "cafés"
+      },
+      "bares": {
+        "nombre": "Bars",
+        "consulta": "bars"
+      },
+      "restaurantes": {
+        "nombre": "Restaurants",
+        "consulta": "restaurants"
+      },
+      "pizzerias": {
+        "nombre": "Pizzerias",
+        "consulta": "pizzerias"
+      },
+      "opticas": {
+        "nombre": "Opticians",
+        "consulta": "opticians"
+      },
+      "talleres": {
+        "nombre": "Car repair",
+        "consulta": "car repair shops"
+      },
+      "inmobiliarias": {
+        "nombre": "Estate agents",
+        "consulta": "estate agents"
+      },
+      "constructoras": {
+        "nombre": "Builders",
+        "consulta": "construction companies"
+      },
+      "gimnasios": {
+        "nombre": "Gyms",
+        "consulta": "gyms"
+      },
+      "fisioterapia": {
+        "nombre": "Physiotherapy",
+        "consulta": "physiotherapy clinics"
+      },
+      "peluquerias": {
+        "nombre": "Hairdressers",
+        "consulta": "hairdressers"
+      },
+      "supermercados": {
+        "nombre": "Supermarkets",
+        "consulta": "supermarkets"
+      }
     }
   }
 }

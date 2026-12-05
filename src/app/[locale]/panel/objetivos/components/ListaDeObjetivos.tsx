@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useActionState, useState } from "react";
 import { AvisoError, AvisoExito } from "@/components/AvisoError";
 import { BotonEnviar } from "@/components/BotonEnviar";
@@ -28,6 +28,7 @@ export function ListaDeObjetivos({
   club: DatosDelClub;
 }) {
   const t = useTranslations("panel.objetivos");
+  const locale = useLocale();
   const [estado, alta] = useActionState(guardarObjetivo, null);
   const [abierto, setAbierto] = useState(prospectos.length === 0);
 
@@ -125,11 +126,29 @@ export function ListaDeObjetivos({
           </ul>
         </section>
       ) : (
-        <ul className="flex flex-col gap-3">
-          {ordenados.map((prospecto) => (
-            <FilaObjetivo key={prospecto.id} prospecto={prospecto} hoy={hoy} club={club} />
-          ))}
-        </ul>
+        <section className="flex flex-col gap-3">
+          {/* Descargar en Excel (Rafael, 3/12/2026): la lista es del club y
+              se la lleva entera, para trabajarla también fuera de la web.
+              Un enlace normal: el navegador ya sabe descargar. */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-semibold text-zinc-900">
+              {t("excel.tuLista", { total: prospectos.length })}
+            </h2>
+            <a
+              href={`/${locale}/panel/objetivos/descargar`}
+              download
+              className="inline-flex items-center gap-2 rounded-lg border border-teal-600 bg-white px-3 py-1.5 text-sm font-semibold text-teal-700 transition-colors hover:bg-teal-50"
+            >
+              <IconoDescargar />
+              {t("excel.boton")}
+            </a>
+          </div>
+          <ul className="flex flex-col gap-3">
+            {ordenados.map((prospecto) => (
+              <FilaObjetivo key={prospecto.id} prospecto={prospecto} hoy={hoy} club={club} />
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   );
@@ -168,5 +187,27 @@ function Campo({ etiqueta, children }: { etiqueta: string; children: React.React
       <span className="mb-1 block text-[15px] font-bold text-titular">{etiqueta}</span>
       {children}
     </label>
+  );
+}
+
+/**
+ * La flecha de descargar (la misma que en BotonInforme): dibujada, porque
+ * las flechas de texto salen distintas en cada sistema.
+ */
+function IconoDescargar() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-4 w-4 flex-none"
+    >
+      <path d="M12 4v10m0 0l-3.5-3.5M12 14l3.5-3.5" />
+      <path d="M5 17.5v1a1.5 1.5 0 001.5 1.5h11a1.5 1.5 0 001.5-1.5v-1" />
+    </svg>
   );
 }

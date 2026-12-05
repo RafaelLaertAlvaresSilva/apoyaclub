@@ -128,3 +128,39 @@ export async function borrarObjetivo(formData: FormData): Promise<void> {
   await sesion.supabase.from("club_prospects").delete().eq("id", id).eq("club_id", sesion.user.id);
   revalidatePath(RUTA);
 }
+
+/**
+ * Apunta en «A quién escribir» un negocio que el club ha encontrado con
+ * «Buscar negocios cerca» (origen: comercio de la zona). Lo llama el
+ * botón de cada tarjeta, sin formulario.
+ */
+export async function apuntarNegocioEncontrado(datos: {
+  nombre: string;
+  sector: string;
+  telefono: string | null;
+  direccion: string | null;
+}): Promise<{ ok: true } | { error: string }> {
+  const t = await getTranslations("panel.acciones");
+  const sesion = await obtenerClubActual();
+  if ("error" in sesion) return { error: sesion.error };
+
+  const nombre = String(datos.nombre ?? "").trim().slice(0, 160);
+  if (!nombre) return { error: t("escribeMenosNombreEmpresa") };
+
+  const { error } = await sesion.supabase.from("club_prospects").insert({
+    club_id: sesion.user.id,
+    name: nombre,
+    sector: String(datos.sector ?? "").trim().slice(0, 120) || null,
+    contact_info: datos.telefono ? String(datos.telefono).trim().slice(0, 200) : null,
+    origin: "barrio",
+    notes: datos.direccion ? String(datos.direccion).trim().slice(0, 1000) : null,
+  });
+
+  if (error) {
+    avisarDeFallo("prospectos", "No se ha podido apuntar el negocio encontrado", error);
+    return { error: t("podidoGuardarIntentaloOtraVez") };
+  }
+
+  revalidatePath(RUTA);
+  return { ok: true };
+}
