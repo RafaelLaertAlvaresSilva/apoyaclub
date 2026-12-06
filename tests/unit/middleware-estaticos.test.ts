@@ -44,6 +44,9 @@ describe("el middleware y los archivos estáticos", () => {
     "/algo.webm",
     "/favicon.ico",
     "/fuente.woff2",
+    // El manifiesto de la app (src/app/manifest.ts): se redirigía a
+    // /es/manifest.webmanifest, que no existe (Search Console, dic. 2026).
+    "/manifest.webmanifest",
   ])("%s se sirve tal cual, sin pasar por el idioma", (ruta) => {
     expect(patron.test(ruta), `${ruta} acabaría redirigida a /es${ruta}`).toBe(false);
   });

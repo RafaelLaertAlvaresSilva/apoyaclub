@@ -27,6 +27,14 @@ export function cabeceraLinkSeo(siteUrl: string, pathname: string): string | nul
   const ruta = resto.length && resto.join("/") ? `/${resto.join("/")}` : "";
   const url = (locale: string) => `${siteUrl}/${locale}${ruta}`;
   const enlaces = [`<${url(idioma)}>; rel="canonical"`];
+  // Las páginas para empresas (/patrocinar, /patrocinar/futbol,
+  // /patrocinar/futbol/las-palmas) no son traducciones: cada idioma
+  // enseña los clubes de su país, y donde no hay ninguno de ese deporte
+  // o zona la página no existe. Anunciar sus versiones en otros idiomas
+  // mandaba a Google a 404 (Search Console, diciembre de 2026:
+  // /pt/patrocinar/futbol, /br/patrocinar/futbol/las-palmas…). Como en
+  // el sitemap, solo la canónica.
+  if (resto[0] === "patrocinar") return enlaces.join(", ");
   // Las guías solo existen en español (`IDIOMAS_DE_GUIAS`): anunciar
   // versiones en otros idiomas mandaría a Google a redirecciones.
   if (resto[0] === "guias") {

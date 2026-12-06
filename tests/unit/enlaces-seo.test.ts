@@ -19,4 +19,11 @@ describe("cabeceraLinkSeo", () => {
   it("sin idioma en la dirección, nada", () => {
     expect(cabeceraLinkSeo("https://apoyaclub.com", "/sitemap.xml")).toBeNull();
   });
+
+  it("en las páginas para empresas solo pone la canónica: cada idioma enseña otros clubes", () => {
+    for (const ruta of ["/pt/patrocinar", "/es/patrocinar/futbol", "/br/patrocinar/futbol/las-palmas"]) {
+      const link = cabeceraLinkSeo("https://apoyaclub.com", ruta)!;
+      expect(link).toBe(`<https://apoyaclub.com${ruta}>; rel="canonical"`);
+    }
+  });
 });
