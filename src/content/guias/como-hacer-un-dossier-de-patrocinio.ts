@@ -1,0 +1,197 @@
+import type { Guia } from "@/lib/guias/tipos";
+
+/**
+ * Search Console, diciembre de 2026: «dossier patrocinio club futbol»
+ * ya trae visitas de Google a ApoyaClub sin que hubiera una página que
+ * respondiera a eso. Esta guía es esa respuesta.
+ */
+export const comoHacerUnDossierDePatrocinio: Guia = {
+  slug: "como-hacer-un-dossier-de-patrocinio-deportivo",
+  categoria: "clubes",
+  titulo: "Cómo hacer un dossier de patrocinio deportivo para tu club (con ejemplo)",
+  tituloSeo: "Dossier de patrocinio deportivo: cómo hacerlo, con ejemplo de club",
+  descripcion:
+    "Qué debe llevar un dossier de patrocinio deportivo, página a página, con un ejemplo para un club de fútbol, los errores más comunes y cómo adaptarlo a cada empresa.",
+  entradilla:
+    "El dossier de patrocinio es lo que la empresa se queda cuando te vas: lo lee con calma y se lo enseña a quien decide. No hace falta que sea largo ni que lo haga un diseñador. Hace falta que responda a una pregunta: qué recibe la empresa si apoya a tu club.",
+  portada: "/guias/dossier-de-patrocinio.webp",
+  portadaAlt: "Una persona del club enseña un dossier de patrocinio impreso al dueño de un negocio, en el mostrador de su tienda",
+  publicada: "2026-12-06",
+  actualizada: "2026-12-06",
+  resumen: [
+    "Un dossier de patrocinio deportivo es un documento corto que presenta tu club a una empresa y le explica qué recibe a cambio de patrocinarlo.",
+    "Con cuatro o cinco páginas basta: quiénes sois, vuestros números reales, fotos, las oportunidades de patrocinio que encajan con esa empresa y un contacto claro.",
+    "No mandes el mismo a todas: a cada empresa enséñale solo lo que le interesa a ella, en el orden en que le interesa.",
+    "Llévalo en persona o envíalo en PDF después de hablar con la empresa, nunca como un adjunto suelto en un correo en frío.",
+  ],
+  cuerpo: [
+    {
+      tipo: "apartado",
+      id: "que-es",
+      antetitulo: "Lo básico",
+      titulo: "Qué es un dossier de patrocinio y para qué sirve",
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "Es el documento que presenta tu club a una empresa que podría patrocinarlo. Sirve para tres cosas: que la empresa **entienda en dos minutos quiénes sois**, que **vea qué puede recibir** y que tenga algo que **enseñar a su socio o a quien decide** cuando tú ya no estás delante.",
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "Por eso el dossier no es una carta pidiendo ayuda ni la memoria del club. Es una **propuesta**: habla menos de lo que necesita el club y más de lo que gana la empresa.",
+    },
+    {
+      tipo: "apartado",
+      id: "pagina-a-pagina",
+      antetitulo: "La estructura",
+      titulo: "Qué debe llevar, página a página",
+    },
+    {
+      tipo: "tabla",
+      filas: [
+        ["Página", "Qué va", "Para qué"],
+        ["1. Portada", "Escudo, nombre del club, una foto del equipo y «Propuesta de patrocinio para [empresa]»", "Que sepa desde el principio que está hecho para ella"],
+        ["2. Quiénes somos", "El club en pocas líneas: deporte, años, categorías, dónde jugáis y qué os hace especiales", "Darle contexto sin aburrir"],
+        ["3. Nuestros números", "Equipos, jugadores, familias, partidos en casa, público y seguidores en redes", "Que pueda valorar a cuánta gente llega"],
+        ["4. Las propuestas", "Dos o tres oportunidades de patrocinio que encajan con esa empresa, con lo que recibe con cada una", "Que elija algo concreto"],
+        ["5. Contacto", "Nombre, teléfono y correo de quien lleva el patrocinio, y el siguiente paso", "Que sepa a quién llamar"],
+      ],
+      nota: "Si tienes patrocinadores actuales, puedes añadir sus logos en la página 2 o 3: a una empresa le da confianza ver que otras ya os apoyan.",
+    },
+    {
+      tipo: "apartado",
+      id: "ejemplo-futbol",
+      antetitulo: "Ejemplo",
+      titulo: "Un ejemplo de dossier para un club de fútbol",
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "Este es el contenido de un dossier para un club de fútbol base inventado, preparado para una óptica del barrio. Cambia los datos por los de tu club: lo importante es la forma de contarlo.",
+    },
+    {
+      tipo: "ejemplo",
+      titulo: "Dossier del CD Las Palmeras para Óptica Visión",
+      lineas: [
+        "PORTADA",
+        "CD Las Palmeras · Propuesta de patrocinio para Óptica Visión · Temporada 2026-2027",
+        "",
+        "QUIÉNES SOMOS",
+        "Club de fútbol base del barrio de Las Palmeras, con 12 equipos desde prebenjamín hasta juvenil. Jugamos en el campo municipal, a cinco minutos de tu óptica.",
+        "",
+        "NUESTROS NÚMEROS",
+        "180 jugadores y jugadoras · unas 300 familias · partidos en casa casi todos los sábados · 1.200 seguidores en Instagram.",
+        "",
+        "LO QUE TE PROPONEMOS",
+        "Opción 1 · Tu logo en la equipación del equipo alevín, en cada partido y en cada foto de la temporada.",
+        "Opción 2 · Revisión de la vista para los jugadores al empezar la temporada, anunciada en nuestras redes y en el grupo de familias.",
+        "",
+        "CONTACTO",
+        "Luis Martín, directiva del club · 600 000 000 · patrocinio@cdlaspalmeras.es",
+        "¿Te va bien que lo veamos juntos diez minutos el jueves?",
+      ],
+    },
+    {
+      tipo: "consejo",
+      titulo: "Fíjate en la opción 2",
+      texto:
+        "Las mejores propuestas tienen que ver con el negocio de la empresa. Una revisión de la vista para los jugadores le trae clientes a la óptica; a una panadería le encajaría más el almuerzo del torneo, y a un taller, la valla del campo.",
+    },
+    {
+      tipo: "apartado",
+      id: "adaptarlo",
+      antetitulo: "La clave",
+      titulo: "Un dossier distinto para cada empresa",
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "El error más habitual es hacer un único dossier con todas las oportunidades del club y mandárselo a todo el mundo. La empresa tiene que buscar qué le interesa, y casi nunca lo hace. Mejor partir de una base y cambiar en cada caso:",
+    },
+    {
+      tipo: "lista",
+      elementos: [
+        "**El nombre de la empresa en la portada.**",
+        "**Las propuestas:** solo dos o tres, las que encajan con su negocio y su tamaño.",
+        "**El orden:** primero la que crees que más le va a gustar.",
+        "**Un dato que le toque de cerca:** cuántas familias del club viven en su barrio, o que el campo está al lado de su local.",
+      ],
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "En [ApoyaClub](/para-clubes) el dossier se monta con los datos de tu club: para cada empresa eliges qué oportunidades le enseñas y en qué orden, y lo descargas en PDF o en Word.",
+    },
+    {
+      tipo: "llamada",
+      titulo: "Tu dossier, sin empezar de cero",
+      texto: "Crea la página de tu club, apunta tus oportunidades de patrocinio y descarga un dossier distinto para cada empresa en PDF o Word.",
+    },
+    {
+      tipo: "apartado",
+      id: "diseno",
+      antetitulo: "El aspecto",
+      titulo: "Diseño y formato: lo justo",
+    },
+    {
+      tipo: "checklist",
+      titulo: "Para que se lea bien",
+      elementos: [
+        "Fotos reales del club: el equipo, la grada con gente, un torneo. Mejor una foto del móvil bien hecha que una imagen de internet.",
+        "Poco texto por página y letra grande. Si no se entiende de un vistazo, sobra texto.",
+        "Los colores y el escudo del club, siempre los mismos.",
+        "En PDF para enviarlo, y en papel si vas en persona. El Word, para cambiarlo tú en cada empresa.",
+        "Revisa nombres y números antes de enviarlo: un error en el nombre de la empresa lo estropea todo.",
+      ],
+    },
+    {
+      tipo: "apartado",
+      id: "errores",
+      antetitulo: "Para terminar",
+      titulo: "Los errores que hacen que un dossier no funcione",
+    },
+    {
+      tipo: "tarjetas",
+      elementos: [
+        { icono: "📚", titulo: "Demasiado largo", texto: "Veinte páginas no se leen. Cuatro o cinco, sí." },
+        { icono: "🙏", titulo: "Pedir en vez de proponer", texto: "«Necesitamos ayuda» no dice qué recibe la empresa." },
+        { icono: "🔢", titulo: "Números inflados", texto: "Si luego va a un partido y no cuadra, pierdes la confianza." },
+        { icono: "📎", titulo: "Adjunto en frío", texto: "Un PDF de un desconocido no se abre. Primero habla; luego envíalo." },
+        { icono: "🧩", titulo: "Todo para todos", texto: "Si no está adaptado a su negocio, la empresa no encuentra su sitio." },
+      ],
+    },
+  ],
+  preguntas: [
+    {
+      pregunta: "¿Cuántas páginas debe tener un dossier de patrocinio?",
+      respuesta:
+        "Entre cuatro y seis suele ser suficiente: portada, quiénes sois, vuestros números, las propuestas para esa empresa y el contacto. Lo importante es que se entienda rápido, no que sea largo.",
+    },
+    {
+      pregunta: "¿Pongo precios en el dossier?",
+      respuesta:
+        "Depende de cómo trabaje tu club. Hay clubes que ponen una cantidad orientativa para cada oportunidad y otros que prefieren hablarlo en persona. Si pones precio, que sea lo que de verdad pides; si no, deja claro qué incluye cada opción para que la empresa pueda valorarla.",
+    },
+    {
+      pregunta: "¿Mejor en PDF o en Word?",
+      respuesta:
+        "Para enviar, en PDF: se ve igual en cualquier móvil u ordenador y nadie lo cambia sin querer. El Word es para ti, para adaptarlo a cada empresa antes de convertirlo en PDF.",
+    },
+    {
+      pregunta: "¿Puede servir el mismo dossier para todas las empresas?",
+      respuesta:
+        "Puedes partir de la misma base, pero cambia en cada una la portada, las propuestas y el orden. Una óptica y un taller no buscan lo mismo, y un dossier que parece hecho para ellas convence mucho más.",
+    },
+    {
+      pregunta: "¿Cuándo envío el dossier?",
+      respuesta:
+        "Después de un primer contacto: una visita, una llamada o un mensaje a alguien que os conoce. Si lo mandas sin avisar a una empresa que no sabe quiénes sois, lo normal es que ni lo abra.",
+    },
+  ],
+  relacionadas: [
+    "como-conseguir-patrocinadores-para-un-club-deportivo",
+    "patrocinio-para-clubes-de-futbol",
+    "ideas-de-patrocinio-para-clubes-deportivos",
+  ],
+};

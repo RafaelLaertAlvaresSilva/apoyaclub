@@ -3,18 +3,18 @@ import type { Guia } from "@/lib/guias/tipos";
 export const comoConseguirPatrocinadores: Guia = {
   slug: "como-conseguir-patrocinadores-para-un-club-deportivo",
   categoria: "clubes",
-  titulo: "Cómo conseguir patrocinadores para tu club deportivo: guía paso a paso",
-  tituloSeo: "Cómo conseguir patrocinadores para un club deportivo (guía paso a paso)",
+  titulo: "Cómo conseguir patrocinio deportivo para tu club: guía paso a paso",
+  tituloSeo: "Cómo conseguir patrocinio deportivo para tu club (guía paso a paso)",
   descripcion:
-    "Los 7 pasos para conseguir patrocinadores para tu club: qué ofrecer, a qué empresas escribir, cómo preparar el dossier, qué decir y cómo lograr que renueven.",
+    "Cómo conseguir patrocinio deportivo para tu club en 7 pasos: qué ofrecer, dónde buscar patrocinadores, cómo pedirlo con modelos de mensaje y cómo renovar.",
   entradilla:
-    "Tu club tiene más valor del que crees para una empresa. El problema casi nunca es eso: es pedirlo de una forma que la empresa entienda. Estos son los siete pasos que funcionan, tengas el club que tengas.",
+    "Tu club tiene más valor del que crees para una empresa. El problema casi nunca es eso: es pedir el patrocinio de una forma que la empresa entienda. Estos son los siete pasos para conseguir patrocinio deportivo que funcionan, tengas el club que tengas, con modelos de mensaje para copiar.",
   portada: "/guias/como-conseguir-patrocinadores.webp",
   portadaAlt: "El dueño de un negocio local, sonriente en la grada de un pabellón, con la camiseta del equipo que patrocina",
   publicada: "2026-11-25",
-  actualizada: "2026-11-25",
+  actualizada: "2026-12-06",
   resumen: [
-    "Una empresa no patrocina para «ayudar»: patrocina para llegar a las familias de su zona y que la recuerden. Tu trabajo es enseñarle qué recibe a cambio.",
+    "Para conseguir patrocinio deportivo hay que cambiar el enfoque: una empresa no patrocina para «ayudar», sino para llegar a las familias de su zona y que la recuerden. Tu trabajo es enseñarle qué recibe a cambio.",
     "Haz inventario de lo que tiene tu club (jugadores, familias, partidos, redes, eventos) y conviértelo en propuestas concretas: la equipación del infantil, el torneo de Navidad, tres publicaciones en redes.",
     "Empieza por quien ya te conoce (familias del club y comercios del barrio), prepara un dossier distinto para cada empresa y pide en persona, con una propuesta corta y por escrito.",
     "Lo que hace que un patrocinador repita es que vea lo que ha recibido: cumple lo prometido, guarda las pruebas y enséñaselas antes de pedir la renovación.",
@@ -106,7 +106,7 @@ export const comoConseguirPatrocinadores: Guia = {
       tipo: "apartado",
       id: "paso-3-a-quien-escribir",
       antetitulo: "Paso 3",
-      titulo: "Elige bien a quién escribir",
+      titulo: "Dónde buscar patrocinadores: elige bien a quién escribir",
     },
     {
       tipo: "parrafo",
@@ -138,7 +138,7 @@ export const comoConseguirPatrocinadores: Guia = {
     {
       tipo: "parrafo",
       texto:
-        "El dossier de patrocinio es el documento que le dejas a la empresa para que lo lea con calma y lo enseñe a quien decide. No tiene que ser largo: **cuatro o cinco páginas bien hechas** convencen más que veinte genéricas. Y no debe ser el mismo para todas: a la panadería le enseñas lo que le interesa a la panadería.",
+        "El dossier de patrocinio es el documento que le dejas a la empresa para que lo lea con calma y lo enseñe a quien decide. No tiene que ser largo: **cuatro o cinco páginas bien hechas** convencen más que veinte genéricas. Y no debe ser el mismo para todas: a la panadería le enseñas lo que le interesa a la panadería. Tienes la estructura página a página y un ejemplo en la guía [cómo hacer un dossier de patrocinio deportivo](/guias/como-hacer-un-dossier-de-patrocinio-deportivo).",
     },
     {
       tipo: "checklist",
@@ -165,7 +165,7 @@ export const comoConseguirPatrocinadores: Guia = {
       tipo: "apartado",
       id: "paso-5-contactar",
       antetitulo: "Paso 5",
-      titulo: "Pide en persona, con una propuesta corta",
+      titulo: "Cómo pedir el patrocinio: en persona y con una propuesta corta",
     },
     {
       tipo: "parrafo",
@@ -200,6 +200,31 @@ export const comoConseguirPatrocinadores: Guia = {
         "Habla de **ella y de sus clientes**, no de las necesidades del club.",
         "Da **dos opciones concretas** en lugar de pedir «ayuda».",
         "Pide **un siguiente paso pequeño y con fecha**: diez minutos el jueves.",
+      ],
+    },
+    {
+      tipo: "subtitulo",
+      titulo: "Si vas en persona: qué decir en el primer minuto",
+    },
+    {
+      tipo: "lista",
+      numerada: true,
+      elementos: [
+        "**Quién eres y de qué club**, en una frase.",
+        "**Qué tiene que ver el club con su negocio**: «muchas de nuestras familias viven en este barrio y compran aquí».",
+        "**Una o dos propuestas concretas**, con lo que recibe con cada una.",
+        "**Deja el dossier** y pregunta cuándo puedes volver a pasar o llamar para que te diga algo.",
+      ],
+    },
+    {
+      tipo: "ejemplo",
+      titulo: "Ejemplo de mensaje de WhatsApp (a alguien que ya conoces)",
+      lineas: [
+        "Hola, Javier. Soy Ana, la madre de Hugo, del alevín del Club Deportivo Las Palmeras.",
+        "",
+        "Estamos buscando patrocinio para la temporada y he pensado en tu taller: cada sábado pasan por el pabellón muchas familias de la zona.",
+        "",
+        "¿Te puedo enseñar en cinco minutos lo que proponemos? Me paso por el taller cuando te venga bien.",
       ],
     },
     {
@@ -280,6 +305,16 @@ export const comoConseguirPatrocinadores: Guia = {
     },
   ],
   preguntas: [
+    {
+      pregunta: "¿Dónde puedo buscar patrocinio deportivo para mi club?",
+      respuesta:
+        "Empieza por lo más cercano: las familias del club que tienen negocio o trabajan en empresas de la zona, y los comercios del barrio que ven pasar a vuestras familias cada semana. Después, empresas que ya patrocinan a otros clubes y negocios de tu ciudad que quieren llegar a familias, como clínicas, academias o inmobiliarias.",
+    },
+    {
+      pregunta: "¿Cómo pido patrocinio deportivo por correo o por carta?",
+      respuesta:
+        "Corto y personal: di quién eres, qué relación tiene el club con su negocio, propón una o dos oportunidades concretas y pide un siguiente paso con fecha, como pasarte diez minutos a enseñarle el dossier. Evita el «somos un club humilde y necesitamos ayuda»: la empresa tiene que ver qué recibe.",
+    },
     {
       pregunta: "¿Cuánto dinero puedo pedir a un patrocinador?",
       respuesta:
