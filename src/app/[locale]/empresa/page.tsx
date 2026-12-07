@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
 import { redirect } from "@/i18n/navigation";
@@ -88,11 +89,9 @@ export default async function EmpresaPage() {
         <div>
           <p className="text-sm font-medium text-teal-700">{t("panelDeEmpresa")}</p>
           <h1 className="mt-1 text-2xl font-semibold text-zinc-900">
-            {empresa?.name ?? t("tuEmpresa")}
+            {empresa?.name ?? t("tuEmpresa")}{" "}
+            <BotonInformacion texto={t("puedesPonerPidesCambio")} />
           </h1>
-          <p className="mt-1 max-w-2xl text-sm text-zinc-600">
-            {t("puedesPonerPidesCambio")}
-          </p>
         </div>
         <CerrarSesionBoton />
       </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { getTranslations } from "next-intl/server";
 import { useTranslations } from "next-intl";
 import { Header } from "@/components/Header";
@@ -27,10 +28,9 @@ export default function PaginaFavoritos() {
 
         <header className="border-b border-zinc-200 bg-white">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 py-8">
-            <h1 className="text-2xl font-bold text-zinc-900 sm:text-3xl">{t("titulo")}</h1>
-            <p className="mt-2 max-w-2xl text-zinc-600">
-              {t("intro")}
-            </p>
+            <h1 className="text-2xl font-bold text-zinc-900 sm:text-3xl">
+              {t("titulo")} <BotonInformacion texto={t("intro")} />
+            </h1>
           </div>
         </header>
 
