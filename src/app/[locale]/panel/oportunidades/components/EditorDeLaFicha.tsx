@@ -1,4 +1,5 @@
 "use client";
+import { BotonInformacion } from "@/components/BotonInformacion";
 
 import { useTranslations } from "next-intl";
 import { etiquetador } from "@/lib/etiquetas-traducidas";
@@ -33,8 +34,9 @@ export function EditorDeLaFicha({
   return (
     <div className="flex flex-col gap-6">
       <section>
-        <p className="text-[15px] font-bold text-titular">{t("empresaRecibe")}</p>
-        <p className="mt-0.5 text-xs text-zinc-500">{t("empresaRecibeAyuda")}</p>
+        <p className="text-[15px] font-bold text-titular">
+          {t("empresaRecibe")} <BotonInformacion texto={t("empresaRecibeAyuda")} />
+        </p>
 
         <div className="mt-3 flex flex-col gap-2">
           {beneficios.map((beneficio, indice) => (
@@ -97,8 +99,9 @@ export function EditorDeLaFicha({
       </section>
 
       <section>
-        <p className="text-[15px] font-bold text-titular">{t("quienHaceQue")}</p>
-        <p className="mt-0.5 text-xs text-zinc-500">{t("quienHaceQueAyuda")}</p>
+        <p className="text-[15px] font-bold text-titular">
+          {t("quienHaceQue")} <BotonInformacion texto={t("quienHaceQueAyuda")} />
+        </p>
 
         <div className="mt-3 flex flex-col gap-2">
           {acciones.map((accion, indice) => (

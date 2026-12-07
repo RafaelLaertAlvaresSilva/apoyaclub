@@ -1,4 +1,5 @@
 "use client";
+import { BotonInformacion } from "@/components/BotonInformacion";
 
 import { useTranslations } from "next-intl";
 import type { ContactoEmpresa } from "@/lib/empresas";
@@ -19,9 +20,8 @@ export function CamposDeContacto({ contacto }: { contacto: ContactoEmpresa }) {
   const t = useTranslations("empresa.panel");
   return (
     <div className="rounded-lg border border-zinc-200 bg-zinc-50/60 p-4">
-      <p className="text-sm font-medium text-zinc-900">{t("comoTeContactan")}</p>
-      <p className="mt-1 text-xs text-zinc-500">
-        {t("correoTelefonoBastaPero")}
+      <p className="text-sm font-medium text-zinc-900">
+        {t("comoTeContactan")} <BotonInformacion texto={t("correoTelefonoBastaPero")} />
       </p>
 
       <div className="mt-3 flex flex-col gap-3">

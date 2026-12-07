@@ -1,4 +1,5 @@
 "use client";
+import { BotonInformacion } from "@/components/BotonInformacion";
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -82,9 +83,10 @@ export function DetalleDeVisitas({ resumen }: { resumen: ResumenDeVisitas }) {
 function Dato({ valor, etiqueta, ayuda }: { valor: number; etiqueta: string; ayuda: string }) {
   return (
     <div className={CAJA_METRICA}>
-      <dt className={TITULO_METRICA}>{etiqueta}</dt>
-      <dd className={`${CUERPO_METRICA} pb-0 text-2xl font-bold tabular-nums text-titular`}>{valor}</dd>
-      <p className="px-3 pb-3 pt-1 text-xs leading-snug text-zinc-500">{ayuda}</p>
+      <dt className={TITULO_METRICA}>
+        {etiqueta} <BotonInformacion texto={ayuda} />
+      </dt>
+      <dd className={`${CUERPO_METRICA} text-2xl font-bold tabular-nums text-titular`}>{valor}</dd>
     </div>
   );
 }

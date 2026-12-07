@@ -16,33 +16,54 @@ import { useTranslations } from "next-intl";
  * leen igual por `aria-describedby`. Cerrado va con `hidden`, no solo
  * transparente: si no, el globo invisible ensanchaba la página en el
  * móvil y aparecía una barra de desplazamiento lateral.
+ *
+ * La (i) es un <span role="button">, no un <button>: así puede ir dentro
+ * de la etiqueta de un campo sin quitarle al campo su etiqueta (un
+ * <label> se asocia con el primer botón o campo que lleva dentro).
+ *
+ * El globo va con `position: fixed`, colocado a mano junto a la (i):
+ * dentro de una tarjeta con `overflow-hidden` (las cifras del inicio) un
+ * globo normal quedaba cortado. Si no cabe debajo, sale encima, y nunca
+ * se sale por los lados de la pantalla.
  */
-export function BotonInformacion({ texto }: { texto: string }) {
+export function BotonInformacion({ texto }: {
+  /** Varios textos = varios párrafos en la misma cajita. */
+  texto: string | string[];
+}) {
+  const parrafos = Array.isArray(texto) ? texto : [texto];
   const t = useTranslations("common");
   const id = useId();
   const caja = useRef<HTMLSpanElement>(null);
   const globo = useRef<HTMLSpanElement>(null);
-  const [desplazamiento, setDesplazamiento] = useState(0);
+  const boton = useRef<HTMLSpanElement>(null);
+  const [posicion, setPosicion] = useState<{ top: number; left: number } | null>(null);
   const [fijo, setFijo] = useState(false);
   const [encima, setEncima] = useState(false);
   const abierto = fijo || encima;
 
-  // Que el globo no se salga de la pantalla (en el móvil la (i) puede
-  // quedar pegada al borde): se mide al abrirlo y se mueve lo justo.
+  // Colocar el globo junto a la (i) sin salirse de la pantalla, y
+  // seguirla si la página se mueve mientras está abierto.
   useLayoutEffect(() => {
-    if (!abierto || !globo.current) {
-      setDesplazamiento(0);
-      return;
-    }
-    const margen = 16;
-    // El ancho visible de la página (sin la barra de desplazamiento).
-    const ancho = document.documentElement.clientWidth;
-    const { left, right } = globo.current.getBoundingClientRect();
-    const sinMover = { left: left - desplazamiento, right: right - desplazamiento };
-    if (sinMover.right > ancho - margen) setDesplazamiento(ancho - margen - sinMover.right);
-    else if (sinMover.left < margen) setDesplazamiento(margen - sinMover.left);
-    else setDesplazamiento(0);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (!abierto) return;
+    const colocar = () => {
+      if (!boton.current || !globo.current) return;
+      const margen = 16;
+      const ancho = document.documentElement.clientWidth;
+      const alto = document.documentElement.clientHeight;
+      const icono = boton.current.getBoundingClientRect();
+      const { width, height } = globo.current.getBoundingClientRect();
+      const left = Math.max(margen, Math.min(icono.left, ancho - margen - width));
+      const debajo = icono.bottom + 8;
+      const top = debajo + height > alto - margen && icono.top - 8 - height > margen ? icono.top - 8 - height : debajo;
+      setPosicion({ top, left });
+    };
+    colocar();
+    window.addEventListener("scroll", colocar, true);
+    window.addEventListener("resize", colocar);
+    return () => {
+      window.removeEventListener("scroll", colocar, true);
+      window.removeEventListener("resize", colocar);
+    };
   }, [abierto]);
 
   useEffect(() => {
@@ -68,40 +89,64 @@ export function BotonInformacion({ texto }: { texto: string }) {
       onPointerEnter={(evento) => evento.pointerType === "mouse" && setEncima(true)}
       onPointerLeave={(evento) => evento.pointerType === "mouse" && setEncima(false)}
     >
-      <button
-        type="button"
+      <span
+        ref={boton}
+        role="button"
+        tabIndex={0}
         aria-label={t("informacion")}
         aria-describedby={id}
         aria-expanded={abierto}
-        onClick={() => setFijo((antes) => !antes)}
+        onClick={(evento) => {
+          // Dentro de un <label> o un <summary>, sin esto el clic también
+          // enfocaría el campo o abriría y cerraría el desplegable.
+          evento.preventDefault();
+          evento.stopPropagation();
+          setFijo((antes) => !antes);
+        }}
         onFocus={() => setEncima(true)}
         onBlur={() => setEncima(false)}
         onKeyDown={(evento) => {
           if (evento.key === "Escape") {
             setFijo(false);
             setEncima(false);
+          } else if (evento.key === "Enter" || evento.key === " ") {
+            evento.preventDefault();
+            setFijo((antes) => !antes);
           }
         }}
-        className={`flex size-6 items-center justify-center rounded-full border text-xs font-bold italic leading-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
+        className={`flex size-6 cursor-pointer select-none normal-case tracking-normal items-center justify-center rounded-full border text-xs font-bold italic leading-none transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal ${
           abierto
             ? "border-brand-teal bg-brand-teal text-sobre-color"
             : "border-zinc-300 bg-white text-zinc-500 hover:border-brand-teal hover:text-brand-teal"
         }`}
         style={{ fontFamily: "Georgia, serif" }}
       >
-        i
-      </button>
+        <span aria-hidden="true">i</span>
+      </span>
       <span
         ref={globo}
         id={id}
         role="tooltip"
+        // Fuera del nombre del campo cuando va dentro de un <label>; los
+        // lectores de pantalla lo leen igual por aria-describedby.
+        aria-hidden="true"
         // Va dentro del título: sin esto heredaría su letra de titular.
-        style={{ marginLeft: desplazamiento, fontFamily: "var(--font-sans), Arial, Helvetica, sans-serif" }}
-        className={`absolute left-0 top-full z-50 mt-2 w-max max-w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-left text-sm font-normal not-italic leading-relaxed tracking-normal text-zinc-900 shadow-lg ${
+        style={{
+          top: posicion?.top ?? 0,
+          left: posicion?.left ?? 0,
+          // Hasta medirlo, invisible: así no se ve saltar de sitio.
+          visibility: abierto && posicion ? "visible" : "hidden",
+          fontFamily: "var(--font-sans), Arial, Helvetica, sans-serif",
+        }}
+        className={`fixed z-50 w-max max-w-[min(20rem,calc(100vw-2rem))] rounded-xl border border-zinc-200 bg-white px-3.5 py-2.5 text-left text-sm font-normal normal-case not-italic leading-relaxed tracking-normal text-zinc-900 shadow-lg ${
           abierto ? "block" : "hidden"
         }`}
       >
-        {texto}
+        {parrafos.map((parrafo, i) => (
+          <span key={i} className={`block ${i > 0 ? "mt-2" : ""}`}>
+            {parrafo}
+          </span>
+        ))}
       </span>
     </span>
   );

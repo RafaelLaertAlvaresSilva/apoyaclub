@@ -1,5 +1,6 @@
 "use client";
 
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { useTranslations } from "next-intl";
 import { useActionState, useMemo, useState } from "react";
 import { AvisoError, AvisoExito } from "@/components/AvisoError";
@@ -77,8 +78,19 @@ export function GeneradorDeOportunidades({
   if (paso === "cerrado") {
     return (
       <div className="rounded-xl border border-teal-200 bg-teal-50 p-5">
-        <p className="font-semibold text-teal-950">{t("titulo")}</p>
-        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-teal-900">{hayAlguna ? t("texto") : t("ninguna")}</p>
+        {/* Título, una frase corta y el detalle en la (i) (Rafael, 7/12/2026).
+            Si ya no queda nada que proponer, la explicación se ve entera:
+            es lo único que le dice al club qué hacer. */}
+        <p className="font-semibold text-teal-950">
+          {t("titulo")}
+          {hayAlguna && (
+            <>
+              {" "}
+              <BotonInformacion texto={t("texto")} />
+            </>
+          )}
+        </p>
+        <p className="mt-1 max-w-2xl text-sm leading-relaxed text-teal-900">{hayAlguna ? t("corto") : t("ninguna")}</p>
         {hayAlguna && (
           <button
             type="button"
@@ -102,8 +114,9 @@ export function GeneradorDeOportunidades({
     };
     return (
       <div className="rounded-xl border border-teal-200 bg-teal-50 p-5">
-        <p className="font-semibold text-teal-950">{t("queCategoria")}</p>
-        <p className="mt-1 text-sm text-teal-900">{t("queCategoriaTexto")}</p>
+        <p className="font-semibold text-teal-950">
+          {t("queCategoria")} <BotonInformacion texto={t("queCategoriaTexto")} />
+        </p>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
           {(porEleccion.get("mezcla")?.length ?? 0) > 0 && (
             <button type="button" onClick={() => elegir("mezcla")} className={`${pastilla} border-teal-400 text-teal-800`}>

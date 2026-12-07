@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import type { Recomendacion } from "@/lib/recomendaciones";
 
 /**
@@ -20,10 +21,9 @@ export function Recomendaciones({ recomendaciones }: { recomendaciones: Recomend
 
   return (
     <section className="tonal tonal-auto rounded-xl border border-(--tono-borde) border-l-[6px] border-l-(--tono-fuerte) bg-white shadow-sm p-5">
-      <h2 className="text-base font-semibold text-zinc-900">{t("herramientasTePuedenAyudar")}</h2>
-      <p className="mt-1 text-sm text-zinc-500">
-        {t("sonOtrasEmpresasNo")}
-      </p>
+      <h2 className="text-base font-semibold text-zinc-900">
+        {t("herramientasTePuedenAyudar")} <BotonInformacion texto={t("sonOtrasEmpresasNo")} />
+      </h2>
 
       <ul className="mt-4 space-y-3">
         {recomendaciones.map((recomendacion) => (

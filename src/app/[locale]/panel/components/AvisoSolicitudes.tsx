@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { Link } from "@/i18n/navigation";
 
 /**
@@ -19,11 +20,9 @@ export function AvisoSolicitudes({ sinAbrir }: { sinAbrir: number }) {
         {t("tienesEmpresasEsperando")}
       </p>
       <h2 className="mt-1 text-lg font-semibold text-zinc-900">
-        {t("empresasSinRespuesta", { n: sinAbrir })}
+        {t("empresasSinRespuesta", { n: sinAbrir })}{" "}
+        <BotonInformacion texto={t("responderProntoDiferenciaEntre")} />
       </h2>
-      <p className="mt-1 text-sm text-zinc-700">
-        {t("responderProntoDiferenciaEntre")}
-      </p>
       <Link
         href="/panel/solicitudes"
         className="mt-3 inline-flex items-center rounded-lg bg-accion px-4 py-2 text-sm font-medium text-sobre-color transition-colors hover:bg-accion-fuerte"

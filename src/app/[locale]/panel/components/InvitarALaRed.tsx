@@ -1,5 +1,6 @@
 "use client";
 
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 
@@ -35,8 +36,9 @@ export function InvitarALaRed() {
 
   return (
     <div className="mb-6 rounded-xl border border-teal-200 bg-teal-50 p-4">
-      <p className="font-semibold text-zinc-900">{t("titulo")}</p>
-      <p className="mt-1 text-sm text-zinc-600">{t("texto")}</p>
+      <p className="font-semibold text-zinc-900">
+        {t("titulo")} <BotonInformacion texto={t("texto")} />
+      </p>
       <p className="mt-3 whitespace-pre-line rounded-lg border border-teal-100 bg-white p-3 text-sm text-zinc-700">
         {mensaje}
       </p>

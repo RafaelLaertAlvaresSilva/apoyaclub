@@ -1,4 +1,5 @@
 "use client";
+import { BotonInformacion } from "@/components/BotonInformacion";
 
 import { useTranslations } from "next-intl";
 import { useActionState } from "react";
@@ -46,9 +47,8 @@ export function EliminarCuentaForm() {
           escribir ELIMINAR ya no lo lee nadie. */}
       <div>
         <label htmlFor="motivo" className="mb-1 block text-[15px] font-bold text-titular">
-          {t("motivo")}
+          {t("motivo")} <BotonInformacion texto={t("motivoAyuda")} />
         </label>
-        <p className="mb-1 text-xs text-zinc-500">{t("motivoAyuda")}</p>
         <textarea
           id="motivo"
           name="motivo"

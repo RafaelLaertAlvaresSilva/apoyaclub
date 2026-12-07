@@ -802,6 +802,7 @@
     "generador": {
       "titulo": "Não sabes o que oferecer? Nós preparamos",
       "texto": "Com os dados da tua ficha propomos-te de uma vez várias oportunidades prontas a publicar: camisola, redes, pavilhão, formação… Só tens de as rever, pôr preço se quiseres e publicar.",
+      "corto": "Propomos-lhe oportunidades com os dados da sua ficha: só tem de as rever e publicar.",
       "ninguna": "Já tens todas as que te podemos propor com o que está na tua ficha. Completa as tuas equipas, instalações, redes e formação e proporemos mais.",
       "boton": "Gerar as minhas oportunidades",
       "tituloRevision": "As tuas oportunidades, prontas para rever",

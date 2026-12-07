@@ -1,4 +1,5 @@
 "use client";
+import { BotonInformacion } from "@/components/BotonInformacion";
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState, type ReactNode } from "react";
@@ -20,9 +21,16 @@ const clasesInput =
 function Campo({ etiqueta, ayuda, children }: { etiqueta: string; ayuda?: string; children: ReactNode }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-sm font-semibold text-zinc-800">{etiqueta}</span>
+      <span className="text-sm font-semibold text-zinc-800">
+        {etiqueta}
+        {ayuda && (
+          <>
+            {" "}
+            <BotonInformacion texto={ayuda} />
+          </>
+        )}
+      </span>
       {children}
-      {ayuda && <span className="text-xs text-zinc-500">{ayuda}</span>}
     </label>
   );
 }

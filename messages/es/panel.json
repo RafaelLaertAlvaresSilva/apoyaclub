@@ -304,6 +304,7 @@
     "generador": {
       "titulo": "¿No sabes qué ofrecer? Te las preparamos",
       "texto": "Con los datos de tu ficha te proponemos de golpe varias oportunidades listas para publicar: camiseta, redes, pabellón, cantera… Solo tienes que revisarlas, poner precio si quieres y publicar.",
+      "corto": "Te proponemos oportunidades con los datos de tu ficha: solo tienes que revisarlas y publicar.",
       "ninguna": "Ya tienes todas las que podemos proponerte con lo que hay en tu ficha. Completa tus equipos, instalaciones, redes y cantera y te propondremos más.",
       "boton": "Generar mis oportunidades",
       "tituloRevision": "Tus oportunidades, listas para revisar",

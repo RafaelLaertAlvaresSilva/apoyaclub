@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { useIntlLocale } from "@/i18n/use-intl-locale";
 import {
   colaboracionesTerminadas,
@@ -83,8 +84,10 @@ function Aviso({
   const formatoDia = new Intl.DateTimeFormat(intlLocale, { day: "numeric", month: "long" });
   return (
     <section className="rounded-xl border border-teal-200 bg-teal-50 p-5">
-      <h2 className="text-base font-semibold text-teal-900">{titulo}</h2>
-      <p className="mt-1 text-sm text-teal-800">{porQue}</p>
+      {/* El porqué y cómo se manda, en la (i) (Rafael, 7/12/2026). */}
+      <h2 className="text-base font-semibold text-teal-900">
+        {titulo} <BotonInformacion texto={[porQue, t("loMandasTu")]} />
+      </h2>
 
       <ul className="mt-4 flex flex-col gap-2">
         {empresas.map((empresa) => (
@@ -112,9 +115,6 @@ function Aviso({
         ))}
       </ul>
 
-      <p className="mt-3 text-xs text-teal-800">
-        {t("loMandasTu")}
-      </p>
     </section>
   );
 }

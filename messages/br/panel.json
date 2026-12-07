@@ -802,6 +802,7 @@
     "generador": {
       "titulo": "Não sabe o que oferecer? A gente prepara",
       "texto": "Com os dados da sua ficha, propomos de uma vez várias oportunidades prontas para publicar: camisa, redes, ginásio, categorias de base… Você só precisa revisar, colocar preço se quiser e publicar.",
+      "corto": "Sugerimos oportunidades com os dados da sua ficha: é só revisar e publicar.",
       "ninguna": "Você já tem todas as que podemos propor com o que está na sua ficha. Complete suas equipes, instalações, redes e categorias de base e vamos propor mais.",
       "boton": "Gerar minhas oportunidades",
       "tituloRevision": "Suas oportunidades, prontas para revisar",

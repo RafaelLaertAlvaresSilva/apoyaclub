@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { getLocale } from "next-intl/server";
 import { Link, redirect } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
@@ -67,7 +68,9 @@ export default async function AlcancePage() {
 
       {informe.comparacion && (
         <section className="tonal tonal-auto rounded-xl border border-(--tono-borde) border-l-[6px] border-l-(--tono-fuerte) bg-white shadow-sm p-5">
-          <h2 className="text-lg font-semibold text-zinc-900">{t("comparadoTemporadaPasada")}</h2>
+          <h2 className="text-lg font-semibold text-zinc-900">
+            {t("comparadoTemporadaPasada")} <BotonInformacion texto={t("estoHacePatrocinadorRenueve")} />
+          </h2>
           <p className="mt-2 text-sm text-zinc-700">
             {t.rich("comparacion", {
               antes: formatearNumero(informe.comparacion.mediaAnterior, locale),
@@ -85,9 +88,6 @@ export default async function AlcancePage() {
                 </strong>
               ),
             })}
-          </p>
-          <p className="mt-2 text-sm text-zinc-600">
-            {t("estoHacePatrocinadorRenueve")}
           </p>
         </section>
       )}
@@ -114,12 +114,15 @@ export default async function AlcancePage() {
       {informe.faltan.length > 0 && (
         <section className="tonal tonal-auto rounded-xl border border-(--tono-borde) border-l-[6px] border-l-(--tono-fuerte) bg-white shadow-sm p-5">
           <h2 className="text-lg font-semibold text-zinc-900">
-            {informe.hayCifras ? t("teFaltaParaSirve") : t("dondeEmpezar")}
+            {informe.hayCifras ? (
+              <>
+                {t("teFaltaParaSirve")} <BotonInformacion texto={t("nadaEstoObligatorioCada")} />
+              </>
+            ) : (
+              t("dondeEmpezar")
+            )}
           </h2>
-          <p className="mt-2 max-w-3xl text-sm text-zinc-600">
-            {informe.hayCifras
-              ? t("nadaEstoObligatorioCada") : t("fichaTodaviaNoTiene")}
-          </p>
+          {!informe.hayCifras && <p className="mt-2 max-w-3xl text-sm text-zinc-600">{t("fichaTodaviaNoTiene")}</p>}
 
           <ul className="mt-4 space-y-3">
             {informe.faltan.map((falta) => (

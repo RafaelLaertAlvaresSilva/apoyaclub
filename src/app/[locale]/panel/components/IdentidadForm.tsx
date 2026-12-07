@@ -323,6 +323,7 @@ export function IdentidadForm({
 
         <BloquePlegable
           titulo={t("contactoPublico")}
+          info={[t("elCorreoDeTu"), t("contactoConApoyaclub")]}
           abierto={hayAlgo(contacto)}
           resumen={cuantosRellenados(
             contacto,
@@ -330,10 +331,9 @@ export function IdentidadForm({
             rellenados,
           )}
         >
-          <p className="text-xs text-zinc-500">{t("elCorreoDeTu")}</p>
-          {/* Que lo sepa al rellenarlo: ApoyaClub (o el representante de
-              su país) puede llamarle o escribirle por WhatsApp. */}
-          <p className="text-xs text-zinc-500">{t("contactoConApoyaclub")}</p>
+          {/* En la (i) del título: quién ve estos datos y que ApoyaClub
+              (o el representante de su país) puede llamarle o escribirle
+              por WhatsApp. */}
 
           <div className="grid gap-4 sm:grid-cols-2">
             <Campo etiqueta={t("nombreDeContacto")}>

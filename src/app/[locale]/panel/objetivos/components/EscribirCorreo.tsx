@@ -1,4 +1,5 @@
 "use client";
+import { BotonInformacion } from "@/components/BotonInformacion";
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -89,8 +90,9 @@ export function EscribirCorreo({
     <div className="mt-3 rounded-xl border border-teal-200 bg-teal-50/60 p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="font-medium text-zinc-900">{t("escribirA", { empresa: empresaNombre })}</p>
-          <p className="mt-0.5 text-xs text-zinc-600">{t("loEnviasTu")}</p>
+          <p className="font-medium text-zinc-900">
+            {t("escribirA", { empresa: empresaNombre })} <BotonInformacion texto={t("loEnviasTu")} />
+          </p>
         </div>
         <button
           type="button"

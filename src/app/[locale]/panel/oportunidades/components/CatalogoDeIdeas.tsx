@@ -1,5 +1,6 @@
 "use client";
 
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useIntlLocale } from "@/i18n/use-intl-locale";
@@ -57,8 +58,9 @@ export function CatalogoDeIdeas({
     <div className={enPaso ? "" : "mb-6 rounded-xl border border-teal-200 bg-teal-50/50 p-4"}>
       {!enPaso && (
         <>
-          <p className="text-sm font-semibold text-zinc-900">{t("titulo")}</p>
-          <p className="mt-0.5 text-sm text-zinc-600">{t("texto")}</p>
+          <p className="text-sm font-semibold text-zinc-900">
+            {t("titulo")} <BotonInformacion texto={[t("texto"), t("alElegir")]} />
+          </p>
         </>
       )}
 
@@ -135,9 +137,6 @@ export function CatalogoDeIdeas({
             ))}
           </ul>
 
-          <p className="mt-3 text-xs text-zinc-500">
-            {t("alElegir")}
-          </p>
         </div>
       )}
     </div>

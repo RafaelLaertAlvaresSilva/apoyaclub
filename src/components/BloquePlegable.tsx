@@ -1,3 +1,4 @@
+import { BotonInformacion } from "@/components/BotonInformacion";
 /**
  * Un apartado del formulario que empieza cerrado.
  *
@@ -22,11 +23,14 @@
 export function BloquePlegable({
   titulo,
   resumen,
+  info,
   abierto = false,
   children,
 }: {
   titulo: string;
   resumen?: string;
+  /** Lo que explica el apartado: va en una (i) junto al título. */
+  info?: string | string[];
   abierto?: boolean;
   children: React.ReactNode;
 }) {
@@ -37,7 +41,15 @@ export function BloquePlegable({
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
         <span>
-          <span className="block text-[15px] font-bold text-(--tono-tinta)">{titulo}</span>
+          <span className="block text-[15px] font-bold text-(--tono-tinta)">
+            {titulo}
+            {info && (
+              <>
+                {" "}
+                <BotonInformacion texto={info} />
+              </>
+            )}
+          </span>
           {resumen && <span className="mt-0.5 block text-xs text-zinc-500">{resumen}</span>}
         </span>
         <svg

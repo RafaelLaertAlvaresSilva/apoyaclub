@@ -1,4 +1,5 @@
 import { Link, redirect } from "@/i18n/navigation";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { getLocale, getTranslations } from "next-intl/server";
 import { AvisoExito } from "@/components/AvisoError";
 import { leerVisibilidadDelClub } from "@/lib/modo-pruebas";
@@ -45,8 +46,9 @@ export default async function PrivacidadClubPage({
           hacer, no un interruptor: un interruptor no deja claro si
           está diciendo cómo está o cómo se va a quedar. */}
       <section className="tonal tonal-auto rounded-xl border border-(--tono-borde) border-l-[6px] border-l-(--tono-fuerte) bg-white shadow-sm p-6">
-        <h2 className="text-base font-semibold text-zinc-900">{t("visibilidad")}</h2>
-        <p className="mt-1 max-w-2xl text-sm text-zinc-500">{t("visibilidadTexto")}</p>
+        <h2 className="text-base font-semibold text-zinc-900">
+          {t("visibilidad")} <BotonInformacion texto={t("visibilidadTexto")} />
+        </h2>
         <p
           className={`mt-4 inline-block rounded-full px-3 py-1 text-sm font-medium ${
             ocultoPorElClub ? "bg-zinc-100 text-zinc-700" : "bg-teal-100 text-teal-800"
@@ -71,8 +73,9 @@ export default async function PrivacidadClubPage({
       </section>
 
       <section className="tonal tonal-auto rounded-xl border border-(--tono-borde) border-l-[6px] border-l-(--tono-fuerte) bg-white shadow-sm p-6">
-        <h2 className="text-base font-semibold text-zinc-900">{t("descargarMisDatos")}</h2>
-        <p className="mt-1 text-sm text-zinc-500">{t("descargaUnArchivoCon")}</p>
+        <h2 className="text-base font-semibold text-zinc-900">
+          {t("descargarMisDatos")} <BotonInformacion texto={t("descargaUnArchivoCon")} />
+        </h2>
         {/* Descarga de un fichero servido por un Route Handler, no una
             navegación entre páginas: aquí <a> es lo correcto (con <Link>
             Next.js precargaría la exportación entera al pasar el ratón). */}

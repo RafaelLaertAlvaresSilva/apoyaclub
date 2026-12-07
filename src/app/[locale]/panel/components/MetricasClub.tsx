@@ -1,3 +1,4 @@
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import {
@@ -130,8 +131,10 @@ function Tarjeta({
 
   return (
     <div className={CAJA_METRICA}>
-      <dt className={TITULO_METRICA}>{etiqueta}</dt>
-      <dd className={`${CUERPO_METRICA} flex items-baseline gap-2 pb-0`}>
+      <dt className={TITULO_METRICA}>
+        {etiqueta} <BotonInformacion texto={ayuda} />
+      </dt>
+      <dd className={`${CUERPO_METRICA} flex items-baseline gap-2`}>
         <span className="text-2xl font-bold tabular-nums text-titular">{dato.actual}</span>
         {porcentaje !== null && porcentaje !== 0 && (
           <span
@@ -141,7 +144,6 @@ function Tarjeta({
           </span>
         )}
       </dd>
-      <p className="px-3 pb-3 pt-1 text-xs leading-snug text-zinc-500">{ayuda}</p>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { useLocale, useTranslations } from "next-intl";
 import { useActionState, useState } from "react";
 import { AvisoError, AvisoExito } from "@/components/AvisoError";
@@ -114,8 +115,9 @@ export function ListaDeObjetivos({
 
       {prospectos.length === 0 ? (
         <section className="rounded-xl border border-dashed border-zinc-300 bg-white p-6">
-          <h2 className="text-base font-semibold text-zinc-900">{t("porDondeEmpezar")}</h2>
-          <p className="mt-1 text-sm text-zinc-600">{t("porDondeEmpezarTexto")}</p>
+          <h2 className="text-base font-semibold text-zinc-900">
+            {t("porDondeEmpezar")} <BotonInformacion texto={t("porDondeEmpezarTexto")} />
+          </h2>
           <ul className="mt-4 flex flex-col gap-3">
             {ORIGENES.filter((origen) => origen.pista).map((origen) => (
               <li key={origen.id} className="rounded-lg border border-zinc-200 p-3">

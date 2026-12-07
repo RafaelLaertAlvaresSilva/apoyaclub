@@ -1,4 +1,5 @@
 "use client";
+import { BotonInformacion } from "@/components/BotonInformacion";
 
 import { useTranslations } from "next-intl";
 import { useActionState, useState } from "react";
@@ -233,7 +234,7 @@ export function TareaFila({ tarea, hoy }: { tarea: TareaPatrocinio; hoy: string 
           <input type="hidden" name="id" value={tarea.id} />
           <input type="hidden" name="estado" value="hecho" />
           <label className="block text-xs font-medium text-zinc-700">
-            {t("enlacePrueba")}
+            {t("enlacePrueba")} <BotonInformacion texto={t("enlacePruebaAyuda")} />
             <input
               name="pruebaUrl"
               type="url"
@@ -241,9 +242,6 @@ export function TareaFila({ tarea, hoy }: { tarea: TareaPatrocinio; hoy: string 
               className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-accion-tinta focus:outline-none focus:ring-1 focus:ring-accion-tinta"
             />
           </label>
-          <p className="mt-1 text-xs text-zinc-500">
-            {t("enlacePruebaAyuda")}
-          </p>
           <div className="mt-2 flex gap-2">
             <button
               type="submit"

@@ -1,4 +1,5 @@
 "use client";
+import { BotonInformacion } from "@/components/BotonInformacion";
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
@@ -43,11 +44,8 @@ export function NivelDeportivoForm({
             deja la otra vacía y no sale en ningún sitio. */}
         <fieldset className="rounded-lg border border-zinc-200 p-4">
           <legend className="px-1 text-[15px] font-bold text-titular">
-            {t("maximaCategoria")}
+            {t("maximaCategoria")} <BotonInformacion texto={t("masAltaJuegaCada")} />
           </legend>
-          <p className="mb-3 text-xs text-zinc-500">
-            {t("masAltaJuegaCada")}
-          </p>
 
           <div className="grid gap-5 sm:grid-cols-2">
             <EquipoDeMaximaCategoria

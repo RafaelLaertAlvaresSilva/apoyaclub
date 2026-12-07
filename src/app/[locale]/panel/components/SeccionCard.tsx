@@ -1,3 +1,4 @@
+import { BotonInformacion } from "@/components/BotonInformacion";
 /** Los colores de los apartados del panel (`globals.css`, "UN COLOR POR APARTADO"). */
 export type Tono = "azul" | "verde" | "cielo" | "agua" | "naranja";
 
@@ -49,8 +50,16 @@ export function SeccionCard({
           </span>
         )}
         <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-bold text-(--tono-tinta)">{titulo}</h2>
-          {descripcion && <p className="mt-1 text-sm text-zinc-600">{descripcion}</p>}
+          {/* La descripción, en la (i) (Rafael, 7/12/2026). */}
+          <h2 className="text-lg font-bold text-(--tono-tinta)">
+            {titulo}
+            {descripcion && (
+              <>
+                {" "}
+                <BotonInformacion texto={descripcion} />
+              </>
+            )}
+          </h2>
         </div>
         {accion}
       </div>
@@ -84,20 +93,29 @@ export function Campo({
   grupo?: boolean;
   children: React.ReactNode;
 }) {
-  const textoEtiqueta = (
-    <span className="caja-campo-titulo mb-2 block text-[15px] font-bold">{etiqueta}</span>
-  );
-  const textoAyuda = ayuda ? (
-    <span className="mt-2 block text-xs leading-relaxed text-zinc-500">{ayuda}</span>
+  // La ayuda va en la (i) junto al nombre del campo (Rafael, 7/12/2026).
+  const info = ayuda ? (
+    <>
+      {" "}
+      <BotonInformacion texto={ayuda} />
+    </>
   ) : null;
+  const textoEtiqueta = (
+    <span className="caja-campo-titulo mb-2 block text-[15px] font-bold">
+      {etiqueta}
+      {info}
+    </span>
+  );
 
   if (grupo) {
     return (
       <div className={CLASES_CAJA_CAMPO}>
         <fieldset className="min-w-0">
-          <legend className="caja-campo-titulo mb-2 text-[15px] font-bold">{etiqueta}</legend>
+          <legend className="caja-campo-titulo mb-2 text-[15px] font-bold">
+            {etiqueta}
+            {info}
+          </legend>
           {children}
-          {textoAyuda}
         </fieldset>
       </div>
     );
@@ -107,7 +125,6 @@ export function Campo({
     <label className={`block ${CLASES_CAJA_CAMPO}`}>
       {textoEtiqueta}
       {children}
-      {textoAyuda}
     </label>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { Link } from "@/i18n/navigation";
@@ -210,10 +211,12 @@ export function BuscadorDeNegocios({ disponible, quedan: quedanAlEmpezar, ciudad
   return (
     <div className="flex flex-col gap-8">
       <section className="tonal tonal-auto rounded-xl border border-(--tono-borde) border-l-[6px] border-l-(--tono-fuerte) bg-white p-5 shadow-sm sm:p-6">
-        <h2 className="text-lg font-bold text-zinc-900">{t("elige.titulo")}</h2>
-        <p className="mt-1 text-sm text-zinc-600">
-          {t("elige.texto", { maximo: MAXIMO_TIPOS_POR_BUSQUEDA, ciudad: ciudad ?? t("tuZona") })}
-        </p>
+        <h2 className="text-lg font-bold text-zinc-900">
+          {t("elige.titulo")}{" "}
+          <BotonInformacion
+            texto={t("elige.texto", { maximo: MAXIMO_TIPOS_POR_BUSQUEDA, ciudad: ciudad ?? t("tuZona") })}
+          />
+        </h2>
         <div className="mt-4 flex flex-wrap gap-2">
           {TIPOS_DE_NEGOCIO.map((tipo) => {
             const activo = elegidos.includes(tipo.id);

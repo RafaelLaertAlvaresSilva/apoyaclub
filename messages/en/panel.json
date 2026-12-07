@@ -802,6 +802,7 @@
     "generador": {
       "titulo": "Not sure what to offer? We'll prepare them for you",
       "texto": "Using your profile, we suggest several ready-to-publish opportunities at once: shirt, social media, venue, youth teams… You just review them, add a price if you want and publish.",
+      "corto": "We suggest opportunities based on your profile: just review them and publish.",
       "ninguna": "You already have everything we can suggest with your current profile. Complete your teams, venue, social media and youth section and we'll suggest more.",
       "boton": "Generate my opportunities",
       "tituloRevision": "Your opportunities, ready to review",

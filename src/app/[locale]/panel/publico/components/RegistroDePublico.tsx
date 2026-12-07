@@ -1,5 +1,6 @@
 "use client";
 
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AvisoError, AvisoExito } from "@/components/AvisoError";
@@ -153,8 +154,9 @@ export function RegistroDePublico({
           {/* ---- Equipo por equipo ---- */}
           {porEquipo.length > 0 && (
             <div className="mt-6">
-              <h3 className="text-sm font-semibold text-zinc-900">{t("equipoPorEquipo")}</h3>
-              <p className="mt-0.5 text-xs text-zinc-500">{t("equipoPorEquipoTexto")}</p>
+              <h3 className="text-sm font-semibold text-zinc-900">
+                {t("equipoPorEquipo")} <BotonInformacion texto={t("equipoPorEquipoTexto")} />
+              </h3>
 
               <ul className="mt-3 flex flex-col gap-2">
                 {porEquipo.map((equipo) => (
@@ -201,8 +203,9 @@ export function RegistroDePublico({
           {/* ---- Mes a mes ---- */}
           {porMes.length > 1 && (
             <div className="mt-6">
-              <h3 className="text-sm font-semibold text-zinc-900">{t("mesAMes")}</h3>
-              <p className="mt-0.5 text-xs text-zinc-500">{t("mesAMesTexto")}</p>
+              <h3 className="text-sm font-semibold text-zinc-900">
+                {t("mesAMes")} <BotonInformacion texto={t("mesAMesTexto")} />
+              </h3>
 
               <div className="relative mt-3 overflow-x-auto">
                 <table className="w-full min-w-[380px] text-left text-sm">
