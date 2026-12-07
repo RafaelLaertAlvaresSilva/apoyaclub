@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { TRAZOS_DEL_MENU } from "./iconos-del-panel";
 
 /**
@@ -20,7 +21,11 @@ export function CabeceraDePagina({
   icono: string;
   etiqueta: string;
   titulo: string;
-  texto?: ReactNode;
+  /**
+   * Para qué sirve la página. Desde el 7/12/2026 no va debajo del título:
+   * sale en una (i) al lado, para que no ocupe la página (Rafael).
+   */
+  texto?: string;
   /** Un botón a la derecha (por ejemplo, "Nueva oportunidad"). */
   accion?: ReactNode;
 }) {
@@ -46,8 +51,15 @@ export function CabeceraDePagina({
         )}
         <div className="min-w-0">
           <p className="text-xs font-bold uppercase tracking-wider text-accion-tinta">{etiqueta}</p>
-          <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-titular sm:text-3xl">{titulo}</h1>
-          {texto && <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-zinc-600">{texto}</p>}
+          <h1 className="mt-0.5 text-2xl font-extrabold tracking-tight text-titular sm:text-3xl">
+            {titulo}
+            {texto && (
+              <>
+                {" "}
+                <BotonInformacion texto={texto} />
+              </>
+            )}
+          </h1>
         </div>
       </div>
       {accion && <div className="flex-none">{accion}</div>}
