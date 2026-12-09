@@ -398,3 +398,37 @@ describe("resumenLlano", () => {
     expect(conTextos.resumenLlano(informe)[0]).toBe("Cada partido lo ven unas 90 personas.");
   });
 });
+
+describe("jugadores y equipos, una sola cifra", () => {
+  // Antes el dossier decía 52 jugadores en un sitio (la suma de los
+  // equipos de la ficha) y 200 en otro (el total del club). Ahora vale
+  // la mayor de las dos (Rafael, 8/12/2026).
+  const cifra = (informe: ReturnType<typeof calcularAlcance>, id: string) =>
+    informe.bloques.flatMap((bloque) => bloque.cifras).find((c) => c.id === id)?.valor;
+
+  it("toma el total del club si es mayor que la suma de los equipos", () => {
+    const informe = calcularAlcance(
+      {
+        perfil: perfilDePrueba({ youthPlayersCount: 200, youthTeamsCount: 10 }),
+        equipos: [equipoDePrueba({ playerCount: 16 }), equipoDePrueba({ playerCount: 14 })],
+        partidos: [],
+      },
+      t,
+    );
+    expect(cifra(informe, "jugadores")).toBe(200);
+    expect(cifra(informe, "equipos")).toBe(10);
+  });
+
+  it("toma la suma de los equipos si es mayor que el total escrito", () => {
+    const informe = calcularAlcance(
+      {
+        perfil: perfilDePrueba({ youthPlayersCount: 20, youthTeamsCount: 1 }),
+        equipos: [equipoDePrueba({ playerCount: 16 }), equipoDePrueba({ playerCount: 14 })],
+        partidos: [],
+      },
+      t,
+    );
+    expect(cifra(informe, "jugadores")).toBe(30);
+    expect(cifra(informe, "equipos")).toBe(2);
+  });
+});

@@ -46,6 +46,7 @@
       "publico": "Attendance",
       "alcance": "Reach",
       "oportunidades": "Opportunities",
+      "buscarEmpresas": "Find businesses",
       "objetivos": "Who to contact",
       "solicitudes": "Requests",
       "dossier": "Sponsorship pack",
@@ -1459,6 +1460,24 @@
         "declarado": "Declared",
         "deducido": "Worked out"
       }
+    },
+    "numeros": {
+      "titulo": "Your numbers",
+      "info": "These are the figures a business sees in your dossier. Each stands on its own: the same person can be a player, a family member and a member, so they are never added up.",
+      "grupoClub": "The club",
+      "grupoPartidos": "At your matches",
+      "grupoRedes": "On social media",
+      "equipos": "Teams",
+      "jugadores": "Players",
+      "familias": "Families",
+      "socios": "Members",
+      "publico": "Average home crowd",
+      "publicoAyuda": "An honest estimate is fine. If you log your matches in Attendance, it is worked out for you.",
+      "publicoContado": "Worked out from the {n, plural, one {match} other {# matches}} you logged in Attendance.",
+      "apuntarPartidos": "Log matches →",
+      "guardar": "Save",
+      "guardado": "Saved.",
+      "verDossier": "See how they look in your dossier →"
     }
   },
   "plantillas": {
@@ -1607,8 +1626,8 @@
       "tarjetaEquipos": "Teams",
       "tarjetaJugadores": "Players",
       "tarjetaFamilias": "Families",
-      "audiencia": "Audience in numbers",
-      "audienciaTexto": "The key points in a few words, and the figures one by one below. Each figure stands on its own: they are not added together.",
+      "audiencia": "Our audience",
+      "audienciaTexto": "How many people the club reaches. Each figure stands on its own: the same person can be a player, a family member and a member.",
       "confian": "They trust us",
       "patrocinadores": "Current sponsors",
       "patrocinadoresTexto": "Companies already working with the club.",
@@ -1645,7 +1664,14 @@
         "video": "Scan to watch our video",
         "enlace": "Scan to find out more"
       },
-      "audienciaTextoSoloCifras": "Each figure with where it comes from. They are not added together."
+      "audienciaTextoSoloCifras": "Each figure with where it comes from. They are not added together.",
+      "grupoClub": "The club",
+      "grupoPartidos": "At our matches",
+      "publicoMedio": "Average attendance per match",
+      "publicoMedioEnCasa": "Average attendance per home match",
+      "recordPublico": "Record attendance",
+      "recordContra": "against {rival}",
+      "tarjetaSocios": "Members"
     },
     "informe": {
       "portada": "Sponsorship report",

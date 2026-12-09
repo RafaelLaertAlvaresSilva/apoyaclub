@@ -1,20 +1,18 @@
 import { OPCIONES_POR_DEFECTO } from "@/lib/dossier-opciones";
-import { repartoSinRepetir } from "@/lib/dossier-sin-repetir";
 import { qrDelDossier, type QrDelDossier } from "@/lib/dossier-qr";
 import { Fragment } from "react";
 import { Document, Image, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import {
   calcularAlcance,
   cifrasDePortada,
-  resumenLlano,
-  unidadEnTexto,
   type CifraDeAlcance,
 } from "@/lib/alcance";
 import type { DatosDossier } from "@/lib/dossier-datos";
 import { ORDEN_POR_DEFECTO, type BloqueDossier } from "@/lib/dossier-orden";
 import { ALTO_LOGO_DOSSIER, ANCHO_LOGO_DOSSIER, logoDelDossier } from "@/lib/dossier-marca";
+import { IconoEnCirculo, InsigniaDeRed, iconoDeCifra, type NombreDeIcono } from "@/lib/dossier-iconos";
 import {
-  cifrasSencillasDeAudiencia,
+  audienciaDelDossier,
   deportesDelClub,
   limpiarDireccion,
   redesDelClub,
@@ -232,6 +230,14 @@ const estilos = StyleSheet.create({
   tarjetaUnidad: { fontSize: 8, fontFamily: "Helvetica", color: COLOR_TEXTO_SUAVE },
   tarjetaProcedencia: { fontSize: 7, color: COLOR_TEXTO_TENUE, marginTop: 4, lineHeight: 1.35 },
   origenContado: { fontSize: 7, fontFamily: "Helvetica-Bold", color: COLOR_ACENTO, marginTop: 4 },
+  // "El club" / "En los partidos", encima de cada fila de "Nuestra audiencia".
+  grupoTitulo: {
+    fontSize: 9,
+    fontFamily: "Helvetica-Bold",
+    color: COLOR_MARCA,
+    marginBottom: 6,
+  },
+  grupoSeparacion: { height: 6 },
   red: { borderWidth: 1, borderColor: COLOR_BORDE, borderRadius: 6, paddingVertical: 10, paddingHorizontal: 12 },
   redNombre: { fontSize: 10, fontFamily: "Helvetica-Bold", color: COLOR_MARCA },
   redDireccion: { fontSize: 8, color: COLOR_ACENTO, marginTop: 3, lineHeight: 1.3 },
@@ -417,43 +423,43 @@ function Rejilla({ columnas, celdas }: { columnas: number; celdas: React.ReactNo
   );
 }
 
-function Tarjeta({ etiqueta, valor }: { etiqueta: string; valor: string }) {
+function Cifra({ etiqueta, valor, icono }: { etiqueta: string; valor: string; icono?: NombreDeIcono }) {
   return (
-    <View style={estilos.tarjeta}>
-      <Text style={estilos.tarjetaValor}>{valor}</Text>
-      <Text style={estilos.tarjetaEtiqueta}>{etiqueta}</Text>
+    <View style={estilos.cifra}>
+      {icono && (
+        <View style={{ marginBottom: 6 }}>
+          <IconoEnCirculo nombre={icono} color={COLOR_ACENTO} fondo={COLOR_ACENTO_SUAVE} />
+        </View>
+      )}
+      <Text style={estilos.cifraValor}>{valor}</Text>
+      <Text style={estilos.cifraEtiqueta}>{etiqueta}</Text>
     </View>
   );
 }
 
 /**
- * Una cifra de audiencia, en sencillo: el número con su unidad, qué es,
- * y una etiqueta corta que dice si se ha contado en los partidos o es
- * un dato del club. Antes llevaba debajo una frase de metodología y las
- * cifras iban en tres bloques ("contado", "declarado", "deducido") que
- * costaba entender.
+ * Una cifra de "Nuestra audiencia": su icono, el número grande, qué es
+ * y, si hace falta, una nota corta debajo (el rival del récord).
  */
-function TarjetaDeAlcance({ cifra, textos }: { cifra: CifraDeAlcance; textos: TextosDocumento }) {
-  const { t, tAlcance, numero: formatoNumero } = textos;
+function TarjetaConIcono({
+  icono,
+  etiqueta,
+  valor,
+  nota,
+}: {
+  icono: NombreDeIcono;
+  etiqueta: string;
+  valor: string;
+  nota?: string | null;
+}) {
   return (
     <View style={estilos.tarjeta}>
-      <Text style={estilos.tarjetaValor}>
-        {formatoNumero.format(cifra.valor)}{" "}
-        <Text style={estilos.tarjetaUnidad}>{unidadEnTexto(cifra.unidad, cifra.valor, tAlcance)}</Text>
-      </Text>
-      <Text style={estilos.tarjetaEtiqueta}>{cifra.etiqueta}</Text>
-      <Text style={cifra.origen === "contado" ? estilos.origenContado : estilos.tarjetaProcedencia}>
-        {cifra.origen === "contado" ? t("origenContado") : t("origenDeclarado")}
-      </Text>
-    </View>
-  );
-}
-
-function Cifra({ etiqueta, valor }: { etiqueta: string; valor: string }) {
-  return (
-    <View style={estilos.cifra}>
-      <Text style={estilos.cifraValor}>{valor}</Text>
-      <Text style={estilos.cifraEtiqueta}>{etiqueta}</Text>
+      <View style={{ flexDirection: "row", alignItems: "center" }}>
+        <IconoEnCirculo nombre={icono} color={COLOR_ACENTO} fondo={COLOR_ACENTO_SUAVE} />
+        <Text style={[estilos.tarjetaValor, { marginLeft: 8 }]}>{valor}</Text>
+      </View>
+      <Text style={estilos.tarjetaEtiqueta}>{etiqueta}</Text>
+      {nota && <Text style={estilos.tarjetaProcedencia}>{nota}</Text>}
     </View>
   );
 }
@@ -614,15 +620,9 @@ function DossierDocumento({
   const redes = redesDelClub(perfil);
   const verRedes =
     (secciones.includes("identidad") || secciones.includes("audiencia")) && (redes.length > 0 || !!perfil.website);
-  // Cada dato una sola vez (ver `lib/dossier-sin-repetir.ts`).
-  const reparto = repartoSinRepetir({
-    perfil,
-    vaIdentidad: incluir("identidad"),
-    cifrasPortada,
-    cifrasAudiencia: cifrasSencillasDeAudiencia(alcance),
-    frasesLlanas: resumenLlano(alcance, tAlcance, textos.intlLocale),
-  });
-  const { cifrasAudiencia, frasesLlanas } = reparto;
+  // El resumen de la descripción en la portada, solo si no va "Quiénes
+  // somos" (que ya la lleva entera).
+  const resumenEnPortada = !incluir("identidad") && !!perfil.description;
 
   // Las fotos del primer equipo que van: las que ha marcado el club y
   // que de verdad están subidas.
@@ -634,6 +634,53 @@ function DossierDocumento({
       ? { id: "femenino", url: perfil.topCategoryFemalePhoto, nombre: t("primerEquipoFemenino"), pie: perfil.topCategoryFemalePhotoNote }
       : null,
   ].filter((foto) => foto !== null);
+
+  // "Nuestra audiencia": dos filas con su icono, sin cuentas ni bloques.
+  const audiencia = audienciaDelDossier(alcance);
+  const etiquetaDeCifra = (cifra: CifraDeAlcance): string => {
+    switch (cifra.id) {
+      case "equipos":
+        return t("tarjetaEquipos");
+      case "jugadores":
+        return t("tarjetaJugadores");
+      case "familias":
+        return t("tarjetaFamilias");
+      case "socios":
+        return t("tarjetaSocios");
+      case "mejorPartido":
+        return t("recordPublico");
+      default:
+        return cifra.etiqueta === tAlcance("cifras.publicoMedioEnCasa") ? t("publicoMedioEnCasa") : t("publicoMedio");
+    }
+  };
+  const tarjetasDe = (cifras: CifraDeAlcance[]) =>
+    cifras.map((cifra) => (
+      <TarjetaConIcono
+        key={cifra.id}
+        icono={iconoDeCifra(cifra.id)}
+        etiqueta={etiquetaDeCifra(cifra)}
+        valor={formatoNumero.format(cifra.valor)}
+        nota={cifra.id === "mejorPartido" ? cifra.procedencia : null}
+      />
+    ));
+  const seccionAudiencia = (audiencia.club.length > 0 || audiencia.partidos.length > 0) && (
+    <Seccion etiqueta={t("aQuienLlegas")} titulo={t("audiencia")} descripcion={t("audienciaTexto")}>
+      {audiencia.club.length > 0 && (
+        <>
+          <Text style={estilos.grupoTitulo}>{t("grupoClub")}</Text>
+          <Rejilla columnas={4} celdas={tarjetasDe(audiencia.club)} />
+        </>
+      )}
+      {audiencia.club.length > 0 && audiencia.partidos.length > 0 && <View style={estilos.grupoSeparacion} />}
+      {audiencia.partidos.length > 0 && (
+        <>
+          <Text style={estilos.grupoTitulo}>{t("grupoPartidos")}</Text>
+          <Rejilla columnas={4} celdas={tarjetasDe(audiencia.partidos)} />
+        </>
+      )}
+      <Text style={estilos.avisoDeOrigen}>{tAlcance("avisoDeOrigen")}</Text>
+    </Seccion>
+  );
 
   // Cada apartado, listo para colocarlo donde diga el orden. Los que no
   // van (sin marcar o sin datos) quedan en `false` y no pintan nada.
@@ -790,66 +837,11 @@ function DossierDocumento({
         )}
       </>
     ),
-    cantera: (
-      <>
-        {incluir("cantera") && (reparto.cantera.equipos || reparto.cantera.jugadores || reparto.cantera.familias) && (
-          <Seccion
-            etiqueta={t("aQuienLlegas")}
-            titulo={t("cantera")}
-            descripcion={t("canteraTexto")}
-          >
-            <Rejilla
-              columnas={3}
-              celdas={[
-                reparto.cantera.equipos && perfil.youthTeamsCount != null && (
-                  <Tarjeta key="equipos" etiqueta={t("tarjetaEquipos")} valor={formatoNumero.format(perfil.youthTeamsCount)} />
-                ),
-                reparto.cantera.jugadores && perfil.youthPlayersCount != null && (
-                  <Tarjeta key="jugadores" etiqueta={t("tarjetaJugadores")} valor={formatoNumero.format(perfil.youthPlayersCount)} />
-                ),
-                reparto.cantera.familias && perfil.youthFamiliesCount != null && (
-                  <Tarjeta key="familias" etiqueta={t("tarjetaFamilias")} valor={formatoNumero.format(perfil.youthFamiliesCount)} />
-                ),
-              ].filter(Boolean)}
-            />
-          </Seccion>
-        )}
-      </>
-    ),
-    audiencia: (
-      <>
-        {incluir("audiencia") && alcance.hayCifras && (frasesLlanas.length > 0 || cifrasAudiencia.length > 0) && (
-          <Seccion
-            etiqueta={t("aQuienLlegas")}
-            titulo={t("audiencia")}
-            descripcion={t(frasesLlanas.length > 0 ? "audienciaTexto" : "audienciaTextoSoloCifras")}
-          >
-            {/* Primero en cristiano, y debajo las cifras una a una, cada
-                una con una etiqueta corta de dónde sale. Quien abre esto
-                suele ser el dueño de un comercio decidiendo en dos
-                minutos, no un director de marketing. */}
-            {frasesLlanas.length > 0 && (
-              <View style={estilos.resumenLlano} wrap={false}>
-                {frasesLlanas.map((frase) => (
-                  <Text key={frase} style={estilos.resumenLlanoFrase}>
-                    {frase}
-                  </Text>
-                ))}
-              </View>
-            )}
-            {frasesLlanas.length > 0 && <View style={estilos.separacionTrasResumen} />}
-
-            <Rejilla
-              columnas={3}
-              celdas={cifrasAudiencia.map((cifra) => (
-                <TarjetaDeAlcance key={cifra.id} cifra={cifra} textos={textos} />
-              ))}
-            />
-            <Text style={estilos.avisoDeOrigen}>{tAlcance("avisoDeOrigen")}</Text>
-          </Seccion>
-        )}
-      </>
-    ),
+    // "Cantera" y "Audiencia" son ahora una sola sección, "Nuestra
+    // audiencia" (Rafael, 8/12/2026). Sale en el sitio de "Audiencia";
+    // si el club solo marcó "Cantera", en el de "Cantera".
+    cantera: <>{incluir("cantera") && !incluir("audiencia") && seccionAudiencia}</>,
+    audiencia: <>{incluir("audiencia") && seccionAudiencia}</>,
     patrocinadores: (
       <>
         {incluir("patrocinadores") && (
@@ -880,14 +872,20 @@ function DossierDocumento({
               ...(perfil.website
                 ? [
                     <View key="web" style={estilos.red}>
-                      <Text style={estilos.redNombre}>{t("web")}</Text>
+                      <View style={{ flexDirection: "row", alignItems: "center" }}>
+                        <InsigniaDeRed red="web" />
+                        <Text style={[estilos.redNombre, { marginLeft: 7 }]}>{t("web")}</Text>
+                      </View>
                       <Text style={estilos.redDireccion}>{limpiarDireccion(perfil.website)}</Text>
                     </View>,
                   ]
                 : []),
               ...redes.map((red) => (
                 <View key={red.red} style={estilos.red}>
-                  <Text style={estilos.redNombre}>{red.nombre}</Text>
+                  <View style={{ flexDirection: "row", alignItems: "center" }}>
+                    <InsigniaDeRed red={red.red} />
+                    <Text style={[estilos.redNombre, { marginLeft: 7 }]}>{red.nombre}</Text>
+                  </View>
                   {red.direccion && <Text style={estilos.redDireccion}>{red.direccion}</Text>}
                   {red.seguidores != null && (
                     <Text style={estilos.redSeguidores}>
@@ -943,7 +941,7 @@ function DossierDocumento({
               </Text>
             )}
 
-            {reparto.resumenEnPortada && perfil.description && (
+            {resumenEnPortada && perfil.description && (
               <Text style={estilos.portadaResumen}>{recortar(perfil.description, 300)}</Text>
             )}
 
@@ -952,7 +950,12 @@ function DossierDocumento({
                 <Rejilla
                   columnas={4}
                   celdas={cifrasPortada.map((cifra) => (
-                    <Cifra key={cifra.id} etiqueta={cifra.etiqueta} valor={formatoNumero.format(cifra.valor)} />
+                    <Cifra
+                      key={cifra.id}
+                      etiqueta={etiquetaDeCifra(cifra)}
+                      valor={formatoNumero.format(cifra.valor)}
+                      icono={iconoDeCifra(cifra.id)}
+                    />
                   ))}
                 />
               </View>

@@ -639,6 +639,52 @@ export async function guardarCantera(
 }
 
 // ---------------------------------------------------------------------
+// 4 ter. "Tus números" (página Alcance, Rafael 8/12/2026)
+// ---------------------------------------------------------------------
+/**
+ * Las cifras del club en una sola tarjeta: equipos, jugadores, familias,
+ * socios, público medio y seguidores. Son las mismas columnas que
+ * "Cantera" y "Audiencia" del perfil, guardadas de una vez. No toca el
+ * "alcance estimado", que esta tarjeta no enseña.
+ */
+export async function guardarTusNumeros(
+  _estadoPrevio: EstadoGuardado,
+  formData: FormData,
+): Promise<EstadoGuardado> {
+  const t = await getTranslations("panel.acciones");
+  const contexto = await obtenerClubActual();
+  if ("error" in contexto) return { error: contexto.error };
+  const { supabase, user } = contexto;
+
+  const cambios: Record<string, unknown> = {
+    youth_teams_count: leerEntero(formData, "youthTeamsCount"),
+    youth_players_count: leerEntero(formData, "youthPlayersCount"),
+    youth_families_count: leerEntero(formData, "youthFamiliesCount"),
+    members_count: leerEntero(formData, "membersCount"),
+    followers_by_network: {
+      instagram: leerEntero(formData, "followersInstagram") ?? undefined,
+      facebook: leerEntero(formData, "followersFacebook") ?? undefined,
+      twitter: leerEntero(formData, "followersTwitter") ?? undefined,
+      tiktok: leerEntero(formData, "followersTiktok") ?? undefined,
+      youtube: leerEntero(formData, "followersYoutube") ?? undefined,
+    },
+  };
+  // Si el club apunta sus partidos, la media sale de ellos y la casilla
+  // va bloqueada: no llega en el formulario y no se toca.
+  if (formData.has("averageAttendance")) {
+    cambios.average_attendance = leerEntero(formData, "averageAttendance");
+  }
+
+  const { error } = await supabase.from("clubs").update(cambios).eq("id", user.id);
+
+  if (error) return fallo("guardarTusNumeros", error, t("podidoGuardarIntentaloNuevo"));
+
+  revalidatePath(RUTA_PANEL);
+  revalidatePath(`${RUTA_PANEL}/alcance`);
+  return { ok: true };
+}
+
+// ---------------------------------------------------------------------
 // 4 bis. Instalaciones (migración 0025)
 // ---------------------------------------------------------------------
 /**

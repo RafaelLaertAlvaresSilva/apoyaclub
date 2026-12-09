@@ -139,8 +139,14 @@ function jugadoresDelClub(
 ): { valor: number; procedencia: string } | null {
   const conRecuento = equipos.filter((equipo) => (equipo.playerCount ?? 0) > 0);
   const sumados = conRecuento.reduce((suma, equipo) => suma + (equipo.playerCount ?? 0), 0);
+  const declarados = perfil?.youthPlayersCount ?? 0;
 
-  if (sumados > 0) {
+  // Las dos fuentes son del club: la suma de los equipos de la ficha y el
+  // total que escribe a mano. Si no coinciden, casi siempre es porque la
+  // ficha tiene solo algunos equipos, así que vale la mayor. Antes salían
+  // las dos en el dossier (52 en un sitio y 200 en otro) y no se entendía
+  // nada (Rafael, 8/12/2026).
+  if (sumados > 0 && sumados >= declarados) {
     return {
       valor: sumados,
       procedencia:
@@ -271,9 +277,19 @@ function bloqueDeclarado(
     );
   }
 
-  if (equipos.length > 0) {
+  // Igual que los jugadores: la mayor de las dos (equipos dados de alta
+  // en la ficha o el total que escribe el club).
+  const totalEquipos = Math.max(equipos.length, perfil?.youthTeamsCount ?? 0);
+  if (totalEquipos > 0) {
     cifras.push(
-      cifra("equipos", t("cifras.equipos"), equipos.length, "equipos", "declarado", t("procedencia.equipos")),
+      cifra(
+        "equipos",
+        t("cifras.equipos"),
+        totalEquipos,
+        "equipos",
+        "declarado",
+        totalEquipos === equipos.length ? t("procedencia.equipos") : declaradoPorElClub,
+      ),
     );
   }
 

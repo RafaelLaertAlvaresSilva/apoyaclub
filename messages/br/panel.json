@@ -46,6 +46,7 @@
       "publico": "Público",
       "alcance": "Alcance",
       "oportunidades": "Oportunidades",
+      "buscarEmpresas": "Buscar empresas",
       "objetivos": "A quem escrever",
       "solicitudes": "Pedidos",
       "dossier": "Dossiê",
@@ -1459,6 +1460,24 @@
         "declarado": "Declarado",
         "deducido": "Deduzido"
       }
+    },
+    "numeros": {
+      "titulo": "Seus números",
+      "info": "São os números que a empresa vê no seu dossiê. Cada um vai separado: a mesma pessoa pode ser atleta, família e sócio, então nunca se somam.",
+      "grupoClub": "O clube",
+      "grupoPartidos": "Nos jogos",
+      "grupoRedes": "Nas redes",
+      "equipos": "Equipes",
+      "jugadores": "Atletas",
+      "familias": "Famílias",
+      "socios": "Sócios",
+      "publico": "Público médio em casa",
+      "publicoAyuda": "Uma estimativa honesta vale. Se você registrar os jogos em Público, a média é calculada sozinha.",
+      "publicoContado": "Calculada com {n, plural, one {o jogo} other {os # jogos}} que você registrou em Público.",
+      "apuntarPartidos": "Registrar jogos →",
+      "guardar": "Salvar",
+      "guardado": "Salvo.",
+      "verDossier": "Ver como aparecem no seu dossiê →"
     }
   },
   "plantillas": {
@@ -1605,10 +1624,10 @@
       "cantera": "Categorias de base",
       "canteraTexto": "Dados agregados das categorias de base do clube.",
       "tarjetaEquipos": "Equipes",
-      "tarjetaJugadores": "Jogadores",
+      "tarjetaJugadores": "Atletas",
       "tarjetaFamilias": "Famílias",
-      "audiencia": "Audiência em números",
-      "audienciaTexto": "O mais importante, em poucas palavras, e abaixo os números um a um. Cada número vai separado: não se somam.",
+      "audiencia": "Nosso público",
+      "audienciaTexto": "Quantas pessoas o clube alcança. Cada número vai separado: a mesma pessoa pode ser atleta, família e sócio.",
       "confian": "Confiam em nós",
       "patrocinadores": "Patrocinadores atuais",
       "patrocinadoresTexto": "Empresas que já colaboram com o clube.",
@@ -1645,7 +1664,14 @@
         "video": "Escaneie para ver nosso vídeo",
         "enlace": "Escaneie para saber mais"
       },
-      "audienciaTextoSoloCifras": "Cada número com a sua origem. Eles não se somam."
+      "audienciaTextoSoloCifras": "Cada número com a sua origem. Eles não se somam.",
+      "grupoClub": "O clube",
+      "grupoPartidos": "Nos jogos",
+      "publicoMedio": "Público médio por jogo",
+      "publicoMedioEnCasa": "Público médio por jogo em casa",
+      "recordPublico": "Recorde de público",
+      "recordContra": "contra {rival}",
+      "tarjetaSocios": "Sócios"
     },
     "informe": {
       "portada": "Relatório de patrocínio",

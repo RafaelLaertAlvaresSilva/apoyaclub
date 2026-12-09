@@ -43,9 +43,31 @@ function Estrellas({ nota }: { nota: number }) {
   );
 }
 
+/**
+ * La última búsqueda, en la memoria de la pestaña (Rafael, 9/12/2026:
+ * buscaba, se iba a Tareas, volvía y la búsqueda había desaparecido).
+ *
+ * Vive en el propio módulo, no en el navegador ni en la base de datos:
+ * se mantiene mientras el club se mueve por el panel y se pierde al
+ * recargar o cerrar la pestaña. Así no se guarda ningún dato de Google
+ * (sus condiciones no lo permiten) y el club tampoco gasta otra
+ * búsqueda por haber mirado sus tareas.
+ */
+type MemoriaDeLaBusqueda = {
+  elegidos: TipoDeNegocio[];
+  resultados: ResultadoPorTipo[] | null;
+  prueba: boolean;
+  quedan: number;
+  /** Los negocios ya apuntados en "A quién escribir", por su id. */
+  apuntados: Set<string>;
+};
+let memoria: MemoriaDeLaBusqueda | null = null;
+
 function TarjetaNegocio({ negocio, sector }: { negocio: Negocio; sector: string }) {
   const t = useTranslations("panel.buscarEmpresas");
-  const [estado, setEstado] = useState<"nada" | "apuntado" | "error">("nada");
+  const [estado, setEstado] = useState<"nada" | "apuntado" | "error">(() =>
+    memoria?.apuntados.has(negocio.id) ? "apuntado" : "nada",
+  );
   const [pendiente, empezar] = useTransition();
 
   return (
@@ -85,7 +107,9 @@ function TarjetaNegocio({ negocio, sector }: { negocio: Negocio; sector: string 
                 telefono: negocio.telefono,
                 direccion: negocio.direccion,
               });
-              setEstado("ok" in r ? "apuntado" : "error");
+              const bien = "ok" in r;
+              if (bien) memoria?.apuntados.add(negocio.id);
+              setEstado(bien ? "apuntado" : "error");
             })
           }
           className="rounded-lg border border-teal-300 bg-teal-50 px-3 py-1.5 text-sm font-semibold text-teal-800 hover:bg-teal-100 disabled:opacity-70"
@@ -151,10 +175,12 @@ function GrupoDeNegocios({ resultado, color }: { resultado: ResultadoPorTipo; co
 export function BuscadorDeNegocios({ disponible, quedan: quedanAlEmpezar, ciudad, urlApi }: Props) {
   const t = useTranslations("panel.buscarEmpresas");
   const locale = useLocale();
-  const [elegidos, setElegidos] = useState<TipoDeNegocio[]>([]);
-  const [resultados, setResultados] = useState<ResultadoPorTipo[] | null>(null);
-  const [prueba, setPrueba] = useState(false);
-  const [quedan, setQuedan] = useState(quedanAlEmpezar);
+  const [elegidos, setElegidos] = useState<TipoDeNegocio[]>(() => memoria?.elegidos ?? []);
+  const [resultados, setResultados] = useState<ResultadoPorTipo[] | null>(() => memoria?.resultados ?? null);
+  const [prueba, setPrueba] = useState(() => memoria?.prueba ?? false);
+  // Lo que dice el servidor manda; la memoria solo si es más baja (una
+  // búsqueda que el servidor aún no había contado al pintar la página).
+  const [quedan, setQuedan] = useState(() => Math.min(quedanAlEmpezar, memoria?.quedan ?? quedanAlEmpezar));
   const [error, setError] = useState<string | null>(null);
   const [buscando, setBuscando] = useState(false);
 
@@ -188,6 +214,13 @@ export function BuscadorDeNegocios({ disponible, quedan: quedanAlEmpezar, ciudad
       } else {
         setResultados(datos.resultados);
         setPrueba(Boolean(datos.prueba));
+        memoria = {
+          elegidos,
+          resultados: datos.resultados,
+          prueba: Boolean(datos.prueba),
+          quedan: typeof datos.quedan === "number" ? datos.quedan : quedan,
+          apuntados: new Set(),
+        };
       }
       if (typeof datos.quedan === "number") setQuedan(datos.quedan);
     } catch {

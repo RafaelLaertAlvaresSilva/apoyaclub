@@ -18,7 +18,7 @@ import {
   WidthType,
 } from "docx";
 import {
-  cifrasSencillasDeAudiencia,
+  audienciaDelDossier,
   deportesDelClub,
   limpiarDireccion,
   redesDelClub,
@@ -27,8 +27,7 @@ import {
 import {
   calcularAlcance,
   cifrasDePortada,
-  resumenLlano,
-  unidadEnTexto,
+  type CifraDeAlcance,
 } from "@/lib/alcance";
 import type { DatosDossier } from "@/lib/dossier-datos";
 import { ORDEN_POR_DEFECTO, type BloqueDossier } from "@/lib/dossier-orden";
@@ -40,7 +39,6 @@ import {
 } from "@/lib/dossier-patrocinadores";
 import { descargarImagen, encajarEn, type ImagenDescargada } from "@/lib/imagenes-remotas";
 import { OPCIONES_POR_DEFECTO } from "@/lib/dossier-opciones";
-import { repartoSinRepetir } from "@/lib/dossier-sin-repetir";
 import { qrDelDossier } from "@/lib/dossier-qr";
 import { precioMasBajo, textoDelPrecio } from "@/lib/format";
 import { textosDeDocumento, type TextosDocumento } from "@/lib/textos-documento";
@@ -416,14 +414,38 @@ export async function generarDossierWord(datos: DatosDossier, idioma?: string): 
   const alcance = calcularAlcance({ perfil, equipos, partidos }, tAlcance, textos.intlLocale);
   const cifrasPortada = cifrasDePortada(alcance);
   // Cada dato una sola vez (ver `lib/dossier-sin-repetir.ts`).
-  const reparto = repartoSinRepetir({
-    perfil,
-    vaIdentidad: incluir("identidad"),
-    cifrasPortada,
-    cifrasAudiencia: cifrasSencillasDeAudiencia(alcance),
-    frasesLlanas: resumenLlano(alcance, tAlcance, textos.intlLocale),
-  });
-  const { cifrasAudiencia, frasesLlanas } = reparto;
+  // El resumen de la descripción en la portada, solo si no va "Quiénes
+  // somos" (que ya la lleva entera).
+  const resumenEnPortada = !incluir("identidad") && !!perfil.description;
+
+  // "Nuestra audiencia", lo mismo que el PDF (Rafael, 8/12/2026): dos
+  // filas, "El club" y "En los partidos", con las mismas etiquetas que
+  // la portada.
+  const audiencia = audienciaDelDossier(alcance);
+  const etiquetaDeCifra = (cifra: CifraDeAlcance): string => {
+    switch (cifra.id) {
+      case "equipos":
+        return t("tarjetaEquipos");
+      case "jugadores":
+        return t("tarjetaJugadores");
+      case "familias":
+        return t("tarjetaFamilias");
+      case "socios":
+        return t("tarjetaSocios");
+      case "mejorPartido":
+        return t("recordPublico");
+      default:
+        return cifra.etiqueta === tAlcance("cifras.publicoMedioEnCasa") ? t("publicoMedioEnCasa") : t("publicoMedio");
+    }
+  };
+  const tarjetasDe = (cifras: CifraDeAlcance[]) =>
+    cifras.map((cifra) =>
+      tarjetaDeCifra(
+        formatoNumero.format(cifra.valor),
+        etiquetaDeCifra(cifra),
+        cifra.id === "mejorPartido" ? cifra.procedencia : undefined,
+      ),
+    );
 
   // "Redes sociales" sale con "Quiénes somos" o con "Audiencia", que son
   // de donde venían esos datos antes de tener apartado propio.
@@ -461,14 +483,14 @@ export async function generarDossierWord(datos: DatosDossier, idioma?: string): 
     cuerpo.push(parrafo([deportes.join(" · "), ubicacion].filter(Boolean).join(" · "), { color: GRIS, tamano: 21, espacioDespues: 240 }));
   }
 
-  if (reparto.resumenEnPortada && perfil.description) {
+  if (resumenEnPortada && perfil.description) {
     cuerpo.push(parrafo(recortar(perfil.description, 300), { espacioDespues: 320, interlineado: 320 }));
   }
 
   if (cifrasPortada.length > 0) {
     cuerpo.push(
       rejillaDeTarjetas(
-        cifrasPortada.map((cifra) => tarjetaDeCifra(formatoNumero.format(cifra.valor), cifra.etiqueta)),
+        cifrasPortada.map((cifra) => tarjetaDeCifra(formatoNumero.format(cifra.valor), etiquetaDeCifra(cifra))),
         4,
       ),
     );
@@ -539,6 +561,22 @@ export async function generarDossierWord(datos: DatosDossier, idioma?: string): 
   // luego qué ofrece, a quién llega y quién confía ya en él. Cada uno
   // añade lo suyo a `cuerpo` si va (marcado y con datos). El contacto
   // cierra siempre, aquí debajo.
+  function seccionAudiencia() {
+    if (audiencia.club.length === 0 && audiencia.partidos.length === 0) return;
+    cuerpo.push(...cabecera(t("aQuienLlegas"), t("audiencia"), t("audienciaTexto")));
+    if (audiencia.club.length > 0) {
+      cuerpo.push(parrafo(t("grupoClub"), { negrita: true, color: NAVY, tamano: 19, espacioDespues: 80, conElSiguiente: true }));
+      cuerpo.push(rejillaDeTarjetas(tarjetasDe(audiencia.club), 4));
+    }
+    if (audiencia.partidos.length > 0) {
+      cuerpo.push(
+        parrafo(t("grupoPartidos"), { negrita: true, color: NAVY, tamano: 19, espacioAntes: 200, espacioDespues: 80, conElSiguiente: true }),
+      );
+      cuerpo.push(rejillaDeTarjetas(tarjetasDe(audiencia.partidos), 4));
+    }
+    cuerpo.push(parrafo(tAlcance("avisoDeOrigen"), { color: GRIS_TENUE, tamano: 16, espacioAntes: 160 }));
+  }
+
   const bloques: Record<BloqueDossier | "redes", () => void> = {
     identidad: () => {
       if (incluir("identidad") && perfil.description) {
@@ -726,48 +764,12 @@ export async function generarDossierWord(datos: DatosDossier, idioma?: string): 
         );
       }
     },
+    // "Cantera" y "Audiencia" son ahora una sola sección (ver el PDF).
     cantera: () => {
-      if (incluir("cantera")) {
-        const cifras = [
-          reparto.cantera.equipos && perfil.youthTeamsCount != null ? tarjetaDeCifra(formatoNumero.format(perfil.youthTeamsCount), t("tarjetaEquipos")) : null,
-          reparto.cantera.jugadores && perfil.youthPlayersCount != null ? tarjetaDeCifra(formatoNumero.format(perfil.youthPlayersCount), t("tarjetaJugadores")) : null,
-          reparto.cantera.familias && perfil.youthFamiliesCount != null ? tarjetaDeCifra(formatoNumero.format(perfil.youthFamiliesCount), t("tarjetaFamilias")) : null,
-        ].filter((cifra): cifra is Paragraph[] => cifra !== null);
-
-        if (cifras.length > 0) {
-          cuerpo.push(...cabecera(t("aQuienLlegas"), t("cantera"), t("canteraTexto")));
-          cuerpo.push(rejillaDeTarjetas(cifras, 3));
-        }
-      }
+      if (incluir("cantera") && !incluir("audiencia")) seccionAudiencia();
     },
     audiencia: () => {
-      if (incluir("audiencia") && alcance.hayCifras && (frasesLlanas.length > 0 || cifrasAudiencia.length > 0)) {
-        cuerpo.push(...cabecera(t("aQuienLlegas"), t("audiencia"), t(frasesLlanas.length > 0 ? "audienciaTexto" : "audienciaTextoSoloCifras")));
-
-        // Primero en cristiano, y debajo las cifras una a una, cada una con
-        // una etiqueta corta de dónde sale: lo mismo que el PDF.
-        if (frasesLlanas.length > 0) {
-          cuerpo.push(recuadro(frasesLlanas.map((frase, indice) => parrafo(frase, { tamano: 21, espacioDespues: indice < frasesLlanas.length - 1 ? 60 : 0 }))));
-          cuerpo.push(separacion(160));
-        }
-
-        if (cifrasAudiencia.length > 0) {
-          cuerpo.push(
-            rejillaDeTarjetas(
-              cifrasAudiencia.map((cifra) =>
-                tarjetaDeCifra(
-                  `${formatoNumero.format(cifra.valor)} ${unidadEnTexto(cifra.unidad, cifra.valor, tAlcance)}`,
-                  cifra.etiqueta,
-                  cifra.origen === "contado" ? t("origenContado") : t("origenDeclarado"),
-                ),
-              ),
-              3,
-            ),
-          );
-        }
-
-        cuerpo.push(parrafo(tAlcance("avisoDeOrigen"), { color: GRIS_TENUE, tamano: 16, espacioAntes: 160 }));
-      }
+      if (incluir("audiencia")) seccionAudiencia();
     },
     patrocinadores: () => {
       if (incluir("patrocinadores")) {

@@ -1414,6 +1414,24 @@
         "declarado": "Declarado",
         "deducido": "Deducido"
       }
+    },
+    "numeros": {
+      "titulo": "Tus números",
+      "info": "Son las cifras que ve la empresa en tu dossier. Cada una va por separado: la misma persona puede ser jugador, familia y socio, así que nunca se suman.",
+      "grupoClub": "El club",
+      "grupoPartidos": "En los partidos",
+      "grupoRedes": "En redes",
+      "equipos": "Equipos",
+      "jugadores": "Jugadores y jugadoras",
+      "familias": "Familias",
+      "socios": "Socios",
+      "publico": "Público medio en casa",
+      "publicoAyuda": "Una estimación honesta vale. Si apuntas tus partidos en Público, se calcula sola.",
+      "publicoContado": "Se calcula sola con {n, plural, one {el partido} other {los # partidos}} que has apuntado en Público.",
+      "apuntarPartidos": "Apuntar partidos →",
+      "guardar": "Guardar",
+      "guardado": "Guardado.",
+      "verDossier": "Ver cómo salen en tu dossier →"
     }
   },
   "tema": {
@@ -1436,6 +1454,7 @@
       "publico": "Público",
       "alcance": "Alcance",
       "oportunidades": "Oportunidades",
+      "buscarEmpresas": "Buscar empresas",
       "objetivos": "A quién escribir",
       "solicitudes": "Solicitudes",
       "dossier": "Dossier",
@@ -1605,10 +1624,10 @@
       "cantera": "Cantera",
       "canteraTexto": "Datos agregados de las categorías inferiores del club.",
       "tarjetaEquipos": "Equipos",
-      "tarjetaJugadores": "Jugadores",
+      "tarjetaJugadores": "Jugadores y jugadoras",
       "tarjetaFamilias": "Familias",
-      "audiencia": "Audiencia en cifras",
-      "audienciaTexto": "Lo más importante, en pocas palabras, y debajo las cifras una a una. Cada cifra va por separado: no se suman entre sí.",
+      "audiencia": "Nuestra audiencia",
+      "audienciaTexto": "A cuánta gente llega el club. Cada cifra va por separado: la misma persona puede ser jugador, familia y socio.",
       "confian": "Confían en nosotros",
       "patrocinadores": "Patrocinadores actuales",
       "patrocinadoresTexto": "Empresas que ya colaboran con el club.",
@@ -1645,7 +1664,14 @@
         "video": "Escanea para ver nuestro vídeo",
         "enlace": "Escanea para saber más"
       },
-      "audienciaTextoSoloCifras": "Cada cifra con de dónde sale. No se suman entre sí."
+      "audienciaTextoSoloCifras": "Cada cifra con de dónde sale. No se suman entre sí.",
+      "grupoClub": "El club",
+      "grupoPartidos": "En los partidos",
+      "publicoMedio": "Público medio por partido",
+      "publicoMedioEnCasa": "Público medio por partido en casa",
+      "recordPublico": "Récord de público",
+      "recordContra": "contra {rival}",
+      "tarjetaSocios": "Socios"
     },
     "informe": {
       "portada": "Informe de patrocinio",

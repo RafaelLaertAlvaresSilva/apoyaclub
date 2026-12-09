@@ -73,6 +73,13 @@ const GRUPOS: Grupo[] = [
         href: "/panel/oportunidades",
         etiqueta: "Oportunidades",
       },
+      // Buscar negocios cerca del club (Google), con su propia entrada
+      // (Rafael, 9/12/2026): dentro de "A quién escribir" se perdía.
+      {
+        id: "buscarEmpresas",
+        href: "/panel/objetivos/buscar",
+        etiqueta: "Buscar empresas",
+      },
       // La libreta de empresas a las que el club quiere escribir
       // (migración 0041). Va pegada a Oportunidades porque es el paso
       // siguiente: ya sabes qué ofreces, ahora a quién.
@@ -147,8 +154,15 @@ const CLAVE_DEL_GRUPO: Record<string, string> = {
  */
 function estaAbierto(ruta: string, href: string): boolean {
   if (href === "/panel") return ruta === "/panel";
-  return ruta === href || ruta.startsWith(`${href}/`);
+  const coincide = (h: string) => ruta === h || ruta.startsWith(`${h}/`);
+  if (!coincide(href)) return false;
+  // Si otra entrada más concreta también coincide, la abierta es esa:
+  // en /panel/objetivos/buscar se enciende "Buscar empresas", no "A
+  // quién escribir".
+  return !TODAS_LAS_RUTAS.some((otra) => otra.length > href.length && coincide(otra));
 }
+
+const TODAS_LAS_RUTAS = GRUPOS.flatMap((grupo) => grupo.enlaces.map((enlace) => enlace.href));
 
 /**
  * Cada entrada del menú es un botón con su borde, no un texto suelto.

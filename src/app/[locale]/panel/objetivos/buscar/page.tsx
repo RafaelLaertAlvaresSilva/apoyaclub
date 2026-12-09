@@ -36,7 +36,7 @@ export default async function BuscarNegociosPage() {
 
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
-      <CabeceraDePagina icono="objetivos" etiqueta={t("cabecera.panel")} titulo={t("cabecera.titulo")} texto={t("cabecera.texto")} />
+      <CabeceraDePagina icono="buscarEmpresas" etiqueta={t("cabecera.panel")} titulo={t("cabecera.titulo")} texto={t("cabecera.texto")} />
       <p className="text-sm">
         <Link href="/panel/objetivos" className="font-semibold text-teal-800 underline">
           ← {t("volver")}

@@ -185,3 +185,27 @@ export function cifrasSencillasDeAudiencia(informe: InformeDeAlcance): CifraDeAl
     // Cuántos equipos tiene el club ya lo dice el apartado "Equipos".
     .filter((cifra) => cifra.unidad !== "equipos");
 }
+
+/**
+ * La sección "Nuestra audiencia" del dossier (Rafael, 8/12/2026): antes
+ * eran dos ("Cantera" y "Audiencia en cifras") con cifras que se
+ * contradecían y tres bloques que costaba entender. Ahora, dos grupos
+ * y nada más:
+ *
+ *   - El club: equipos, jugadores, familias y socios.
+ *   - En los partidos: el público medio y el récord de público.
+ *
+ * Los seguidores van en "Redes sociales", con el enlace a cada red.
+ */
+export function audienciaDelDossier(informe: InformeDeAlcance): {
+  club: CifraDeAlcance[];
+  partidos: CifraDeAlcance[];
+} {
+  const todas = informe.bloques.flatMap((bloque) => bloque.cifras);
+  const porIds = (ids: string[]) =>
+    ids.map((id) => todas.find((cifra) => cifra.id === id)).filter((cifra): cifra is CifraDeAlcance => !!cifra);
+  return {
+    club: porIds(["equipos", "jugadores", "familias", "socios"]),
+    partidos: porIds(["publicoMedio", "mejorPartido"]),
+  };
+}

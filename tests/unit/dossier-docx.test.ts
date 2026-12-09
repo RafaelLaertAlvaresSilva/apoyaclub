@@ -93,7 +93,7 @@ describe("generarDossierWord", () => {
     expect(xml).not.toContain("1700");
   });
 
-  it("marca de dónde sale cada cifra, en sencillo y sin las cuentas deducidas", async () => {
+  it("enseña la audiencia en dos grupos claros, sin bloques ni cuentas deducidas", async () => {
     const partido = (fecha: string, publico: number) => ({
       id: fecha,
       clubId: "club-1",
@@ -119,10 +119,13 @@ describe("generarDossierWord", () => {
       ),
     );
 
-    // Una etiqueta corta por cifra, en vez de los tres bloques
-    // ("contado", "declarado", "deducido") que costaba entender.
-    expect(xml).toContain("Contado en los partidos");
-    expect(xml).toContain("Partidos apuntados");
+    // "Nuestra audiencia": "El club" y "En los partidos", en vez de los
+    // tres bloques ("contado", "declarado", "deducido") que costaba
+    // entender (Rafael, 8/12/2026).
+    expect(xml).toContain("Nuestra audiencia");
+    expect(xml).toContain("El club");
+    expect(xml).toContain("En los partidos");
+    expect(xml).toContain("Récord de público");
     expect(xml).not.toContain("Lo que se deduce");
     expect(xml).not.toContain("200 personas × 3 partidos en casa");
     expect(xml).toContain("ApoyaClub no las verifica");
