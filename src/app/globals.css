@@ -924,3 +924,43 @@ details[open] > .faq-respuesta {
     transform: translateY(-14px) rotate(12deg);
   }
 }
+
+/* VITRINA DE ESCUDOS de la portada («Clubes que ya usan ApoyaClub»).
+ * A partir de 5 clubes la fila gira sola: la lista va dos veces seguida y
+ * se desplaza media pista, así el final empalma con el principio sin
+ * salto. Se para al pasar el ratón o al llegar con el teclado. Quien
+ * pide menos movimiento ve los escudos quietos, en varias filas. */
+.vitrina {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.vitrina-pista {
+  animation: vitrina-gira var(--vitrina-duracion, 40s) linear infinite;
+}
+.vitrina:hover .vitrina-pista,
+.vitrina:focus-within .vitrina-pista {
+  animation-play-state: paused;
+}
+@keyframes vitrina-gira {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vitrina {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .vitrina-pista {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .vitrina-copia {
+    display: none;
+  }
+}
