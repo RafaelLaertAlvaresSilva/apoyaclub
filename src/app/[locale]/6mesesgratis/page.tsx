@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Header } from "@/components/Header";
 import { Link } from "@/i18n/navigation";
 import { paisDelIdioma } from "@/lib/paises";
-import { MESES_PILOTO, PLAZAS_PILOTO, origenDeCampana, plazasPilotoLibres, sonLasUltimasPlazas } from "@/lib/piloto";
+import { MESES_PILOTO, PLAZAS_PILOTO, origenDeCampana, pilotoTerminado, plazasPilotoDisponibles, sonLasUltimasPlazas } from "@/lib/piloto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { FondoDeHeroe } from "../components/secciones";
 import { EntradaAlBajar } from "../components/EntradaAlBajar";
@@ -41,12 +41,16 @@ export default async function PilotoPage({
   const tVideo = await getTranslations("home.video");
 
   let libres: number | null = null;
+  const pais = paisDelIdioma(await getLocale());
+  // Pasada la fecha de fin, la página lo dice aunque no se pueda leer la base de datos.
+  const terminado = pilotoTerminado(pais);
   try {
     // Las plazas del país de la página: en /br, las de Brasil.
-    libres = await plazasPilotoLibres(createAdminClient(), paisDelIdioma(await getLocale()));
+    libres = await plazasPilotoDisponibles(createAdminClient(), pais);
   } catch {
     // Sin la clave de servicio (en local) la página se enseña sin contador.
   }
+  if (terminado) libres = 0;
   const completo = libres === 0;
   // De qué anuncio viene (?a=A): se pasa al registro para que el panel
   // de administrador sepa qué anuncio trae clubes.
@@ -73,7 +77,7 @@ export default async function PilotoPage({
   const estadoDePlazas =
     libres === null ? null : completo ? (
       <p className="mx-auto mt-7 inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-5 py-2 text-sm font-bold text-amber-900">
-        {t("completo")}
+        {terminado ? t("terminado") : t("completo")}
       </p>
     ) : (
       <div className="mt-7 flex flex-col items-center gap-2 lg:items-start">

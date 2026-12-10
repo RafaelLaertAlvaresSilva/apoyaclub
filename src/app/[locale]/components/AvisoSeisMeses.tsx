@@ -2,7 +2,7 @@ import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { paisDelIdioma } from "@/lib/paises";
-import { MESES_PILOTO, PLAZAS_PILOTO, plazasPilotoLibres, sonLasUltimasPlazas } from "@/lib/piloto";
+import { MESES_PILOTO, PLAZAS_PILOTO, plazasPilotoDisponibles, sonLasUltimasPlazas } from "@/lib/piloto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { CtaFijoMovil } from "./CtaFijoMovil";
 import { TarjetaCerrable } from "./TarjetaCerrable";
@@ -18,7 +18,8 @@ import { TarjetaCerrable } from "./TarjetaCerrable";
  * Los dos avisos llevan `?a=WEB` para que el panel de administrador
  * distinga a quien llega desde la propia web de quien llega del anuncio.
  *
- * Desaparecen solos cuando se llenan las plazas, y también si no se
+ * Desaparecen solos cuando se llenan las plazas o pasa la fecha de fin
+ * (`FIN_PILOTO`), y también si no se
  * puede saber cuántas quedan: mejor no anunciar nada que anunciar plazas
  * que ya no hay.
  */
@@ -27,7 +28,7 @@ const ENLACE = "/6mesesgratis?a=WEB";
 async function plazasLibres(): Promise<number | null> {
   try {
     // Las plazas del país de la página: en /br, las de Brasil.
-    return await plazasPilotoLibres(createAdminClient(), paisDelIdioma(await getLocale()));
+    return await plazasPilotoDisponibles(createAdminClient(), paisDelIdioma(await getLocale()));
   } catch {
     return null;
   }
@@ -75,7 +76,10 @@ export async function FranjaSeisMeses() {
             <span className="sm:hidden">{t("plazasCorto", { n: libres })}</span>
           </>
         ) : (
-          t("plazasLimitadas")
+          <>
+            <span className="hidden sm:inline">{t("plazasLimitadas")}</span>
+            <span className="sm:hidden">{t("plazasLimitadasCorto")}</span>
+          </>
         )}
       </span>
       {/* En el teléfono basta con la frase y la flecha: el botón con

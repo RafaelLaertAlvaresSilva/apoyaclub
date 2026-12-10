@@ -1151,6 +1151,7 @@
     "texto": "Procuramos {plazas} clubes de qualquer modalidade para experimentar o ApoyaClub antes de todo mundo. Você tem a ferramenta completa durante {meses} meses, sem cartão. Em troca, só pedimos que nos conte o que funciona e o que não funciona.",
     "plazasQuedan": "{n, plural, one {Última vaga: resta #} other {Últimas vagas: restam #}} de {total}",
     "completo": "As vagas dos 6 meses grátis já foram preenchidas. Você pode começar mesmo assim com o mês grátis de sempre.",
+    "terminado": "A promoção de 6 meses grátis terminou. Você pode começar mesmo assim com o mês grátis de sempre.",
     "cta": "Reservar minha vaga",
     "ctaCompleto": "Começar com 1 mês grátis",
     "condiciones": "Sem cartão · Sem fidelidade · Todas as modalidades",
@@ -1204,6 +1205,7 @@
     "plazasCorto": "{n, plural, one {Última vaga} other {Últimas # vagas}}",
     "cerrarTarjeta": "Fechar",
     "plazasLimitadas": "Vagas limitadas",
+    "plazasLimitadasCorto": "Vagas limitadas",
     "plazasLimitadasLargo": "Vagas limitadas · Por ordem de inscrição",
     "alCubrirse": "Quando forem preenchidas, volta o mês grátis de sempre."
   },

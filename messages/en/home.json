@@ -685,7 +685,7 @@
     "texto": "Try 1 month free",
     "seisMeses": "Get {meses} months free",
     "seisMesesCondiciones": "{n, plural, one {Last place} other {Last # places}} · No card · No commitment",
-    "seisMesesCondicionesLimitadas": "Limited places · No card · No commitment"
+    "seisMesesCondicionesLimitadas": "Until 31 January · No card · No commitment"
   },
   "paraClubes": {
     "meta": {
@@ -1146,11 +1146,12 @@
       "titulo": "6 months free for your club",
       "descripcion": "We're looking for clubs from any sport to try ApoyaClub free for 6 months, no card needed. In return, you tell us what works."
     },
-    "etiqueta": "6 months free · Only 20 clubs",
+    "etiqueta": "6 months free · Until 31 January",
     "titulo": "{meses} months free for your club",
     "texto": "We're looking for {plazas} clubs from any sport to try ApoyaClub before anyone else. You get the full tool for {meses} months, no card needed. In return, all we ask is that you tell us what works for you and what doesn't.",
     "plazasQuedan": "{n, plural, one {Last place: # left} other {Last places: # left}} out of {total}",
     "completo": "All places for the 6 months free have been taken. You can still start with the usual free month.",
+    "terminado": "The 6 months free offer ended on 31 January. You can still start with the usual free month.",
     "cta": "Book my place",
     "ctaCompleto": "Start with 1 month free",
     "condiciones": "No card · No commitment · All sports",
@@ -1203,9 +1204,10 @@
     "franjaCorta": "{meses} months free",
     "plazasCorto": "{n, plural, one {Last place} other {Last # places}}",
     "cerrarTarjeta": "Close",
-    "plazasLimitadas": "Limited places",
-    "plazasLimitadasLargo": "Limited places · First come, first served",
-    "alCubrirse": "Once they're gone, it's back to the usual free month."
+    "plazasLimitadas": "Only 20 clubs, until 31 January",
+    "plazasLimitadasCorto": "Until 31 January",
+    "plazasLimitadasLargo": "Only 20 clubs · Until 31 January",
+    "alCubrirse": "Once the 20 places are taken or 31 January arrives, it's back to the usual free month."
   },
   "quienes": {
     "meta": {

@@ -685,7 +685,7 @@
     "texto": "Prueba 1 mes gratis",
     "seisMeses": "Consigue {meses} meses gratis",
     "seisMesesCondiciones": "{n, plural, one {Última plaza} other {Últimas # plazas}} · Sin tarjeta · Sin permanencia",
-    "seisMesesCondicionesLimitadas": "Plazas limitadas · Sin tarjeta · Sin permanencia"
+    "seisMesesCondicionesLimitadas": "Hasta el 31 de enero · Sin tarjeta · Sin permanencia"
   },
   "paraClubes": {
     "meta": {
@@ -1146,11 +1146,12 @@
       "titulo": "6 meses gratis para tu club",
       "descripcion": "Buscamos clubes de cualquier deporte para probar ApoyaClub 6 meses gratis, sin tarjeta. A cambio, nos cuentas qué te funciona."
     },
-    "etiqueta": "6 meses gratis · Solo 20 clubes",
+    "etiqueta": "6 meses gratis · Hasta el 31 de enero",
     "titulo": "{meses} meses gratis para tu club",
     "texto": "Buscamos {plazas} clubes de cualquier deporte para probar ApoyaClub antes que nadie. Tienes la herramienta completa durante {meses} meses, sin tarjeta. A cambio, solo te pedimos que nos cuentes qué te funciona y qué no.",
     "plazasQuedan": "{n, plural, one {Última plaza: queda #} other {Últimas plazas: quedan #}} de {total}",
     "completo": "Las plazas de los 6 meses gratis ya están cubiertas. Puedes empezar igualmente con el mes gratis de siempre.",
+    "terminado": "La promoción de 6 meses gratis terminó el 31 de enero. Puedes empezar igualmente con el mes gratis de siempre.",
     "cta": "Reservar mi plaza",
     "ctaCompleto": "Empezar con 1 mes gratis",
     "condiciones": "Sin tarjeta · Sin permanencia · Todos los deportes",
@@ -1203,9 +1204,10 @@
     "franjaCorta": "{meses} meses gratis",
     "plazasCorto": "{n, plural, one {Última plaza} other {Últimas # plazas}}",
     "cerrarTarjeta": "Cerrar",
-    "plazasLimitadas": "Plazas limitadas",
-    "plazasLimitadasLargo": "Plazas limitadas · Por orden de inscripción",
-    "alCubrirse": "Cuando se cubran, se vuelve al mes gratis de siempre."
+    "plazasLimitadas": "Solo 20 clubes, hasta el 31 de enero",
+    "plazasLimitadasCorto": "Hasta el 31 de enero",
+    "plazasLimitadasLargo": "Solo 20 clubes · Hasta el 31 de enero",
+    "alCubrirse": "Cuando se cubran las 20 plazas o llegue el 31 de enero, se vuelve al mes gratis de siempre."
   },
   "quienes": {
     "meta": {

@@ -22,6 +22,22 @@ export const PLAZAS_PILOTO = 20;
  */
 export const ULTIMAS_PLAZAS = 5;
 
+/**
+ * Último día de los 6 meses gratis, por país (Rafael, 10/12/2026: «los 20
+ * primeros clubes, hasta el 31 de enero», doble urgencia y sin contador).
+ * Es el primer instante en que ya NO vale: el 1 de febrero de 2027 a las
+ * 00:00 de Madrid. Portugal y Brasil, de momento, sin fecha.
+ */
+export const FIN_PILOTO: Partial<Record<Pais, Date>> = {
+  ES: new Date("2027-01-31T23:00:00Z"),
+};
+
+/** Si la promoción ya ha terminado por fecha en ese país. */
+export function pilotoTerminado(pais: Pais, ahora: Date = new Date()): boolean {
+  const fin = FIN_PILOTO[pais];
+  return fin !== undefined && ahora.getTime() >= fin.getTime();
+}
+
 /** Si ya se dice cuántas quedan (son las últimas). */
 export function sonLasUltimasPlazas(libres: number): boolean {
   return libres > 0 && libres <= ULTIMAS_PLAZAS;
@@ -47,6 +63,20 @@ export async function plazasPilotoLibres(admin: SupabaseClient, pais: Pais = "ES
   } catch {
     return null;
   }
+}
+
+/**
+ * Las plazas que se pueden ofrecer: las libres, o 0 si la promoción ya ha
+ * terminado por fecha. Es lo que usan la web y el registro; el panel de
+ * administrador sigue mirando las plazas libres (`plazasPilotoLibres`).
+ */
+export async function plazasPilotoDisponibles(
+  admin: SupabaseClient,
+  pais: Pais = "ES",
+  ahora: Date = new Date(),
+): Promise<number | null> {
+  if (pilotoTerminado(pais, ahora)) return 0;
+  return plazasPilotoLibres(admin, pais);
 }
 
 /** Si la cuenta se apuntó al piloto (lo marca el servidor en `app_metadata`). */
