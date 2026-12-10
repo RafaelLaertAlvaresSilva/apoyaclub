@@ -236,3 +236,17 @@ describe("generarDossierWord", () => {
     expect(xml).toContain("/es/club/");
   });
 });
+
+describe("portada con seguidores", () => {
+  it("la red sale como «Seguidores en Instagram», no como público medio", async () => {
+    const xml = await textoDelDocumento(
+      await generarDossierWord(
+        datosDePrueba({
+          perfil: perfilDePrueba({ name: "Club Deportivo Ejemplo", followersByNetwork: { instagram: 900 }, youthPlayersCount: 110 }),
+        }),
+      ),
+    );
+    expect(xml).toContain("Seguidores en Instagram");
+    expect(xml).not.toContain("Público medio por partido");
+  });
+});

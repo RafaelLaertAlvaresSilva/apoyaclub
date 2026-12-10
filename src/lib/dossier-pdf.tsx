@@ -650,6 +650,9 @@ function DossierDocumento({
       case "mejorPartido":
         return t("recordPublico");
       default:
+        // "Seguidores en Instagram": la etiqueta ya viene en el idioma del
+        // documento. Antes caía en "Público medio por partido".
+        if (cifra.id.startsWith("seguidores-")) return cifra.etiqueta;
         return cifra.etiqueta === tAlcance("cifras.publicoMedioEnCasa") ? t("publicoMedioEnCasa") : t("publicoMedio");
     }
   };

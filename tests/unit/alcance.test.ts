@@ -432,3 +432,21 @@ describe("jugadores y equipos, una sola cifra", () => {
     expect(cifra(informe, "equipos")).toBe(2);
   });
 });
+
+describe("público medio escrito por el club", () => {
+  it("sale como público medio declarado si no hay partidos apuntados", () => {
+    const informe = conTextos.calcularAlcance({ perfil: perfilDePrueba({ averageAttendance: 120 }), equipos: [], partidos: [] });
+    const publico = buscar(cifrasDelInforme(informe), "publicoMedio");
+    expect(publico?.valor).toBe(120);
+    expect(publico?.origen).toBe("declarado");
+    expect(cifrasDePortada(informe)[0]?.id).toBe("publicoMedio");
+  });
+
+  it("con partidos apuntados manda lo contado y no se repite", () => {
+    const partidos = [partido({ fecha: "2025-10-01", publico: 200 }), partido({ fecha: "2025-10-08", publico: 220 })];
+    const informe = conTextos.calcularAlcance({ perfil: perfilDePrueba({ averageAttendance: 999 }), equipos: [], partidos });
+    const publicos = cifrasDelInforme(informe).filter((c) => c.id === "publicoMedio");
+    expect(publicos).toHaveLength(1);
+    expect(publicos[0].origen).toBe("contado");
+  });
+});

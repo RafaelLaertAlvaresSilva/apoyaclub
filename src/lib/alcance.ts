@@ -504,6 +504,23 @@ export function calcularAlcance(
     t,
   );
 
+  // El público medio que escribe el club (Alcance → "Tus números"), solo
+  // si no hay partidos apuntados: lo contado manda siempre. Sin esto, el
+  // número que el club escribía no salía en ningún sitio.
+  const hayPublicoContado = contado.bloque.cifras.some((c) => c.id === "publicoMedio");
+  if (!hayPublicoContado && perfil?.averageAttendance != null && perfil.averageAttendance > 0) {
+    declarado.cifras.unshift(
+      cifra(
+        "publicoMedio",
+        t("cifras.publicoMedio"),
+        perfil.averageAttendance,
+        "personas",
+        "declarado",
+        t("procedencia.declarado"),
+      ),
+    );
+  }
+
   const bloques = [contado.bloque, declarado, deducido].filter((bloque) => bloque.cifras.length > 0);
 
   // Para titular se prefiere siempre lo contado: una media que sale de
