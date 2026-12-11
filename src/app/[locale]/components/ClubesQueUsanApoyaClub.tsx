@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { unstable_cache } from "next/cache";
 import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -21,8 +22,12 @@ export type ClubDeLaFranja = { id: string; slug: string; name: string; logo_url:
  * más nuevos primero (ver `modoDeLaFranja`).
  */
 export async function ClubesQueUsanApoyaClub() {
-  return <FranjaDeEscudos clubes={await leerClubes()} />;
+  return <FranjaDeEscudos clubes={await leerClubesGuardados()} />;
 }
+
+/** Los escudos, guardados cinco minutos: no hace falta preguntar a la
+ * base de datos en cada visita a la portada (11/12/2026). */
+const leerClubesGuardados = unstable_cache(async () => leerClubes(), ["escudos-portada"], { revalidate: 300 });
 
 /** La franja ya con los clubes leídos (separada para poder verla con datos de ejemplo). */
 export async function FranjaDeEscudos({ clubes }: { clubes: ClubDeLaFranja[] }) {

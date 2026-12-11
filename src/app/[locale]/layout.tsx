@@ -1,7 +1,8 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
+import { GRUPOS_PUBLICOS, elegirMensajes } from "@/i18n/mensajes-del-cliente";
 import { Caveat, Fraunces, Public_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { CookieBanner } from "@/components/CookieBanner";
@@ -152,7 +153,7 @@ export default async function RootLayout({
           {tMeta("saltarAlContenido")}
         </a>
 
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={elegirMensajes(await getMessages(), GRUPOS_PUBLICOS)}>
           {/* Los favoritos hacen falta en el buscador, en la ficha del
               club y en la página de guardados, así que el estado vive
               aquí arriba y no en cada una. Pregunta una sola vez por

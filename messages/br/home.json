@@ -1361,7 +1361,7 @@
     "titulo": "Falta tempo? 10 minutos bastam",
     "texto": "Não precisa de uma pessoa só para isso. O ApoyaClub faz a parte pesada e vocês decidem.",
     "minutos": {
-      "dato": "10 minutos",
+      "dato": "Em 10 minutos",
       "titulo": "Sua página e seu dossiê, prontos",
       "texto": "Nome, modalidade, escudo, uma foto e seis números. O resto vocês acrescentam quando tiverem um tempo: quanto mais informação, mais completa fica."
     },
@@ -1374,6 +1374,10 @@
       "dato": "Um toque por empresa",
       "titulo": "Escrevam para as empresas pelo WhatsApp",
       "texto": "Busquem negócios da região e escrevam com a mensagem já pronta e o link do dossiê. Avisamos quando escrever de novo."
-    }
+    },
+    "resalta": "10 minutos",
+    "boton": "Começar agora",
+    "alt": "Um notebook com a página de um clube de exemplo e um cronômetro que marca 10 minutos",
+    "reloj": "MINUTOS"
   }
 }

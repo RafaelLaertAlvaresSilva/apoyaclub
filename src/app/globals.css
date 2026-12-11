@@ -599,7 +599,7 @@ html[data-tema-panel="oscuro"] .tema-panel .tonal {
 
 /* LA ENTRADA AL BAJAR. `EntradaAlBajar` marca con `.entra` las piezas de
  * cada sección que van a entrar y les pone `.entra-ya` cuando la sección
- * asoma: suben 24 px y aparecen, una detrás de otra (`--retraso`).
+ * asoma: suben 12 px y aparecen, una detrás de otra (`--retraso`).
  *
  * Es una animación y no una transición a propósito: una transición en
  * estas piezas pisaría las suyas propias (el cambio de color de un botón
@@ -611,16 +611,18 @@ html[data-tema-panel="oscuro"] .tema-panel .tonal {
  * principio; con "reducir movimiento" no se marca nada. */
 .entra:not(.entra-ya) {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(12px);
 }
 .entra.entra-ya {
-  animation: entrar 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  /* Corta a propósito (11/12/2026): con 0,6 s y hasta 0,56 s de espera,
+   * el contenido tardaba más de un segundo en verse entero al bajar. */
+  animation: entrar 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
   animation-delay: var(--retraso, 0ms);
 }
 @keyframes entrar {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;

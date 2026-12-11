@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 import type { Metadata } from "next";
-import { getLocale, getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
+import { GRUPOS_DEL_PANEL, elegirMensajes } from "@/i18n/mensajes-del-cliente";
 import { BarraLogo } from "@/components/BarraLogo";
 import {
   subscriptionRowToInfo,
@@ -118,6 +120,7 @@ export default async function PanelLayout({
      * sin esto, una pantalla corta dejaría ver una franja clara por
      * debajo.
      */
+    <NextIntlClientProvider messages={elegirMensajes(await getMessages(), GRUPOS_DEL_PANEL)}>
     <div translate="no" className="tema-panel flex min-h-dvh flex-1 flex-col bg-zinc-50">
       <BarraLogo extra={<InterruptorDeTema />} />
       {idiomaSugerido && tIdioma && (
@@ -143,5 +146,6 @@ export default async function PanelLayout({
         </main>
       </div>
     </div>
+    </NextIntlClientProvider>
   );
 }

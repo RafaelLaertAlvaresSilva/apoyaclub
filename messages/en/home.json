@@ -1361,7 +1361,7 @@
     "titulo": "Short on time? 10 minutes is enough",
     "texto": "You don't need someone just for this. ApoyaClub does the heavy lifting and you decide.",
     "minutos": {
-      "dato": "10 minutes",
+      "dato": "In 10 minutes",
       "titulo": "Your page and your dossier, ready",
       "texto": "Name, sport, crest, one photo and six numbers. Add the rest whenever you have a moment: the more information, the more complete it looks."
     },
@@ -1374,6 +1374,10 @@
       "dato": "One tap per business",
       "titulo": "Message businesses on WhatsApp",
       "texto": "Find local businesses and message them with the text ready and a link to your dossier. We remind you when to follow up."
-    }
+    },
+    "resalta": "10 minutes",
+    "boton": "Get started",
+    "alt": "A laptop showing an example club page and a stopwatch at 10 minutes",
+    "reloj": "MINUTES"
   }
 }

@@ -53,7 +53,10 @@ export function EntradaAlBajar() {
           }
         }
       },
-      { rootMargin: "0px 0px -12% 0px" },
+      // Empieza un poco ANTES de que la sección asome (Rafael, 11/12/2026:
+      // «hay cosas que tardan en abrir»). Antes esperaba a que hubiera
+      // entrado un 12 %, y al bajar rápido se veían huecos en blanco.
+      { rootMargin: "0px 0px 15% 0px" },
     );
 
     for (const seccion of secciones) {
@@ -68,7 +71,8 @@ export function EntradaAlBajar() {
       const piezas = todas.filter((pieza) => !todas.some((otra) => otra !== pieza && otra.contains(pieza)));
       piezas.forEach((pieza, orden) => {
         pieza.dataset.entra = "";
-        pieza.style.setProperty("--retraso", `${Math.min(orden, 8) * 70}ms`);
+        // Escalonado corto: como mucho 160 ms entre la primera y la última.
+        pieza.style.setProperty("--retraso", `${Math.min(orden, 4) * 40}ms`);
         // Las que ya se ven al cargar se quedan como están: no se
         // esconden hasta que su sección salga por abajo.
         if (!yaSeVe) pieza.classList.add("entra");

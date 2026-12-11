@@ -6,6 +6,7 @@ import { grafoDeLaPortada } from "@/lib/datos-estructurados";
 import { SITE_URL } from "@/lib/site";
 import { MaquetaDelProducto } from "./components/MaquetaDelProducto";
 import { ClubesQueUsanApoyaClub } from "./components/ClubesQueUsanApoyaClub";
+import { SeccionSinTiempo } from "./components/SeccionSinTiempo";
 import { FondoDelVideo, TextoDelVideo } from "./components/TextoDelVideo";
 import { VideoDeLaPortada } from "./components/VideoDeLaPortada";
 import { EntradaAlBajar } from "./components/EntradaAlBajar";
@@ -21,7 +22,6 @@ import {
   PuertasDelHero,
   TituloConResalte,
   SeccionPrecio,
-  SeccionSector,
   SeccionVideo,
 } from "./components/secciones";
 
@@ -182,9 +182,10 @@ export default async function Home() {
         <SeccionVideo />
         <SeccionComoFunciona />
         <SeccionHerramientasClave />
-        {/* Antes del precio: que el club lea lo que mueve el mercado
-            justo antes de ver lo que cuesta estar dentro. */}
-        <SeccionSector />
+        {/* Antes del precio, la respuesta a "no tenemos tiempo" (Rafael,
+            11/12/2026). Sustituye a las cifras del mercado del
+            patrocinio (`SeccionSector`), que siguen en `secciones.tsx`. */}
+        <SeccionSinTiempo />
         <SeccionPrecio compacta />
         <SeccionCtaFinal conEmpresas />
       </main>

@@ -1,7 +1,8 @@
 import Image from "next/image";
+import { unstable_cache } from "next/cache";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { paisDelIdioma } from "@/lib/paises";
+import { paisDelIdioma, type Pais } from "@/lib/paises";
 import { MESES_PILOTO, PLAZAS_PILOTO, plazasPilotoDisponibles, sonLasUltimasPlazas } from "@/lib/piloto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { CtaFijoMovil } from "./CtaFijoMovil";
@@ -25,10 +26,23 @@ import { TarjetaCerrable } from "./TarjetaCerrable";
  */
 const ENLACE = "/6mesesgratis?a=WEB";
 
+/**
+ * Las plazas libres de un país, guardadas un minuto (11/12/2026: la
+ * portada tardaba en abrir). Antes se preguntaba a la base de datos en
+ * cada visita y en cada aviso de la página (la franja, la tarjeta y el
+ * botón fijo, tres veces); ahora se pregunta como mucho una vez por
+ * minuto. Un minuto de retraso en el contador no engaña a nadie.
+ */
+const plazasDelPais = unstable_cache(
+  async (pais: Pais) => plazasPilotoDisponibles(createAdminClient(), pais),
+  ["plazas-piloto"],
+  { revalidate: 60 },
+);
+
 async function plazasLibres(): Promise<number | null> {
   try {
     // Las plazas del país de la página: en /br, las de Brasil.
-    return await plazasPilotoDisponibles(createAdminClient(), paisDelIdioma(await getLocale()));
+    return await plazasDelPais(paisDelIdioma(await getLocale()));
   } catch {
     return null;
   }
