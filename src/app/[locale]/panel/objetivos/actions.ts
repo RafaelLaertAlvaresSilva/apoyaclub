@@ -6,6 +6,8 @@ import type { User } from "@supabase/supabase-js";
 import { avisarDeFallo } from "@/lib/monitoring";
 import { esEstadoValido, esOrigenValido } from "@/lib/prospectos";
 import { createClient } from "@/lib/supabase/server";
+import { hoyParaElFormulario } from "@/lib/publico-partidos";
+import { DIAS_PARA_INSISTIR, sumarDias } from "@/lib/whatsapp";
 import type { Role } from "@/lib/types";
 
 export type EstadoGuardado = { error: string; ok?: false } | { ok: true; error?: undefined } | null;
@@ -163,4 +165,36 @@ export async function apuntarNegocioEncontrado(datos: {
 
   revalidatePath(RUTA);
   return { ok: true };
+}
+
+/**
+ * Al pulsar "Enviar por WhatsApp": la empresa pasa a "Contactado" (si
+ * estaba por contactar) y se apunta volver a escribir en 5 días, salvo
+ * que el club ya tuviera una fecha antes. Así el aviso de "toca volver a
+ * escribir" sale solo, sin que nadie tenga que acordarse.
+ */
+export async function marcarEscritoPorWhatsApp(id: string): Promise<void> {
+  const sesion = await obtenerClubActual();
+  if ("error" in sesion || !id) return;
+
+  const { data: fila } = await sesion.supabase
+    .from("club_prospects")
+    .select("status, next_action_on")
+    .eq("id", id)
+    .eq("club_id", sesion.user.id)
+    .maybeSingle<{ status: string; next_action_on: string | null }>();
+  if (!fila) return;
+
+  const hoy = hoyParaElFormulario();
+  const volver = sumarDias(hoy, DIAS_PARA_INSISTIR);
+  const cambios: { status?: string; next_action_on?: string } = {};
+  if (fila.status === "pendiente") cambios.status = "contactado";
+  // Si ya tenía una fecha más adelante de hoy y antes de la nueva, se respeta.
+  if (!fila.next_action_on || fila.next_action_on <= hoy || fila.next_action_on > volver) {
+    cambios.next_action_on = volver;
+  }
+  if (Object.keys(cambios).length === 0) return;
+
+  await sesion.supabase.from("club_prospects").update(cambios).eq("id", id).eq("club_id", sesion.user.id);
+  revalidatePath(RUTA);
 }

@@ -6,6 +6,7 @@ import { intlLocaleDe } from "@/config/locales";
 import { reunirDatosDeAlcance } from "@/lib/alcance-datos";
 import { deportesDelClub } from "@/lib/dossier";
 import type { DatosDelClub } from "@/lib/plantillas-correo-club";
+import { esPaisValido } from "@/lib/paises";
 import { hoyParaElFormulario } from "@/lib/publico-partidos";
 import { obtenerProspectosDelClub } from "@/lib/prospectos-datos";
 import { SITE_URL } from "@/lib/site";
@@ -64,6 +65,7 @@ export default async function ObjetivosPage() {
   const cifra = (id: string) => cifras.find((una) => una.id === id)?.valor ?? null;
 
   const deportes = deportesDelClub(equipos);
+  const paisDelClub = perfil?.country;
 
   const club: DatosDelClub = {
     nombre: perfil?.name ?? t("tuClub"),
@@ -79,6 +81,7 @@ export default async function ObjetivosPage() {
         ? `${SITE_URL}/${locale}/dossier/${dossier.share_token}`
         : null,
     firmante: perfil?.contactName ?? null,
+    pais: esPaisValido(paisDelClub) ? paisDelClub : "ES",
   };
 
   return (

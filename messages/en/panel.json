@@ -1299,6 +1299,30 @@
         "notas": "Notes",
         "apuntada": "Added on"
       }
+    },
+    "whatsapp": {
+      "boton": "Send on WhatsApp",
+      "botonInsistir": "Write again on WhatsApp",
+      "ayuda": "WhatsApp opens with the message and the link to your dossier. You send it with one tap. The business moves to \"Contacted\" and we remind you to write again in 5 days.",
+      "saludo": "Hi!",
+      "saludoNombre": "Hi {nombre}!",
+      "quienConNombre": "I'm {firmante}, from {club}",
+      "quienSinNombre": "I'm writing from {club}",
+      "queClub": {
+        "completo": "the {deporte} club in {localidad}",
+        "deporte": "the {deporte} club",
+        "localidad": "the club in {localidad}"
+      },
+      "primero": {
+        "texto": "We're looking for local businesses that would like to support the club this season, and we thought of {empresa}.",
+        "enlace": "Here's our dossier, with what we can offer you: {enlace}",
+        "cierre": "Could I give you a quick call to tell you more? Thanks!"
+      },
+      "insistir": {
+        "texto": "I wrote to you a few days ago from {club} about working with {empresa}.",
+        "enlace": "Here's the dossier again in case you didn't get a chance to see it: {enlace}",
+        "cierre": "Would it be OK to call you this week? Thanks!"
+      }
     }
   },
   "renovaciones": {

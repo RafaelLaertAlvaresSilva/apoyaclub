@@ -1253,6 +1253,30 @@
         "notas": "Notas",
         "apuntada": "Apuntada el"
       }
+    },
+    "whatsapp": {
+      "boton": "Enviar por WhatsApp",
+      "botonInsistir": "Volver a escribir por WhatsApp",
+      "ayuda": "Se abre WhatsApp con el mensaje y el enlace a vuestro dossier. Lo enviáis vosotros con un toque. La empresa pasa a «Contactado» y os recordamos volver a escribir en 5 días.",
+      "saludo": "¡Hola!",
+      "saludoNombre": "¡Hola, {nombre}!",
+      "quienConNombre": "Soy {firmante}, del {club}",
+      "quienSinNombre": "Os escribo desde el {club}",
+      "queClub": {
+        "completo": "el club de {deporte} de {localidad}",
+        "deporte": "el club de {deporte}",
+        "localidad": "el club de {localidad}"
+      },
+      "primero": {
+        "texto": "Estamos buscando empresas de la zona que quieran colaborar con el club esta temporada y hemos pensado en {empresa}.",
+        "enlace": "Os dejo nuestro dossier, con lo que podemos ofreceros: {enlace}",
+        "cierre": "¿Os puedo llamar un momento para contároslo? ¡Gracias!"
+      },
+      "insistir": {
+        "texto": "Os escribí hace unos días desde el {club} por la colaboración con {empresa}.",
+        "enlace": "Os vuelvo a dejar el dossier por si no lo pudisteis ver: {enlace}",
+        "cierre": "¿Os viene bien que os llame esta semana? ¡Gracias!"
+      }
     }
   },
   "renovaciones": {

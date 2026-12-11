@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useIntlLocale } from "@/i18n/use-intl-locale";
 import type { DatosDelClub } from "@/lib/plantillas-correo-club";
 import {
@@ -11,7 +11,8 @@ import {
   fechaDelPaso,
   type Prospecto,
 } from "@/lib/prospectos";
-import { borrarObjetivo, cambiarEstadoObjetivo, cambiarProximoPaso } from "../actions";
+import { enlaceDeWhatsApp, mensajeDeWhatsApp, numeroParaWhatsApp } from "@/lib/whatsapp";
+import { borrarObjetivo, cambiarEstadoObjetivo, cambiarProximoPaso, marcarEscritoPorWhatsApp } from "../actions";
 import { EscribirCorreo } from "./EscribirCorreo";
 
 /** Una empresa de la lista, con lo que el club hace con ella. */
@@ -28,6 +29,19 @@ export function FilaObjetivo({
   const t = useTranslations("panel.objetivos");
   const intlLocale = useIntlLocale();
   const [escribiendo, setEscribiendo] = useState(false);
+  const tWhatsApp = useTranslations("panel.objetivos.whatsapp");
+  const [, empezar] = useTransition();
+
+  // "Un toque por empresa": WhatsApp con el mensaje ya escrito. Solo si
+  // hay un teléfono reconocible y la empresa sigue abierta.
+  const numero = estaAbierto(prospecto) ? numeroParaWhatsApp(prospecto.contactoDatos, club.pais ?? "ES") : null;
+  const insistir = prospecto.estado !== "pendiente";
+  const enlaceWhatsApp = numero
+    ? enlaceDeWhatsApp(
+        numero,
+        mensajeDeWhatsApp(club, { nombre: prospecto.nombre, contactoNombre: prospecto.contactoNombre }, insistir, tWhatsApp),
+      )
+    : null;
 
   const toca =
     estaAbierto(prospecto) && prospecto.proximoPaso !== null && prospecto.proximoPaso <= hoy;
@@ -115,6 +129,23 @@ export function FilaObjetivo({
         >
           {escribiendo ? t("cerrar") : t("escribirle")}
         </button>
+
+        {enlaceWhatsApp && (
+          <a
+            href={enlaceWhatsApp}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => empezar(() => marcarEscritoPorWhatsApp(prospecto.id))}
+            title={tWhatsApp("ayuda")}
+            className="mr-1 inline-flex items-center gap-1.5 rounded-lg bg-[#1f9d55] px-3 py-1 text-xs font-semibold transition-colors hover:bg-[#178246]"
+            style={{ color: "#FFFFFF" }}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+            </svg>
+            {insistir ? tWhatsApp("botonInsistir") : tWhatsApp("boton")}
+          </a>
+        )}
 
         {ESTADOS.filter((estado) => estado.id !== prospecto.estado).map((estado) => (
           <form key={estado.id} action={cambiarEstadoObjetivo}>

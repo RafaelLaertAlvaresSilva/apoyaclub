@@ -1299,6 +1299,30 @@
         "notas": "Observações",
         "apuntada": "Anotada em"
       }
+    },
+    "whatsapp": {
+      "boton": "Enviar por WhatsApp",
+      "botonInsistir": "Escrever de novo por WhatsApp",
+      "ayuda": "O WhatsApp abre com a mensagem e o link do dossiê de vocês. Vocês enviam com um toque. A empresa passa para «Contatado» e lembramos de escrever de novo em 5 dias.",
+      "saludo": "Olá!",
+      "saludoNombre": "Olá, {nombre}!",
+      "quienConNombre": "Sou {firmante}, do {club}",
+      "quienSinNombre": "Escrevo do {club}",
+      "queClub": {
+        "completo": "o clube de {deporte} de {localidad}",
+        "deporte": "o clube de {deporte}",
+        "localidad": "o clube de {localidad}"
+      },
+      "primero": {
+        "texto": "Estamos buscando empresas da região que queiram apoiar o clube nesta temporada e lembramos de vocês ({empresa}).",
+        "enlace": "Deixo aqui nosso dossiê, com o que podemos oferecer: {enlace}",
+        "cierre": "Posso te ligar rapidinho para explicar? Obrigado!"
+      },
+      "insistir": {
+        "texto": "Escrevi há alguns dias do {club} sobre uma parceria com a empresa de vocês.",
+        "enlace": "Deixo o dossiê de novo, caso não tenham conseguido ver: {enlace}",
+        "cierre": "Posso te ligar esta semana? Obrigado!"
+      }
     }
   },
   "renovaciones": {

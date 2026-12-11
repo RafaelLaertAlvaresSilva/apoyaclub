@@ -74,6 +74,8 @@ export type DatosDelClub = {
   urlDossier: string | null;
   /** Quién firma. Si no hay, se deja el hueco a la vista para que lo ponga. */
   firmante: string | null;
+  /** País del club: para el prefijo de los teléfonos de WhatsApp. */
+  pais?: "ES" | "PT" | "BR";
 };
 
 export type DatosDeLaEmpresa = {
