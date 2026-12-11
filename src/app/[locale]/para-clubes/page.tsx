@@ -8,6 +8,7 @@ import { VideoDeLaPortada } from "../components/VideoDeLaPortada";
 import { MenuDeSecciones } from "../components/MenuDeSecciones";
 import { EntradaAlBajar } from "../components/EntradaAlBajar";
 import { CtaFijoSegunPlazas, FranjaSeisMeses } from "../components/AvisoSeisMeses";
+import { SeccionSinTiempo } from "../components/SeccionSinTiempo";
 import {
   FondoDeHeroe,
   FuncionesDestacadas,
@@ -133,6 +134,7 @@ export default async function ParaClubesPage() {
         <MenuDeSecciones secciones={SECCIONES_IDS.map((id) => ({ id, etiqueta: tMenu(id) }))} />
 
         <SeccionComoFunciona />
+        <SeccionSinTiempo />
         <SeccionQueOfrece />
         <SeccionOportunidades />
         <SeccionPaginaClub />

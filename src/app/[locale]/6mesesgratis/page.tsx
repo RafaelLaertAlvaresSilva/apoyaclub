@@ -7,6 +7,7 @@ import { MESES_PILOTO, PLAZAS_PILOTO, origenDeCampana, pilotoTerminado, plazasPi
 import { createAdminClient } from "@/lib/supabase/admin";
 import { FondoDeHeroe } from "../components/secciones";
 import { EntradaAlBajar } from "../components/EntradaAlBajar";
+import { SeccionSinTiempo } from "../components/SeccionSinTiempo";
 import { VideoDeLaPortada } from "../components/VideoDeLaPortada";
 
 /**
@@ -177,6 +178,8 @@ export default async function PilotoPage({
               ))}
             </ol>
           </section>
+
+          <SeccionSinTiempo dentro />
 
           <section className="mx-auto max-w-3xl rounded-2xl border border-teal-200 bg-teal-50 p-6 text-center">
             <h2 className="text-xl font-extrabold text-titular">{t("despues.titulo", { meses: MESES_PILOTO })}</h2>

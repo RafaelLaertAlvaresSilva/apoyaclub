@@ -1355,5 +1355,25 @@
     "botonBuscar": "Procurar clubes para patrocinar →",
     "botonMas": "Como funciona para empresas",
     "nota": "A maqueta acima usa clubes de amostra."
+  },
+  "sinTiempo": {
+    "etiqueta": "Sem tempo, sem problema",
+    "titulo": "Falta-vos tempo? Bastam 10 minutos",
+    "texto": "Não é preciso uma pessoa dedicada só a isto. O ApoyaClub faz a parte pesada e vocês decidem.",
+    "minutos": {
+      "dato": "10 minutos",
+      "titulo": "A vossa página e o vosso dossier, prontos",
+      "texto": "Nome, modalidade, emblema, uma foto e seis números. O resto acrescentam quando tiverem tempo: quanto mais informação, mais completa fica."
+    },
+    "oportunidades": {
+      "dato": "Com um clique",
+      "titulo": "As oportunidades, já propostas",
+      "texto": "A plataforma prepara as primeiras oportunidades de patrocínio com os dados do vosso clube. Vocês escolhem quais publicar."
+    },
+    "whatsapp": {
+      "dato": "Um toque por empresa",
+      "titulo": "Escrevam às empresas por WhatsApp",
+      "texto": "Procurem negócios da vossa zona e escrevam-lhes com a mensagem já preparada e a ligação para o vosso dossier. Avisamos-vos quando voltar a escrever."
+    }
   }
 }
