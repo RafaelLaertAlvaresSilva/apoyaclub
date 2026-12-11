@@ -643,7 +643,10 @@
       "faltaPorRellenar": "Falta preencher",
       "apartados": "{n, plural, one {# seção} other {# seções}}",
       "verRestantes": "Ver as {n} restantes",
-      "verPrincipales": "Ver só as principais"
+      "verPrincipales": "Ver só as principais",
+      "lista": "Sua página está pronta",
+      "listaTexto": "Com isso vocês já podem mostrar a página para as empresas. O que está abaixo é opcional: cada coisa que acrescentarem a deixa mais completa.",
+      "paraMejorarla": "Para melhorar (opcional)"
     },
     "quitarFoto": "Remover foto",
     "desdeAnio": "desde {anio}",
@@ -1848,12 +1851,21 @@
       "club": {
         "nombre": "Seu clube",
         "titulo": "Como se chama e quem vocês são",
-        "texto": "Com o nome, a cidade e algumas linhas sobre o clube, sua página já existe.",
+        "texto": "Com o nome, a modalidade, a cidade e algumas linhas sobre o clube, a página de vocês já existe.",
         "quienesSomos": "Quem somos",
         "ayudaDescripcion": "Quantos vocês são, que times têm e o que os torna especiais. É a primeira coisa que uma empresa lê.",
-        "ejemploDescripcion": "Por exemplo: «Clube de basquete de bairro com 310 sócios e 140 crianças nas categorias de base. Jogamos todo fim de semana no ginásio municipal e nas férias organizamos um torneio que lota a cidade».",
         "boton": "Salvar e avançar →",
-        "consejo": "Não precisa ficar perfeito: dá para mudar quando quiser em Perfil do clube."
+        "consejo": "Não precisa ficar perfeito: dá para mudar quando quiser em Perfil do clube.",
+        "deporte": "Modalidade *",
+        "borrador": {
+          "boton": "Escreva para mim",
+          "otraVez": "Escrever de novo para mim",
+          "ayuda": "Deixamos um rascunho com o nome, a modalidade e a cidade. Mudem como quiserem.",
+          "falta": "Escrevam antes o nome do clube e a cidade.",
+          "confirmar": "O que vocês escreveram será trocado por um rascunho novo. Continuamos?",
+          "conDeporte": "O {club} é um clube de {deporte} de {localidad}. Toda semana treinamos e competimos com nossas equipes, e buscamos empresas da região que queiram crescer com a gente. Nesta página vocês podem ver quem somos e como colaborar com o clube.",
+          "sinDeporte": "O {club} é um clube esportivo de {localidad}. Toda semana treinamos e competimos com nossas equipes, e buscamos empresas da região que queiram crescer com a gente. Nesta página vocês podem ver quem somos e como colaborar com o clube."
+        }
       },
       "imagenes": {
         "nombre": "Escudo e capa",
@@ -1862,10 +1874,12 @@
         "consejo": "Para a capa, uma foto horizontal do time ou da arquibancada cheia. Se aparecerem menores de idade, garanta a autorização das famílias."
       },
       "equipos": {
-        "nombre": "Times",
-        "titulo": "Seus times",
-        "texto": "Adicione cada time com o esporte e a categoria. Se o clube tem vários esportes, cada time leva o seu.",
-        "consejo": "Com o número de atletas de cada time, a página calcula sozinha quantas pessoas o clube alcança, que é o que uma empresa mais olha."
+        "nombre": "Seus números",
+        "titulo": "Quanta gente o clube movimenta",
+        "texto": "Seis números rápidos: equipes, atletas, famílias, sócios, público e seguidores. São os que aparecem no dossiê e o primeiro que uma empresa olha. Se não souberem algum, deixem em branco.",
+        "consejo": "Melhor um número redondo e verdadeiro do que um exato inventado. Se registrarem o público dos jogos em «Público», a média sai sozinha.",
+        "boton": "Salvar e seguir →",
+        "detalle": "Querem cadastrar cada equipe com a categoria e a foto? Quando quiserem, em <enlace>Perfil do clube → Equipes</enlace>. Não precisa para começar."
       },
       "oportunidades": {
         "nombre": "Oportunidades",
@@ -1882,7 +1896,9 @@
         "verPagina": "Ver minha página",
         "dossier": "Baixar meu dossiê",
         "inicio": "Voltar ao início",
-        "consejo": "As empresas que mais respondem são as próximas: a dos pais do clube, a lanchonete ao lado, a oficina de sempre."
+        "consejo": "As empresas que mais respondem são as próximas: a dos pais do clube, a lanchonete ao lado, a oficina de sempre.",
+        "masTitulo": "Querem que fique ainda melhor?",
+        "masTexto": "Quando tiverem um tempo, podem acrescentar mais em <enlace>Perfil do clube</enlace>: cada equipe, fotos, história, instalações, conquistas… Quanto mais informação colocarem, mais completa fica a página de vocês e mais o dossiê convence as empresas. Não precisa fazer tudo de uma vez."
       }
     }
   },

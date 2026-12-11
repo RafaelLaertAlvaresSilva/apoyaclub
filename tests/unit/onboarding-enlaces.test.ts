@@ -24,15 +24,13 @@ const PESTANAS_DEL_PANEL = new Set([
   "nivel",
   "equipos",
   "instalaciones",
-  "cantera",
   "historia",
-  "audiencia",
   "comunidad",
   "patrocinadores",
 ]);
 
 /** Rutas del panel que no son pestañas, sino páginas aparte. */
-const PAGINAS_DEL_PANEL = new Set(["/panel/patrocinadores", "/panel/oportunidades", "/panel/dossier"]);
+const PAGINAS_DEL_PANEL = new Set(["/panel/patrocinadores", "/panel/oportunidades", "/panel/dossier", "/panel/alcance"]);
 
 describe("enlaces de los primeros pasos", () => {
   const pasos = primerosPasos(perfilDePrueba(), [], 0);
@@ -47,9 +45,10 @@ describe("enlaces de los primeros pasos", () => {
 });
 
 describe("enlaces de los huecos del perfil", () => {
-  it("cada hueco apunta a una pestaña que existe", () => {
+  it("cada hueco apunta a una pestaña o a una página que existen", () => {
     for (const hueco of huecosDelPerfil(perfilDePrueba(), [], [])) {
-      expect(PESTANAS_DEL_PANEL.has(hueco.pestana)).toBe(true);
+      if (hueco.ruta) expect(PAGINAS_DEL_PANEL.has(hueco.ruta)).toBe(true);
+      else expect(PESTANAS_DEL_PANEL.has(hueco.pestana)).toBe(true);
     }
   });
 });

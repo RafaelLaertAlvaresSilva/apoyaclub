@@ -8,11 +8,16 @@ import { tieneEjemplo } from "@/lib/ejemplos-club";
 import { IDS_PASOS, primerosPasos, type IdPaso } from "@/lib/onboarding";
 import { opportunityRowToOpportunity, type OpportunityRow } from "@/lib/opportunity-mappers";
 import { createClient } from "@/lib/supabase/server";
-import { EquiposForm } from "../components/EquiposForm";
 import { GeneradorDeOportunidades } from "../oportunidades/components/GeneradorDeOportunidades";
 import { lineaDeDatosDelClub } from "../oportunidades/linea-de-datos";
 import { PasoImagenes } from "./components/PasoImagenes";
 import { PasoLoBasico } from "./components/PasoLoBasico";
+import { TusNumeros } from "../alcance/components/TusNumeros";
+import { calcularAlcance } from "@/lib/alcance";
+import { reunirDatosDeAlcance } from "@/lib/alcance-datos";
+import { valoresTusNumeros } from "@/lib/tus-numeros";
+import { LOCALE_CONFIG } from "@/config/locales";
+import type { AppLocale } from "@/i18n/routing";
 
 export async function generateMetadata() {
   const t = await getTranslations("panel.empezar");
@@ -171,6 +176,7 @@ export default async function EmpezarPage({ searchParams }: { searchParams: Prom
                   ciudad={perfil?.city ?? ""}
                   provincia={perfil?.province ?? ""}
                   descripcion={perfil?.description ?? ""}
+                  pedirDeporte={equipos.length === 0}
                 />
               )}
               {paso === "imagenes" && perfil && (
@@ -181,7 +187,35 @@ export default async function EmpezarPage({ searchParams }: { searchParams: Prom
                   coverPosition={perfil.coverPosition ?? 50}
                 />
               )}
-              {paso === "equipos" && <EquiposForm equipos={equipos} userId={user.id} />}
+              {/* Modo rápido (Rafael, 11/12/2026): los números del club en
+                  una sola tarjeta, en vez de dar de alta cada equipo con
+                  siete campos. El detalle de los equipos queda para
+                  cuando quieran, en Perfil del club → Equipos. */}
+              {paso === "equipos" && perfil && (
+                <div className="flex flex-col gap-3">
+                  <TusNumeros
+                    valores={valoresTusNumeros(
+                      calcularAlcance(
+                        await reunirDatosDeAlcance(supabase, user.id),
+                        await getTranslations("panel.alcance.informe"),
+                        LOCALE_CONFIG[locale as AppLocale].intlLocale,
+                      ),
+                      perfil,
+                    )}
+                    siguiente="/panel/empezar?paso=4"
+                    textoBoton={t("pasos.equipos.boton")}
+                  />
+                  <p className="text-sm text-zinc-600">
+                    {t.rich("pasos.equipos.detalle", {
+                      enlace: (trozo) => (
+                        <Link href="/panel/perfil#equipos" className="font-semibold text-accion-tinta underline underline-offset-2">
+                          {trozo}
+                        </Link>
+                      ),
+                    })}
+                  </p>
+                </div>
+              )}
               {paso === "oportunidades" && perfil && (
                 <div className="flex flex-col gap-3">
                   <GeneradorDeOportunidades
@@ -241,6 +275,20 @@ export default async function EmpezarPage({ searchParams }: { searchParams: Prom
                     <Link href="/panel" className={botonSecundario}>
                       {t("pasos.compartir.inicio")}
                     </Link>
+                  </div>
+                  {/* Rafael, 11/12/2026: que quede claro que lo mínimo basta,
+                      pero que se puede añadir más y cuanto más, más completo. */}
+                  <div className="rounded-lg border border-teal-200 bg-teal-50/70 px-4 py-3">
+                    <p className="text-sm font-semibold text-titular">{t("pasos.compartir.masTitulo")}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-zinc-700">
+                      {t.rich("pasos.compartir.masTexto", {
+                        enlace: (trozo) => (
+                          <Link href="/panel/perfil" className="font-semibold text-accion-tinta underline underline-offset-2">
+                            {trozo}
+                          </Link>
+                        ),
+                      })}
+                    </p>
                   </div>
                 </div>
               )}

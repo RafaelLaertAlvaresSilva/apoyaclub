@@ -6,6 +6,7 @@ import { calcularAlcance } from "@/lib/alcance";
 import { LOCALE_CONFIG } from "@/config/locales";
 import { reunirDatosDeAlcance } from "@/lib/alcance-datos";
 import { createClient } from "@/lib/supabase/server";
+import { valoresTusNumeros } from "@/lib/tus-numeros";
 import { TusNumeros } from "./components/TusNumeros";
 import { tituloDelPanel } from "@/lib/titulo-del-panel";
 import { CabeceraDePagina } from "../components/CabeceraDePagina";
@@ -39,29 +40,10 @@ export default async function AlcancePage() {
     await getTranslations("panel.alcance.informe"),
     LOCALE_CONFIG[locale].intlLocale,
   );
-  const cifra = (id: string) => informe.bloques.flatMap((bloque) => bloque.cifras).find((c) => c.id === id) ?? null;
-  const publico = cifra("publicoMedio");
-  const perfil = datos.perfil;
-
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
       <CabeceraDePagina icono="alcance" etiqueta={t("panelClub")} titulo={t("alcanceClub")} texto={t("cuantaGenteLlegasDicho")} />
-      <TusNumeros
-        valores={{
-          // Jugadores y equipos: la cifra que sale en el dossier (la mayor
-          // entre la ficha y el total escrito), para que coincidan.
-          equipos: cifra("equipos")?.valor ?? perfil?.youthTeamsCount ?? null,
-          jugadores: cifra("jugadores")?.valor ?? perfil?.youthPlayersCount ?? null,
-          familias: perfil?.youthFamiliesCount ?? null,
-          socios: perfil?.membersCount ?? null,
-          publico: perfil?.averageAttendance ?? null,
-          publicoContado:
-            publico && publico.origen === "contado"
-              ? { media: publico.valor, partidos: cifra("partidosApuntados")?.valor ?? 0 }
-              : null,
-          seguidores: perfil?.followersByNetwork ?? {},
-        }}
-      />
+      <TusNumeros valores={valoresTusNumeros(informe, datos.perfil)} />
     </div>
   );
 }

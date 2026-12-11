@@ -121,7 +121,7 @@ export function huecosDelClub(club: DatosDelClub, t: Traducir, intlLocale = "es-
   const huecos: Hueco[] = [];
 
   if (!cifrasEnTexto(club, t, intlLocale)) {
-    huecos.push({ que: t("huecos.cifras"), donde: "/panel/perfil#audiencia" });
+    huecos.push({ que: t("huecos.cifras"), donde: "/panel/alcance" });
   }
 
   if (!club.urlDossier) {

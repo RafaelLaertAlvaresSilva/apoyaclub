@@ -291,6 +291,23 @@ export async function guardarLoBasico(
   const { error } = await supabase.from("clubs").upsert(datosClub, { onConflict: "id" });
   if (error) return fallo("guardarLoBasico", error, t("podidoGuardarIntentaloNuevo"));
 
+  // Modo rápido: el deporte del paso 1 crea el primer equipo del club,
+  // solo si todavía no tiene ninguno (si ya tiene, el paso no lo pide).
+  const sportEscrito = leerTexto(formData, "sport");
+  const sport = sportEscrito ? normalizarDeporte(sportEscrito) : null;
+  if (sport) {
+    const { count } = await supabase
+      .from("club_teams")
+      .select("id", { count: "exact", head: true })
+      .eq("club_id", user.id);
+    if ((count ?? 0) === 0) {
+      const { error: errorEquipo } = await supabase
+        .from("club_teams")
+        .insert({ club_id: user.id, sport, team_level: "primer_equipo" });
+      if (errorEquipo) return fallo("guardarLoBasico", errorEquipo, t("podidoAnadirEquipo"));
+    }
+  }
+
   revalidatePath(RUTA_PANEL);
   return { ok: true };
 }

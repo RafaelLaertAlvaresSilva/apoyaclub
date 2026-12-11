@@ -370,7 +370,7 @@ const OTRO_DEPORTE = "__otro";
  * como tres deportes distintos. "Otro" deja escribirlo para lo que no
  * está en la lista. Lo que se envía es siempre un único campo `sport`.
  */
-function SelectorDeDeporte({ valor, alCambiar }: { valor?: string; alCambiar?: (deporte: string) => void }) {
+export function SelectorDeDeporte({ valor, alCambiar }: { valor?: string; alCambiar?: (deporte: string) => void }) {
   const t = useTranslations("panel.perfil");
   const tEtiquetas = useTranslations("common.etiquetas");
   const deLaLista = valor ? deporteDeLaLista(valor) : null;

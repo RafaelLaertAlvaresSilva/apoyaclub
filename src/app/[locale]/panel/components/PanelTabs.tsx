@@ -5,8 +5,6 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { ClubProfile, ClubTeam } from "@/lib/types";
 import { registrarGuardia } from "./guardia-sin-guardar";
 import { IDS_PESTANA, type Pestana } from "./secciones-de-la-ficha";
-import { AudienciaForm } from "./AudienciaForm";
-import { CanteraForm } from "./CanteraForm";
 import { ComunidadForm } from "./ComunidadForm";
 import { EquiposForm } from "./EquiposForm";
 import { HistoriaForm } from "./HistoriaForm";
@@ -175,11 +173,9 @@ export function PanelTabs({
         {pestanaActiva === "instalaciones" && perfilCreado && (
           <InstalacionesForm userId={userId} perfil={perfil} />
         )}
-        {pestanaActiva === "cantera" && perfilCreado && <CanteraForm perfil={perfil} />}
         {pestanaActiva === "historia" && perfilCreado && (
           <HistoriaForm userId={userId} perfil={perfil} />
         )}
-        {pestanaActiva === "audiencia" && perfilCreado && <AudienciaForm perfil={perfil} />}
         {pestanaActiva === "comunidad" && perfilCreado && <ComunidadForm perfil={perfil} userId={userId} />}
       </div>
     </div>

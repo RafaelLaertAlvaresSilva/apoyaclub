@@ -44,13 +44,13 @@ export const SECCIONES_DOSSIER: {
     id: "cantera",
     etiqueta: "Cantera",
     descripcion: "Equipos, jugadores y familias (datos agregados).",
-    donde: "/panel/perfil#cantera",
+    donde: "/panel/alcance",
   },
   {
     id: "audiencia",
     etiqueta: "Audiencia",
     descripcion: "A cuánta gente llegas, con el origen de cada cifra y sin sumar unas con otras.",
-    donde: "/panel/perfil#audiencia",
+    donde: "/panel/alcance",
   },
   {
     id: "instalaciones",

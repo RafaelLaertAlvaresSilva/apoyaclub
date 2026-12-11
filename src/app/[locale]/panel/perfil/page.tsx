@@ -8,6 +8,7 @@ import {
   type ClubSponsorRow,
   type ClubTeamRow,
 } from "@/lib/club-mappers";
+import { primerosPasos } from "@/lib/onboarding";
 import { huecosDelPerfil } from "@/lib/profile-completion";
 import { createClient } from "@/lib/supabase/server";
 import { BarraProgreso } from "../components/BarraProgreso";
@@ -39,7 +40,7 @@ export default async function PerfilDelClubPage() {
     return redirect({ href: "/login", locale });
   }
 
-  const [{ data: filaClub }, { data: filasEquipos }, { data: filasPatrocinadores }] =
+  const [{ data: filaClub }, { data: filasEquipos }, { data: filasPatrocinadores }, { count: oportunidadesActivas }] =
     await Promise.all([
       supabase.from("clubs").select("*").eq("id", user.id).maybeSingle<ClubRow>(),
       supabase
@@ -55,6 +56,11 @@ export default async function PerfilDelClubPage() {
         .order("sort_order", { ascending: true })
         .order("created_at", { ascending: true })
         .returns<ClubSponsorRow[]>(),
+      supabase
+        .from("opportunities")
+        .select("id", { count: "exact", head: true })
+        .eq("club_id", user.id)
+        .is("archived_at", null),
     ]);
 
   const perfil = filaClub ? clubRowToProfile(filaClub) : null;
@@ -65,6 +71,10 @@ export default async function PerfilDelClubPage() {
   // mismo que usa el buscador para ordenar; aquí solo se lee.
   const porcentaje = perfil?.profileScore ?? 0;
   const huecos = huecosDelPerfil(perfil, equipos, patrocinadores);
+  // Lo mínimo del modo rápido: los cuatro primeros pasos del asistente.
+  const lista = primerosPasos(perfil, equipos, oportunidadesActivas ?? 0)
+    .filter((paso) => paso.id !== "compartir")
+    .every((paso) => paso.hecho);
 
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
@@ -73,7 +83,7 @@ export default async function PerfilDelClubPage() {
       {/* Lo que falta, arriba del formulario: es lo único que hay que
           hacer en esta página, y antes quedaba enterrado entre las
           métricas de la portada. */}
-      {huecos.length > 0 && <BarraProgreso porcentaje={porcentaje} huecos={huecos} />}
+      {huecos.length > 0 && <BarraProgreso porcentaje={porcentaje} huecos={huecos} lista={lista} />}
 
       <PanelTabs userId={user.id} perfil={perfil} equipos={equipos} />
     </div>

@@ -33,8 +33,10 @@ export function primerosPasos(
     // Con nombre y unas líneas la página ya se puede enseñar.
     club: !!perfil?.name && !!perfil?.description,
     imagenes: !!perfil?.logoUrl && !!perfil?.coverUrl,
-    // Los datos de cantera cuentan: hay clubes que solo tienen base.
-    equipos: equipos.length > 0 || perfil?.youthTeamsCount != null,
+    // Modo rápido: el paso 3 son "Tus números". Cuenta hecho con los
+    // equipos o los jugadores escritos ahí (el equipo que crea el paso 1
+    // con el deporte no basta: es solo el deporte).
+    equipos: perfil?.youthTeamsCount != null || perfil?.youthPlayersCount != null || equipos.some((equipo) => equipo.playerCount != null),
     oportunidades: oportunidadesPublicadas > 0,
     compartir: tieneDossier,
   };

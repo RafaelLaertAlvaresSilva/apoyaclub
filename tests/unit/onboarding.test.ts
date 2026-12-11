@@ -33,6 +33,11 @@ describe("primeros pasos del club", () => {
     expect(primerosPasos(perfilDePrueba(), [equipoDePrueba()], 0)[2].hecho).toBe(true);
   });
 
+  it("el equipo que crea el paso 1 solo con el deporte no cuenta como «Tus números»", () => {
+    expect(primerosPasos(perfilDePrueba(), [equipoDePrueba({ playerCount: null })], 0)[2].hecho).toBe(false);
+    expect(primerosPasos(perfilDePrueba({ youthPlayersCount: 110 }), [equipoDePrueba({ playerCount: null })], 0)[2].hecho).toBe(true);
+  });
+
   it("desaparece cuando los cinco están hechos", () => {
     const pasos = primerosPasos(
       perfilDePrueba({ logoUrl: "https://ejemplo/logo.png", coverUrl: "https://ejemplo/portada.jpg", description: "Club de barrio." }),

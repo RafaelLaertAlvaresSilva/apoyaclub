@@ -643,7 +643,10 @@
       "faltaPorRellenar": "Still to fill in",
       "apartados": "{n, plural, one {# section} other {# sections}}",
       "verRestantes": "See the other {n}",
-      "verPrincipales": "See only the main ones"
+      "verPrincipales": "See only the main ones",
+      "lista": "Your page is ready",
+      "listaTexto": "You can already show it to businesses. What follows is optional: everything you add makes it more complete.",
+      "paraMejorarla": "To make it better (optional)"
     },
     "quitarFoto": "Remove photo",
     "desdeAnio": "since {anio}",
@@ -1848,12 +1851,21 @@
       "club": {
         "nombre": "Your club",
         "titulo": "Your club's name and who you are",
-        "texto": "With the name, the town and a few lines about the club, your page already exists.",
+        "texto": "With the name, the sport, the town and a few lines about the club, your page already exists.",
         "quienesSomos": "About us",
         "ayudaDescripcion": "How many you are, which teams you have and what makes you special. It's the first thing a company reads.",
-        "ejemploDescripcion": "For example: \"Local basketball club with 310 members and 140 boys and girls in the youth section. We play every weekend at the municipal sports hall and in summer we run a tournament that fills the town\".",
         "boton": "Save and continue →",
-        "consejo": "It doesn't need to be perfect: you can change it any time from Club profile."
+        "consejo": "It doesn't need to be perfect: you can change it any time from Club profile.",
+        "deporte": "Sport *",
+        "borrador": {
+          "boton": "Write it for me",
+          "otraVez": "Write it for me again",
+          "ayuda": "We leave you a draft with the name, the sport and the town. Change it as you like.",
+          "falta": "Write the club name and the town first.",
+          "confirmar": "What you wrote will be replaced by a new draft. Continue?",
+          "conDeporte": "{club} is a {deporte} club from {localidad}. Every week we train and compete with our teams, and we are looking for local businesses that want to grow with us. On this page you can see who we are and how to work with the club.",
+          "sinDeporte": "{club} is a sports club from {localidad}. Every week we train and compete with our teams, and we are looking for local businesses that want to grow with us. On this page you can see who we are and how to work with the club."
+        }
       },
       "imagenes": {
         "nombre": "Crest and cover",
@@ -1862,10 +1874,12 @@
         "consejo": "For the cover, a landscape photo of the team or a full stand. If children appear, make sure you have their families' permission."
       },
       "equipos": {
-        "nombre": "Teams",
-        "titulo": "Your teams",
-        "texto": "Add each team with its sport and age group. If you have several sports, each team has its own.",
-        "consejo": "With the number of players in each team, the page works out on its own how many people the club reaches, which is what companies look at most."
+        "nombre": "Your numbers",
+        "titulo": "How many people the club reaches",
+        "texto": "Six quick numbers: teams, players, families, members, attendance and followers. They are the ones in the dossier and the first thing a business looks at. If you don't know one, leave it blank.",
+        "consejo": "Better a round, true number than an exact made-up one. If you log match attendance in \"Attendance\", the average is worked out for you.",
+        "boton": "Save and continue →",
+        "detalle": "Want to add each team with its category and photo? Whenever you like, in <enlace>Club profile → Teams</enlace>. You don't need it to get started."
       },
       "oportunidades": {
         "nombre": "Opportunities",
@@ -1882,7 +1896,9 @@
         "verPagina": "See my page",
         "dossier": "Download my dossier",
         "inicio": "Back to home",
-        "consejo": "The companies that respond most are the local ones: the club parents' businesses, the café next door, the garage you always use."
+        "consejo": "The companies that respond most are the local ones: the club parents' businesses, the café next door, the garage you always use.",
+        "masTitulo": "Want it to look even better?",
+        "masTexto": "Whenever you have a moment, you can add more in <enlace>Club profile</enlace>: each team, photos, history, facilities, achievements… The more information you add, the more complete your page looks and the more convincing your dossier is to businesses. No need to do it all at once."
       }
     }
   },

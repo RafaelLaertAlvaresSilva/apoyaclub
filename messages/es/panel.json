@@ -599,7 +599,10 @@
       "faltaPorRellenar": "Te falta por rellenar",
       "apartados": "{n, plural, one {# apartado} other {# apartados}}",
       "verRestantes": "Ver los {n} restantes",
-      "verPrincipales": "Ver solo los principales"
+      "verPrincipales": "Ver solo los principales",
+      "lista": "Tu página está lista",
+      "listaTexto": "Con esto ya podéis enseñarla a las empresas. Lo de abajo es opcional: cada cosa que añadáis la hace más completa.",
+      "paraMejorarla": "Para mejorarla (opcional)"
     },
     "quitarFoto": "Quitar foto",
     "desdeAnio": "desde {anio}",
@@ -1848,12 +1851,21 @@
       "club": {
         "nombre": "Vuestro club",
         "titulo": "Cómo se llama y quiénes sois",
-        "texto": "Con el nombre, la localidad y unas líneas sobre el club, vuestra página ya existe.",
+        "texto": "Con el nombre, el deporte, la localidad y unas líneas sobre el club, vuestra página ya existe.",
         "quienesSomos": "Quiénes somos",
         "ayudaDescripcion": "Cuántos sois, qué equipos tenéis y qué os hace especiales. Es lo primero que lee una empresa.",
-        "ejemploDescripcion": "Por ejemplo: «Club de baloncesto de barrio con 310 socios y 140 niños y niñas en la cantera. Jugamos cada fin de semana en el pabellón municipal y en verano organizamos un torneo que llena el pueblo».",
         "boton": "Guardar y seguir →",
-        "consejo": "No hace falta que quede perfecto: lo podéis cambiar cuando queráis desde Perfil del club."
+        "consejo": "No hace falta que quede perfecto: lo podéis cambiar cuando queráis desde Perfil del club.",
+        "deporte": "Deporte *",
+        "borrador": {
+          "boton": "Escríbela por mí",
+          "otraVez": "Volver a escribirla por mí",
+          "ayuda": "Os dejamos un borrador con el nombre, el deporte y la localidad. Cambiadlo a vuestro gusto.",
+          "falta": "Escribid antes el nombre del club y la localidad.",
+          "confirmar": "Se cambiará lo que habéis escrito por un borrador nuevo. ¿Seguimos?",
+          "conDeporte": "{club} es un club de {deporte} de {localidad}. Cada semana entrenamos y competimos con nuestros equipos, y buscamos empresas de la zona que quieran crecer con nosotros. En esta página podéis ver quiénes somos y cómo colaborar con el club.",
+          "sinDeporte": "{club} es un club deportivo de {localidad}. Cada semana entrenamos y competimos con nuestros equipos, y buscamos empresas de la zona que quieran crecer con nosotros. En esta página podéis ver quiénes somos y cómo colaborar con el club."
+        }
       },
       "imagenes": {
         "nombre": "Escudo y portada",
@@ -1862,10 +1874,12 @@
         "consejo": "Para la portada, una foto apaisada del equipo o de la grada llena. Si sale gente menor de edad, aseguraos de tener el permiso de las familias."
       },
       "equipos": {
-        "nombre": "Equipos",
-        "titulo": "Vuestros equipos",
-        "texto": "Añadid cada equipo con su deporte y su categoría. Si tenéis varios deportes, cada equipo lleva el suyo.",
-        "consejo": "Con el número de jugadores de cada equipo, la página calcula sola a cuánta gente llega el club, que es lo que más mira una empresa."
+        "nombre": "Vuestros números",
+        "titulo": "Cuánta gente mueve el club",
+        "texto": "Seis números rápidos: equipos, jugadores, familias, socios, público y seguidores. Son los que salen en el dossier y lo primero que mira una empresa. Si no sabéis alguno, dejadlo en blanco.",
+        "consejo": "Mejor un número redondo y cierto que uno exacto inventado. Si apuntáis el público de los partidos en «Público», la media sale sola.",
+        "boton": "Guardar y seguir →",
+        "detalle": "¿Queréis dar de alta cada equipo con su categoría y su foto? Cuando queráis, en <enlace>Perfil del club → Equipos</enlace>. No hace falta para empezar."
       },
       "oportunidades": {
         "nombre": "Oportunidades",
@@ -1882,7 +1896,9 @@
         "verPagina": "Ver mi página",
         "dossier": "Descargar mi dossier",
         "inicio": "Volver al inicio",
-        "consejo": "Las empresas que más responden son las cercanas: la de los padres y madres del club, la del bar de al lado, la del taller de siempre."
+        "consejo": "Las empresas que más responden son las cercanas: la de los padres y madres del club, la del bar de al lado, la del taller de siempre.",
+        "masTitulo": "¿Queréis que quede aún mejor?",
+        "masTexto": "Cuando tengáis un rato, podéis añadir más en <enlace>Perfil del club</enlace>: cada equipo, fotos, historia, instalaciones, logros… Cuanta más información pongáis, más completa queda vuestra página y más convence el dossier a las empresas. No hace falta hacerlo todo de golpe."
       }
     }
   },

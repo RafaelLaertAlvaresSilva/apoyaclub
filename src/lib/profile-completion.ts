@@ -100,6 +100,8 @@ export function huecosDelPerfil(
       titulo: "Rellena los datos de cantera",
       porQue: "Niños y familias es lo que compra el comercio de barrio: son clientes cerca.",
       pestana: "cantera",
+      // Los números se apuntan en Alcance → "Tus números" (11/12/2026).
+      ruta: "/panel/alcance",
     },
     {
       id: "audiencia",
@@ -111,6 +113,7 @@ export function huecosDelPerfil(
       titulo: "Añade tu audiencia y seguidores",
       porQue: "Es el número que la empresa compara con lo que le cuesta un anuncio.",
       pestana: "audiencia",
+      ruta: "/panel/alcance",
     },
     {
       id: "redes",
@@ -174,6 +177,9 @@ export function huecosDelPerfil(
       titulo: candidato.titulo,
       porQue: candidato.porQue,
       pestana: candidato.pestana,
+      // Sin esto se perdía la ruta: "Añade tus patrocinadores" llevaba a
+      // una pestaña que no existe en vez de a su página.
+      ...(candidato.ruta ? { ruta: candidato.ruta } : {}),
     }));
 }
 

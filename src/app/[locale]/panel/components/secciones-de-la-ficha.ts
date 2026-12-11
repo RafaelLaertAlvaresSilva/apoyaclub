@@ -1,5 +1,7 @@
 /**
- * Las ocho secciones de la ficha del club.
+ * Las seis secciones de la ficha del club. "Cantera" y "Audiencia"
+ * salieron el 11/12/2026 (modo rápido): esos números se apuntan en un
+ * solo sitio, Alcance → "Tus números".
  *
  * En su propio archivo, y no dentro de `PanelTabs`, porque el menú del
  * panel también las necesita. Importándolas de allí, el menú —que está
@@ -12,9 +14,7 @@ export type Pestana =
   | "nivel"
   | "equipos"
   | "instalaciones"
-  | "cantera"
   | "historia"
-  | "audiencia"
   | "comunidad";
 
 export const SECCIONES_DE_LA_FICHA: { id: Pestana; etiqueta: string }[] = [
@@ -22,9 +22,7 @@ export const SECCIONES_DE_LA_FICHA: { id: Pestana; etiqueta: string }[] = [
   { id: "nivel", etiqueta: "Nivel deportivo" },
   { id: "equipos", etiqueta: "Equipos" },
   { id: "instalaciones", etiqueta: "Instalaciones" },
-  { id: "cantera", etiqueta: "Cantera" },
   { id: "historia", etiqueta: "Historia" },
-  { id: "audiencia", etiqueta: "Audiencia" },
   { id: "comunidad", etiqueta: "Acción social" },
 ];
 

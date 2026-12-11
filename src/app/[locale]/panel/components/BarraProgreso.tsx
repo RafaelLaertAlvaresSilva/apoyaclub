@@ -24,9 +24,17 @@ import type { HuecoPerfil } from "@/lib/profile-completion";
 export function BarraProgreso({
   porcentaje,
   huecos,
+  lista = false,
 }: {
   porcentaje: number;
   huecos: HuecoPerfil[];
+  /**
+   * Modo rápido (Rafael, 11/12/2026): con lo mínimo hecho (nombre,
+   * descripción, imágenes, números y una oportunidad) la página ya se
+   * puede enseñar. Entonces no se enseña un porcentaje a medias, sino
+   * "Tu página está lista", y lo que falta pasa a ser opcional.
+   */
+  lista?: boolean;
 }) {
   const t = useTranslations("panel.perfil2");
   const tHuecos = useTranslations("panel.huecos");
@@ -44,6 +52,18 @@ export function BarraProgreso({
 
   return (
     <div className="tonal tonal-auto rounded-xl border border-(--tono-borde) border-l-[6px] border-l-(--tono-fuerte) bg-white shadow-sm p-4">
+      {lista ? (
+        <div className="flex items-start gap-3">
+          <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-teal-600 text-base font-bold" style={{ color: "#FFFFFF" }}>
+            ✓
+          </span>
+          <div>
+            <p className="text-base font-bold text-titular">{t("barra.lista")}</p>
+            <p className="mt-0.5 text-sm leading-snug text-zinc-600">{t("barra.listaTexto")}</p>
+          </div>
+        </div>
+      ) : (
+      <>
       <div className="mb-2 flex items-baseline justify-between">
         <p className="text-sm font-medium text-zinc-700">{t("perfilCompletado")}</p>
         <p className="text-sm font-semibold text-teal-700">{porcentaje}%</p>
@@ -55,10 +75,12 @@ export function BarraProgreso({
         />
       </div>
       <p className="mt-1.5 text-xs leading-snug text-zinc-500">{mensaje}</p>
+      </>
+      )}
 
       <div className="mt-3 border-t border-zinc-100 pt-3">
           <h3 className="text-sm font-medium text-zinc-700">
-            {t("barra.faltaPorRellenar")}{" "}
+            {lista ? t("barra.paraMejorarla") : t("barra.faltaPorRellenar")}{" "}
             <span className="font-normal text-zinc-500">({t("barra.apartados", { n: huecos.length })})</span>
           </h3>
           <ul className="mt-2 space-y-1.5">

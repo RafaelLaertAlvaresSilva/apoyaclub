@@ -1,25 +1,15 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useActionState, type ReactNode } from "react";
+import { useActionState, useEffect, type ReactNode } from "react";
 import { AvisoError, AvisoExito } from "@/components/AvisoError";
 import { BotonEnviar } from "@/components/BotonEnviar";
 import { BotonInformacion } from "@/components/BotonInformacion";
 import { IconoCifra, InsigniaDeRed } from "@/components/IconoCifra";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import type { NombreDeIcono } from "@/lib/iconos-cifras";
+import type { ValoresTusNumeros } from "@/lib/tus-numeros";
 import { guardarTusNumeros } from "../../actions";
-
-export type ValoresTusNumeros = {
-  equipos: number | null;
-  jugadores: number | null;
-  familias: number | null;
-  socios: number | null;
-  publico: number | null;
-  /** Si el club apunta sus partidos, la media sale de ellos. */
-  publicoContado: { media: number; partidos: number } | null;
-  seguidores: Partial<Record<"instagram" | "facebook" | "tiktok" | "twitter" | "youtube", number | null>>;
-};
 
 const REDES = [
   { red: "instagram", campo: "followersInstagram", nombre: "Instagram" },
@@ -37,9 +27,26 @@ const CLASES_NUMERO =
  * tarjeta, cada una con su icono, y un botón de guardar. Son las mismas
  * que salen en "Nuestra audiencia" del dossier.
  */
-export function TusNumeros({ valores }: { valores: ValoresTusNumeros }) {
+export function TusNumeros({
+  valores,
+  siguiente,
+  textoBoton,
+}: {
+  valores: ValoresTusNumeros;
+  /** En el asistente: a dónde ir al guardar bien (el paso siguiente). */
+  siguiente?: string;
+  textoBoton?: string;
+}) {
   const t = useTranslations("panel.alcance.numeros");
   const [estado, formAction] = useActionState(guardarTusNumeros, null);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (siguiente && estado && "ok" in estado && estado.ok) {
+      router.push(siguiente);
+      router.refresh();
+    }
+  }, [estado, router, siguiente]);
 
   return (
     <section className="tonal tonal-auto rounded-xl border border-(--tono-borde) border-l-[6px] border-l-(--tono-fuerte) bg-white p-5 shadow-sm">
@@ -102,13 +109,15 @@ export function TusNumeros({ valores }: { valores: ValoresTusNumeros }) {
         </Grupo>
 
         <AvisoError mensaje={estado && "error" in estado ? estado.error : null} />
-        <AvisoExito mensaje={estado && "ok" in estado && estado.ok ? t("guardado") : null} />
+        <AvisoExito mensaje={!siguiente && estado && "ok" in estado && estado.ok ? t("guardado") : null} />
 
         <div className="flex flex-wrap items-center gap-4">
-          <BotonEnviar>{t("guardar")}</BotonEnviar>
-          <Link href="/panel/dossier" className="text-sm font-medium text-teal-700 underline">
-            {t("verDossier")}
-          </Link>
+          <BotonEnviar>{textoBoton ?? t("guardar")}</BotonEnviar>
+          {!siguiente && (
+            <Link href="/panel/dossier" className="text-sm font-medium text-teal-700 underline">
+              {t("verDossier")}
+            </Link>
+          )}
         </div>
       </form>
     </section>
