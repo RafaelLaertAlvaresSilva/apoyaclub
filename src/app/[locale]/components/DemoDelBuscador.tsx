@@ -72,14 +72,18 @@ const ORDEN_DE_LAS_CASILLAS = [
   { etiqueta: "publicoEtiqueta", valor: "publicoValor", icono: "personas" },
 ] as const;
 
-/** Cuándo pasa cada cosa, en milisegundos desde que asoma la sección. */
+/**
+ * Cuándo pasa cada cosa, en milisegundos desde que asoma la sección.
+ * Más rápido desde el 11/12/2026 (Rafael: «las 3 oportunidades tardan
+ * en aparecer»): antes las tarjetas salían a los 3,5 s; ahora a 1,6 s.
+ */
 const TIEMPOS: [Fase, number][] = [
-  [0, 350],
-  [1, 850],
-  [2, 1350],
-  [3, 1850],
-  ["buscando", 2500],
-  ["final", 3500],
+  [0, 150],
+  [1, 400],
+  [2, 650],
+  [3, 900],
+  ["buscando", 1150],
+  ["final", 1600],
 ];
 
 type Resultado = {
@@ -138,7 +142,8 @@ export function DemoDelBuscador() {
           setFase("vacio");
         }
       },
-      { rootMargin: "0px 0px -20% 0px" },
+      // Empieza en cuanto asoma (antes esperaba a que entrara un 20 %).
+      { rootMargin: "0px 0px 0px 0px" },
     );
     observador.observe(elemento);
     return () => {
@@ -257,7 +262,7 @@ export function DemoDelBuscador() {
               )}
               <div
                 className={hayResultados ? "demo-tarjeta h-full" : "invisible h-full"}
-                style={{ "--retraso": `${indice * 140}ms` } as React.CSSProperties}
+                style={{ "--retraso": `${indice * 90}ms` } as React.CSSProperties}
               >
                 <Tarjeta
                   r={r}
