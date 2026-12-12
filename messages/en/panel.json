@@ -2113,6 +2113,18 @@
         "nombre": "Supermarkets",
         "consulta": "supermarkets"
       }
+    },
+    "zona": {
+      "hasta": "Up to",
+      "km": "{n} km",
+      "otraLocalidad": "or in another town:",
+      "ejemplo": "E.g. Elche"
+    },
+    "buscarEn": "Search in {lugar}",
+    "patrocina": {
+      "otro": "Already sponsors a club",
+      "otroAyuda": "Listed as a sponsor of another club on ApoyaClub. Businesses that already sponsor are usually more open to talk.",
+      "vuestro": "Already your sponsor"
     }
   }
 }

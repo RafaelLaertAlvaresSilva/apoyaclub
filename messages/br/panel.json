@@ -2113,6 +2113,18 @@
         "nombre": "Supermercados",
         "consulta": "supermercados"
       }
+    },
+    "zona": {
+      "hasta": "Até",
+      "km": "{n} km",
+      "otraLocalidad": "ou em outra cidade:",
+      "ejemplo": "Ex.: Campinas"
+    },
+    "buscarEn": "Buscar em {lugar}",
+    "patrocina": {
+      "otro": "Já patrocina um clube",
+      "otroAyuda": "Aparece como patrocinador de outro clube no ApoyaClub. Empresas que já patrocinam costumam estar mais abertas a conversar.",
+      "vuestro": "Já é patrocinador de vocês"
     }
   }
 }

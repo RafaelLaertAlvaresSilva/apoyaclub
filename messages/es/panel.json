@@ -2030,7 +2030,7 @@
     },
     "elige": {
       "titulo": "¿Qué negocios quieres buscar?",
-      "texto": "Marca hasta {maximo} tipos. Buscamos cerca de {ciudad}."
+      "texto": "Marca hasta {maximo} tipos. Buscamos cerca de {ciudad}, hasta la distancia que elijas, o en otra localidad si la escribes."
     },
     "buscar": "Buscar cerca de mi club",
     "buscando": "Buscando…",
@@ -2113,6 +2113,18 @@
         "nombre": "Supermercados",
         "consulta": "supermercados"
       }
+    },
+    "zona": {
+      "hasta": "Hasta",
+      "km": "{n} km",
+      "otraLocalidad": "o en otra localidad:",
+      "ejemplo": "Ej.: Elche"
+    },
+    "buscarEn": "Buscar en {lugar}",
+    "patrocina": {
+      "otro": "Ya patrocina a un club",
+      "otroAyuda": "Aparece como patrocinador de otro club en ApoyaClub. Las empresas que ya patrocinan suelen estar más abiertas a hablar.",
+      "vuestro": "Ya es vuestro patrocinador"
     }
   }
 }

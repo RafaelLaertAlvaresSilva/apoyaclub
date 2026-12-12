@@ -5,9 +5,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { Link } from "@/i18n/navigation";
 import {
+  DISTANCIA_MAXIMA_KM,
+  DISTANCIAS_KM,
   MAXIMO_TIPOS_POR_BUSQUEDA,
   MEZCLA_RECOMENDADA,
   TIPOS_DE_NEGOCIO,
+  type DistanciaKm,
   type Negocio,
   type ResultadoPorTipo,
   type TipoDeNegocio,
@@ -55,6 +58,8 @@ function Estrellas({ nota }: { nota: number }) {
  */
 type MemoriaDeLaBusqueda = {
   elegidos: TipoDeNegocio[];
+  distancia: DistanciaKm;
+  localidad: string;
   resultados: ResultadoPorTipo[] | null;
   prueba: boolean;
   quedan: number;
@@ -62,6 +67,9 @@ type MemoriaDeLaBusqueda = {
   apuntados: Set<string>;
 };
 let memoria: MemoriaDeLaBusqueda | null = null;
+function guardarEnMemoria(nueva: MemoriaDeLaBusqueda) {
+  memoria = nueva;
+}
 
 function TarjetaNegocio({ negocio, sector }: { negocio: Negocio; sector: string }) {
   const t = useTranslations("panel.buscarEmpresas");
@@ -73,6 +81,17 @@ function TarjetaNegocio({ negocio, sector }: { negocio: Negocio; sector: string 
   return (
     <li className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
       <div>
+        {negocio.patrocina && (
+          <p
+            title={negocio.patrocina === "otro" ? t("patrocina.otroAyuda") : undefined}
+            className={`mb-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${
+              negocio.patrocina === "otro" ? "bg-amber-100 text-amber-900" : "bg-teal-100 text-teal-900"
+            }`}
+          >
+            <span aria-hidden>★</span>
+            {negocio.patrocina === "otro" ? t("patrocina.otro") : t("patrocina.vuestro")}
+          </p>
+        )}
         <p className="font-bold leading-tight text-zinc-900">{negocio.nombre}</p>
         <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-zinc-600">
           {negocio.nota !== null && (
@@ -176,6 +195,9 @@ export function BuscadorDeNegocios({ disponible, quedan: quedanAlEmpezar, ciudad
   const t = useTranslations("panel.buscarEmpresas");
   const locale = useLocale();
   const [elegidos, setElegidos] = useState<TipoDeNegocio[]>(() => memoria?.elegidos ?? []);
+  const [distancia, setDistancia] = useState<DistanciaKm>(() => memoria?.distancia ?? DISTANCIA_MAXIMA_KM);
+  const [localidad, setLocalidad] = useState(() => memoria?.localidad ?? "");
+  const otraLocalidad = localidad.trim().length >= 2 ? localidad.trim() : null;
   const [resultados, setResultados] = useState<ResultadoPorTipo[] | null>(() => memoria?.resultados ?? null);
   const [prueba, setPrueba] = useState(() => memoria?.prueba ?? false);
   // Lo que dice el servidor manda; la memoria solo si es más baja (una
@@ -201,7 +223,7 @@ export function BuscadorDeNegocios({ disponible, quedan: quedanAlEmpezar, ciudad
       const respuesta = await fetch(urlApi ?? `/${locale}/panel/objetivos/buscar/api`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tipos: elegidos }),
+        body: JSON.stringify({ tipos: elegidos, distancia, localidad: otraLocalidad }),
       });
       const datos = (await respuesta.json()) as {
         resultados?: ResultadoPorTipo[];
@@ -214,13 +236,15 @@ export function BuscadorDeNegocios({ disponible, quedan: quedanAlEmpezar, ciudad
       } else {
         setResultados(datos.resultados);
         setPrueba(Boolean(datos.prueba));
-        memoria = {
+        guardarEnMemoria({
           elegidos,
+          distancia,
+          localidad,
           resultados: datos.resultados,
           prueba: Boolean(datos.prueba),
           quedan: typeof datos.quedan === "number" ? datos.quedan : quedan,
           apuntados: new Set(),
-        };
+        });
       }
       if (typeof datos.quedan === "number") setQuedan(datos.quedan);
     } catch {
@@ -272,14 +296,49 @@ export function BuscadorDeNegocios({ disponible, quedan: quedanAlEmpezar, ciudad
             );
           })}
         </div>
-        <div className="mt-5 flex flex-wrap items-center gap-3">
+        {/* Hasta dónde (12/12/2026): la distancia, u otra localidad. */}
+        <div className="mt-5 flex flex-col gap-3 rounded-lg bg-zinc-50 p-3 sm:flex-row sm:items-center sm:gap-5">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-sm font-semibold text-zinc-700">{t("zona.hasta")}</span>
+            <div role="group" aria-label={t("zona.hasta")} className="inline-flex overflow-hidden rounded-lg border border-zinc-300 bg-white">
+              {DISTANCIAS_KM.map((km) => {
+                const activa = !otraLocalidad && distancia === km;
+                return (
+                  <button
+                    key={km}
+                    type="button"
+                    aria-pressed={activa}
+                    disabled={Boolean(otraLocalidad)}
+                    onClick={() => setDistancia(km)}
+                    className={`px-3 py-1.5 text-sm font-semibold transition-colors disabled:opacity-40 ${
+                      activa ? "bg-teal-600 text-sobre-color" : "text-zinc-700 hover:bg-zinc-100"
+                    }`}
+                  >
+                    {t("zona.km", { n: km })}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <label className="flex flex-1 flex-wrap items-center gap-2 text-sm font-semibold text-zinc-700">
+            {t("zona.otraLocalidad")}
+            <input
+              value={localidad}
+              onChange={(evento) => setLocalidad(evento.target.value)}
+              placeholder={t("zona.ejemplo")}
+              maxLength={80}
+              className="min-w-40 flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm font-normal text-zinc-900"
+            />
+          </label>
+        </div>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={buscar}
             disabled={elegidos.length === 0 || buscando || quedan < elegidos.length}
             className="rounded-lg bg-accion px-5 py-2.5 font-semibold text-sobre-color hover:bg-accion-fuerte disabled:opacity-50"
           >
-            {buscando ? t("buscando") : t("buscar")}
+            {buscando ? t("buscando") : otraLocalidad ? t("buscarEn", { lugar: otraLocalidad }) : t("buscar")}
           </button>
           <button
             type="button"

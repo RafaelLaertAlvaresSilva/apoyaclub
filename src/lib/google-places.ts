@@ -65,8 +65,10 @@ export function negocioDesdeGoogle(lugar: LugarDeGoogle, club: Coordenadas | nul
 
 /**
  * Busca un tipo de negocio cerca del club. Con coordenadas, «cafeterías»
- * con preferencia por un círculo de 3 km; sin ellas, «cafeterías en
- * Benidorm».
+ * con preferencia por un círculo alrededor del club (la distancia que
+ * elige, como mucho 50 km); sin ellas, «cafeterías Benidorm». Con
+ * `localidad` (12/12/2026), «cafeterías Elche», sin círculo: el club ha
+ * pedido buscar en otro sitio.
  */
 export async function buscarEnGooglePlaces(opciones: {
   clave: string;
@@ -75,16 +77,20 @@ export async function buscarEnGooglePlaces(opciones: {
   club: Coordenadas | null;
   idioma: string;
   region: string;
+  radioKm?: number;
+  localidad?: string | null;
 }): Promise<Negocio[]> {
-  const { clave, consulta, ciudad, club, idioma, region } = opciones;
+  const { clave, consulta, ciudad, club, idioma, region, radioKm = 3, localidad = null } = opciones;
   const cuerpo: Record<string, unknown> = {
-    textQuery: club || !ciudad ? consulta : `${consulta} ${ciudad}`,
+    textQuery: localidad ? `${consulta} ${localidad}` : club || !ciudad ? consulta : `${consulta} ${ciudad}`,
     languageCode: idioma,
     regionCode: region,
     pageSize: 20,
   };
-  if (club) {
-    cuerpo.locationBias = { circle: { center: { latitude: club.lat, longitude: club.lng }, radius: 3000 } };
+  if (club && !localidad) {
+    // Google admite hasta 50.000 m en "cerca de".
+    const radio = Math.min(Math.max(radioKm, 1), 50) * 1000;
+    cuerpo.locationBias = { circle: { center: { latitude: club.lat, longitude: club.lng }, radius: radio } };
   }
 
   const respuesta = await fetch("https://places.googleapis.com/v1/places:searchText", {

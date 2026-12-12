@@ -37,8 +37,28 @@ export const MEZCLA_RECOMENDADA: TipoDeNegocio[] = ["cafeterias", "restaurantes"
 export const MAXIMO_TIPOS_POR_BUSQUEDA = 4;
 /** Y tantas consultas al mes por club. */
 export const BUSQUEDAS_AL_MES = 12;
-/** Más lejos que esto no se enseña. */
+/** Más lejos que esto no se enseña (si el club no elige otra distancia). */
 export const DISTANCIA_MAXIMA_KM = 15;
+
+/**
+ * Las distancias que puede elegir el club (Rafael, 12/12/2026: «¿se
+ * podría ampliar la búsqueda?»). Toda España no: Google da como mucho 20
+ * negocios por consulta y el patrocinio de base es local. 50 km es lo
+ * más que admite Google para "cerca de".
+ */
+export const DISTANCIAS_KM = [5, 15, 30, 50] as const;
+export type DistanciaKm = (typeof DISTANCIAS_KM)[number];
+
+export function esDistancia(valor: unknown): valor is DistanciaKm {
+  return DISTANCIAS_KM.some((km) => km === valor);
+}
+
+/** "Otra localidad": lo que escribe el club, limpio y con un largo razonable. */
+export function limpiarLocalidad(valor: unknown): string | null {
+  if (typeof valor !== "string") return null;
+  const limpio = valor.replace(/\s+/g, " ").trim().slice(0, 80);
+  return limpio.length >= 2 ? limpio : null;
+}
 
 export function esTipoDeNegocio(valor: unknown): valor is TipoDeNegocio {
   return TIPOS_DE_NEGOCIO.some((tipo) => tipo.id === valor);
@@ -55,6 +75,11 @@ export type Negocio = {
   /** Kilómetros al club, si se saben las dos posiciones. */
   distanciaKm: number | null;
   enlaceMapa: string | null;
+  /**
+   * Si ya patrocina: "vuestro" si es patrocinador del propio club,
+   * "otro" si lo es de otro club de ApoyaClub (sin decir de cuál).
+   */
+  patrocina?: "vuestro" | "otro" | null;
 };
 
 export type ResultadoPorTipo = { tipo: TipoDeNegocio; negocios: Negocio[] };
@@ -84,11 +109,66 @@ export function puntuacion(negocio: Pick<Negocio, "nota" | "resenas" | "distanci
   return nota * (1 + conocido) * cerca;
 }
 
-/** Quita los lejanos y los ordena de mejor a peor. */
-export function ordenarNegocios(negocios: Negocio[]): Negocio[] {
+/**
+ * Quita los lejanos y los ordena de mejor a peor. `maximoKm` null = no
+ * quitar ninguno (búsqueda en otra localidad: ahí la distancia al club
+ * se enseña, pero no manda).
+ */
+export function ordenarNegocios(negocios: Negocio[], maximoKm: number | null = DISTANCIA_MAXIMA_KM): Negocio[] {
   return negocios
-    .filter((n) => n.distanciaKm === null || n.distanciaKm <= DISTANCIA_MAXIMA_KM)
-    .sort((a, b) => puntuacion(b) - puntuacion(a));
+    .filter((n) => maximoKm === null || n.distanciaKm === null || n.distanciaKm <= maximoKm)
+    // Los que ya patrocinan a otro club, primero: suelen decir que sí.
+    .sort((a, b) => Number(b.patrocina === "otro") - Number(a.patrocina === "otro") || puntuacion(b) - puntuacion(a));
+}
+
+/**
+ * El nombre de una empresa, para compararlo: sin mayúsculas, acentos,
+ * signos ni la forma jurídica ("S.L.", "S.A.", "SLU", "Lda", "Ltda",
+ * "ME", "EIRELI"). Así "Panadería La Espiga, S.L." y "PANADERIA LA
+ * ESPIGA" son la misma.
+ */
+export function nombreParaComparar(nombre: string): string {
+  return nombre
+    .toLocaleLowerCase("es")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9ñ ]+/g, " ")
+    .replace(/\b(s ?l ?u?|s ?a ?u?|s ?c ?p?|c ?b|sll|lda|ltda|me|eireli|unipessoal)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Marca los negocios que ya patrocinan a un club de ApoyaClub (Rafael,
+ * 12/12/2026). Google no sabe quién patrocina a quién; ApoyaClub sí,
+ * porque cada club apunta sus patrocinadores en su página pública.
+ *
+ * Mismo nombre (comparado con `nombreParaComparar`), o uno empieza por
+ * el otro si el más corto tiene al menos 12 letras: "La Espiga" no
+ * marcaría a "Bar La Espiga del Puerto", pero "Taller Hermanos Ruiz" sí
+ * a "Taller Hermanos Ruiz Benidorm". Mejor quedarse corto que marcar a
+ * quien no es.
+ */
+export function marcarPatrocinadores(
+  negocios: Negocio[],
+  patrocinadores: { nombre: string; propio: boolean }[],
+): Negocio[] {
+  const conocidos = patrocinadores
+    .map((p) => ({ nombre: nombreParaComparar(p.nombre), propio: p.propio }))
+    .filter((p) => p.nombre.length >= 3);
+  if (conocidos.length === 0) return negocios;
+  return negocios.map((negocio) => {
+    const nombre = nombreParaComparar(negocio.nombre);
+    const coincide = (otro: string) => {
+      if (otro === nombre) return true;
+      const [corto, largo] = otro.length <= nombre.length ? [otro, nombre] : [nombre, otro];
+      return corto.length >= 12 && largo.startsWith(`${corto} `);
+    };
+    const propios = conocidos.filter((p) => p.propio && coincide(p.nombre));
+    if (propios.length > 0) return { ...negocio, patrocina: "vuestro" };
+    const deOtros = conocidos.filter((p) => !p.propio && coincide(p.nombre));
+    return deOtros.length > 0 ? { ...negocio, patrocina: "otro" } : negocio;
+  });
 }
 
 /** Cuántas consultas le quedan al club este mes. */
