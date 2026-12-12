@@ -5,6 +5,7 @@ const ENLACES = [
   { id: "resumen", href: "/admin", soloAdmin: true },
   { id: "clubes", href: "/admin/clubes", soloAdmin: false },
   { id: "empresas", href: "/admin/empresas", soloAdmin: true },
+  { id: "captacion", href: "/admin/captacion", soloAdmin: true },
   { id: "finanzas", href: "/admin/finanzas", soloAdmin: true },
   { id: "comisiones", href: "/admin/comisiones", soloAdmin: false },
   { id: "representantes", href: "/admin/representantes", soloAdmin: true },

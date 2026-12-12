@@ -111,3 +111,91 @@ export async function buscarEnGooglePlaces(opciones: {
     .map((lugar) => negocioDesdeGoogle(lugar, club))
     .filter((n): n is Negocio => n !== null);
 }
+
+/* ------------------------------------------------------------------ */
+/* Captación de clubes desde el admin (migración 0065)                  */
+/* ------------------------------------------------------------------ */
+
+const CAMPOS_CLUBES = [
+  "places.id",
+  "places.displayName",
+  "places.formattedAddress",
+  "places.shortFormattedAddress",
+  "places.addressComponents",
+  "places.nationalPhoneNumber",
+  "places.websiteUri",
+  "places.googleMapsUri",
+  "places.businessStatus",
+  "nextPageToken",
+].join(",");
+
+type ComponenteDeDireccion = { longText?: string; shortText?: string; types?: string[] };
+
+export type ClubDeGoogle = {
+  googleId: string;
+  nombre: string;
+  direccion: string | null;
+  ciudad: string | null;
+  provincia: string | null;
+  telefono: string | null;
+  web: string | null;
+  enlaceMapa: string | null;
+};
+
+/** Pasa un lugar de Google a un club de la captación. Aparte para poder probarlo. */
+export function clubDesdeGoogle(
+  lugar: LugarDeGoogle & { addressComponents?: ComponenteDeDireccion[] },
+): ClubDeGoogle | null {
+  const nombre = lugar.displayName?.text?.trim();
+  if (!lugar.id || !nombre) return null;
+  if (lugar.businessStatus && lugar.businessStatus !== "OPERATIONAL") return null;
+  const componente = (tipo: string) =>
+    lugar.addressComponents?.find((c) => c.types?.includes(tipo))?.longText?.trim() || null;
+  return {
+    googleId: lugar.id,
+    nombre,
+    direccion: lugar.formattedAddress ?? lugar.shortFormattedAddress ?? null,
+    ciudad: componente("locality") ?? componente("administrative_area_level_3"),
+    provincia: componente("administrative_area_level_2"),
+    telefono: lugar.nationalPhoneNumber ?? null,
+    web: lugar.websiteUri ?? null,
+    enlaceMapa: lugar.googleMapsUri ?? null,
+  };
+}
+
+/** Una página (hasta 20) de clubes para una consulta como «club de balonmano Elche, Alicante». */
+export async function buscarClubesEnGoogle(opciones: {
+  clave: string;
+  consulta: string;
+  pagina?: string | null;
+}): Promise<{ clubes: ClubDeGoogle[]; siguiente: string | null }> {
+  const cuerpo: Record<string, unknown> = {
+    textQuery: opciones.consulta,
+    languageCode: "es",
+    regionCode: "ES",
+    pageSize: 20,
+  };
+  if (opciones.pagina) cuerpo.pageToken = opciones.pagina;
+
+  const respuesta = await fetch("https://places.googleapis.com/v1/places:searchText", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Goog-Api-Key": opciones.clave,
+      "X-Goog-FieldMask": CAMPOS_CLUBES,
+    },
+    body: JSON.stringify(cuerpo),
+    cache: "no-store",
+  });
+  if (!respuesta.ok) {
+    throw new Error(`Google Places respondió ${respuesta.status}`);
+  }
+  const datos = (await respuesta.json()) as {
+    places?: (LugarDeGoogle & { addressComponents?: ComponenteDeDireccion[] })[];
+    nextPageToken?: string;
+  };
+  return {
+    clubes: (datos.places ?? []).map(clubDesdeGoogle).filter((c): c is ClubDeGoogle => c !== null),
+    siguiente: datos.nextPageToken ?? null,
+  };
+}
