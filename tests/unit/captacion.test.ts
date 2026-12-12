@@ -140,3 +140,25 @@ describe("la lista de captación", () => {
     expect(yaEnApoyaClub(["CD Maciot Sport"], "cd maciot sport")).toBe(true);
   });
 });
+
+describe("afinar lo que da Google", () => {
+  it("se queda con los clubes que nombran el deporte (búsqueda real de balonmano en Alicante)", async () => {
+    const { nombraElDeporte } = await import("@/lib/captacion");
+    const si = ["Club Handbol Sant Joan", "Balonmano Maristas Alicante", "Federación Balonmano Comunidad Valenciana", "C.B.M. Elche", "BM Petrer", "B.M. Novelda"];
+    const no = ["Horneo Fresh", "Club de Leones Alicante Costa Blanca", "Judo Club Alicante", "Club Atletismo Alicante", "Real Club de Regatas de Alicante", "Club Bádminton Alicante"];
+    expect(si.filter((n) => !nombraElDeporte(n, "balonmano"))).toEqual(["C.B.M. Elche"]);
+    expect(no.filter((n) => nombraElDeporte(n, "balonmano"))).toEqual([]);
+    expect(nombraElDeporte("Club Bádminton Alicante", "badminton")).toBe(true);
+    expect(nombraElDeporte("C.B. Alcoy", "baloncesto")).toBe(true);
+    expect(nombraElDeporte("Club Vòlei Benidorm", "voleibol")).toBe(true);
+    expect(nombraElDeporte("Lo que sea", "todos")).toBe(true);
+  });
+
+  it("une las ciudades con dos nombres", async () => {
+    const { ciudadNormal } = await import("@/lib/captacion");
+    expect(ciudadNormal("Alacant")).toBe("Alicante");
+    expect(ciudadNormal("Elx")).toBe("Elche");
+    expect(ciudadNormal("Sant Joan d'Alacant")).toBe("Sant Joan d'Alacant");
+    expect(ciudadNormal(" ")).toBeNull();
+  });
+});

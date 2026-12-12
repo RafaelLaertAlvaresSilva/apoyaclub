@@ -2,7 +2,14 @@
 
 import { useLocale } from "next-intl";
 import { useState, useTransition } from "react";
-import { DEPORTE_TODOS, PROVINCIAS_ESPANA, yaEnApoyaClub, yaEnLaLista, type ClubCaptado } from "@/lib/captacion";
+import {
+  DEPORTE_TODOS,
+  PROVINCIAS_ESPANA,
+  nombraElDeporte,
+  yaEnApoyaClub,
+  yaEnLaLista,
+  type ClubCaptado,
+} from "@/lib/captacion";
 import { DEPORTES } from "@/lib/deportes";
 import type { ClubDeGoogle } from "@/lib/google-places";
 import { CLASES_ESTADO, type EstadoProspecto } from "@/lib/prospectos";
@@ -43,6 +50,9 @@ export function BuscadorDeClubes({ lista, registrados, busquedasDelMes, urlApi }
   const [busquedas, setBusquedas] = useState(busquedasDelMes);
   const [, empezar] = useTransition();
   const [enLote, setEnLote] = useState<{ hechos: number; total: number } | null>(null);
+  // El deporte con el que se hizo la búsqueda (no el que esté elegido ahora en el desplegable).
+  const [deporteBuscado, setDeporteBuscado] = useState<string>(DEPORTE_TODOS);
+  const [soloDelDeporte, setSoloDelDeporte] = useState(true);
 
   async function buscar(pagina: string | null) {
     setBuscando(true);
@@ -67,6 +77,7 @@ export function BuscadorDeClubes({ lista, registrados, busquedasDelMes, urlApi }
       setClubes((antes) => (pagina && antes ? [...antes, ...datos.clubes!] : datos.clubes!));
       setSiguiente(datos.siguiente ?? null);
       setConsulta(datos.consulta ?? "");
+      if (!pagina) setDeporteBuscado(deporte);
       if (!datos.prueba) setBusquedas((n) => n + 1);
     } catch {
       setError("No se ha podido buscar.");
@@ -85,7 +96,7 @@ export function BuscadorDeClubes({ lista, registrados, busquedasDelMes, urlApi }
 
   async function apuntar(club: ClubDeGoogle) {
     setEstados((e) => ({ ...e, [club.googleId]: "apuntando" }));
-    const r = await apuntarClubDeGoogle(club, deporte === DEPORTE_TODOS ? null : deporte);
+    const r = await apuntarClubDeGoogle(club, deporteBuscado === DEPORTE_TODOS ? null : deporteBuscado);
     if ("yaEstaba" in r) {
       setYaEstaban((y) => ({ ...y, [club.googleId]: r.yaEstaba }));
       setEstados((e) => ({ ...e, [club.googleId]: "nada" }));
@@ -94,7 +105,12 @@ export function BuscadorDeClubes({ lista, registrados, busquedasDelMes, urlApi }
     setEstados((e) => ({ ...e, [club.googleId]: "ok" in r ? "apuntado" : "error" }));
   }
 
-  const nuevos = (clubes ?? []).filter((c) => {
+  // Google mezcla clubes de otros deportes y hasta tiendas: se apartan los que no lo nombran.
+  const filtrando = soloDelDeporte && deporteBuscado !== DEPORTE_TODOS;
+  const mostrados = filtrando ? (clubes ?? []).filter((c) => nombraElDeporte(c.nombre, deporteBuscado)) : (clubes ?? []);
+  const ocultos = (clubes?.length ?? 0) - mostrados.length;
+
+  const nuevos = mostrados.filter((c) => {
     const s = situacion(c);
     return !s.enLista && !s.enApoyaClub && (estados[c.googleId] ?? "nada") === "nada";
   });
@@ -168,9 +184,23 @@ export function BuscadorDeClubes({ lista, registrados, busquedasDelMes, urlApi }
       {clubes && (
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 pt-4">
-            <p className="text-sm text-zinc-600">
-              <b className="text-zinc-900">{clubes.length} clubes</b> para «{consulta}» · {nuevos.length} nuevos
-            </p>
+            <div className="flex flex-col gap-1">
+              <p className="text-sm text-zinc-600">
+                <b className="text-zinc-900">{mostrados.length} clubes</b> para «{consulta}» · {nuevos.length} nuevos
+              </p>
+              {deporteBuscado !== DEPORTE_TODOS && (
+                <label className="flex items-center gap-2 text-xs text-zinc-600">
+                  <input
+                    type="checkbox"
+                    checked={soloDelDeporte}
+                    onChange={(e) => setSoloDelDeporte(e.target.checked)}
+                    className="size-4 accent-teal-700"
+                  />
+                  Solo los que nombran el deporte
+                  {filtrando && ocultos > 0 && <span className="text-zinc-400">({ocultos} ocultos)</span>}
+                </label>
+              )}
+            </div>
             {nuevos.length > 1 && (
               <button
                 type="button"
@@ -183,11 +213,15 @@ export function BuscadorDeClubes({ lista, registrados, busquedasDelMes, urlApi }
             )}
           </div>
 
-          {clubes.length === 0 ? (
-            <p className="text-sm text-zinc-600">Google no ha encontrado clubes con esa búsqueda. Prueba sin ciudad o con otro deporte.</p>
+          {mostrados.length === 0 ? (
+            <p className="text-sm text-zinc-600">
+              {ocultos > 0
+                ? "Ninguno lleva el deporte en el nombre. Quita la marca de «Solo los que nombran el deporte» para verlos todos."
+                : "Google no ha encontrado clubes con esa búsqueda. Prueba sin ciudad o con otro deporte."}
+            </p>
           ) : (
             <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {clubes.map((club) => {
+              {mostrados.map((club) => {
                 const { enLista, enApoyaClub } = situacion(club);
                 const estado = estados[club.googleId] ?? "nada";
                 const apagado = (enLista !== null && estado !== "apuntado") || enApoyaClub;

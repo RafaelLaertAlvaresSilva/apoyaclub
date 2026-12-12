@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { accesoAdminDeLaAccion } from "@/lib/acceso-admin-servidor";
-import { provinciaNormal, yaEnLaLista, type ClubCaptado } from "@/lib/captacion";
+import { ciudadNormal, provinciaNormal, yaEnLaLista, type ClubCaptado } from "@/lib/captacion";
 import { contactosDeLaWeb } from "@/lib/captacion-web";
 import type { ClubDeGoogle } from "@/lib/google-places";
 import { avisarDeFallo } from "@/lib/monitoring";
@@ -56,7 +56,7 @@ export async function apuntarClubDeGoogle(
   const { error } = await admin.from("admin_club_leads").insert({
     name: nombre,
     sport: texto(deporte, 60),
-    city: texto(club.ciudad, 100),
+    city: ciudadNormal(texto(club.ciudad, 100)),
     province: provinciaNormal(club.provincia),
     address: texto(club.direccion, 300),
     phone: texto(club.telefono, 60),
@@ -96,7 +96,7 @@ export async function apuntarClubAMano(
   const { error } = await admin.from("admin_club_leads").insert({
     name: nombre,
     sport: texto(formData.get("deporte"), 60),
-    city: texto(formData.get("ciudad"), 100),
+    city: ciudadNormal(texto(formData.get("ciudad"), 100)),
     province: provinciaNormal(texto(formData.get("provincia"), 100)),
     phone: telefono,
     email: texto(formData.get("email"), 200) ?? redes.email,
@@ -158,7 +158,7 @@ export async function guardarDatosCaptado(
       contact_name: texto(datos.contacto, 120),
       notes: texto(datos.notas, 2000),
       sport: texto(datos.deporte, 60),
-      city: texto(datos.ciudad, 100),
+      city: ciudadNormal(texto(datos.ciudad, 100)),
       province: provinciaNormal(texto(datos.provincia, 100)),
     })
     .eq("id", id);

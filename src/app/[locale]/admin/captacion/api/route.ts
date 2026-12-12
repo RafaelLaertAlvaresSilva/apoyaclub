@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { accesoAdminDeLaAccion } from "@/lib/acceso-admin-servidor";
 import { hayModoDePrueba } from "@/lib/buscar-empresas";
-import { PROVINCIAS_ESPANA, consultaDeClubes, nombreDelDeporte } from "@/lib/captacion";
+import { PROVINCIAS_ESPANA, ciudadNormal, consultaDeClubes, nombreDelDeporte, provinciaNormal } from "@/lib/captacion";
 import { buscarClubesEnGoogle, type ClubDeGoogle } from "@/lib/google-places";
 import { avisarDeFallo } from "@/lib/monitoring";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -66,7 +66,13 @@ export async function POST(request: Request) {
       buscarClubesEnGoogle({ clave, consulta, pagina }),
       admin.from("admin_club_searches").insert({ query: consulta }),
     ]);
-    return NextResponse.json({ consulta, ...resultado });
+    // Una ciudad, un nombre: «Alacant» y «Alicante» son la misma.
+    const clubes = resultado.clubes.map((club) => ({
+      ...club,
+      ciudad: ciudadNormal(club.ciudad),
+      provincia: provinciaNormal(club.provincia),
+    }));
+    return NextResponse.json({ consulta, clubes, siguiente: resultado.siguiente });
   } catch (error) {
     avisarDeFallo("captacion", "Falló la búsqueda de clubes en Google", error);
     return NextResponse.json({ error: "Google no ha respondido. Inténtalo en un momento." }, { status: 502 });

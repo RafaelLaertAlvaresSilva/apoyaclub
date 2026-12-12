@@ -308,3 +308,104 @@ export function yaEnApoyaClub(registrados: string[], nombre: string): boolean {
   const buscado = nombreParaComparar(nombre);
   return registrados.some((r) => sonElMismoNombre(nombreParaComparar(r), buscado));
 }
+
+/* ------------------------------------------------------------------ */
+/* Afinar lo que da Google (Rafael, 12/12/2026)                         */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Palabras que, en el nombre de un club, dicen su deporte: el nombre y
+ * los sinónimos de la web, más cómo se escribe en catalán, valenciano y
+ * euskera, y las siglas de siempre (BM, CB, CV…). Las siglas cortas solo
+ * cuentan como palabra suelta.
+ */
+const PALABRAS_DEL_DEPORTE: Record<string, string[]> = {
+  balonmano: ["handbol", "bm", "eskubaloi"],
+  futbol: ["cf", "fc", "ud", "futbol"],
+  futbolSala: ["futbol sala", "fs", "futsal"],
+  baloncesto: ["basquet", "basquetbol", "cb", "saskibaloi", "basket"],
+  voleibol: ["cv", "volei", "voleibol", "volley"],
+  voleyPlaya: ["voley", "volley", "beach"],
+  rugby: ["rc", "rugby"],
+  hockeyHierba: ["hockey"],
+  hockeyPatines: ["hockey", "patin"],
+  waterpolo: ["waterpolo", "natacion", "cn"],
+  padel: ["padel", "paddle"],
+  tenis: ["tenis", "tennis", "ct", "raqueta"],
+  tenisMesa: ["tenis de mesa", "tennis taula", "ctm", "ttm", "ping pong"],
+  badminton: ["badminton"],
+  atletismo: ["atletisme", "atletismo", "atletic", "atletas", "running"],
+  running: ["runners", "running", "corredores", "trail", "atletismo", "atletisme"],
+  natacion: ["natacio", "natacion", "cn", "swim", "waterpolo"],
+  ciclismo: ["ciclista", "ciclisme", "cycling", "bike", "bici", "btt", "mtb"],
+  triatlon: ["triatlo", "triatlon", "triathlon"],
+  gimnasia: ["gimnastica", "gimnasia", "ritmica"],
+  patinaje: ["patinatge", "patinaje", "patin", "skate"],
+  artesMarciales: ["judo", "karate", "taekwondo", "jiu", "kickboxing", "boxeo", "kung fu", "aikido", "lucha"],
+  airsoft: ["airsoft", "speedsoft"],
+  paintball: ["paintball"],
+};
+
+function palabrasDe(texto: string): string[] {
+  return sinTildes(texto)
+    .replace(/[^a-z0-9ñ]+/g, " ")
+    .trim()
+    .split(" ")
+    .filter(Boolean);
+}
+
+/**
+ * Si el nombre del club dice el deporte buscado. Google mezcla en la
+ * misma búsqueda clubes de otros deportes y hasta tiendas; esto los
+ * aparta. Ante la duda (sin deporte elegido), sí.
+ */
+export function nombraElDeporte(nombre: string, deporte: string): boolean {
+  const datos = DEPORTES.find((d) => d.clave === deporte);
+  if (!datos) return true;
+  const palabras = palabrasDe(nombre);
+  const unidas = ` ${palabras.join(" ")} `;
+  // «C.B.» y «B.M.» quedan como letras sueltas: se juntan para compararlas con las siglas.
+  const siglas = new Set(palabras.join(" ").match(/\b([a-z]) ([a-z])\b/g)?.map((s) => s.replace(" ", "")) ?? []);
+  const buscadas = [datos.nombre, ...datos.sinonimos, ...(PALABRAS_DEL_DEPORTE[deporte] ?? [])].map((p) =>
+    palabrasDe(p).join(" "),
+  );
+  return buscadas.some((p) =>
+    p.length <= 3 ? palabras.includes(p) || siglas.has(p) : unidas.includes(` ${p}`),
+  );
+}
+
+/**
+ * Ciudades con dos nombres oficiales: Google a veces da uno y a veces el
+ * otro, y el filtro salía con la misma ciudad dos veces.
+ */
+const CIUDADES_CON_DOS_NOMBRES: Record<string, string> = {
+  alacant: "Alicante",
+  "alicante/alacant": "Alicante",
+  elx: "Elche",
+  "elche/elx": "Elche",
+  "castello de la plana": "Castellón de la Plana",
+  "castellon de la plana/castello de la plana": "Castellón de la Plana",
+  "la vila joiosa": "Villajoyosa",
+  "villajoyosa/la vila joiosa": "Villajoyosa",
+  xabia: "Jávea",
+  "javea/xabia": "Jávea",
+  "valencia/valencia": "Valencia",
+  donostia: "San Sebastián",
+  "donostia/san sebastian": "San Sebastián",
+  "donostia-san sebastian": "San Sebastián",
+  gasteiz: "Vitoria",
+  "vitoria-gasteiz": "Vitoria",
+  bilbo: "Bilbao",
+  iruna: "Pamplona",
+  "pamplona/iruna": "Pamplona",
+  "palma de mallorca": "Palma",
+  "a coruna": "A Coruña",
+  "la coruna": "A Coruña",
+};
+
+/** «Alacant» → «Alicante», «Elx» → «Elche»… El resto, tal cual. */
+export function ciudadNormal(valor: string | null | undefined): string | null {
+  const limpio = String(valor ?? "").trim();
+  if (!limpio) return null;
+  return CIUDADES_CON_DOS_NOMBRES[sinTildes(limpio)] ?? limpio;
+}
