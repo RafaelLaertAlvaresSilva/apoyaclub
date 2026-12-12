@@ -1,10 +1,36 @@
 import { NextResponse } from "next/server";
 import { accesoAdminDeLaAccion } from "@/lib/acceso-admin-servidor";
 import { nombreParaComparar } from "@/lib/buscar-empresas";
-import { provinciaNormal } from "@/lib/captacion";
-import { federacionPorId, nombreBonito } from "@/lib/federaciones-balonmano";
+import { PROVINCIAS_ESPANA } from "@/lib/captacion";
+import { FEDERACIONES_BALONMANO, federacionPorId, nombreBonito, provinciaDelAmbito } from "@/lib/federaciones-balonmano";
 import { avisarDeFallo } from "@/lib/monitoring";
 import { createAdminClient } from "@/lib/supabase/admin";
+
+/**
+ * La primera importación (12/12/2026) guardó algunas provincias como las
+ * llama la federación («GRAN CANARIA», «VIZCAINA»): se pasan al nombre de
+ * la provincia. Solo toca filas importadas de una federación.
+ */
+async function corregirProvincias(admin: ReturnType<typeof createAdminClient>) {
+  const validas = new Set<string>(PROVINCIAS_ESPANA);
+  const { data } = await admin
+    .from("admin_club_leads")
+    .select("id, federation, province")
+    .eq("source", "federacion")
+    .not("province", "is", null)
+    .limit(10000)
+    .returns<{ id: string; federation: string | null; province: string }[]>();
+  const cambios = new Map<string, string[]>();
+  for (const fila of data ?? []) {
+    if (validas.has(fila.province)) continue;
+    const federacion = FEDERACIONES_BALONMANO.find((f) => f.nombre === fila.federation);
+    const buena = federacion ? provinciaDelAmbito(federacion.id, fila.province) : null;
+    if (buena && buena !== fila.province && validas.has(buena)) cambios.set(buena, [...(cambios.get(buena) ?? []), fila.id]);
+  }
+  for (const [provincia, ids] of cambios) {
+    await admin.from("admin_club_leads").update({ province: provincia }).in("id", ids);
+  }
+}
 
 type ClubDelLote = { federacion: number; id: string; nombre: string; provincia: string | null };
 
@@ -35,6 +61,7 @@ export async function POST(request: Request) {
     .filter((c) => federacionPorId(c.federacion) && /^\d{1,9}$/.test(c.id) && c.nombre.length > 0);
 
   const admin = createAdminClient();
+  await corregirProvincias(admin);
   const { data: actuales } = await admin
     .from("admin_club_leads")
     .select("name, federation_club_id")
@@ -55,7 +82,7 @@ export async function POST(request: Request) {
       sport: "balonmano",
       federation: federacionPorId(c.federacion)!.nombre,
       federation_club_id: c.id,
-      province: c.provincia ? provinciaNormal(c.provincia) : null,
+      province: provinciaDelAmbito(c.federacion, c.provincia),
       source: "federacion",
     });
   }

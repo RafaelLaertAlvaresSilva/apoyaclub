@@ -72,3 +72,12 @@ describe("clubes federados de balonmano", () => {
     expect(urlDelListado(33)).not.toContain("id_ambito");
   });
 });
+
+describe("islas y delegaciones con otro nombre", () => {
+  it("pasa islas y delegaciones a su provincia", () => {
+    expect(provinciaDelAmbito(37, "GRAN CANARIA")).toBe("Las Palmas");
+    expect(provinciaDelAmbito(37, "TENERIFE")).toBe("Santa Cruz de Tenerife");
+    expect(provinciaDelAmbito(29, "IBIZA Y FORMENTERA")).toBe("Illes Balears");
+    expect(provinciaDelAmbito(18, "VIZCAINA")).toBe("Bizkaia");
+  });
+});

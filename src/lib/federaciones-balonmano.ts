@@ -64,6 +64,17 @@ const AMBITOS: Record<string, string> = {
   "la coruna": "A Coruña",
   orense: "Ourense",
   castellon: "Castellón",
+  "gran canaria": "Las Palmas",
+  lanzarote: "Las Palmas",
+  fuerteventura: "Las Palmas",
+  tenerife: "Santa Cruz de Tenerife",
+  "la palma": "Santa Cruz de Tenerife",
+  "la gomera": "Santa Cruz de Tenerife",
+  "el hierro": "Santa Cruz de Tenerife",
+  mallorca: "Illes Balears",
+  menorca: "Illes Balears",
+  "ibiza y formentera": "Illes Balears",
+  ibiza: "Illes Balears",
 };
 
 export function urlDelListado(federacion: number, ambito?: string | null): string {
