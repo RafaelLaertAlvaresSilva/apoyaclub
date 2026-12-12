@@ -110,6 +110,9 @@ function club(id: string, extra: Partial<ClubCaptado>): ClubCaptado {
     notas: null,
     proximoPaso: null,
     creadoEn: "2026-12-12T10:00:00Z",
+    federacion: null,
+    federadoId: null,
+    equipos: null,
     ...extra,
   };
 }

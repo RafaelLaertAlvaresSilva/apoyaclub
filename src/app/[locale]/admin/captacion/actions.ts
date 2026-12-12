@@ -4,6 +4,13 @@ import { revalidatePath } from "next/cache";
 import { accesoAdminDeLaAccion } from "@/lib/acceso-admin-servidor";
 import { ciudadNormal, provinciaNormal, yaEnLaLista, type ClubCaptado } from "@/lib/captacion";
 import { contactosDeLaWeb } from "@/lib/captacion-web";
+import {
+  federacionPorId,
+  leerFichaDeClub,
+  nombreBonito,
+  urlDelClub,
+  type FichaDeClubFederado,
+} from "@/lib/federaciones-balonmano";
 import type { ClubDeGoogle } from "@/lib/google-places";
 import { avisarDeFallo } from "@/lib/monitoring";
 import { esEstadoValido, type EstadoProspecto } from "@/lib/prospectos";
@@ -104,6 +111,7 @@ export async function apuntarClubAMano(
     instagram: texto(formData.get("instagram"), 300) ?? redes.instagram,
     facebook: texto(formData.get("facebook"), 300) ?? redes.facebook,
     contact_name: texto(formData.get("contacto"), 120),
+    source: "manual",
   });
   if (error) {
     avisarDeFallo("captacion", "No se ha podido apuntar el club a mano", error);
@@ -223,4 +231,82 @@ export async function marcarContactadoCaptado(id: string): Promise<void> {
   if (Object.keys(cambios).length === 0) return;
   await admin.from("admin_club_leads").update(cambios).eq("id", id);
   revalidatePath(RUTA);
+}
+
+/**
+ * Importa un club federado de balonmano (migración 0066): lee su ficha
+ * en la web de resultados de la federación (solo lo que se ve) y su web
+ * para el correo y las redes. Si ya estaba, no lo repite. Si la web de
+ * resultados pide ir más despacio (429), lo dice para esperar y repetir.
+ */
+export async function importarClubFederado(club: {
+  federacion: number;
+  id: string;
+  nombre: string;
+  provincia: string | null;
+}): Promise<{ ok: true } | { yaEstaba: true } | { esperar: true } | { error: string }> {
+  const admin = await soloAdmin();
+  if (!admin) return { error: "Tu sesión ha caducado. Vuelve a entrar." };
+  const federacion = federacionPorId(Number(club?.federacion));
+  const id = String(club?.id ?? "").trim();
+  const nombre = nombreBonito(String(club?.nombre ?? "")).slice(0, 160);
+  if (!federacion || !/^\d{1,9}$/.test(id) || !nombre) return { error: "Faltan datos del club." };
+
+  const { data: mismo } = await admin
+    .from("admin_club_leads")
+    .select("id")
+    .eq("federation_club_id", id)
+    .maybeSingle<{ id: string }>();
+  if (mismo) return { yaEstaba: true };
+
+  let ficha: FichaDeClubFederado;
+  try {
+    const respuesta = await fetch(urlDelClub(id), {
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; ApoyaClub/1.0; +https://apoyaclub.com)", Accept: "text/html" },
+      signal: AbortSignal.timeout(10000),
+      cache: "no-store",
+    });
+    if (respuesta.status === 429) return { esperar: true };
+    if (!respuesta.ok) return { error: `La web de la federación respondió ${respuesta.status}.` };
+    ficha = leerFichaDeClub(await respuesta.text());
+  } catch {
+    return { error: "La web de la federación no ha respondido." };
+  }
+
+  // Si se apuntó antes desde Google o a mano, se completa en vez de duplicarlo.
+  const repetido = (await listaActual(admin)).find(
+    (c) => !c.federadoId && yaEnLaLista([c], { nombre, telefono: null, googleId: null }),
+  );
+  const redes = await contactosDeLaWeb(ficha.web);
+  const datos = {
+    federation: federacion.nombre,
+    federation_club_id: id,
+    teams_count: ficha.equipos,
+  };
+  if (repetido) {
+    await admin.from("admin_club_leads").update(datos).eq("id", repetido.id);
+    revalidatePath(RUTA);
+    return { yaEstaba: true };
+  }
+
+  const { error } = await admin.from("admin_club_leads").insert({
+    ...datos,
+    name: nombre,
+    sport: "balonmano",
+    city: ciudadNormal(ficha.ciudad),
+    province: club.provincia ? provinciaNormal(club.provincia) : null,
+    address: texto(ficha.pabellon, 300),
+    website: texto(ficha.web, 500),
+    email: texto(redes.email, 200),
+    instagram: texto(redes.instagram, 300),
+    facebook: texto(redes.facebook, 300),
+    contact_name: ficha.presidente ? texto(`${ficha.presidente} (presidente)`, 120) : null,
+    source: "federacion",
+  });
+  if (error) {
+    avisarDeFallo("captacion", "No se ha podido importar un club federado", error);
+    return { error: "No se ha podido guardar. Inténtalo otra vez." };
+  }
+  revalidatePath(RUTA);
+  return { ok: true };
 }

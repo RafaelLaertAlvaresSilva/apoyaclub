@@ -20,10 +20,13 @@ export type FilaCaptada = {
   notes: string | null;
   next_action_on: string | null;
   created_at: string;
+  federation: string | null;
+  federation_club_id: string | null;
+  teams_count: number | null;
 };
 
 export const COLUMNAS_CAPTADAS =
-  "id, name, sport, city, province, address, phone, email, website, instagram, facebook, contact_name, google_place_id, status, notes, next_action_on, created_at";
+  "id, name, sport, city, province, address, phone, email, website, instagram, facebook, contact_name, google_place_id, status, notes, next_action_on, created_at, federation, federation_club_id, teams_count";
 
 export function filaACaptado(fila: FilaCaptada): ClubCaptado {
   return {
@@ -44,6 +47,9 @@ export function filaACaptado(fila: FilaCaptada): ClubCaptado {
     notas: fila.notes,
     proximoPaso: fila.next_action_on,
     creadoEn: fila.created_at,
+    federacion: fila.federation,
+    federadoId: fila.federation_club_id,
+    equipos: fila.teams_count,
   };
 }
 

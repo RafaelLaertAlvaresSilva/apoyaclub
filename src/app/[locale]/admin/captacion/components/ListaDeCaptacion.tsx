@@ -40,17 +40,23 @@ export function ListaDeCaptacion({ clubes, hoy }: { clubes: ClubCaptado[]; hoy: 
   const enLaZona = filtrarPorZona(clubes, filtros);
   const cuenta = contarCaptados(enLaZona, hoy);
   const visibles = ordenarCaptados(filtrarCaptados(clubes, filtros, hoy), hoy);
-  const provincias = valoresDistintos(clubes, "provincia");
+  const provincias = valoresDistintos(
+    filtros.federacion ? clubes.filter((c) => c.federacion === filtros.federacion) : clubes,
+    "provincia",
+  );
   const ciudades = valoresDistintos(
     filtros.provincia ? clubes.filter((c) => c.provincia === filtros.provincia) : clubes,
     "ciudad",
   );
   const deportes = valoresDistintos(clubes, "deporte");
+  const federaciones = valoresDistintos(clubes, "federacion");
+  const cuantosDe = (f: string) => clubes.filter((c) => c.federacion === f).length;
   const nombreDeporte = (clave: string) => DEPORTES.find((d) => d.clave === clave)?.nombre ?? clave;
   const elegirEstado = (estado: FiltrosDeCaptacion["estado"]) =>
     cambiar({ estado: filtros.estado === estado ? "todas" : estado });
 
   const descarga = new URLSearchParams();
+  if (filtros.federacion) descarga.set("federacion", filtros.federacion);
   if (filtros.provincia) descarga.set("provincia", filtros.provincia);
   if (filtros.ciudad) descarga.set("ciudad", filtros.ciudad);
   if (filtros.deporte) descarga.set("deporte", filtros.deporte);
@@ -134,7 +140,24 @@ export function ListaDeCaptacion({ clubes, hoy }: { clubes: ClubCaptado[]; hoy: 
 
       {clubes.length > 0 && (
         <>
-          <div className="grid gap-3 rounded-xl border border-zinc-200 bg-white p-4 sm:grid-cols-4">
+          <div className={`grid gap-3 rounded-xl border border-zinc-200 bg-white p-4 sm:grid-cols-2 ${federaciones.length > 0 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
+            {federaciones.length > 0 && (
+              <label className="text-xs font-semibold text-zinc-600">
+                Federación
+                <select
+                  value={filtros.federacion ?? ""}
+                  onChange={(e) => cambiar({ federacion: e.target.value || null, provincia: null, ciudad: null })}
+                  className={`mt-1 ${clasesCampo}`}
+                >
+                  <option value="">Todas</option>
+                  {federaciones.map((f) => (
+                    <option key={f} value={f}>
+                      {f} ({cuantosDe(f)})
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
             <label className="text-xs font-semibold text-zinc-600">
               Provincia
               <select
@@ -208,7 +231,7 @@ export function ListaDeCaptacion({ clubes, hoy }: { clubes: ClubCaptado[]; hoy: 
             <span>
               Mostrando <b className="text-zinc-900">{Math.min(cuantos, visibles.length)}</b> de {visibles.length}
             </span>
-            {(filtros.estado !== "todas" || filtros.provincia || filtros.ciudad || filtros.deporte || filtros.texto) && (
+            {(filtros.estado !== "todas" || filtros.federacion || filtros.provincia || filtros.ciudad || filtros.deporte || filtros.texto) && (
               <button type="button" onClick={() => cambiar(FILTROS_VACIOS)} className="font-semibold text-teal-700 underline">
                 Quitar filtros
               </button>

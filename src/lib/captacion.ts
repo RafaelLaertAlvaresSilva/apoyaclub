@@ -203,10 +203,17 @@ export type ClubCaptado = {
   notas: string | null;
   proximoPaso: string | null;
   creadoEn: string;
+  /** Federación de la que se importó (migración 0066), si viene de ahí. */
+  federacion: string | null;
+  /** Su número en la web de resultados de la federación. */
+  federadoId: string | null;
+  /** Equipos inscritos esta temporada, según la federación. */
+  equipos: number | null;
 };
 
 export type FiltrosDeCaptacion = {
   estado: "todas" | "hoy" | EstadoProspecto;
+  federacion: string | null;
   provincia: string | null;
   ciudad: string | null;
   deporte: string | null;
@@ -215,6 +222,7 @@ export type FiltrosDeCaptacion = {
 
 export const FILTROS_VACIOS: FiltrosDeCaptacion = {
   estado: "todas",
+  federacion: null,
   provincia: null,
   ciudad: null,
   deporte: null,
@@ -234,6 +242,7 @@ export function filtrarPorZona(clubes: ClubCaptado[], filtros: FiltrosDeCaptacio
   const texto = sinTildes(filtros.texto);
   return clubes.filter(
     (c) =>
+      (!filtros.federacion || c.federacion === filtros.federacion) &&
       (!filtros.provincia || c.provincia === filtros.provincia) &&
       (!filtros.ciudad || c.ciudad === filtros.ciudad) &&
       (!filtros.deporte || c.deporte === filtros.deporte) &&
@@ -277,7 +286,10 @@ export function ordenarCaptados(clubes: ClubCaptado[], hoy: string): ClubCaptado
 }
 
 /** Los valores distintos de una columna, ordenados, para los desplegables. */
-export function valoresDistintos(clubes: ClubCaptado[], campo: "provincia" | "ciudad" | "deporte"): string[] {
+export function valoresDistintos(
+  clubes: ClubCaptado[],
+  campo: "provincia" | "ciudad" | "deporte" | "federacion",
+): string[] {
   return [...new Set(clubes.map((c) => c[campo]).filter((v): v is string => Boolean(v)))].sort((a, b) =>
     a.localeCompare(b, "es"),
   );

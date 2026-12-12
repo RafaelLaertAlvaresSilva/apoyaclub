@@ -25,6 +25,7 @@ export async function GET(request: Request) {
   const estado = parametros.get("estado") ?? "todas";
   const filtros: FiltrosDeCaptacion = {
     ...FILTROS_VACIOS,
+    federacion: parametros.get("federacion"),
     provincia: parametros.get("provincia"),
     ciudad: parametros.get("ciudad"),
     deporte: parametros.get("deporte"),
@@ -45,7 +46,9 @@ export async function GET(request: Request) {
       { titulo: "Web", ancho: 30 },
       { titulo: "Instagram", ancho: 30 },
       { titulo: "Facebook", ancho: 30 },
-      { titulo: "Con quién hablar", ancho: 20 },
+      { titulo: "Con quién hablar", ancho: 24 },
+      { titulo: "Federación", ancho: 22 },
+      { titulo: "Equipos", ancho: 9 },
       { titulo: "Estado", ancho: 16 },
       { titulo: "Volver a llamar", ancho: 14 },
       { titulo: "Notas", ancho: 50 },
@@ -61,6 +64,8 @@ export async function GET(request: Request) {
       c.instagram,
       c.facebook,
       c.contactoNombre,
+      c.federacion,
+      c.equipos === null ? null : String(c.equipos),
       ETIQUETA_CAPTACION[c.estado],
       fechaCorta(c.proximoPaso),
       c.notas,

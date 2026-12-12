@@ -86,6 +86,12 @@ export function FilaCaptado({ club, hoy }: { club: ClubCaptado; hoy: string }) {
             {[deporte, club.ciudad, club.provincia].filter(Boolean).join(" · ")}
             {club.contactoNombre ? ` · ${club.contactoNombre}` : ""}
           </p>
+          {club.federacion && (
+            <p className="mt-0.5 text-xs text-zinc-500">
+              Federado en {club.federacion}
+              {club.equipos ? ` · ${club.equipos} ${club.equipos === 1 ? "equipo" : "equipos"} esta temporada` : ""}
+            </p>
+          )}
         </div>
         <div className="flex gap-3 text-xs">
           <button type="button" onClick={() => setEditando((v) => !v)} className="font-semibold text-teal-700 hover:underline">
