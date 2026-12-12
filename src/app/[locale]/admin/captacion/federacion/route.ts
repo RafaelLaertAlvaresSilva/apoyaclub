@@ -9,7 +9,7 @@ import {
 
 const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-async function leer(url: string): Promise<string | 429 | null> {
+async function leer(url: string): Promise<string | 429 | { fallo: string }> {
   try {
     const respuesta = await fetch(url, {
       headers: { "User-Agent": "Mozilla/5.0 (compatible; ApoyaClub/1.0; +https://apoyaclub.com)", Accept: "text/html" },
@@ -17,9 +17,9 @@ async function leer(url: string): Promise<string | 429 | null> {
       cache: "no-store",
     });
     if (respuesta.status === 429) return 429;
-    return respuesta.ok ? await respuesta.text() : null;
-  } catch {
-    return null;
+    return respuesta.ok ? await respuesta.text() : { fallo: `respondió ${respuesta.status}` };
+  } catch (error) {
+    return { fallo: error instanceof Error && error.name === "TimeoutError" ? "tardó demasiado" : "no se pudo conectar" };
   }
 }
 
@@ -41,14 +41,16 @@ export async function GET(request: Request) {
   if (todo === 429) {
     return NextResponse.json({ error: "La web de la federación pide ir más despacio. Prueba dentro de unos minutos." }, { status: 429 });
   }
-  if (!todo) return NextResponse.json({ error: "La web de la federación no ha respondido." }, { status: 502 });
+  if (typeof todo !== "string") {
+    return NextResponse.json({ error: `La web de la federación no ha respondido (${todo.fallo}).` }, { status: 502 });
+  }
 
   const listado = leerListado(todo);
   const provinciaDe = new Map<string, string | null>();
   for (const ambito of listado.ambitos) {
     await espera(1200);
     const html = await leer(urlDelListado(federacion.id, ambito.id));
-    if (html === 429 || html === null) break; // sin provincia para el resto: no pasa nada
+    if (typeof html !== "string") break; // sin provincia para el resto: no pasa nada
     const provincia = provinciaDelAmbito(federacion.id, ambito.nombre);
     for (const club of leerListado(html).clubes) provinciaDe.set(club.id, provincia);
   }
