@@ -6,7 +6,7 @@ import { hoyParaElFormulario } from "@/lib/publico-partidos";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { AdminNav } from "../components/AdminNav";
 import { BuscadorDeClubes } from "./components/BuscadorDeClubes";
-import { ImportarFederados } from "./components/ImportarFederados";
+import { ResumenFederados } from "./components/ResumenFederados";
 import { ListaDeCaptacion } from "./components/ListaDeCaptacion";
 import { leerCaptados } from "./datos";
 
@@ -45,9 +45,7 @@ export default async function AdminCaptacionPage() {
 
       <AdminNav activo="captacion" />
 
-      <ImportarFederados
-        lista={clubes.map(({ nombre, telefono, googleId, estado, federadoId }) => ({ nombre, telefono, googleId, estado, federadoId }))}
-      />
+      <ResumenFederados clubes={clubes} />
 
       <BuscadorDeClubes
         lista={clubes.map(({ nombre, telefono, googleId, estado }) => ({ nombre, telefono, googleId, estado }))}
