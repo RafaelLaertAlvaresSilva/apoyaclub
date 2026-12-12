@@ -4,7 +4,14 @@ import { getTranslations } from "next-intl/server";
 import { revalidatePath } from "next/cache";
 import type { User } from "@supabase/supabase-js";
 import { avisarDeFallo } from "@/lib/monitoring";
-import { esEstadoValido, esOrigenValido } from "@/lib/prospectos";
+import { nombreParaComparar, sonElMismoNombre } from "@/lib/buscar-empresas";
+import {
+  buscarEnLaLista,
+  esEstadoValido,
+  esOrigenValido,
+  type EmpresaDeLaLista,
+  type EstadoProspecto,
+} from "@/lib/prospectos";
 import { createClient } from "@/lib/supabase/server";
 import { hoyParaElFormulario } from "@/lib/publico-partidos";
 import { DIAS_PARA_INSISTIR, sumarDias } from "@/lib/whatsapp";
@@ -29,6 +36,26 @@ async function obtenerClubActual(): Promise<
   }
 
   return { supabase, user };
+}
+
+/**
+ * La lista del club, lo justo para no apuntar dos veces la misma
+ * empresa (Rafael, 12/12/2026).
+ */
+async function empresasDeLaLista(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  clubId: string,
+): Promise<EmpresaDeLaLista[]> {
+  const { data } = await supabase
+    .from("club_prospects")
+    .select("name, contact_info, status")
+    .eq("club_id", clubId)
+    .returns<{ name: string; contact_info: string | null; status: string }[]>();
+  return (data ?? []).map((fila) => ({
+    nombre: fila.name,
+    contacto: fila.contact_info,
+    estado: esEstadoValido(fila.status) ? fila.status : "pendiente",
+  }));
 }
 
 function leerTexto(formData: FormData, campo: string, maximo = 200): string | null {
@@ -57,12 +84,24 @@ export async function guardarObjetivo(
     return { error: t("fechaVolverLlamarValida") };
   }
 
+  const contactoDatos = leerTexto(formData, "contactoDatos", 200);
+  const repetida = buscarEnLaLista(await empresasDeLaLista(sesion.supabase, sesion.user.id), {
+    nombre,
+    telefono: contactoDatos,
+  });
+  if (repetida) {
+    const tLista = await getTranslations("panel.objetivos");
+    return {
+      error: tLista("repetida.aviso", { nombre: repetida.nombre, estado: tLista(`estados.${repetida.estado}`) }),
+    };
+  }
+
   const { error } = await sesion.supabase.from("club_prospects").insert({
     club_id: sesion.user.id,
     name: nombre,
     sector: leerTexto(formData, "sector", 120),
     contact_name: leerTexto(formData, "contactoNombre", 120),
-    contact_info: leerTexto(formData, "contactoDatos", 200),
+    contact_info: contactoDatos,
     origin: esOrigenValido(origen) ? origen : "otro",
     notes: leerTexto(formData, "notas", 1000),
     next_action_on: proximo,
@@ -141,13 +180,21 @@ export async function apuntarNegocioEncontrado(datos: {
   sector: string;
   telefono: string | null;
   direccion: string | null;
-}): Promise<{ ok: true } | { error: string }> {
+}): Promise<{ ok: true } | { yaEstaba: EstadoProspecto } | { error: string }> {
   const t = await getTranslations("panel.acciones");
   const sesion = await obtenerClubActual();
   if ("error" in sesion) return { error: sesion.error };
 
   const nombre = String(datos.nombre ?? "").trim().slice(0, 160);
   if (!nombre) return { error: t("escribeMenosNombreEmpresa") };
+
+  // Si ya está (otra búsqueda, o la apuntó alguien del club a mano), no
+  // se duplica: se le dice en qué punto está.
+  const repetida = buscarEnLaLista(await empresasDeLaLista(sesion.supabase, sesion.user.id), {
+    nombre,
+    telefono: datos.telefono,
+  });
+  if (repetida) return { yaEstaba: repetida.estado };
 
   const { error } = await sesion.supabase.from("club_prospects").insert({
     club_id: sesion.user.id,
@@ -197,4 +244,51 @@ export async function marcarEscritoPorWhatsApp(id: string): Promise<void> {
 
   await sesion.supabase.from("club_prospects").update(cambios).eq("id", id).eq("club_id", sesion.user.id);
   revalidatePath(RUTA);
+}
+
+/**
+ * «Acuerdo cerrado» → a la lista de patrocinadores del club, la que sale
+ * en su página pública (Rafael, 12/12/2026). Solo el nombre: el logo, la
+ * web y la categoría los completa el club en Patrocinadores. Si ya
+ * estaba con ese nombre, no se repite.
+ */
+export async function anadirAPatrocinadores(id: string): Promise<{ ok: true } | { error: string }> {
+  const t = await getTranslations("panel.acciones");
+  const sesion = await obtenerClubActual();
+  if ("error" in sesion) return { error: sesion.error };
+  if (!id) return { error: t("podidoGuardarIntentaloOtraVez") };
+
+  const { data: prospecto } = await sesion.supabase
+    .from("club_prospects")
+    .select("name, status")
+    .eq("id", id)
+    .eq("club_id", sesion.user.id)
+    .maybeSingle<{ name: string; status: string }>();
+  if (!prospecto || prospecto.status !== "acuerdo") return { error: t("podidoGuardarIntentaloOtraVez") };
+
+  const { data: patrocinadores } = await sesion.supabase
+    .from("club_sponsors")
+    .select("name, sort_order")
+    .eq("club_id", sesion.user.id)
+    .returns<{ name: string; sort_order: number }[]>();
+  const nombre = nombreParaComparar(prospecto.name);
+  const yaEsta = (patrocinadores ?? []).some((p) => sonElMismoNombre(nombreParaComparar(p.name), nombre));
+
+  if (!yaEsta) {
+    const ultimo = Math.max(0, ...(patrocinadores ?? []).map((p) => p.sort_order ?? 0));
+    const { error } = await sesion.supabase.from("club_sponsors").insert({
+      club_id: sesion.user.id,
+      name: prospecto.name.slice(0, 160),
+      sort_order: ultimo + 1,
+    });
+    if (error) {
+      avisarDeFallo("prospectos", "No se ha podido pasar la empresa a patrocinadores", error);
+      return { error: t("podidoGuardarIntentaloOtraVez") };
+    }
+  }
+
+  revalidatePath(RUTA);
+  revalidatePath("/panel/patrocinadores");
+  revalidatePath("/panel");
+  return { ok: true };
 }

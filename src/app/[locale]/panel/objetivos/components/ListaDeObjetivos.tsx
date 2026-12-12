@@ -6,7 +6,17 @@ import { useActionState, useState } from "react";
 import { AvisoError, AvisoExito } from "@/components/AvisoError";
 import { BotonEnviar } from "@/components/BotonEnviar";
 import type { DatosDelClub } from "@/lib/plantillas-correo-club";
-import { ORIGENES, ordenarParaTrabajar, resumirProspectos, type Prospecto } from "@/lib/prospectos";
+import { nombreParaComparar, sonElMismoNombre } from "@/lib/buscar-empresas";
+import {
+  ESTADOS,
+  ORIGENES,
+  contarPorEstado,
+  filtrarLista,
+  ordenarParaTrabajar,
+  resumirProspectos,
+  type FiltroDeLista,
+  type Prospecto,
+} from "@/lib/prospectos";
 import { guardarObjetivo } from "../actions";
 import { FilaObjetivo } from "./FilaObjetivo";
 
@@ -23,27 +33,55 @@ export function ListaDeObjetivos({
   prospectos,
   hoy,
   club,
+  patrocinadores = [],
 }: {
   prospectos: Prospecto[];
   hoy: string;
   club: DatosDelClub;
+  /** Los nombres de «Patrocinadores», para no ofrecer añadir dos veces. */
+  patrocinadores?: string[];
 }) {
   const t = useTranslations("panel.objetivos");
   const locale = useLocale();
   const [estado, alta] = useActionState(guardarObjetivo, null);
   const [abierto, setAbierto] = useState(prospectos.length === 0);
 
+  const [filtro, setFiltro] = useState<FiltroDeLista>("todas");
+
   const resumen = resumirProspectos(prospectos, hoy);
-  const ordenados = ordenarParaTrabajar(prospectos, hoy);
+  const porEstado = contarPorEstado(prospectos);
+  const ordenados = ordenarParaTrabajar(filtrarLista(prospectos, filtro, hoy), hoy);
+  const nombresPatrocinadores = patrocinadores.map(nombreParaComparar);
+  const esPatrocinador = (prospecto: Prospecto) => {
+    const nombre = nombreParaComparar(prospecto.nombre);
+    return nombresPatrocinadores.some((otro) => sonElMismoNombre(otro, nombre));
+  };
+  // Pulsar el contador que ya está elegido vuelve a enseñarlas todas.
+  const elegir = (nuevo: FiltroDeLista) => setFiltro((actual) => (actual === nuevo ? "todas" : nuevo));
 
   return (
     <div className="flex flex-col gap-6">
+      {/* Los contadores son también el filtro (Rafael, 12/12/2026): de un
+          vistazo, a cuántas se ha escrito, cuántas contestaron y cuántas
+          dijeron que no; y al pulsar, solo esas. */}
       {prospectos.length > 0 && (
-        <section className="grid gap-3 sm:grid-cols-4">
-          <Dato numero={resumen.tocanHoy} etiqueta={t("resumen.tocanHoy")} destacado={resumen.tocanHoy > 0} />
-          <Dato numero={resumen.porContactar} etiqueta={t("resumen.porContactar")} />
-          <Dato numero={resumen.enConversacion} etiqueta={t("resumen.enConversacion")} />
-          <Dato numero={resumen.acuerdos} etiqueta={t("resumen.acuerdos")} />
+        <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <Dato
+            numero={resumen.tocanHoy}
+            etiqueta={t("resumen.tocanHoy")}
+            destacado={resumen.tocanHoy > 0}
+            elegido={filtro === "hoy"}
+            alPulsar={() => elegir("hoy")}
+          />
+          {ESTADOS.map((estado) => (
+            <Dato
+              key={estado.id}
+              numero={porEstado[estado.id]}
+              etiqueta={t(`filtros.${estado.id}`)}
+              elegido={filtro === estado.id}
+              alPulsar={() => elegir(estado.id)}
+            />
+          ))}
         </section>
       )}
 
@@ -134,7 +172,24 @@ export function ListaDeObjetivos({
               Un enlace normal: el navegador ya sabe descargar. */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-semibold text-zinc-900">
-              {t("excel.tuLista", { total: prospectos.length })}
+              {filtro === "todas" ? (
+                t("excel.tuLista", { total: prospectos.length })
+              ) : (
+                <>
+                  {t("filtros.viendo", {
+                    filtro: filtro === "hoy" ? t("resumen.tocanHoy") : t(`filtros.${filtro}`),
+                    n: ordenados.length,
+                    total: prospectos.length,
+                  })}{" "}
+                  <button
+                    type="button"
+                    onClick={() => setFiltro("todas")}
+                    className="ml-1 text-sm font-semibold text-teal-700 underline"
+                  >
+                    {t("filtros.verTodas")}
+                  </button>
+                </>
+              )}
             </h2>
             <a
               href={`/${locale}/panel/objetivos/descargar`}
@@ -145,11 +200,23 @@ export function ListaDeObjetivos({
               {t("excel.boton")}
             </a>
           </div>
-          <ul className="flex flex-col gap-3">
-            {ordenados.map((prospecto) => (
-              <FilaObjetivo key={prospecto.id} prospecto={prospecto} hoy={hoy} club={club} />
-            ))}
-          </ul>
+          {ordenados.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-zinc-300 bg-white p-5 text-sm text-zinc-600">
+              {t("filtros.ninguna")}
+            </p>
+          ) : (
+            <ul className="flex flex-col gap-3">
+              {ordenados.map((prospecto) => (
+                <FilaObjetivo
+                  key={prospecto.id}
+                  prospecto={prospecto}
+                  hoy={hoy}
+                  club={club}
+                  yaEsPatrocinador={esPatrocinador(prospecto)}
+                />
+              ))}
+            </ul>
+          )}
         </section>
       )}
     </div>
@@ -160,26 +227,37 @@ function Dato({
   numero,
   etiqueta,
   destacado = false,
+  elegido = false,
+  alPulsar,
 }: {
   numero: number;
   etiqueta: string;
   destacado?: boolean;
+  elegido?: boolean;
+  alPulsar: () => void;
 }) {
   return (
-    <div
-      className={`rounded-lg border p-4 ${
-        destacado ? "border-amber-300 bg-amber-50" : "border-zinc-200 bg-white"
+    <button
+      type="button"
+      aria-pressed={elegido}
+      onClick={alPulsar}
+      className={`rounded-lg border p-3 text-left transition-colors sm:p-4 ${
+        elegido
+          ? "border-teal-600 bg-teal-50 ring-2 ring-teal-600"
+          : destacado
+            ? "border-amber-300 bg-amber-50 hover:border-amber-400"
+            : "border-zinc-200 bg-white hover:border-zinc-300"
       }`}
     >
       <p
         className={`text-2xl font-semibold tabular-nums ${
-          destacado ? "text-amber-800" : "text-zinc-900"
+          elegido ? "text-teal-800" : destacado ? "text-amber-800" : "text-zinc-900"
         }`}
       >
         {numero}
       </p>
-      <p className="mt-0.5 text-sm font-medium text-zinc-700">{etiqueta}</p>
-    </div>
+      <p className="mt-0.5 text-sm font-medium leading-tight text-zinc-700">{etiqueta}</p>
+    </button>
   );
 }
 

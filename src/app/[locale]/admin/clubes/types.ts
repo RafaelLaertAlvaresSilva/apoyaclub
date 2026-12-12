@@ -1,4 +1,5 @@
 import type { AvanceClub } from "@/lib/avance-club";
+import type { ResumenEmpresasDelClub } from "@/lib/empresas-del-club";
 import type { Pais } from "@/lib/paises";
 import type { SubscriptionStatus } from "@/lib/subscription-mappers";
 
@@ -32,6 +33,8 @@ export type ClubAdminRow = {
   traidoPor: string | null;
   /** Sus primeros pasos: correo, ficha, oportunidades, dossier y último acceso. */
   avance: AvanceClub;
+  /** Sus empresas en «A quién escribir» y las búsquedas del mes (12/12/2026). */
+  empresasDelClub: ResumenEmpresasDelClub;
   /** Actividad de los últimos 90 días (migración 0022). */
   visitas: number;
   empresas: number;

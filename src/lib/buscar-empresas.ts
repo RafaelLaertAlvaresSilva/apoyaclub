@@ -139,6 +139,18 @@ export function nombreParaComparar(nombre: string): string {
 }
 
 /**
+ * Si dos nombres (ya pasados por `nombreParaComparar`) son la misma
+ * empresa: iguales, o uno empieza por el otro si el más corto tiene al
+ * menos 12 letras. Mejor quedarse corto que confundir dos negocios.
+ */
+export function sonElMismoNombre(uno: string, otro: string): boolean {
+  if (uno.length < 3 || otro.length < 3) return false;
+  if (uno === otro) return true;
+  const [corto, largo] = uno.length <= otro.length ? [uno, otro] : [otro, uno];
+  return corto.length >= 12 && largo.startsWith(`${corto} `);
+}
+
+/**
  * Marca los negocios que ya patrocinan a un club de ApoyaClub (Rafael,
  * 12/12/2026). Google no sabe quién patrocina a quién; ApoyaClub sí,
  * porque cada club apunta sus patrocinadores en su página pública.
@@ -159,11 +171,7 @@ export function marcarPatrocinadores(
   if (conocidos.length === 0) return negocios;
   return negocios.map((negocio) => {
     const nombre = nombreParaComparar(negocio.nombre);
-    const coincide = (otro: string) => {
-      if (otro === nombre) return true;
-      const [corto, largo] = otro.length <= nombre.length ? [otro, nombre] : [nombre, otro];
-      return corto.length >= 12 && largo.startsWith(`${corto} `);
-    };
+    const coincide = (otro: string) => sonElMismoNombre(otro, nombre);
     const propios = conocidos.filter((p) => p.propio && coincide(p.nombre));
     if (propios.length > 0) return { ...negocio, patrocina: "vuestro" };
     const deOtros = conocidos.filter((p) => !p.propio && coincide(p.nombre));

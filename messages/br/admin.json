@@ -115,6 +115,27 @@
       "sesionCaducada": "Sua sessão expirou. Faça login novamente.",
       "clubNoExiste": "Esse clube não existe.",
       "otroPais": "Esse clube não é do seu país."
+    },
+    "empresasDelClub": {
+      "busquedas": "{n, plural, =0 {Sem buscas de empresas este mês} one {1 busca de empresas este mês} other {# buscas de empresas este mês}}",
+      "ninguna": "Nenhuma empresa em «Para quem escrever»",
+      "total": "{n, plural, one {1 empresa em «Para quem escrever»} other {# empresas em «Para quem escrever»}}",
+      "ver": "ver",
+      "casoReal": "Fechou um acordo! Possível caso real (pedir autorização).",
+      "estados": {
+        "pendiente": "a contatar",
+        "contactado": "contatada",
+        "interesado": "interessada",
+        "acuerdo": "acordo fechado",
+        "descartado": "disse não"
+      },
+      "contador": {
+        "pendiente": "{n} a contatar",
+        "contactado": "{n, plural, one {# contatada} other {# contatadas}}",
+        "interesado": "{n, plural, one {# interessada} other {# interessadas}}",
+        "acuerdo": "{n, plural, one {# acordo fechado} other {# acordos fechados}}",
+        "descartado": "{n, plural, one {# disse não} other {# disseram não}}"
+      }
     }
   },
   "comisiones": {

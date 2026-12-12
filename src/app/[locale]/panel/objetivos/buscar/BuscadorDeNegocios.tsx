@@ -15,6 +15,7 @@ import {
   type ResultadoPorTipo,
   type TipoDeNegocio,
 } from "@/lib/buscar-empresas";
+import { buscarEnLaLista, CLASES_ESTADO, type EmpresaDeLaLista, type EstadoProspecto } from "@/lib/prospectos";
 import { apuntarNegocioEncontrado } from "../actions";
 
 type Props = {
@@ -22,6 +23,8 @@ type Props = {
   disponible: boolean;
   quedan: number;
   ciudad: string | null;
+  /** Lo que el club ya tiene en «A quién escribir», para no repetir. */
+  lista?: EmpresaDeLaLista[];
   /** Para la vista previa: otra dirección que devuelva datos de prueba. */
   urlApi?: string;
 };
@@ -71,16 +74,43 @@ function guardarEnMemoria(nueva: MemoriaDeLaBusqueda) {
   memoria = nueva;
 }
 
-function TarjetaNegocio({ negocio, sector }: { negocio: Negocio; sector: string }) {
+function TarjetaNegocio({
+  negocio,
+  sector,
+  lista,
+}: {
+  negocio: Negocio;
+  sector: string;
+  lista: EmpresaDeLaLista[];
+}) {
   const t = useTranslations("panel.buscarEmpresas");
+  const tObjetivos = useTranslations("panel.objetivos");
   const [estado, setEstado] = useState<"nada" | "apuntado" | "error">(() =>
     memoria?.apuntados.has(negocio.id) ? "apuntado" : "nada",
   );
+  // Si ya estaba en la lista del club: cuando se pintó la página, o lo
+  // que contesta el servidor al intentar apuntarla.
+  const [yaEstaba, setYaEstaba] = useState<EstadoProspecto | null>(
+    () => buscarEnLaLista(lista, { nombre: negocio.nombre, telefono: negocio.telefono })?.estado ?? null,
+  );
   const [pendiente, empezar] = useTransition();
+  const enLista = yaEstaba !== null && estado !== "apuntado";
 
   return (
-    <li className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-4 shadow-sm">
+    <li
+      className={`flex flex-col gap-3 rounded-xl border bg-white p-4 shadow-sm ${
+        enLista ? "border-zinc-300 bg-zinc-50" : "border-zinc-200"
+      }`}
+    >
       <div>
+        {enLista && (
+          <p className="mb-2 flex flex-wrap items-center gap-1.5 text-xs font-bold text-zinc-700">
+            {t("enTuLista")}
+            <span className={`rounded-full px-2 py-0.5 ${CLASES_ESTADO[yaEstaba]}`}>
+              {tObjetivos(`estados.${yaEstaba}`)}
+            </span>
+          </p>
+        )}
         {negocio.patrocina && (
           <p
             title={negocio.patrocina === "otro" ? t("patrocina.otroAyuda") : undefined}
@@ -115,26 +145,39 @@ function TarjetaNegocio({ negocio, sector }: { negocio: Negocio; sector: string 
             📞 {negocio.telefono}
           </a>
         )}
-        <button
-          type="button"
-          disabled={pendiente || estado === "apuntado"}
-          onClick={() =>
-            empezar(async () => {
-              const r = await apuntarNegocioEncontrado({
-                nombre: negocio.nombre,
-                sector,
-                telefono: negocio.telefono,
-                direccion: negocio.direccion,
-              });
-              const bien = "ok" in r;
-              if (bien) memoria?.apuntados.add(negocio.id);
-              setEstado(bien ? "apuntado" : "error");
-            })
-          }
-          className="rounded-lg border border-teal-300 bg-teal-50 px-3 py-1.5 text-sm font-semibold text-teal-800 hover:bg-teal-100 disabled:opacity-70"
-        >
-          {estado === "apuntado" ? t("apuntado") : t("apuntar")}
-        </button>
+        {enLista ? (
+          <Link
+            href="/panel/objetivos"
+            className="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-sm font-semibold text-zinc-700 hover:border-zinc-400"
+          >
+            {t("verEnTuLista")}
+          </Link>
+        ) : (
+          <button
+            type="button"
+            disabled={pendiente || estado === "apuntado"}
+            onClick={() =>
+              empezar(async () => {
+                const r = await apuntarNegocioEncontrado({
+                  nombre: negocio.nombre,
+                  sector,
+                  telefono: negocio.telefono,
+                  direccion: negocio.direccion,
+                });
+                if ("yaEstaba" in r) {
+                  setYaEstaba(r.yaEstaba);
+                  return;
+                }
+                const bien = "ok" in r;
+                if (bien) memoria?.apuntados.add(negocio.id);
+                setEstado(bien ? "apuntado" : "error");
+              })
+            }
+            className="rounded-lg border border-teal-300 bg-teal-50 px-3 py-1.5 text-sm font-semibold text-teal-800 hover:bg-teal-100 disabled:opacity-70"
+          >
+            {estado === "apuntado" ? t("apuntado") : t("apuntar")}
+          </button>
+        )}
         {negocio.enlaceMapa && (
           <a
             href={negocio.enlaceMapa}
@@ -151,12 +194,20 @@ function TarjetaNegocio({ negocio, sector }: { negocio: Negocio; sector: string 
   );
 }
 
-function GrupoDeNegocios({ resultado, color }: { resultado: ResultadoPorTipo; color: string }) {
+function GrupoDeNegocios({
+  resultado,
+  color,
+  lista,
+}: {
+  resultado: ResultadoPorTipo;
+  color: string;
+  lista: EmpresaDeLaLista[];
+}) {
   const t = useTranslations("panel.buscarEmpresas");
   const [todos, setTodos] = useState(false);
   const icono = TIPOS_DE_NEGOCIO.find((x) => x.id === resultado.tipo)?.icono;
   const nombre = t(`tipos.${resultado.tipo}.nombre`);
-  const lista = todos ? resultado.negocios : resultado.negocios.slice(0, VISIBLES);
+  const visibles = todos ? resultado.negocios : resultado.negocios.slice(0, VISIBLES);
 
   return (
     <section>
@@ -169,8 +220,8 @@ function GrupoDeNegocios({ resultado, color }: { resultado: ResultadoPorTipo; co
         <p className="mt-3 text-sm text-zinc-600">{t("ninguno")}</p>
       ) : (
         <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {lista.map((negocio) => (
-            <TarjetaNegocio key={negocio.id} negocio={negocio} sector={nombre} />
+          {visibles.map((negocio) => (
+            <TarjetaNegocio key={negocio.id} negocio={negocio} sector={nombre} lista={lista} />
           ))}
         </ul>
       )}
@@ -191,7 +242,7 @@ function GrupoDeNegocios({ resultado, color }: { resultado: ResultadoPorTipo; co
  * La pantalla de «Buscar negocios cerca de mi club» (Rafael, 3/12/2026).
  * Ver `lib/buscar-empresas.ts`.
  */
-export function BuscadorDeNegocios({ disponible, quedan: quedanAlEmpezar, ciudad, urlApi }: Props) {
+export function BuscadorDeNegocios({ disponible, quedan: quedanAlEmpezar, ciudad, lista = [], urlApi }: Props) {
   const t = useTranslations("panel.buscarEmpresas");
   const locale = useLocale();
   const [elegidos, setElegidos] = useState<TipoDeNegocio[]>(() => memoria?.elegidos ?? []);
@@ -367,7 +418,12 @@ export function BuscadorDeNegocios({ disponible, quedan: quedanAlEmpezar, ciudad
             </p>
           </div>
           {resultados.map((resultado, i) => (
-            <GrupoDeNegocios key={resultado.tipo} resultado={resultado} color={COLORES[i % COLORES.length]} />
+            <GrupoDeNegocios
+              key={resultado.tipo}
+              resultado={resultado}
+              color={COLORES[i % COLORES.length]}
+              lista={lista}
+            />
           ))}
           <p className="text-xs text-zinc-500">{t("fuente")}</p>
         </div>

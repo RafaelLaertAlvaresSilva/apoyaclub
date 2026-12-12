@@ -1277,6 +1277,25 @@
         "enlace": "Os vuelvo a dejar el dossier por si no lo pudisteis ver: {enlace}",
         "cierre": "¿Os viene bien que os llame esta semana? ¡Gracias!"
       }
+    },
+    "filtros": {
+      "pendiente": "Por contactar",
+      "contactado": "Contactadas",
+      "interesado": "Interesadas",
+      "acuerdo": "Acuerdo cerrado",
+      "descartado": "Dijeron que no",
+      "viendo": "{filtro}: {n, plural, one {# empresa} other {# empresas}} de {total}",
+      "verTodas": "Ver todas",
+      "ninguna": "Ninguna empresa en este grupo. Pulsa «Ver todas» para volver a la lista entera."
+    },
+    "repetida": {
+      "aviso": "«{nombre}» ya está en tu lista ({estado}). Búscala abajo para no escribirle dos veces."
+    },
+    "patrocinador": {
+      "texto": "¿Ya es patrocinador? Ponlo en vuestra página.",
+      "boton": "Añadir a nuestros patrocinadores",
+      "yaEsta": "Ya está en vuestros patrocinadores",
+      "completar": "Añadir su logo y su web"
     }
   },
   "renovaciones": {
@@ -2125,6 +2144,8 @@
       "otro": "Ya patrocina a un club",
       "otroAyuda": "Aparece como patrocinador de otro club en ApoyaClub. Las empresas que ya patrocinan suelen estar más abiertas a hablar.",
       "vuestro": "Ya es vuestro patrocinador"
-    }
+    },
+    "enTuLista": "Ya en tu lista",
+    "verEnTuLista": "Ver en tu lista"
   }
 }

@@ -18,6 +18,7 @@ import {
 import type { ClubAdminRow } from "../types";
 import { AccionConConfirmacion } from "@/components/AccionConConfirmacion";
 import { AvanceDelClub } from "./AvanceDelClub";
+import { EmpresasDelClub } from "./EmpresasDelClub";
 import { formatoConMesCorto } from "@/lib/format";
 
 
@@ -120,6 +121,7 @@ export function FilaClub({ fila, esAdministrador }: { fila: ClubAdminRow; esAdmi
       </td>
       <td className="px-4 py-3 text-xs text-zinc-600">
         <AvanceDelClub avance={fila.avance} />
+        <EmpresasDelClub resumen={fila.empresasDelClub} />
       </td>
       <td className="whitespace-nowrap px-4 py-3 text-xs text-zinc-600">
         <p className="tabular-nums">

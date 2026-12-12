@@ -10,6 +10,8 @@
  * club español en verano le cambiaría el día.
  */
 
+import { nombreParaComparar, sonElMismoNombre } from "./buscar-empresas";
+
 export type OrigenProspecto = "familia" | "rival" | "barrio" | "conocido" | "otro";
 export type EstadoProspecto = "pendiente" | "contactado" | "interesado" | "acuerdo" | "descartado";
 
@@ -186,4 +188,59 @@ export function fechaDelPaso(fechaISO: string, intlLocale = "es-ES"): string {
     year: "numeric",
     timeZone: "UTC",
   }).format(Date.UTC(anio, mes - 1, dia));
+}
+
+/**
+ * Lo mínimo de cada empresa de la lista para no apuntarla dos veces
+ * (Rafael, 12/12/2026: «para que el club tenga ese control y no falle
+ * en repetir el envío»).
+ */
+export type EmpresaDeLaLista = { nombre: string; contacto: string | null; estado: EstadoProspecto };
+
+/**
+ * Los 9 últimos dígitos de un teléfono, para comparar "+34 965 12 34 56"
+ * con "965123456". Si no hay al menos 9 dígitos (un correo, un texto),
+ * no hay teléfono que comparar.
+ */
+export function digitosDelTelefono(texto: string | null | undefined): string | null {
+  const digitos = String(texto ?? "").replace(/\D/g, "");
+  return digitos.length >= 9 ? digitos.slice(-9) : null;
+}
+
+/**
+ * Si una empresa ya está en la lista del club: mismo nombre (con las
+ * mismas reglas que "Ya patrocina a un club") o mismo teléfono.
+ * Devuelve la que ya estaba, para decirle al club en qué punto está.
+ */
+export function buscarEnLaLista(
+  lista: EmpresaDeLaLista[],
+  candidata: { nombre: string; telefono?: string | null },
+): EmpresaDeLaLista | null {
+  const nombre = nombreParaComparar(candidata.nombre);
+  const telefono = digitosDelTelefono(candidata.telefono);
+  return (
+    lista.find(
+      (empresa) =>
+        sonElMismoNombre(nombreParaComparar(empresa.nombre), nombre) ||
+        (telefono !== null && digitosDelTelefono(empresa.contacto) === telefono),
+    ) ?? null
+  );
+}
+
+/** Lo que se puede elegir arriba de la lista para ver solo una parte. */
+export type FiltroDeLista = "todas" | "hoy" | EstadoProspecto;
+
+export function filtrarLista(prospectos: Prospecto[], filtro: FiltroDeLista, hoy: string): Prospecto[] {
+  if (filtro === "todas") return prospectos;
+  if (filtro === "hoy") {
+    return prospectos.filter((p) => estaAbierto(p) && p.proximoPaso !== null && p.proximoPaso <= hoy);
+  }
+  return prospectos.filter((p) => p.estado === filtro);
+}
+
+/** Cuántas hay en cada estado, para los contadores de arriba. */
+export function contarPorEstado(prospectos: Prospecto[]): Record<EstadoProspecto, number> {
+  const cuenta = { pendiente: 0, contactado: 0, interesado: 0, acuerdo: 0, descartado: 0 };
+  for (const p of prospectos) cuenta[p.estado] += 1;
+  return cuenta;
 }

@@ -1323,6 +1323,25 @@
         "enlace": "Here's the dossier again in case you didn't get a chance to see it: {enlace}",
         "cierre": "Would it be OK to call you this week? Thanks!"
       }
+    },
+    "filtros": {
+      "pendiente": "To contact",
+      "contactado": "Contacted",
+      "interesado": "Interested",
+      "acuerdo": "Deal closed",
+      "descartado": "Said no",
+      "viendo": "{filtro}: {n, plural, one {# business} other {# businesses}} of {total}",
+      "verTodas": "See all",
+      "ninguna": "No businesses in this group. Press \"See all\" to go back to the full list."
+    },
+    "repetida": {
+      "aviso": "\"{nombre}\" is already on your list ({estado}). Find it below so you don't write to them twice."
+    },
+    "patrocinador": {
+      "texto": "Already a sponsor? Put them on your page.",
+      "boton": "Add to our sponsors",
+      "yaEsta": "Already in your sponsors",
+      "completar": "Add their logo and website"
     }
   },
   "renovaciones": {
@@ -2125,6 +2144,8 @@
       "otro": "Already sponsors a club",
       "otroAyuda": "Listed as a sponsor of another club on ApoyaClub. Businesses that already sponsor are usually more open to talk.",
       "vuestro": "Already your sponsor"
-    }
+    },
+    "enTuLista": "Already on your list",
+    "verEnTuLista": "See on your list"
   }
 }

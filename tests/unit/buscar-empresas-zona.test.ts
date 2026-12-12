@@ -69,3 +69,26 @@ describe("ya patrocina a un club", () => {
     expect(marcados[0].patrocina ?? null).toBeNull();
   });
 });
+
+import { resumirEmpresasPorClub } from "@/lib/empresas-del-club";
+
+describe("empresas de cada club, para el administrador", () => {
+  it("cuenta por estado, suma las búsquedas del mes y ordena con los acuerdos primero", () => {
+    const resumen = resumirEmpresasPorClub(
+      [
+        { club_id: "a", name: "Óptica Centro", status: "pendiente", updated_at: "2026-12-01" },
+        { club_id: "a", name: "Panadería La Espiga", status: "acuerdo", updated_at: "2026-12-05" },
+        { club_id: "a", name: "Bar Central", status: "contactado", updated_at: "2026-12-03" },
+        { club_id: "b", name: "Taller", status: "raro", updated_at: "2026-12-02" },
+      ],
+      [{ club_id: "a" }, { club_id: "a" }, { club_id: "c" }],
+    );
+    const a = resumen.get("a")!;
+    expect(a.total).toBe(3);
+    expect(a.busquedasMes).toBe(2);
+    expect(a.porEstado).toMatchObject({ acuerdo: 1, contactado: 1, pendiente: 1 });
+    expect(a.empresas.map((e) => e.nombre)).toEqual(["Panadería La Espiga", "Bar Central", "Óptica Centro"]);
+    expect(resumen.get("b")!.porEstado.pendiente).toBe(1);
+    expect(resumen.get("c")!.busquedasMes).toBe(1);
+  });
+});

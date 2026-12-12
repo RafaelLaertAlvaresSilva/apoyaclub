@@ -45,7 +45,7 @@ export default async function ObjetivosPage() {
 
   const locale = await getLocale();
 
-  const [prospectos, datosDeAlcance, { data: dossier }] = await Promise.all([
+  const [prospectos, datosDeAlcance, { data: dossier }, { data: patrocinadores }] = await Promise.all([
     obtenerProspectosDelClub(supabase, user.id),
     reunirDatosDeAlcance(supabase, user.id),
     supabase
@@ -53,6 +53,8 @@ export default async function ObjetivosPage() {
       .select("share_enabled, share_token")
       .eq("club_id", user.id)
       .maybeSingle<{ share_enabled: boolean | null; share_token: string | null }>(),
+    // Para saber qué acuerdos ya están en «Patrocinadores» (12/12/2026).
+    supabase.from("club_sponsors").select("name").eq("club_id", user.id).returns<{ name: string }[]>(),
   ]);
 
   // Con lo que se escriben los correos. Se calcula aquí, en el
@@ -103,7 +105,12 @@ export default async function ObjetivosPage() {
         </Link>
       </div>
 
-      <ListaDeObjetivos prospectos={prospectos} hoy={hoyParaElFormulario()} club={club} />
+      <ListaDeObjetivos
+        prospectos={prospectos}
+        hoy={hoyParaElFormulario()}
+        club={club}
+        patrocinadores={(patrocinadores ?? []).map((p) => p.name)}
+      />
     </div>
   );
 }

@@ -1,4 +1,6 @@
 import { Link } from "@/i18n/navigation";
+import { inicioDelMes } from "@/lib/buscar-empresas";
+import { resumenVacio, resumirEmpresasPorClub } from "@/lib/empresas-del-club";
 import { getTranslations } from "next-intl/server";
 import { AvisoError, AvisoExito } from "@/components/AvisoError";
 import { CerrarSesionBoton } from "@/components/CerrarSesionBoton";
@@ -97,7 +99,7 @@ export default async function AdminClubesPage({
       : { data: [] as ClubRowConAdmin[] };
 
   const clubesPorId = new Map((filasClubes ?? []).map((fila) => [fila.id, fila]));
-  const [actividad, { data: oportunidades }, { data: dossiers }] = await Promise.all([
+  const [actividad, { data: oportunidades }, { data: dossiers }, { data: prospectos }, { data: busquedas }] = await Promise.all([
     obtenerActividadPorClub(ids),
     // Para el avance de cada club: sus oportunidades publicadas y si ha
     // preparado el dossier.
@@ -113,7 +115,25 @@ export default async function AdminClubesPage({
     ids.length > 0
       ? admin.from("club_dossiers").select("id, share_enabled").in("id", ids).returns<{ id: string; share_enabled: boolean }[]>()
       : Promise.resolve({ data: [] as { id: string; share_enabled: boolean }[] }),
+    // Sus empresas en «A quién escribir»: solo nombre, estado y fecha.
+    ids.length > 0
+      ? admin
+          .from("club_prospects")
+          .select("club_id, name, status, updated_at")
+          .in("club_id", ids)
+          .returns<{ club_id: string; name: string; status: string; updated_at: string }[]>()
+      : Promise.resolve({ data: [] as { club_id: string; name: string; status: string; updated_at: string }[] }),
+    // Y las búsquedas de «Buscar empresas» de este mes.
+    ids.length > 0
+      ? admin
+          .from("club_company_searches")
+          .select("club_id")
+          .in("club_id", ids)
+          .gte("created_at", inicioDelMes())
+          .returns<{ club_id: string }[]>()
+      : Promise.resolve({ data: [] as { club_id: string }[] }),
   ]);
+  const empresasPorClub = resumirEmpresasPorClub(prospectos ?? [], busquedas ?? []);
   const oportunidadesPorClub = new Map<string, { total: number; generadas: number }>();
   for (const oportunidad of oportunidades ?? []) {
     const cuenta = oportunidadesPorClub.get(oportunidad.club_id) ?? { total: 0, generadas: 0 };
@@ -158,6 +178,7 @@ export default async function AdminClubesPage({
           enlaceDossier: dossierPorClub.get(usuario.id) === true,
           ultimoAcceso: usuario.ultimoAcceso,
         },
+        empresasDelClub: empresasPorClub.get(usuario.id) ?? resumenVacio(),
         visitas: actividad.get(usuario.id)?.visitas ?? 0,
         empresas: actividad.get(usuario.id)?.empresas ?? 0,
         contactos: actividad.get(usuario.id)?.contactos ?? 0,

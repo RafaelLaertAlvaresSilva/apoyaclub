@@ -12,7 +12,14 @@ import {
   type Prospecto,
 } from "@/lib/prospectos";
 import { enlaceDeWhatsApp, mensajeDeWhatsApp, numeroParaWhatsApp } from "@/lib/whatsapp";
-import { borrarObjetivo, cambiarEstadoObjetivo, cambiarProximoPaso, marcarEscritoPorWhatsApp } from "../actions";
+import { Link } from "@/i18n/navigation";
+import {
+  anadirAPatrocinadores,
+  borrarObjetivo,
+  cambiarEstadoObjetivo,
+  cambiarProximoPaso,
+  marcarEscritoPorWhatsApp,
+} from "../actions";
 import { EscribirCorreo } from "./EscribirCorreo";
 
 /** Una empresa de la lista, con lo que el club hace con ella. */
@@ -20,9 +27,12 @@ export function FilaObjetivo({
   prospecto,
   hoy,
   club,
+  yaEsPatrocinador = false,
 }: {
   prospecto: Prospecto;
   hoy: string;
+  /** Si ya está en «Patrocinadores» con ese nombre. */
+  yaEsPatrocinador?: boolean;
   /** Los datos con los que se escribe el correo. */
   club: DatosDelClub;
 }) {
@@ -31,6 +41,8 @@ export function FilaObjetivo({
   const [escribiendo, setEscribiendo] = useState(false);
   const tWhatsApp = useTranslations("panel.objetivos.whatsapp");
   const [, empezar] = useTransition();
+  const [pasando, empezarAPasar] = useTransition();
+  const [errorAlPasar, setErrorAlPasar] = useState<string | null>(null);
 
   // "Un toque por empresa": WhatsApp con el mensaje ya escrito. Solo si
   // hay un teléfono reconocible y la empresa sigue abierta.
@@ -160,6 +172,39 @@ export function FilaObjetivo({
           </form>
         ))}
       </div>
+
+      {/* Acuerdo cerrado → a «Patrocinadores», que es lo que sale en la
+          página del club (Rafael, 12/12/2026). */}
+      {prospecto.estado === "acuerdo" && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 rounded-lg bg-teal-50 px-3 py-2 text-sm">
+          {yaEsPatrocinador ? (
+            <>
+              <span className="font-semibold text-teal-800">✓ {t("patrocinador.yaEsta")}</span>
+              <Link href="/panel/patrocinadores" className="font-semibold text-teal-700 underline">
+                {t("patrocinador.completar")}
+              </Link>
+            </>
+          ) : (
+            <>
+              <span className="text-teal-900">{t("patrocinador.texto")}</span>
+              <button
+                type="button"
+                disabled={pasando}
+                onClick={() =>
+                  empezarAPasar(async () => {
+                    const r = await anadirAPatrocinadores(prospecto.id);
+                    setErrorAlPasar("error" in r ? r.error : null);
+                  })
+                }
+                className="rounded-lg bg-brand-teal-dark px-3 py-1 text-xs font-semibold text-sobre-color transition-colors hover:bg-brand-navy disabled:opacity-60"
+              >
+                {t("patrocinador.boton")}
+              </button>
+            </>
+          )}
+          {errorAlPasar && <span className="w-full text-xs text-red-700">{errorAlPasar}</span>}
+        </div>
+      )}
 
       {escribiendo && (
         <EscribirCorreo
