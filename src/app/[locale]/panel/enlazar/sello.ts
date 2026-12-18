@@ -30,5 +30,5 @@ export function codigoDelSello({
   texto: string;
 }): string {
   const alt = escaparAtributo(texto);
-  return `<a href="${escaparAtributo(url)}" target="_blank" rel="noopener" title="${alt}"><img src="${sitio}/sello/apoyanos-${idioma}.svg" alt="${alt}" width="220" height="64" style="border:0"></a>`;
+  return `<a href="${escaparAtributo(url)}" target="_blank" rel="noopener" title="${alt}"><img src="${sitio}/sello/apoyanos-${idioma}.png" alt="${alt}" width="220" height="75" style="border:0"></a>`;
 }

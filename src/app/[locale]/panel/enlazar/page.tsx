@@ -50,7 +50,7 @@ export default async function EnlazarPage() {
           url={url}
           escondido={escondido}
           textoBio={t("bioTexto", { url: url.replace(/^https?:\/\//, "") })}
-          srcSello={`/sello/apoyanos-${sello}.svg`}
+          srcSello={`/sello/apoyanos-${sello}.png`}
           codigoSello={codigoDelSello({ url, sitio: SITE_URL, idioma: sello, texto: t("selloAlt", { club: nombre }) })}
         />
       ) : (

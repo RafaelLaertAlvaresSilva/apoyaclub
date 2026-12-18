@@ -51,7 +51,7 @@ export function EnlazarTuPagina({
           <div className="flex flex-wrap items-center gap-4 rounded-lg border border-dashed border-zinc-300 bg-zinc-50 p-4">
             <span className="text-xs font-bold uppercase tracking-wider text-zinc-500">{t("asiSeVe")}</span>
             {/* eslint-disable-next-line @next/next/no-img-element -- es la misma imagen que verá la web del club */}
-            <img src={srcSello} alt={t("selloTitulo")} width={220} height={64} />
+            <img src={srcSello} alt={t("selloTitulo")} width={220} height={75} />
           </div>
           <Copiable valor={codigoSello} multilinea textoBoton={t("copiarCodigo")} />
           <p className="text-sm leading-relaxed text-zinc-600">{t("selloDonde")}</p>
