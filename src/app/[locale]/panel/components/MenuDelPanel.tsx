@@ -63,6 +63,9 @@ const GRUPOS: Grupo[] = [
       // nada: es lo que el club enseña cuando le preguntan "¿y a cuánta
       // gente llegáis?".
       { id: "alcance", href: "/panel/alcance", etiqueta: "Alcance" },
+      // El enlace, la bio de Instagram y el sello para la web del club
+      // (Rafael, 18/12/2026): cada web de club que lo pone enlaza a ApoyaClub.
+      { id: "enlazar", href: "/panel/enlazar", etiqueta: "Enlaza tu página" },
     ],
   },
   {

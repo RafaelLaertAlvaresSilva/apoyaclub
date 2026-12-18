@@ -1508,7 +1508,8 @@
       "renovaciones": "Renovaciones",
       "tareas": "Tareas",
       "suscripcion": "Suscripción",
-      "privacidad": "Visibilidad y privacidad"
+      "privacidad": "Visibilidad y privacidad",
+      "enlazar": "Enlaza tu página"
     },
     "secciones": {
       "identidad": "Identidad",
@@ -1941,7 +1942,8 @@
         "inicio": "Volver al inicio",
         "consejo": "Las empresas que más responden son las cercanas: la de los padres y madres del club, la del bar de al lado, la del taller de siempre.",
         "masTitulo": "¿Queréis que quede aún mejor?",
-        "masTexto": "Cuando tengáis un rato, podéis añadir más en <enlace>Perfil del club</enlace>: cada equipo, fotos, historia, instalaciones, logros… Cuanta más información pongáis, más completa queda vuestra página y más convence el dossier a las empresas. No hace falta hacerlo todo de golpe."
+        "masTexto": "Cuando tengáis un rato, podéis añadir más en <enlace>Perfil del club</enlace>: cada equipo, fotos, historia, instalaciones, logros… Cuanta más información pongáis, más completa queda vuestra página y más convence el dossier a las empresas. No hace falta hacerlo todo de golpe.",
+        "enlazar": "Enlazar mi página"
       }
     }
   },
@@ -2147,5 +2149,30 @@
     },
     "enTuLista": "Ya en tu lista",
     "verEnTuLista": "Ver en tu lista"
+  },
+  "enlazar": {
+    "panelClub": "Panel del club",
+    "titulo": "Enlaza tu página",
+    "tuClub": "nuestro club",
+    "info": "Pon el enlace de vuestra página en la web del club y en Instagram. Así las empresas que os siguen encuentran cómo patrocinaros, y vuestra página aparece mejor en Google.",
+    "sinPagina": "Todavía no tenéis página de club. Completad primero el perfil del club y aquí os saldrá el enlace.",
+    "escondido": "Ahora mismo vuestra página está oculta o en pruebas, así que quien abra el enlace no la verá. Hacedla visible en «Visibilidad y privacidad» antes de ponerla en vuestra web.",
+    "enlaceEtiqueta": "El enlace",
+    "enlaceTitulo": "La dirección de vuestra página",
+    "enlaceTexto": "Para mandarla por WhatsApp, ponerla en un correo o en la firma del club.",
+    "bioEtiqueta": "Instagram",
+    "bioTitulo": "Texto para la bio de Instagram",
+    "bioAyuda": "Pegadlo en la bio del perfil del club o como enlace en la bio, para que quien os siga sepa cómo patrocinaros.",
+    "bioTexto": "🤝 Patrocina a nuestro club 👉 {url}",
+    "selloEtiqueta": "Web del club",
+    "selloTitulo": "Sello «Apóyanos en ApoyaClub»",
+    "selloAyuda": "Un botón para la web del club que lleva a vuestra página de ApoyaClub.",
+    "asiSeVe": "Así se ve",
+    "copiarCodigo": "Copiar código",
+    "copiar": "Copiar",
+    "copiado": "Copiado",
+    "selloDonde": "Pegad este código en la portada o en la página de patrocinadores de vuestra web (WordPress, Wix, la web del ayuntamiento…). Si os la lleva otra persona, mandadle el código: es copiar y pegar.",
+    "selloAlt": "Patrocina a {club} en ApoyaClub",
+    "porQue": "Las empresas que visitan vuestra web o vuestro Instagram son las que más fácil os patrocinan: ya os conocen. Con el enlace a la vista, saben qué podéis ofrecerles y cómo escribiros."
   }
 }

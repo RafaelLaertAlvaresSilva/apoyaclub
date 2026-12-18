@@ -272,6 +272,9 @@ export default async function EmpezarPage({ searchParams }: { searchParams: Prom
                     <Link href="/panel/dossier" className={botonSecundario}>
                       {t("pasos.compartir.dossier")}
                     </Link>
+                    <Link href="/panel/enlazar" className={botonSecundario}>
+                      {t("pasos.compartir.enlazar")}
+                    </Link>
                     <Link href="/panel" className={botonSecundario}>
                       {t("pasos.compartir.inicio")}
                     </Link>

@@ -34,14 +34,15 @@ describe("el menú del panel", () => {
 
   // Sin esto, un cambio que rompiera la forma del archivo dejaría la
   // lista vacía y las comprobaciones de abajo pasarían sin mirar nada.
-  it("encuentra los quince destinos del menú", () => {
+  it("encuentra los dieciséis destinos del menú", () => {
     // Trece desde que "Renovaciones" entró en Seguimiento (migración
     // 0050), catorce con "Público → Apuntar un partido" y quince con
-    // "Buscar empresas" (9/12/2026). Este número
+    // "Buscar empresas" (9/12/2026), dieciséis con "Enlaza tu página"
+    // (18/12/2026). Este número
     // está escrito a mano a propósito: si alguien añade o quita un
     // apartado, esta prueba se lo recuerda y le hace mirar las de abajo,
     // que son las que de verdad comprueban algo.
-    expect(destinos).toHaveLength(15);
+    expect(destinos).toHaveLength(16);
   });
 
   it("todos sus enlaces llevan a una página que existe", () => {

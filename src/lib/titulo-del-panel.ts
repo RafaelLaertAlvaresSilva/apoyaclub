@@ -13,6 +13,7 @@ export type PaginaDelPanel =
   | "perfil"
   | "publico"
   | "alcance"
+  | "enlazar"
   | "oportunidades"
   | "objetivos"
   | "solicitudes"

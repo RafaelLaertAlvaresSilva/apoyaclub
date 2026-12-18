@@ -54,7 +54,8 @@
       "renovaciones": "Renewals",
       "tareas": "Tasks",
       "suscripcion": "Subscription",
-      "privacidad": "Visibility and privacy"
+      "privacidad": "Visibility and privacy",
+      "enlazar": "Link your page"
     },
     "secciones": {
       "identidad": "Identity",
@@ -1941,7 +1942,8 @@
         "inicio": "Back to home",
         "consejo": "The companies that respond most are the local ones: the club parents' businesses, the café next door, the garage you always use.",
         "masTitulo": "Want it to look even better?",
-        "masTexto": "Whenever you have a moment, you can add more in <enlace>Club profile</enlace>: each team, photos, history, facilities, achievements… The more information you add, the more complete your page looks and the more convincing your dossier is to businesses. No need to do it all at once."
+        "masTexto": "Whenever you have a moment, you can add more in <enlace>Club profile</enlace>: each team, photos, history, facilities, achievements… The more information you add, the more complete your page looks and the more convincing your dossier is to businesses. No need to do it all at once.",
+        "enlazar": "Link my page"
       }
     }
   },
@@ -2147,5 +2149,30 @@
     },
     "enTuLista": "Already on your list",
     "verEnTuLista": "See on your list"
+  },
+  "enlazar": {
+    "panelClub": "Club panel",
+    "titulo": "Link your page",
+    "tuClub": "our club",
+    "info": "Put the link to your page on the club website and on Instagram. That way the businesses that follow you find out how to sponsor you, and your page shows up better on Google.",
+    "sinPagina": "You don't have a club page yet. Complete the club profile first and the link will appear here.",
+    "escondido": "Right now your page is hidden or in test mode, so anyone opening the link won't see it. Make it visible in «Visibility and privacy» before putting it on your website.",
+    "enlaceEtiqueta": "The link",
+    "enlaceTitulo": "Your page's address",
+    "enlaceTexto": "To send on WhatsApp, add to an email or to the club's signature.",
+    "bioEtiqueta": "Instagram",
+    "bioTitulo": "Text for your Instagram bio",
+    "bioAyuda": "Paste it in the club profile's bio or as the link in bio, so your followers know how to sponsor you.",
+    "bioTexto": "🤝 Sponsor our club 👉 {url}",
+    "selloEtiqueta": "Club website",
+    "selloTitulo": "«Support us on ApoyaClub» badge",
+    "selloAyuda": "A button for the club website that leads to your ApoyaClub page.",
+    "asiSeVe": "Preview",
+    "copiarCodigo": "Copy code",
+    "copiar": "Copy",
+    "copiado": "Copied",
+    "selloDonde": "Paste this code on the home page or the sponsors page of your website (WordPress, Wix, the town council site…). If someone else runs it, send them the code: it's copy and paste.",
+    "selloAlt": "Sponsor {club} on ApoyaClub",
+    "porQue": "The businesses that visit your website or your Instagram are the easiest to win as sponsors: they already know you. With the link in sight, they see what you can offer them and how to get in touch."
   }
 }

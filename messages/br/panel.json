@@ -54,7 +54,8 @@
       "renovaciones": "Renovações",
       "tareas": "Tarefas",
       "suscripcion": "Assinatura",
-      "privacidad": "Visibilidade e privacidade"
+      "privacidad": "Visibilidade e privacidade",
+      "enlazar": "Divulgue sua página"
     },
     "secciones": {
       "identidad": "Identidade",
@@ -1941,7 +1942,8 @@
         "inicio": "Voltar ao início",
         "consejo": "As empresas que mais respondem são as próximas: a dos pais do clube, a lanchonete ao lado, a oficina de sempre.",
         "masTitulo": "Querem que fique ainda melhor?",
-        "masTexto": "Quando tiverem um tempo, podem acrescentar mais em <enlace>Perfil do clube</enlace>: cada equipe, fotos, história, instalações, conquistas… Quanto mais informação colocarem, mais completa fica a página de vocês e mais o dossiê convence as empresas. Não precisa fazer tudo de uma vez."
+        "masTexto": "Quando tiverem um tempo, podem acrescentar mais em <enlace>Perfil do clube</enlace>: cada equipe, fotos, história, instalações, conquistas… Quanto mais informação colocarem, mais completa fica a página de vocês e mais o dossiê convence as empresas. Não precisa fazer tudo de uma vez.",
+        "enlazar": "Divulgar minha página"
       }
     }
   },
@@ -2147,5 +2149,30 @@
     },
     "enTuLista": "Já na sua lista",
     "verEnTuLista": "Ver na sua lista"
+  },
+  "enlazar": {
+    "panelClub": "Painel do clube",
+    "titulo": "Divulgue sua página",
+    "tuClub": "nosso clube",
+    "info": "Coloque o link da página de vocês no site do clube e no Instagram. Assim as empresas que seguem vocês descobrem como patrocinar, e a página aparece melhor no Google.",
+    "sinPagina": "Vocês ainda não têm página de clube. Completem primeiro o perfil do clube e aqui vai aparecer o link.",
+    "escondido": "Neste momento a página de vocês está oculta ou em teste, então quem abrir o link não vai vê-la. Deixem-na visível em «Visibilidade e privacidade» antes de colocá-la no site.",
+    "enlaceEtiqueta": "O link",
+    "enlaceTitulo": "O endereço da página de vocês",
+    "enlaceTexto": "Para mandar por WhatsApp, colocar num e-mail ou na assinatura do clube.",
+    "bioEtiqueta": "Instagram",
+    "bioTitulo": "Texto para a bio do Instagram",
+    "bioAyuda": "Colem na bio do perfil do clube ou como link na bio, para que quem segue vocês saiba como patrocinar.",
+    "bioTexto": "🤝 Patrocine nosso clube 👉 {url}",
+    "selloEtiqueta": "Site do clube",
+    "selloTitulo": "Selo «Apoie-nos no ApoyaClub»",
+    "selloAyuda": "Um botão para o site do clube que leva à página de vocês no ApoyaClub.",
+    "asiSeVe": "Assim fica",
+    "copiarCodigo": "Copiar código",
+    "copiar": "Copiar",
+    "copiado": "Copiado",
+    "selloDonde": "Colem este código na página inicial ou na página de patrocinadores do site de vocês (WordPress, Wix, o site da prefeitura…). Se outra pessoa cuida do site, mandem o código para ela: é só copiar e colar.",
+    "selloAlt": "Patrocine {club} no ApoyaClub",
+    "porQue": "As empresas que visitam o site ou o Instagram de vocês são as que mais facilmente patrocinam: já conhecem o clube. Com o link à vista, sabem o que vocês podem oferecer e como escrever."
   }
 }
