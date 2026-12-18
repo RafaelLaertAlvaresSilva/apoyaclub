@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { redirect } from "@/i18n/navigation";
 import { clubesDe } from "@/lib/patrocinar";
 import { datosDePatrocinio } from "../../datos";
 import { PaginaDePatrocinio } from "../../PaginaDePatrocinio";
@@ -27,7 +28,14 @@ export default async function PaginaPatrocinarDeporteEnZona({ params }: Parametr
   const { deporte, zona } = await params;
   const { locale, clubes, todas, nombreDe, nombreEnBuscador } = await datosDePatrocinio();
   const suyos = clubesDe(clubes, deporte, zona);
-  if (!nombreDe[deporte] || suyos.length === 0) notFound();
+  if (!nombreDe[deporte]) notFound();
+  // Si ya no hay clubes de ese deporte en esa zona (se fue el club, o la web
+  // es de otro país), no damos un error: llevamos a la página del deporte,
+  // o a la de todos los deportes si tampoco hay. Lo pidió Google (diciembre 2026).
+  if (suyos.length === 0) {
+    const hayDelDeporte = clubesDe(clubes, deporte).length > 0;
+    redirect({ href: hayDelDeporte ? `/patrocinar/${deporte}` : "/patrocinar", locale });
+  }
 
   return (
     <PaginaDePatrocinio

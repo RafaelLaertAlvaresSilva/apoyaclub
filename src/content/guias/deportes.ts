@@ -848,6 +848,152 @@ export const patrocinioNatacion = guiaDeDeporte({
   ],
 });
 
+export const patrocinioBadminton = guiaDeDeporte({
+  clave: "badminton",
+  slug: "patrocinio-para-clubes-de-badminton",
+  nombre: "bádminton",
+  deUnClub: "un club de bádminton",
+  titulo: "Patrocinio para clubes de bádminton: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de bádminton: ideas y cómo conseguirlo",
+  descripcion:
+    "Ideas de patrocinio para un club de bádminton: escuela, torneos, volantes, viajes y redes. A qué empresas pedírselo, cuándo hacerlo y cómo conseguir que repitan.",
+  entradilla:
+    "El bádminton es un deporte de escuela: muchos niños y niñas lo descubren en el colegio y siguen en el club. Chicos y chicas juegan juntos, hasta en dobles mixtos, y eso es un mensaje que muchas empresas quieren firmar.",
+  portadaAlt: "Jugadora de bádminton golpeando el volante en un pabellón",
+  publicada: "2026-12-18",
+  resumen: [
+    "Un club de bádminton suele tener mucha escuela, con familias que vienen varias tardes por semana al pabellón.",
+    "Chicos y chicas entrenan y compiten juntos, también en dobles mixtos: un mensaje de igualdad fácil de contar.",
+    "Puedes ofrecer la equipación, el torneo del club, los volantes de la temporada, los viajes a campeonatos y las redes.",
+    "Encaja con negocios de familias y de salud, y con tiendas de deporte que ponen material en especie.",
+  ],
+  valor:
+    "Muchos jugadores de bádminton empiezan **en el colegio** y siguen en el club, así que la escuela suele ser grande y con muchas familias. Chicos y chicas entrenan en el mismo pabellón y compiten juntos, también en **dobles mixtos**: es un deporte de igualdad de verdad. Y es un deporte que gasta mucho material, sobre todo volantes, así que una tienda o un distribuidor puede ayudar mucho al club con patrocinio en especie.",
+  valorTarjetas: [
+    { icono: "🏸", titulo: "Mucha escuela", texto: "Niños y niñas que empiezan en el colegio y siguen en el club." },
+    { icono: "⚖️", titulo: "Chicos y chicas juntos", texto: "Entrenan y compiten juntos, también en dobles mixtos." },
+    { icono: "📦", titulo: "Mucho material", texto: "Los volantes se gastan rápido: el patrocinio en especie ayuda de verdad." },
+  ],
+  ideas: [
+    { icono: "👕", titulo: "La equipación del club", texto: "La camiseta de competición, que sale en cada foto de los torneos." },
+    { icono: "🏸", titulo: "Los volantes de la temporada", texto: "Una tienda o distribuidor pone los volantes y es el proveedor oficial del club." },
+    { icono: "🏆", titulo: "El torneo del club", texto: "Un torneo con el nombre de la empresa, que entrega los premios." },
+    { icono: "🧒", titulo: "La escuela de bádminton", texto: "Las camisetas de la escuela o la fiesta de fin de curso." },
+    { icono: "🚌", titulo: "Los viajes a campeonatos", texto: "El desplazamiento de los jugadores a los torneos y campeonatos de la temporada." },
+    { icono: "📱", titulo: "Los resultados en redes", texto: "Los resultados de cada fin de semana, con el logo del patrocinador." },
+  ],
+  empresas: [
+    ["Tipo de empresa", "Qué le puede interesar", "Por qué encaja"],
+    ["Tiendas de deporte y de raqueta", "Volantes, material, equipación", "Su cliente entrena en vuestro pabellón"],
+    ["Academias y centros de estudio", "Escuela de bádminton", "Mismas familias, mismas tardes"],
+    ["Clínicas, ópticas y fisioterapia", "Equipación, torneo del club", "Salud y deporte para familias"],
+    ["Supermercados y alimentación", "Torneo, fiesta de fin de curso", "Familias que compran en la zona"],
+    ["Agencias de viajes y transporte", "Viajes a campeonatos", "Patrocinio en especie fácil de contar"],
+  ],
+  calendario:
+    "La temporada de bádminton va con el curso, de **septiembre a junio**. La equipación y los volantes de la temporada se cierran **en verano**, antes de encargarlos. El torneo del club se ofrece con dos o tres meses de margen, y los viajes, en cuanto se conoce el calendario de campeonatos.",
+  consejoCalendario: {
+    titulo: "Empieza por el material",
+    texto:
+      "A una tienda le resulta más fácil poner volantes o material que dinero. Es un buen primer patrocinio: el club ahorra y la tienda sale como proveedor oficial.",
+  },
+  errorTipico: {
+    titulo: "El error típico: ofrecer solo la camiseta",
+    texto:
+      "Una camiseta de bádminton tiene poco espacio. Ofrece también la escuela, el torneo, el material y las redes, para que cada empresa encuentre lo suyo.",
+  },
+  preguntas: [
+    {
+      pregunta: "¿Qué puede ofrecer un club de bádminton a un patrocinador?",
+      respuesta:
+        "La equipación de competición, el torneo del club, la escuela, los volantes y el material de la temporada, los viajes a campeonatos y publicaciones en redes con los resultados.",
+    },
+    {
+      pregunta: "¿Qué empresas patrocinan clubes de bádminton?",
+      respuesta:
+        "Sobre todo tiendas de deporte y de raqueta, que suelen aportar material, y negocios que buscan familias de la zona: academias, clínicas, ópticas y supermercados.",
+    },
+    {
+      pregunta: "¿Se puede pedir patrocinio en especie para un club de bádminton?",
+      respuesta:
+        "Sí, y es de lo más útil. Los volantes se gastan rápido, así que una tienda o un distribuidor que ponga el material de la temporada ayuda mucho al club. A cambio, sale como proveedor oficial en la equipación y en las redes.",
+    },
+  ],
+});
+
+export const patrocinioSpeedsoft = guiaDeDeporte({
+  clave: "airsoft",
+  slug: "patrocinio-para-equipos-de-speedsoft",
+  nombre: "speedsoft",
+  deUnClub: "un equipo de speedsoft",
+  titulo: "Patrocinio para equipos de speedsoft y airsoft: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para equipos de speedsoft y airsoft: ideas",
+  descripcion:
+    "Ideas de patrocinio para un equipo de speedsoft o airsoft: jersey, réplicas, carpa, vídeos POV y material. A qué empresas pedírselo y cómo conseguir que repitan.",
+  entradilla:
+    "El speedsoft es rápido, vistoso y muy de redes: los vídeos con cámara en el casco se comparten muchísimo. Para una marca, un equipo de competición es un escaparate que se mueve de torneo en torneo.",
+  portadaAlt: "Jugador de speedsoft con máscara, guantes y jersey de equipo apuntando con su réplica",
+  publicada: "2026-12-18",
+  resumen: [
+    "El speedsoft es la versión de competición rápida del airsoft, con partidas cortas y mucho contenido en vídeo.",
+    "Se puede ofrecer el jersey, las mangas, el vinilo de las réplicas, la carpa del equipo, los vídeos POV y el material de juego.",
+    "Encaja con tiendas de airsoft y de material, y con cualquier empresa que quiera una jornada distinta para su plantilla.",
+    "Los vídeos y las fotos son tu mejor argumento: mide cuánta gente los ve y enséñaselo al patrocinador.",
+  ],
+  valor:
+    "Un equipo de speedsoft **genera mucho contenido**: partidas cortas y rápidas, vídeos en primera persona con cámara en el casco y fotos de cada torneo. Ese contenido lo ve una comunidad muy fiel, que sigue a los equipos y comparte sus vídeos. Además, el equipo viaja a ligas y torneos y monta su zona fuera del campo, así que la marca del patrocinador **acompaña al equipo en cada competición**.",
+  valorTarjetas: [
+    { icono: "🎥", titulo: "Mucho vídeo", texto: "Los vídeos POV de las partidas son lo que más se comparte en este deporte." },
+    { icono: "🏁", titulo: "Ligas y torneos", texto: "El equipo viaja y monta su zona en cada competición." },
+    { icono: "🤝", titulo: "Comunidad fiel", texto: "Jugadores y seguidores que siguen a los equipos y compran material." },
+  ],
+  ideas: [
+    { icono: "👕", titulo: "El jersey de competición", texto: "Pecho, espalda o mangas: lo que más se ve en cada partida y en cada vídeo." },
+    { icono: "🔫", titulo: "El vinilo de las réplicas", texto: "Las réplicas del equipo con los colores o el logo de la marca." },
+    { icono: "⛺", titulo: "La carpa del equipo", texto: "La zona del equipo en cada torneo, con la marca del patrocinador." },
+    { icono: "🎥", titulo: "Los vídeos POV", texto: "Los vídeos con cámara en el casco, con el logo y una mención a la marca." },
+    { icono: "🧪", titulo: "Pruebas de material", texto: "El equipo prueba en competición el material de una tienda y cuenta su opinión." },
+    { icono: "🏢", titulo: "Jornada para empresas", texto: "Una jornada de speedsoft para la plantilla de una empresa, dirigida por el equipo." },
+  ],
+  empresas: [
+    ["Tipo de empresa", "Qué le puede interesar", "Por qué encaja"],
+    ["Tiendas de airsoft y de material", "Pruebas de material, material de juego, vinilos", "Los jugadores son sus clientes"],
+    ["Marcas de ropa técnica y protecciones", "Jersey, colores de la marca", "Se ven en cada partida y en cada vídeo"],
+    ["Empresas de cualquier sector", "Jornada para la plantilla", "Una actividad de equipo distinta para sus trabajadores"],
+    ["Talleres, transporte y alquiler de vehículos", "Desplazamientos a la liga", "Patrocinio en especie fácil de contar"],
+    ["Bares y restaurantes cerca del campo", "Carpa, redes", "Equipos y público que comen allí los días de torneo"],
+  ],
+  calendario:
+    "Cada liga y cada torneo tiene su calendario, así que lo primero es tenerlo claro. El jersey y los vinilos se encargan **antes de empezar la temporada**: es el momento de cerrar al patrocinador principal. Las jornadas para empresas encajan en cualquier época, sobre todo **antes de Navidad y en primavera**, cuando muchas buscan actividades para su plantilla.",
+  consejoCalendario: {
+    titulo: "Enseña tus vídeos con números",
+    texto:
+      "Lleva al patrocinador dos o tres vídeos POV del equipo y cuánta gente los vio. En speedsoft es el argumento más fuerte que tienes.",
+  },
+  errorTipico: {
+    titulo: "El error típico: pedir solo a tiendas de airsoft",
+    texto:
+      "Las tiendas de airsoft son el primer paso, pero no el único. Una jornada de speedsoft para la plantilla le sirve a cualquier empresa, de cualquier sector.",
+  },
+  preguntas: [
+    {
+      pregunta: "¿Qué puede ofrecer un equipo de speedsoft a un patrocinador?",
+      respuesta:
+        "El pecho, la espalda o las mangas del jersey, pegatinas en máscaras y cargadores, el vinilo de las réplicas, la carpa y la bandera del equipo, los vídeos POV, pruebas de material y jornadas de speedsoft para empresas.",
+    },
+    {
+      pregunta: "¿Qué empresas patrocinan equipos de speedsoft o airsoft?",
+      respuesta:
+        "Sobre todo tiendas de airsoft, marcas de material, ropa técnica y protecciones, y también empresas de cualquier sector que buscan una actividad distinta para su plantilla.",
+    },
+    {
+      pregunta: "¿Funcionan los vídeos con cámara en el casco para conseguir patrocinio?",
+      respuesta:
+        "Sí. Los vídeos en primera persona son el contenido que más se comparte en speedsoft. Si el equipo publica con regularidad, pone la marca del patrocinador en cada vídeo y mide cuánta gente los ve, tiene un argumento muy claro.",
+    },
+  ],
+});
+
 export const GUIAS_DE_DEPORTE: Guia[] = [
   patrocinioFutbol,
   patrocinioBaloncesto,
@@ -859,4 +1005,6 @@ export const GUIAS_DE_DEPORTE: Guia[] = [
   patrocinioTenis,
   patrocinioRunning,
   patrocinioNatacion,
+  patrocinioBadminton,
+  patrocinioSpeedsoft,
 ];

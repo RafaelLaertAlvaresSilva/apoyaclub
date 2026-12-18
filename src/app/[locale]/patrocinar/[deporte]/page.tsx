@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { redirect } from "@/i18n/navigation";
 import { clubesDe } from "@/lib/patrocinar";
 import { datosDePatrocinio } from "../datos";
 import { PaginaDePatrocinio } from "../PaginaDePatrocinio";
@@ -27,7 +28,10 @@ export default async function PaginaPatrocinarDeporte({ params }: Parametros) {
   const { deporte } = await params;
   const { locale, clubes, todas, nombreDe, nombreEnBuscador } = await datosDePatrocinio();
   const suyos = clubesDe(clubes, deporte);
-  if (!nombreDe[deporte] || suyos.length === 0) notFound();
+  if (!nombreDe[deporte]) notFound();
+  // Sin clubes de ese deporte (o la web es de otro país): a la página de
+  // todos los deportes en vez de un error.
+  if (suyos.length === 0) redirect({ href: "/patrocinar", locale });
 
   return (
     <PaginaDePatrocinio

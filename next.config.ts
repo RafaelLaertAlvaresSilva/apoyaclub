@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/piloto", destination: "/6mesesgratis", permanent: true },
       { source: "/:locale(es|pt|en)/piloto", destination: "/:locale/6mesesgratis", permanent: true },
+      // Google lee los textos de precio «/temporada», «/mes», «/season»,
+      // «/month» y «/mês» como si fueran direcciones y los da como error 404
+      // en Search Console (diciembre 2026). Los mandamos a la página para clubes, que tiene los precios.
+      { source: "/:periodo(temporada|mes|season|month|m%C3%AAs|mês)", destination: "/para-clubes", permanent: true },
+      { source: "/:locale(es|pt|br|en)/:periodo(temporada|mes|season|month|m%C3%AAs|mês)", destination: "/:locale/para-clubes", permanent: true },
     ];
   },
   images: {
