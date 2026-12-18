@@ -34,6 +34,8 @@ type DatosDeporte = {
   consejoCalendario: { titulo: string; texto: string };
   errorTipico: { titulo: string; texto: string };
   preguntas: { pregunta: string; respuesta: string }[];
+  /** Fecha de publicación, si no es la del primer lote (28/11/2026). */
+  publicada?: string;
 };
 
 const GUIA_GENERAL = "/guias/como-conseguir-patrocinadores-para-un-club-deportivo";
@@ -102,8 +104,8 @@ function guiaDeDeporte(d: DatosDeporte): Guia {
     entradilla: d.entradilla,
     portada: `/guias/patrocinio-${d.clave}.webp`,
     portadaAlt: d.portadaAlt,
-    publicada: "2026-11-28",
-    actualizada: "2026-11-28",
+    publicada: d.publicada ?? "2026-11-28",
+    actualizada: d.publicada ?? "2026-11-28",
     resumen: d.resumen,
     cuerpo,
     preguntas: [
@@ -554,6 +556,298 @@ export const patrocinioFutbolSala = guiaDeDeporte({
   ],
 });
 
+export const patrocinioPadel = guiaDeDeporte({
+  clave: "padel",
+  slug: "patrocinio-para-clubes-de-padel",
+  nombre: "pádel",
+  deUnClub: "un club de pádel",
+  titulo: "Patrocinio para clubes de pádel: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de pádel: ideas y cómo conseguirlo",
+  descripcion:
+    "Ideas de patrocinio para un club de pádel: torneos, ligas internas, pistas, escuela y redes. A qué empresas pedírselo, cuándo hacerlo y cómo conseguir que repitan.",
+  entradilla:
+    "En un club de pádel juega gente de todas las edades casi todos los días de la semana, y muchos son adultos con negocio propio o que deciden en su empresa. Pocos deportes tienen al patrocinador tan cerca.",
+  portadaAlt: "Pelotas de pádel sobre una pista azul, junto a la red",
+  publicada: "2026-12-18",
+  resumen: [
+    "En un club de pádel juegan adultos de todas las edades, muchos con negocio propio o con capacidad de decidir en su empresa.",
+    "Lo que más se patrocina en pádel son los torneos y las ligas internas, además de las pistas, la escuela y las redes del club.",
+    "Encaja con negocios que buscan un público adulto de la zona: inmobiliarias, clínicas, concesionarios, restaurantes o asesorías.",
+    "Empieza preguntando a tus propios socios: muchos patrocinadores de pádel salen de dentro del club.",
+  ],
+  valor:
+    "En pádel, el público del club **es el público que buscan muchas empresas**: adultos de la zona, que juegan varias veces por semana y que pasan tiempo en el club antes y después de cada partido. Muchos tienen un negocio o deciden en su empresa. Además, el pádel vive de los **torneos y las ligas**, que reúnen a muchos jugadores en un mismo fin de semana y que necesitan premios, regalos y un nombre.",
+  valorTarjetas: [
+    { icono: "🎾", titulo: "Público adulto", texto: "Jugadores de la zona, de todas las edades, que vienen varias veces por semana." },
+    { icono: "🏆", titulo: "Torneos y ligas", texto: "Eventos con nombre propio que necesitan premios y patrocinador." },
+    { icono: "🤝", titulo: "Socios que deciden", texto: "Muchos jugadores tienen negocio propio o deciden en su empresa." },
+  ],
+  ideas: [
+    { icono: "🏆", titulo: "El torneo con nombre", texto: "El torneo del club lleva el nombre de la empresa, que entrega los premios." },
+    { icono: "📊", titulo: "La liga interna", texto: "La liga de todo el año, con la clasificación y los resultados en redes." },
+    { icono: "🟦", titulo: "Una pista patrocinada", texto: "La pista lleva el nombre o la lona de la empresa durante toda la temporada." },
+    { icono: "🧒", titulo: "La escuela de pádel", texto: "Las clases de los más pequeños, una propuesta para negocios familiares." },
+    { icono: "🎁", titulo: "La bolsa del jugador", texto: "Productos o vales de la empresa en la bolsa de cada inscrito al torneo." },
+    { icono: "📱", titulo: "El ranking en redes", texto: "La clasificación semanal publicada con el logo del patrocinador." },
+  ],
+  empresas: [
+    ["Tipo de empresa", "Qué le puede interesar", "Por qué encaja"],
+    ["Inmobiliarias y concesionarios", "Torneo con nombre, pista patrocinada", "Clientes adultos de la zona, con poder de compra"],
+    ["Clínicas de fisioterapia y estética", "Liga interna, bolsa del jugador", "Sus servicios encajan con quien juega a menudo"],
+    ["Restaurantes y bares cercanos", "Torneos, entrega de premios", "Los jugadores comen y celebran después de jugar"],
+    ["Asesorías, seguros y despachos", "Ranking en redes, pista", "Socios que pueden ser sus clientes"],
+    ["Tiendas de pádel y deporte", "Escuela, premios del torneo", "Su cliente está en vuestras pistas"],
+  ],
+  calendario:
+    "En pádel se juega todo el año, pero los torneos se concentran **en primavera y en otoño**, y en verano en las zonas de vacaciones. Ofrece el torneo con dos o tres meses de margen, para que la empresa pueda prepararlo. Las ligas internas suelen empezar **en septiembre o en enero**: son buenos momentos para cerrar un patrocinio de toda la temporada.",
+  consejoCalendario: {
+    titulo: "Pregunta primero dentro del club",
+    texto:
+      "Antes de salir a buscar, haz una lista de los socios que tienen negocio o trabajan en una empresa de la zona. Ya conocen el club y saben quién juega en él: son los que más fácil dicen que sí.",
+  },
+  errorTipico: {
+    titulo: "El error típico: dar los premios y olvidarse de la empresa",
+    texto:
+      "Si la empresa pone los premios y nadie la nombra, no repite. Que entregue ella los trofeos, sal en la foto con su lona y publícalo con su nombre.",
+  },
+  preguntas: [
+    {
+      pregunta: "¿Qué puede ofrecer un club de pádel a un patrocinador?",
+      respuesta:
+        "El nombre de un torneo, la liga interna, una pista con su nombre o su lona, la escuela de pádel, productos en la bolsa del jugador y publicaciones en redes con los resultados y el ranking.",
+    },
+    {
+      pregunta: "¿Cómo conseguir patrocinadores para un torneo de pádel?",
+      respuesta:
+        "Ofrece el torneo con tiempo, con un nombre propio y cosas concretas: la empresa da nombre al torneo, entrega los premios, sale en las fotos y en las redes, y puede poner productos o vales en la bolsa de los jugadores. Empieza por los socios del club que tienen negocio.",
+    },
+    {
+      pregunta: "¿Qué empresas patrocinan clubes de pádel?",
+      respuesta:
+        "Sobre todo negocios que buscan clientes adultos de la zona: inmobiliarias, concesionarios, clínicas, restaurantes, asesorías y tiendas de deporte. Muchas veces el primer patrocinador es un socio del propio club.",
+    },
+  ],
+});
+
+export const patrocinioTenis = guiaDeDeporte({
+  clave: "tenis",
+  slug: "patrocinio-para-clubes-de-tenis",
+  nombre: "tenis",
+  deUnClub: "un club de tenis",
+  titulo: "Patrocinio para clubes de tenis: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de tenis: ideas y cómo conseguirlo",
+  descripcion:
+    "Ideas de patrocinio para un club de tenis: escuela, torneos, cantera y redes. Qué ofrecer, a qué empresas escribir, cuándo hacerlo y cómo conseguir que repitan.",
+  entradilla:
+    "Un club de tenis tiene dos públicos a la vez: una escuela llena de niños y niñas que entrenan varias tardes por semana y unos socios adultos que juegan y compiten todo el año. Dos razones distintas para que una empresa os apoye.",
+  portadaAlt: "Raqueta y pelotas de tenis sobre una pista azul",
+  publicada: "2026-12-18",
+  resumen: [
+    "Un club de tenis reúne a dos públicos: la escuela, con muchas familias, y los socios adultos que juegan y compiten.",
+    "Puedes ofrecer el torneo del club, la escuela, los viajes de los jugadores de cantera, las pistas y las redes.",
+    "En tenis se patrocina mucho a jugadores concretos de la cantera: el club puede ayudar a que esas ayudas lleguen.",
+    "Ofrece el torneo con tiempo y cuenta al final todo lo que la empresa recibió.",
+  ],
+  valor:
+    "Un club de tenis tiene **una escuela con muchas familias** que vienen varias tardes por semana y **unos socios adultos** que juegan, compiten en torneos y pasan tiempo en el club. Para una empresa son dos públicos en el mismo sitio. Además, el tenis es un deporte individual: los jugadores de cantera que compiten necesitan ayuda para viajar a torneos, y una empresa de la zona puede ser la que los acompañe.",
+  valorTarjetas: [
+    { icono: "🎾", titulo: "Escuela y familias", texto: "Niños y niñas que entrenan varias tardes por semana." },
+    { icono: "🧑‍💼", titulo: "Socios adultos", texto: "Jugadores de la zona que compiten y hacen vida en el club." },
+    { icono: "🌟", titulo: "Cantera que compite", texto: "Jugadores jóvenes que viajan a torneos y necesitan apoyo." },
+  ],
+  ideas: [
+    { icono: "🏆", titulo: "El torneo del club", texto: "El open o el torneo social con el nombre de la empresa." },
+    { icono: "🧒", titulo: "La escuela de tenis", texto: "Las camisetas de la escuela o la fiesta de fin de curso." },
+    { icono: "✈️", titulo: "Los viajes de la cantera", texto: "Ayuda para que los jugadores que compiten puedan ir a sus torneos." },
+    { icono: "🟩", titulo: "Una pista con nombre", texto: "Lonas en el fondo de pista o el nombre de la empresa en una pista." },
+    { icono: "🎾", titulo: "El material de la escuela", texto: "Bolas, conos o cestos aportados por la empresa, como patrocinio en especie." },
+    { icono: "📱", titulo: "Los resultados en redes", texto: "Los resultados de los jugadores del club cada fin de semana, con el logo del patrocinador." },
+  ],
+  empresas: [
+    ["Tipo de empresa", "Qué le puede interesar", "Por qué encaja"],
+    ["Clínicas, ópticas y fisioterapia", "Escuela, torneo del club", "Salud y deporte, para familias y adultos"],
+    ["Academias de idiomas y centros de estudio", "Escuela de tenis", "Mismas familias, mismas tardes"],
+    ["Inmobiliarias, seguros y asesorías", "Torneo del club, pista con nombre", "Socios adultos que pueden ser sus clientes"],
+    ["Restaurantes y cafeterías cercanas", "Torneo, fiesta de fin de curso", "Jugadores y familias que se quedan después"],
+    ["Tiendas de tenis y deporte", "Material de la escuela, viajes de la cantera", "Su cliente entrena en vuestras pistas"],
+  ],
+  calendario:
+    "La escuela de tenis va con el curso escolar, de **septiembre a junio**: el mejor momento para cerrar las camisetas y el material es el verano. Los torneos del club suelen hacerse en primavera, en verano o en fiestas: ofrécelos con dos o tres meses de margen. Los jugadores de cantera planifican sus torneos de la temporada a principio de año, buen momento para buscarles apoyo.",
+  consejoCalendario: {
+    titulo: "Haz dos propuestas distintas",
+    texto:
+      "No ofrezcas lo mismo a todo el mundo. A un negocio de familias, la escuela; a uno que busca clientes adultos, el torneo del club. Cada uno ve lo que le interesa.",
+  },
+  errorTipico: {
+    titulo: "El error típico: pensar solo en los socios",
+    texto:
+      "Muchos clubes de tenis piden patrocinio solo a sus socios. La escuela, con sus familias, abre la puerta a negocios que nunca han pisado el club.",
+  },
+  preguntas: [
+    {
+      pregunta: "¿Qué puede ofrecer un club de tenis a un patrocinador?",
+      respuesta:
+        "El nombre del torneo del club, las camisetas de la escuela, el material de entrenamiento, lonas en las pistas, apoyo a los viajes de la cantera y publicaciones en redes con los resultados.",
+    },
+    {
+      pregunta: "¿Cómo conseguir patrocinio para un jugador de tenis joven?",
+      respuesta:
+        "Con una propuesta clara: qué torneos va a jugar en la temporada, qué necesita (viajes, material, inscripciones) y qué recibe la empresa a cambio, como su logo en la ropa, menciones en redes o una visita al club. El club puede presentar a sus jugadores y ayudar a buscar empresas de la zona.",
+    },
+    {
+      pregunta: "¿A qué empresas pedir patrocinio para un torneo de tenis?",
+      respuesta:
+        "A negocios que buscan clientes adultos de la zona, como inmobiliarias, clínicas, seguros o restaurantes, y a tiendas de tenis. Ofrécelo con tiempo y deja claro qué recibe: el nombre del torneo, la entrega de premios, las fotos y las redes.",
+    },
+  ],
+});
+
+export const patrocinioRunning = guiaDeDeporte({
+  clave: "running",
+  slug: "patrocinio-para-clubes-de-running",
+  nombre: "running",
+  deUnClub: "un club de running",
+  titulo: "Patrocinio para clubes de running: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de running y carreras populares",
+  descripcion:
+    "Ideas de patrocinio para un club de running: la carrera popular, las quedadas, la camiseta y las redes. A quién pedírselo y cómo conseguir que repitan.",
+  entradilla:
+    "Un club de running no tiene pabellón ni campo, pero tiene algo mejor: sale a la calle cada semana con la camiseta puesta y organiza carreras que llenan el pueblo o el barrio. Es publicidad que se mueve.",
+  portadaAlt: "Corredor con dorsal en una carrera popular",
+  publicada: "2026-12-18",
+  resumen: [
+    "Un club de running se ve en la calle: entrenamientos en grupo, carreras y muchas fotos en redes.",
+    "Lo que más se patrocina es la carrera popular del club, la camiseta de los corredores y las quedadas semanales.",
+    "Encaja con negocios que quieren llegar a adultos activos de la zona: fisioterapia, tiendas de running, nutrición, ópticas o bares.",
+    "Pide con tiempo para la carrera y enseña después las fotos y los inscritos: es lo que hace que la empresa repita.",
+  ],
+  valor:
+    "Un club de running es **visible en la calle**: los corredores entrenan en grupo por el barrio, viajan a carreras con la camiseta del club y suben fotos de cada salida. Muchos son adultos de la zona, con trabajo y con interés por la salud. Y si el club organiza **su propia carrera popular**, ese día el pueblo o el barrio entero sabe quién la patrocina.",
+  valorTarjetas: [
+    { icono: "🏃", titulo: "Se ven en la calle", texto: "Entrenamientos en grupo por el barrio, con la camiseta puesta." },
+    { icono: "🏁", titulo: "La carrera del club", texto: "Un evento con inscritos, público y fotos durante semanas." },
+    { icono: "📸", titulo: "Muchas fotos", texto: "Cada salida y cada carrera acaban en las redes de los corredores." },
+  ],
+  ideas: [
+    { icono: "🏁", titulo: "La carrera popular", texto: "El nombre de la carrera, el dorsal, el arco de meta o los premios." },
+    { icono: "👕", titulo: "La camiseta del club", texto: "La que llevan los corredores en los entrenamientos y en cada carrera." },
+    { icono: "👟", titulo: "La quedada semanal", texto: "La salida de cada semana, que empieza o acaba en el local del patrocinador." },
+    { icono: "💧", titulo: "El avituallamiento", texto: "Agua y fruta en la carrera, con el nombre de la empresa en el puesto." },
+    { icono: "🚌", titulo: "El viaje a una carrera", texto: "El autobús o la inscripción del grupo a una maratón o un trail." },
+    { icono: "📱", titulo: "Las fotos de la semana", texto: "Las publicaciones de cada salida y cada carrera, con el logo del patrocinador." },
+  ],
+  empresas: [
+    ["Tipo de empresa", "Qué le puede interesar", "Por qué encaja"],
+    ["Fisioterapia y clínicas deportivas", "Camiseta, carrera popular", "Los corredores son sus pacientes"],
+    ["Tiendas de running y deporte", "Quedada semanal, premios", "Zapatillas y ropa: su cliente corre con vosotros"],
+    ["Ópticas, farmacias y nutrición", "Avituallamiento, redes", "Salud y deporte para adultos activos"],
+    ["Bares y cafeterías", "Salida o llegada de la quedada", "Los corredores desayunan después de entrenar"],
+    ["Empresas de la zona", "Nombre de la carrera", "Un evento que conoce todo el pueblo o el barrio"],
+  ],
+  calendario:
+    "En running se corre todo el año, pero las carreras populares se concentran **en primavera y en otoño**. La carrera del club se prepara con **tres o cuatro meses** de margen: es cuando hay que cerrar el patrocinador principal, antes de imprimir dorsales y carteles. La camiseta del club se cierra antes de encargarla, normalmente a principio de temporada.",
+  consejoCalendario: {
+    titulo: "Cuenta los inscritos y el público",
+    texto:
+      "Después de la carrera, manda a la empresa cuántos corredores se inscribieron, las fotos con su nombre y las publicaciones. Con esos datos, el año siguiente renueva sin dudar.",
+  },
+  errorTipico: {
+    titulo: "El error típico: pedir cuando los dorsales ya están impresos",
+    texto:
+      "Si la empresa llega tarde, ya no puede salir en el dorsal, en el cartel ni en la camiseta de la carrera. Ten la propuesta lista meses antes.",
+  },
+  preguntas: [
+    {
+      pregunta: "¿Cómo conseguir patrocinadores para una carrera popular?",
+      respuesta:
+        "Con tiempo y con propuestas concretas: el nombre de la carrera, el dorsal, el arco de meta, el avituallamiento o los premios. Ofrécelas a negocios de la zona tres o cuatro meses antes, y al terminar envíales los inscritos, las fotos y las publicaciones.",
+    },
+    {
+      pregunta: "¿Qué puede ofrecer un club de running a un patrocinador?",
+      respuesta:
+        "La camiseta que llevan los corredores en entrenamientos y carreras, la quedada semanal, la carrera popular del club, los viajes a otras carreras y las publicaciones en redes de cada salida.",
+    },
+    {
+      pregunta: "¿Un grupo de corredores sin club federado puede tener patrocinadores?",
+      respuesta:
+        "Sí. A un negocio de la zona le interesa que un grupo de corredores lleve su nombre y le visite, esté federado o no. Lo importante es organizarse, saber cuántos sois y ofrecer cosas concretas.",
+    },
+  ],
+});
+
+export const patrocinioNatacion = guiaDeDeporte({
+  clave: "natacion",
+  slug: "patrocinio-para-clubes-de-natacion",
+  nombre: "natación",
+  deUnClub: "un club de natación",
+  titulo: "Patrocinio para clubes de natación: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de natación: ideas y cómo conseguirlo",
+  descripcion:
+    "Ideas de patrocinio para un club de natación: gorros, equipación, el trofeo del club, los desplazamientos y las redes. A qué empresas pedírselo y cuándo.",
+  entradilla:
+    "Un club de natación entrena casi todos los días, con nadadores desde muy pequeños y familias que pasan horas en la grada de la piscina. Es mucho tiempo y mucha gente para una empresa de la zona.",
+  portadaAlt: "Nadadores compitiendo a espalda en una piscina",
+  publicada: "2026-12-18",
+  resumen: [
+    "Un club de natación entrena casi a diario y tiene a muchas familias en la piscina durante horas, en entrenamientos y competiciones.",
+    "Puedes ofrecer el gorro y la equipación, el trofeo del club, los desplazamientos a campeonatos y las redes.",
+    "Encaja con negocios de salud, de familias y de alimentación, y con los que quieren apoyar el deporte base.",
+    "Las competiciones de natación son largas: el patrocinador está a la vista de las familias toda la jornada.",
+  ],
+  valor:
+    "La natación es un deporte de **mucho entrenamiento**: los nadadores van a la piscina casi todos los días, desde muy pequeños, y sus familias los acompañan. En las competiciones, las **jornadas son largas** y la grada está llena de padres y madres durante horas. Además, la natación transmite **salud y constancia**, una imagen que muchas empresas quieren para su marca.",
+  valorTarjetas: [
+    { icono: "🏊", titulo: "Casi a diario", texto: "Nadadores que entrenan muchos días por semana, desde pequeños." },
+    { icono: "👨‍👩‍👧", titulo: "Familias en la grada", texto: "Competiciones largas, con las familias horas en la piscina." },
+    { icono: "💚", titulo: "Salud y constancia", texto: "Una imagen que muchas marcas quieren para la suya." },
+  ],
+  ideas: [
+    { icono: "🧢", titulo: "El gorro del club", texto: "Lo llevan los nadadores en cada entrenamiento y en cada prueba." },
+    { icono: "🧥", titulo: "La equipación de grada", texto: "El chándal, la toalla o el albornoz con el que esperan su prueba." },
+    { icono: "🏆", titulo: "El trofeo del club", texto: "La competición que organiza el club, con el nombre de la empresa." },
+    { icono: "🚌", titulo: "Los desplazamientos", texto: "El viaje del equipo a campeonatos autonómicos o de España." },
+    { icono: "📢", titulo: "Lonas en la piscina", texto: "En la grada o junto a la zona de salida, si la instalación lo permite." },
+    { icono: "📱", titulo: "Las marcas en redes", texto: "Los resultados y las mejores marcas de cada competición, con el logo del patrocinador." },
+  ],
+  empresas: [
+    ["Tipo de empresa", "Qué le puede interesar", "Por qué encaja"],
+    ["Fisioterapia, ópticas y clínicas", "Gorro, trofeo del club", "Salud y deporte para familias"],
+    ["Supermercados y alimentación", "Desplazamientos, almuerzo de la jornada", "Familias que compran en la zona"],
+    ["Academias y centros de estudio", "Equipación de grada", "Las mismas familias, el mismo horario de tarde"],
+    ["Tiendas de deporte y natación", "Gorros, material", "Su cliente entrena en vuestra piscina"],
+    ["Agencias de viajes y transporte", "Viajes a campeonatos", "Patrocinio en especie fácil de contar"],
+  ],
+  calendario:
+    "La temporada de natación va de **septiembre a julio**, con los campeonatos más importantes al final. Los gorros y la equipación se encargan **antes de empezar la temporada**, así que el patrocinador se cierra en verano. El trofeo del club se ofrece con dos o tres meses de margen, y los desplazamientos a campeonatos, en cuanto se conocen las fechas.",
+  consejoCalendario: {
+    titulo: "Pregunta a la instalación antes de ofrecer lonas",
+    texto:
+      "Muchas piscinas son municipales y tienen normas sobre la publicidad. Antes de prometer una lona, confirma qué se puede poner y dónde.",
+  },
+  errorTipico: {
+    titulo: "El error típico: olvidar a las familias",
+    texto:
+      "En natación, el público son los padres y madres que pasan horas en la grada. Ofrece cosas que vean ellos: la equipación de grada, el almuerzo de la jornada o las redes que siguen.",
+  },
+  preguntas: [
+    {
+      pregunta: "¿Qué puede ofrecer un club de natación a un patrocinador?",
+      respuesta:
+        "El gorro del club, la equipación de grada, el trofeo que organiza el club, lonas en la piscina si la instalación lo permite, los desplazamientos a campeonatos y publicaciones en redes con los resultados.",
+    },
+    {
+      pregunta: "¿Se puede poner publicidad en una piscina municipal?",
+      respuesta:
+        "Depende de cada instalación. Muchas piscinas municipales tienen normas sobre la publicidad, así que antes de ofrecer una lona hay que preguntar al ayuntamiento o a quien gestiona la piscina. El gorro, la equipación y las redes del club no dependen de la instalación.",
+    },
+    {
+      pregunta: "¿Cómo conseguir patrocinio para el viaje a un campeonato de natación?",
+      respuesta:
+        "Ofrece el viaje como una propuesta propia: cuántos nadadores van, a qué campeonato y qué recibe la empresa, como su logo en la equipación del viaje, las fotos del equipo y las publicaciones en redes. Una agencia de viajes o una empresa de transporte puede aportarlo en especie.",
+    },
+  ],
+});
+
 export const GUIAS_DE_DEPORTE: Guia[] = [
   patrocinioFutbol,
   patrocinioBaloncesto,
@@ -561,4 +855,8 @@ export const GUIAS_DE_DEPORTE: Guia[] = [
   patrocinioVoleibol,
   patrocinioRugby,
   patrocinioFutbolSala,
+  patrocinioPadel,
+  patrocinioTenis,
+  patrocinioRunning,
+  patrocinioNatacion,
 ];
