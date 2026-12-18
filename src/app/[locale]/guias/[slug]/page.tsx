@@ -65,6 +65,33 @@ export default async function PaginaDeGuia({ params }: Parametros) {
   const guia = guiaPorSlug(slug);
   if (!guia) notFound();
 
+  // Las guías para empresas llevan al buscador de clubes (gratis y sin
+  // cuenta), no a la suscripción de los clubes.
+  const paraEmpresas = guia.categoria === "empresas";
+  const llamada = paraEmpresas
+    ? {
+        href: "/buscar",
+        lateralTitulo: "Encuentra clubes para patrocinar",
+        lateralTexto: "Busca clubes de tu zona por deporte, mira lo que ofrecen y escríbeles. Gratis y sin registrarte.",
+        lateralBoton: "Buscar clubes →",
+        finalAntetitulo: "Para empresas",
+        finalTitulo: "Encuentra el club de tu zona",
+        finalTexto:
+          "En ApoyaClub los clubes enseñan qué ofrecen y a qué precio. Buscar es gratis, no hace falta crear una cuenta y escribes directamente al club.",
+        finalBoton: "Buscar clubes",
+      }
+    : {
+        href: "/6mesesgratis?a=GUIA",
+        lateralTitulo: "Consigue tus patrocinadores con ApoyaClub",
+        lateralTexto: "Página del club, más de 150 ideas, un dossier para cada empresa y el seguimiento de cada patrocinador.",
+        lateralBoton: "6 meses gratis →",
+        finalAntetitulo: "Para clubes deportivos",
+        finalTitulo: "Pon en práctica esta guía con ApoyaClub",
+        finalTexto:
+          "Crea la página de tu club, elige tus oportunidades de patrocinio, prepara un dossier para cada empresa y lleva el seguimiento de tus patrocinadores. Los primeros clubes tienen 6 meses gratis.",
+        finalBoton: "Quiero mis 6 meses gratis",
+      };
+
   const indice = indiceDe(guia);
   const minutos = minutosDeLectura(guia);
   const relacionadas = guiasRelacionadas(guia);
@@ -175,7 +202,7 @@ export default async function PaginaDeGuia({ params }: Parametros) {
               </details>
 
               <div className="mt-12">
-                <BloquesGuia bloques={guia.cuerpo} />
+                <BloquesGuia bloques={guia.cuerpo} paraEmpresas={paraEmpresas} />
               </div>
 
               {/* ============ PREGUNTAS FRECUENTES ============ */}
@@ -230,15 +257,13 @@ export default async function PaginaDeGuia({ params }: Parametros) {
                   <ListaDelIndice indice={indice} />
                 </nav>
                 <div className="rounded-2xl bg-brand-teal-light p-5">
-                  <p className="font-bold leading-snug text-titular">Consigue tus patrocinadores con ApoyaClub</p>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-700">
-                    Página del club, más de 150 ideas, un dossier para cada empresa y el seguimiento de cada patrocinador.
-                  </p>
+                  <p className="font-bold leading-snug text-titular">{llamada.lateralTitulo}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-700">{llamada.lateralTexto}</p>
                   <Link
-                    href="/6mesesgratis?a=GUIA"
+                    href={llamada.href}
                     className="mt-4 inline-flex min-h-11 items-center rounded-full bg-accion px-5 text-sm font-bold text-sobre-color hover:bg-accion-fuerte"
                   >
-                    6 meses gratis →
+                    {llamada.lateralBoton}
                   </Link>
                 </div>
               </div>
@@ -249,19 +274,14 @@ export default async function PaginaDeGuia({ params }: Parametros) {
         {/* ============ LLAMADA FINAL ============ */}
         <section className="bg-brand-navy-dark px-4 py-16 text-center text-sobre-color sm:px-6 sm:py-20">
           <div className="mx-auto max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">Para clubes deportivos</p>
-            <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
-              Pon en práctica esta guía con ApoyaClub
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-sobre-color/75">
-              Crea la página de tu club, elige tus oportunidades de patrocinio, prepara un dossier para cada empresa y
-              lleva el seguimiento de tus patrocinadores. Los primeros clubes tienen 6 meses gratis.
-            </p>
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">{llamada.finalAntetitulo}</p>
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">{llamada.finalTitulo}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-sobre-color/75">{llamada.finalTexto}</p>
             <Link
-              href="/6mesesgratis?a=GUIA"
+              href={llamada.href}
               className="mt-8 inline-flex min-h-12 items-center rounded-full bg-accion px-8 text-lg font-bold text-sobre-color hover:bg-accion-fuerte"
             >
-              Quiero mis 6 meses gratis
+              {llamada.finalBoton}
             </Link>
           </div>
         </section>

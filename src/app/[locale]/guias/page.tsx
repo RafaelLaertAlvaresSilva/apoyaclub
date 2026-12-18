@@ -24,7 +24,6 @@ export const metadata: Metadata = {
 
 const PROXIMAMENTE: { categoria: CategoriaDeGuia; titulo: string }[] = [
   { categoria: "ideas", titulo: "Más de 50 ideas de patrocinio para clubes deportivos" },
-  { categoria: "empresas", titulo: "Por qué patrocinar al club deportivo de tu barrio" },
   { categoria: "clubes", titulo: "Cómo pedir patrocinio por correo: modelos para copiar" },
 ];
 
