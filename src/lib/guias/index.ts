@@ -2,6 +2,7 @@ import type { Bloque, CategoriaDeGuia, Guia } from "./tipos";
 import { comoConseguirPatrocinadores } from "@/content/guias/como-conseguir-patrocinadores";
 import { comoHacerUnDossierDePatrocinio } from "@/content/guias/como-hacer-un-dossier-de-patrocinio";
 import { GUIAS_DE_DEPORTE } from "@/content/guias/deportes";
+import { ideasDePatrocinio } from "@/content/guias/ideas-de-patrocinio";
 import { porQuePatrocinarUnClub, ventajasFiscalesDelPatrocinio } from "@/content/guias/para-empresas";
 
 export type { Bloque, CategoriaDeGuia, Guia } from "./tipos";
@@ -11,6 +12,7 @@ export type { Bloque, CategoriaDeGuia, Guia } from "./tipos";
 export const GUIAS: Guia[] = [
   comoHacerUnDossierDePatrocinio,
   comoConseguirPatrocinadores,
+  ideasDePatrocinio,
   porQuePatrocinarUnClub,
   ventajasFiscalesDelPatrocinio,
   ...GUIAS_DE_DEPORTE,
