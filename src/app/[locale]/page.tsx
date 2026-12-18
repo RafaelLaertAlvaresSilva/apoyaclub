@@ -6,6 +6,7 @@ import { grafoDeLaPortada } from "@/lib/datos-estructurados";
 import { SITE_URL } from "@/lib/site";
 import { MaquetaDelProducto } from "./components/MaquetaDelProducto";
 import { ClubesQueUsanApoyaClub } from "./components/ClubesQueUsanApoyaClub";
+import { SeccionGuias } from "./components/SeccionGuias";
 import { SeccionSinTiempo } from "./components/SeccionSinTiempo";
 import { FondoDelVideo, TextoDelVideo } from "./components/TextoDelVideo";
 import { VideoDeLaPortada } from "./components/VideoDeLaPortada";
@@ -187,6 +188,7 @@ export default async function Home() {
             patrocinio (`SeccionSector`), que siguen en `secciones.tsx`. */}
         <SeccionSinTiempo />
         <SeccionPrecio compacta />
+        <SeccionGuias />
         <SeccionCtaFinal conEmpresas />
       </main>
 

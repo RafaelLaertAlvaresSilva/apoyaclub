@@ -12,7 +12,7 @@ export const comoConseguirPatrocinadores: Guia = {
   portada: "/guias/como-conseguir-patrocinadores.webp",
   portadaAlt: "El dueño de un negocio local, sonriente en la grada de un pabellón, con la camiseta del equipo que patrocina",
   publicada: "2026-11-25",
-  actualizada: "2026-12-06",
+  actualizada: "2026-12-18",
   resumen: [
     "Para conseguir patrocinio deportivo hay que cambiar el enfoque: una empresa no patrocina para «ayudar», sino para llegar a las familias de su zona y que la recuerden. Tu trabajo es enseñarle qué recibe a cambio.",
     "Haz inventario de lo que tiene tu club (jugadores, familias, partidos, redes, eventos) y conviértelo en propuestas concretas: la equipación del infantil, el torneo de Navidad, tres publicaciones en redes.",
@@ -106,7 +106,7 @@ export const comoConseguirPatrocinadores: Guia = {
       tipo: "apartado",
       id: "paso-3-a-quien-escribir",
       antetitulo: "Paso 3",
-      titulo: "Dónde buscar patrocinadores: elige bien a quién escribir",
+      titulo: "Dónde buscar patrocinadores deportivos: a quién escribir primero",
     },
     {
       tipo: "parrafo",
@@ -122,6 +122,20 @@ export const comoConseguirPatrocinadores: Guia = {
         "**Empresas que ya patrocinan a otro club.** No hace falta convencerlas de la idea: ya creen en el patrocinio deportivo. Solo tienes que ofrecerles algo mejor o distinto.",
         "**Empresas de tu ciudad que quieren llegar a familias.** Clínicas, academias, inmobiliarias, concesionarios.",
       ],
+    },
+    {
+      tipo: "subtitulo",
+      titulo: "Cómo hacer la lista de empresas a las que pedir patrocinio",
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "Si buscas patrocinadores y no sabes por dónde empezar, haz el recorrido que hacen tus familias: los negocios que hay entre su casa y el pabellón o el campo. Apunta nombre, teléfono y quién decide (el dueño, el gerente). Mira también quién patrocina ya a otros clubes de tu zona: sus logos están en las camisetas, en las vallas y en las redes de esos clubes.",
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "En ApoyaClub, «Buscar empresas» te enseña los negocios de tu zona por tipo (cafeterías, talleres, clínicas…), hasta 50 km o en otra localidad, con su teléfono. Los que te interesan pasan a tu lista con un toque, y los que ya patrocinan a algún club de ApoyaClub salen marcados.",
     },
     {
       tipo: "consejo",
@@ -165,7 +179,7 @@ export const comoConseguirPatrocinadores: Guia = {
       tipo: "apartado",
       id: "paso-5-contactar",
       antetitulo: "Paso 5",
-      titulo: "Cómo pedir el patrocinio: en persona y con una propuesta corta",
+      titulo: "Cómo pedir patrocinio deportivo: en persona y con una propuesta corta",
     },
     {
       tipo: "parrafo",
@@ -339,6 +353,16 @@ export const comoConseguirPatrocinadores: Guia = {
       pregunta: "¿Cuántas empresas tengo que contactar para conseguir un patrocinador?",
       respuesta:
         "No hay un número fijo, pero es normal que solo una parte diga que sí. Por eso conviene tener una lista amplia, empezar por los contactos más cercanos y hacer seguimiento a cada uno en lugar de escribir una vez y esperar.",
+    },
+    {
+      pregunta: "¿Hay alguna plataforma para buscar patrocinadores deportivos?",
+      respuesta:
+        "Sí. En ApoyaClub el club crea su página y sus oportunidades de patrocinio, prepara un dossier para cada empresa, busca negocios de su zona con su teléfono y lleva el control de a quién ha escrito y quién ha contestado. Las empresas también pueden encontrar clubes de su zona y contactarles directamente, sin comisión.",
+    },
+    {
+      pregunta: "¿Y si busco patrocinio como deportista, no para un club?",
+      respuesta:
+        "Los pasos son los mismos: piensa qué puede recibir la empresa (tu imagen en competiciones, tus redes, charlas o eventos), empieza por los negocios que ya te conocen y ofrece algo concreto en lugar de pedir ayuda. Lleva tus resultados y tus números de redes por escrito y cuenta después lo que la empresa ha recibido.",
     },
     {
       pregunta: "¿Necesito un dossier de patrocinio?",
