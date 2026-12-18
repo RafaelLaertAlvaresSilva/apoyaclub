@@ -13,7 +13,7 @@ import * as Sentry from "@sentry/nextjs";
  * allí. Sin DSN configurado, Sentry no hace nada.
  */
 export function avisarDeFallo(
-  zona: "stripe-webhook" | "cron-suscripciones" | "email" | "dossier" | "metricas" | "tareas" | "publico" | "sesion" | "prospectos" | "auth" | "empresa" | "captacion",
+  zona: "stripe-webhook" | "cron-suscripciones" | "email" | "dossier" | "metricas" | "tareas" | "publico" | "sesion" | "prospectos" | "auth" | "empresa" | "captacion" | "indexnow",
   mensaje: string,
   detalle?: unknown,
 ): void {
