@@ -22,9 +22,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/es/guias" },
 };
 
-const PROXIMAMENTE: { categoria: CategoriaDeGuia; titulo: string }[] = [
-  { categoria: "clubes", titulo: "Cómo pedir patrocinio por correo: modelos para copiar" },
-];
+/** Guías anunciadas que aún no están escritas. Vacía cuando no hay ninguna. */
+const PROXIMAMENTE: { categoria: CategoriaDeGuia; titulo: string }[] = [];
 
 /**
  * Los botones de la cabecera filtran las guías por tema (Rafael,

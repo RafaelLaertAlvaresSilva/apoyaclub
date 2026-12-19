@@ -184,7 +184,7 @@ export const comoConseguirPatrocinadores: Guia = {
     {
       tipo: "parrafo",
       texto:
-        "Un correo frío se borra en segundos. Una visita de diez minutos con el dossier en la mano se recuerda. Siempre que puedas, **ve en persona** o pide a alguien del club que conozca al dueño que os presente. Si tienes que escribir, que sea corto, personal y con una propuesta concreta.",
+        "Un correo frío se borra en segundos. Una visita de diez minutos con el dossier en la mano se recuerda. Siempre que puedas, **ve en persona** o pide a alguien del club que conozca al dueño que os presente. Si tienes que escribir, que sea corto, personal y con una propuesta concreta. Tienes siete modelos para cada situación en [cómo pedir patrocinio por correo](/guias/como-pedir-patrocinio-por-correo-modelos).",
     },
     {
       tipo: "ejemplo",
@@ -371,6 +371,7 @@ export const comoConseguirPatrocinadores: Guia = {
     },
   ],
   relacionadas: [
+    "como-pedir-patrocinio-por-correo-modelos",
     "ideas-de-patrocinio-para-clubes-deportivos",
     "como-hacer-un-dossier-de-patrocinio-deportivo",
     "por-que-patrocinar-un-club-deportivo-de-tu-barrio",
