@@ -256,7 +256,7 @@ export const comoConseguirPatrocinadores: Guia = {
     {
       tipo: "parrafo",
       texto:
-        "Cuando la empresa diga que sí, deja por escrito lo que habéis acordado, aunque sea en un correo o en un documento de una página. Evita malentendidos y demuestra que el club se toma en serio el compromiso.",
+        "Cuando la empresa diga que sí, deja por escrito lo que habéis acordado, aunque sea en un correo o en un documento de una página. Evita malentendidos y demuestra que el club se toma en serio el compromiso. Tienes las cláusulas y un modelo en la guía del [contrato de patrocinio deportivo](/guias/contrato-de-patrocinio-deportivo).",
     },
     {
       tipo: "checklist",

@@ -3,6 +3,7 @@ import { comoConseguirPatrocinadores } from "@/content/guias/como-conseguir-patr
 import { comoHacerUnDossierDePatrocinio } from "@/content/guias/como-hacer-un-dossier-de-patrocinio";
 import { GUIAS_DE_DEPORTE } from "@/content/guias/deportes";
 import { ideasDePatrocinio } from "@/content/guias/ideas-de-patrocinio";
+import { contratoDePatrocinio } from "@/content/guias/contrato-de-patrocinio";
 import { pedirPatrocinioPorCorreo } from "@/content/guias/pedir-patrocinio-por-correo";
 import { porQuePatrocinarUnClub, ventajasFiscalesDelPatrocinio } from "@/content/guias/para-empresas";
 
@@ -14,6 +15,7 @@ export const GUIAS: Guia[] = [
   comoHacerUnDossierDePatrocinio,
   comoConseguirPatrocinadores,
   pedirPatrocinioPorCorreo,
+  contratoDePatrocinio,
   ideasDePatrocinio,
   porQuePatrocinarUnClub,
   ventajasFiscalesDelPatrocinio,
