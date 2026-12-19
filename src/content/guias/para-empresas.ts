@@ -3,6 +3,11 @@ import type { Guia } from "@/lib/guias/tipos";
 /**
  * Las dos primeras guías para empresas (Rafael, 18/12/2026).
  *
+ * A las empresas no se les habla del «club de tu barrio» sino del «club
+ * deportivo que está cerca de tu empresa» (Rafael, 19/12/2026): no todas
+ * están en un barrio (polígonos, pueblos). La dirección de la guía se
+ * queda como estaba para no perder lo que Google ya conoce.
+ *
  * La fiscal se escribió comprobando cada dato en fuentes oficiales: la
  * web de un club decía que el patrocinio se factura «sin IVA» y que se
  * deduce «hasta un 30 %», y las dos cosas eran falsas o estaban
@@ -21,7 +26,7 @@ import type { Guia } from "@/lib/guias/tipos";
 export const porQuePatrocinarUnClub: Guia = {
   slug: "por-que-patrocinar-un-club-deportivo-de-tu-barrio",
   categoria: "empresas",
-  titulo: "Por qué patrocinar al club deportivo de tu barrio (y qué recibe tu empresa)",
+  titulo: "Por qué patrocinar al club deportivo que está cerca de tu empresa (y qué recibes a cambio)",
   tituloSeo: "Patrocinar un club deportivo: ventajas para tu empresa",
   descripcion:
     "Qué gana una empresa al patrocinar un club deportivo de su zona, qué puede recibir a cambio, cuánto implica y cómo elegir el club y la propuesta adecuados.",
@@ -48,11 +53,11 @@ export const porQuePatrocinarUnClub: Guia = {
       tipo: "tarjetas",
       elementos: [
         { icono: "📍", titulo: "Clientes de tu zona", texto: "Familias, vecinos y aficionados que viven, compran y trabajan cerca de ti." },
-        { icono: "🤝", titulo: "Imagen de empresa comprometida", texto: "Apoyar al deporte de los niños de tu barrio se agradece y se recuerda." },
+        { icono: "🤝", titulo: "Imagen de empresa comprometida", texto: "Apoyar al deporte de los niños de tu zona se agradece y se recuerda." },
         { icono: "🔁", titulo: "Presencia todo el año", texto: "Cada partido, cada entrenamiento y cada publicación del club, durante la temporada." },
         { icono: "📣", titulo: "Boca a boca", texto: "Las familias del club se lo cuentan a otras familias. Es la publicidad que más convence." },
         { icono: "👥", titulo: "Contactos con otras empresas", texto: "Muchos clubes reúnen a sus patrocinadores: es una forma de conocer a otros negocios de la zona." },
-        { icono: "💼", titulo: "Orgullo para tu equipo", texto: "A tus empleados también les gusta trabajar en una empresa que apoya a su barrio." },
+        { icono: "💼", titulo: "Orgullo para tu equipo", texto: "A tus empleados también les gusta trabajar en una empresa que apoya a su ciudad." },
       ],
     },
     { tipo: "apartado", id: "que-recibe", antetitulo: "A cambio", titulo: "Qué puede ofrecerte un club a cambio de tu apoyo" },
@@ -140,7 +145,7 @@ export const porQuePatrocinarUnClub: Guia = {
     {
       pregunta: "¿Qué gana una empresa al patrocinar un club deportivo?",
       respuesta:
-        "Visibilidad ante las familias y los vecinos de su zona cada semana, una imagen de empresa comprometida con su barrio y, según la propuesta, presencia en la equipación, las instalaciones, la web y las redes del club.",
+        "Visibilidad ante las familias y los vecinos de su zona cada semana, una imagen de empresa comprometida con su zona y, según la propuesta, presencia en la equipación, las instalaciones, la web y las redes del club.",
     },
     {
       pregunta: "¿Cuánto cuesta patrocinar un club de deporte base?",
@@ -150,7 +155,7 @@ export const porQuePatrocinarUnClub: Guia = {
     {
       pregunta: "¿Puede una empresa pequeña patrocinar un club?",
       respuesta:
-        "Sí. Para un comercio de barrio, un club pequeño de su zona es una forma muy cercana de darse a conocer, y hay propuestas que se pagan en especie o con un descuento para las familias del club.",
+        "Sí. Para un comercio o una pyme, patrocinar un club pequeño que está cerca es una forma sencilla de darse a conocer en su zona, y hay propuestas que se pagan en especie o con un descuento para las familias del club.",
     },
     {
       pregunta: "¿Dónde puedo encontrar clubes para patrocinar?",

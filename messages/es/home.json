@@ -864,7 +864,7 @@
         {
           "clave": "impacto",
           "titulo": "Impacto social real",
-          "texto": "Lo que pones se queda en tu barrio: cantera, instalaciones y familias.",
+          "texto": "Lo que pones se queda en tu zona: cantera, instalaciones y familias.",
           "cifra": "0 %",
           "dato": "de comisión. Lo acordado llega entero al club.",
           "fuente": "ApoyaClub"
@@ -904,7 +904,7 @@
       "eyebrow": "Lo que más le importa a tu negocio",
       "titulo": "Patrocinar también te trae clientes",
       "resalta": "clientes",
-      "texto": "Un club de barrio son cientos de familias que compran cada semana en tu zona. Un club no solo te puede ofrecer un logo: te puede ofrecer llegar a ellas, y que lo puedas contar.",
+      "texto": "El club deportivo que está cerca de tu empresa son cientos de familias que compran cada semana en tu zona. Un club no solo te puede ofrecer un logo: te puede ofrecer llegar a ellas, y que lo puedas contar.",
       "formas": [
         {
           "titulo": "Descuento para socios y familias",
@@ -920,7 +920,7 @@
         },
         {
           "titulo": "Ventajas con el carnet de socio",
-          "texto": "Un grupo de comercios da ventajas a quien enseña el carnet del club. Entras en un circuito del barrio, con el club como aval."
+          "texto": "Un grupo de comercios da ventajas a quien enseña el carnet del club. Entras en un circuito de comercios de la zona, con el club como aval."
         }
       ],
       "comoTitulo": "Así se hace",
