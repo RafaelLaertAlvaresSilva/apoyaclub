@@ -34,9 +34,9 @@ import {
  *   qué es esto → qué puedo ver sin registrarme → cómo contacto → no
  *   tengo presupuesto, ¿sirve otra cosa? → ¿y si me registro?
  *
- * Lo de la cuenta va al final a propósito. Una empresa que entra a
- * mirar y se encuentra un formulario de registro se va; una que ya ha
- * visto tres clubes de su calle se plantea publicar lo que ofrece.
+ * La cuenta gratuita va justo después de «Por qué te interesa»
+ * (Rafael, 21/12/2026: antes iba al final y no se veía dónde registrarse
+ * como empresa). Arriba ya está claro que para mirar no hace falta.
  */
 export async function generateMetadata(): Promise<Metadata> {
   const tMeta = await getTranslations("home.paraEmpresas.meta");
@@ -44,7 +44,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /* Los nombres de cada apartado están en `home.paraEmpresas.menu`, por idioma. */
-const SECCIONES_IDS = ["beneficios", "clientes", "calculadora", "empresas", "como", "colaborar", "cuenta", "faq"] as const;
+const SECCIONES_IDS = ["beneficios", "cuenta", "clientes", "calculadora", "empresas", "como", "colaborar", "faq"] as const;
 
 /**
  * El vídeo para empresas y colaboradores, con la voz en el idioma de la
@@ -153,6 +153,9 @@ export default async function ParaEmpresasPage() {
             leyendo. */}
         <SeccionBeneficiosEmpresa />
 
+        {/* ============ LA CUENTA, GRATIS ============ */}
+        <SeccionCuentaEmpresa />
+
         {/* Lo que más le importa a un negocio pequeño: que el club le
             trae clientes (29/11/2026). */}
         <SeccionClientesEmpresa />
@@ -173,9 +176,6 @@ export default async function ParaEmpresasPage() {
             verdad, y hasta ahora no se les decía en ningún sitio que lo
             suyo también valía. */}
         <SeccionColaborarEmpresa />
-
-        {/* ============ LA CUENTA, GRATIS ============ */}
-        <SeccionCuentaEmpresa />
 
         {/* ============ PREGUNTAS ============ */}
         <SeccionPreguntasEmpresa />
