@@ -41,6 +41,9 @@ type DatosDeporte = {
 const GUIA_GENERAL = "/guias/como-conseguir-patrocinadores-para-un-club-deportivo";
 
 function guiaDeDeporte(d: DatosDeporte): Guia {
+  // «la equipación de un equipo», «el torneo con nombre»: la primera
+  // idea del deporte, para el mensaje de ejemplo.
+  const primeraIdea = d.ideas[0].titulo.charAt(0).toLowerCase() + d.ideas[0].titulo.slice(1);
   const cuerpo: Bloque[] = [
     { tipo: "apartado", id: "por-que", antetitulo: "Lo que ya tenéis", titulo: `Por qué ${d.deUnClub} interesa a una empresa` },
     { tipo: "parrafo", texto: d.valor },
@@ -77,7 +80,38 @@ function guiaDeDeporte(d: DatosDeporte): Guia {
         "**Cumple lo prometido y enséñaselo:** guarda fotos y enlaces de cada cosa y mándale un resumen al final de la temporada. Es lo que hace que repita.",
       ],
     },
+    {
+      tipo: "ejemplo",
+      titulo: "Mensaje para un negocio de la zona (para copiar y adaptar)",
+      lineas: [
+        "Hola, [nombre de la persona]:",
+        "",
+        `Soy [tu nombre], de [nombre del club], el club de ${d.nombre} de [barrio o localidad]. Somos [número] deportistas y detrás hay [número] familias de la zona.`,
+        "",
+        `Estamos buscando empresas de aquí para esta temporada y hemos pensado en vosotros para ${primeraIdea}.`,
+        "",
+        "Os he preparado una propuesta con lo que incluye, cuánto dura y su precio. ¿Te la enseño en cinco minutos esta semana, en vuestro local o por teléfono?",
+        "",
+        "Gracias. [Tu nombre] · [teléfono] · [enlace a la página del club]",
+      ],
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "Tienes siete modelos de correo, para una empresa que no os conoce, para insistir cuando no contestan o para renovar, en la [guía de correos para pedir patrocinio](/guias/como-pedir-patrocinio-por-correo-modelos).",
+    },
     { tipo: "error", titulo: d.errorTipico.titulo, texto: d.errorTipico.texto },
+    {
+      tipo: "checklist",
+      titulo: "Antes de pedir patrocinio a una empresa",
+      elementos: [
+        "Tengo apuntados los datos reales del club: deportistas, equipos, familias, partidos o pruebas y seguidores.",
+        "Tengo de tres a cinco propuestas de distintos tamaños, cada una con su precio y lo que incluye.",
+        "Tengo una lista de negocios cercanos, empezando por los de las familias del club.",
+        "Tengo fotos recientes y de calidad del club.",
+        "Sé cómo voy a cumplir cada propuesta y cómo se lo voy a demostrar a la empresa.",
+      ],
+    },
     {
       tipo: "parrafo",
       texto: `Si quieres el proceso completo, con modelos de correo y el dossier explicado paso a paso, lo tienes en la [guía para conseguir patrocinadores](${GUIA_GENERAL}).`,
@@ -105,7 +139,8 @@ function guiaDeDeporte(d: DatosDeporte): Guia {
     portada: `/guias/patrocinio-${d.clave}.webp`,
     portadaAlt: d.portadaAlt,
     publicada: d.publicada ?? "2026-11-28",
-    actualizada: d.publicada ?? "2026-11-28",
+    // 20/12/2026: mensaje de ejemplo y lista de comprobación en todas.
+    actualizada: "2026-12-20",
     resumen: d.resumen,
     cuerpo,
     preguntas: [
@@ -120,6 +155,7 @@ function guiaDeDeporte(d: DatosDeporte): Guia {
       "como-conseguir-patrocinadores-para-un-club-deportivo",
       "ideas-de-patrocinio-para-clubes-deportivos",
       "como-hacer-un-dossier-de-patrocinio-deportivo",
+      "como-pedir-patrocinio-por-correo-modelos",
     ],
   };
 }

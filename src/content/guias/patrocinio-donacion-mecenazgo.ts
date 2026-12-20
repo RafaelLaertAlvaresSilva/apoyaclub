@@ -141,6 +141,17 @@ export const patrocinioDonacionMecenazgo: Guia = {
       ],
     },
     {
+      tipo: "checklist",
+      titulo: "Para saber qué puede ofrecer tu club",
+      elementos: [
+        "Sé si el club es una asociación declarada de utilidad pública, una fundación o una federación. Si no lo es, lo nuestro es el patrocinio.",
+        "Si lo es, el gestor me ha confirmado que aplicamos el régimen de la Ley 49/2002 ante Hacienda.",
+        "Si ofrecemos patrocinio: tenemos contrato por escrito y hacemos factura con IVA (IGIC en Canarias, IPSI en Ceuta y Melilla).",
+        "Si aceptamos donaciones con deducción: sabemos hacer el certificado del donativo y presentar el modelo 182.",
+        "Si la empresa da material o servicios: hemos preguntado al gestor cómo documentarlo.",
+      ],
+    },
+    {
       tipo: "consejo",
       titulo: "Cuéntaselo claro a la empresa",
       texto:
