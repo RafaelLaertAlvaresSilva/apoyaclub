@@ -9,6 +9,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { FormularioContacto } from "./FormularioContacto";
 import { QuePuedesOfrecer } from "./QuePuedesOfrecer";
 import { DemoDelBuscador } from "./DemoDelBuscador";
+import { botonPrincipalSegunPlazas } from "./AvisoSeisMeses";
 
 /**
  * Las secciones largas de la portada, sueltas.
@@ -2222,7 +2223,18 @@ export async function SeccionPrecio({ compacta = false }: { compacta?: boolean }
   const moneda: Moneda = locale === "br" ? "BRL" : "EUR";
   const textosPlan = moneda === "BRL" ? "planesBrl" : "planes";
   const ventajas = t.raw("precio.ventajas") as string[];
-  const franja = t.raw("precio.franja") as { clave: string; titulo: string; texto: string }[];
+  const franjaBase = t.raw("precio.franja") as { clave: string; titulo: string; texto: string }[];
+  // Mientras quedan plazas de los 6 meses gratis, esta sección no puede
+  // decir «Primer mes gratis» con la franja de arriba diciendo otra cosa
+  // (Rafael, 20/12/2026). Cuando se acaban, vuelve sola a lo de siempre.
+  const boton = await botonPrincipalSegunPlazas();
+  const franja = boton.piloto
+    ? franjaBase.map((b) =>
+        b.clave === "segura"
+          ? { ...b, texto: [boton.etiquetaCorta, ...b.texto.split(" · ").slice(1)].join(" · ") }
+          : b,
+      )
+    : franjaBase;
 
   return (
     <section
@@ -2252,7 +2264,7 @@ export async function SeccionPrecio({ compacta = false }: { compacta?: boolean }
 
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold uppercase tracking-wider text-accion-tinta">
-            {t("precio.eyebrow")}
+            {boton.piloto ? boton.etiquetaCorta : t("precio.eyebrow")}
           </p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-titular sm:text-4xl">
             {t("precio.titulo")}
@@ -2299,14 +2311,14 @@ export async function SeccionPrecio({ compacta = false }: { compacta?: boolean }
               <p className="mt-2 text-base leading-relaxed text-zinc-600">{t(`${textosPlan}.${idPlan}.detalle`)}</p>
 
               <Link
-                href="/registro-club"
+                href={boton.href}
                 className={`mt-auto inline-flex w-full items-center justify-center rounded-2xl px-6 py-4 text-base font-bold transition-colors ${
                   plan.destacado
                     ? "bg-brand-teal-dark text-sobre-color shadow-lg shadow-brand-teal/30 hover:bg-brand-navy"
                     : "border border-zinc-300 text-titular hover:bg-zinc-50"
                 }`}
               >
-                {t("precio.cta")}
+                {boton.piloto ? boton.texto : t("precio.cta")}
               </Link>
             </div>
             );
@@ -2321,12 +2333,12 @@ export async function SeccionPrecio({ compacta = false }: { compacta?: boolean }
         <div className="lg:hidden">
           {compacta ? (
             <p className="mt-7 text-center text-base text-zinc-600">
-              {t("precio.resumenCondiciones")}
+              {boton.piloto ? boton.condiciones : t("precio.resumenCondiciones")}
             </p>
           ) : (
             <>
               <p className="mt-7 text-center text-base text-zinc-600">
-                {t("precio.gratisPrimerMes")}
+                {boton.piloto ? boton.condiciones : t("precio.gratisPrimerMes")}
               </p>
               <p className="mt-1 text-center text-base text-zinc-600">{t("precio.cancelar")}</p>
               <p className="mt-1 text-center text-base text-zinc-600">{t("precio.comision")}</p>
@@ -2449,6 +2461,8 @@ export async function SeccionFaq({ limite }: { limite?: number } = {}) {
  */
 export async function SeccionCtaFinal({ conEmpresas = false }: { conEmpresas?: boolean } = {}) {
   const t = await getTranslations("home");
+  // Igual que el botón de arriba: mientras quedan plazas, a los 6 meses.
+  const boton = await botonPrincipalSegunPlazas();
 
   return (
     <section className="relative isolate overflow-hidden bg-brand-navy-dark px-4 py-24 text-center sm:px-6 sm:py-28">
@@ -2498,10 +2512,10 @@ export async function SeccionCtaFinal({ conEmpresas = false }: { conEmpresas?: b
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            href="/registro-club"
+            href={boton.href}
             className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-teal-dark px-9 py-4 text-lg font-bold text-sobre-color shadow-lg shadow-brand-teal/40 transition-colors hover:bg-brand-teal sm:w-auto"
           >
-            {t("ctaFinal.cta")} <span aria-hidden="true">→</span>
+            {boton.piloto ? boton.texto : t("ctaFinal.cta")} <span aria-hidden="true">→</span>
           </Link>
           {conEmpresas && (
             <Link
@@ -2512,7 +2526,9 @@ export async function SeccionCtaFinal({ conEmpresas = false }: { conEmpresas?: b
             </Link>
           )}
         </div>
-        <p className="mt-5 text-base text-sobre-color/75">{t("ctaFinal.condiciones")}</p>
+        <p className="mt-5 text-base text-sobre-color/75">
+          {boton.piloto ? boton.condiciones : t("ctaFinal.condiciones")}
+        </p>
       </div>
     </section>
   );

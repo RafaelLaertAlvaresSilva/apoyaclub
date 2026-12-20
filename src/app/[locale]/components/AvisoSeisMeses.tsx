@@ -168,3 +168,43 @@ export async function CtaFijoSegunPlazas() {
   }
   return <CtaFijoMovil texto={tHome("ctaFijo.texto")} condiciones={tHome("ctaFinal.condiciones")} />;
 }
+
+/**
+ * El botón grande de arriba de "Para clubes": lo mismo que el botón fijo.
+ *
+ * Rafael, 20/12/2026: con la franja diciendo «6 meses gratis · Hasta el
+ * 31 de enero» y el botón grande «Prueba 1 mes gratis», quien llegaba
+ * desde Instagram podía pensar que la oferta no era verdad. Mientras
+ * quedan plazas (y no ha pasado la fecha), lleva a /6mesesgratis y lo
+ * dice; después, vuelve a ser el de siempre.
+ */
+export async function botonPrincipalSegunPlazas(): Promise<{
+  href: string;
+  texto: string;
+  condiciones: string;
+  /** Si quedan plazas de los 6 meses: los textos de "mes gratis" se cambian. */
+  piloto: boolean;
+  /** «6 meses gratis», para las etiquetas cortas. */
+  etiquetaCorta: string;
+}> {
+  const [libres, tHome] = await Promise.all([plazasLibres(), getTranslations("home")]);
+  const etiquetaCorta = tHome("piloto.franjaCorta", { meses: MESES_PILOTO });
+  if (libres) {
+    return {
+      piloto: true,
+      etiquetaCorta,
+      href: ENLACE,
+      texto: tHome("ctaFijo.seisMeses", { meses: MESES_PILOTO }),
+      condiciones: sonLasUltimasPlazas(libres)
+        ? tHome("ctaFijo.seisMesesCondiciones", { n: libres })
+        : tHome("ctaFijo.seisMesesCondicionesLimitadas"),
+    };
+  }
+  return {
+    piloto: false,
+    etiquetaCorta,
+    href: "/registro-club",
+    texto: tHome("hero.cta"),
+    condiciones: tHome("hero.condiciones"),
+  };
+}

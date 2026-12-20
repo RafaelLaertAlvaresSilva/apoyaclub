@@ -7,7 +7,7 @@ import { Header } from "@/components/Header";
 import { VideoDeLaPortada } from "../components/VideoDeLaPortada";
 import { MenuDeSecciones } from "../components/MenuDeSecciones";
 import { EntradaAlBajar } from "../components/EntradaAlBajar";
-import { CtaFijoSegunPlazas, FranjaSeisMeses } from "../components/AvisoSeisMeses";
+import { botonPrincipalSegunPlazas, CtaFijoSegunPlazas, FranjaSeisMeses } from "../components/AvisoSeisMeses";
 import { SeccionSinTiempo } from "../components/SeccionSinTiempo";
 import {
   FondoDeHeroe,
@@ -58,6 +58,7 @@ export default async function ParaClubesPage() {
   const tMenu = await getTranslations("home.paraClubes.menu");
   const t = await getTranslations("home");
   const preguntas = t.raw("faq.preguntas") as { pregunta: string; respuesta: string }[];
+  const boton = await botonPrincipalSegunPlazas();
 
   return (
     <div className="flex flex-1 flex-col bg-zinc-50">
@@ -107,10 +108,10 @@ export default async function ParaClubesPage() {
               <div className="mt-9 flex flex-col items-center gap-3 lg:items-start">
                 <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
                   <Link
-                    href="/registro-club"
+                    href={boton.href}
                     className="inline-flex items-center justify-center rounded-full bg-brand-teal-dark px-10 py-4 text-lg font-bold text-sobre-color shadow-lg shadow-brand-teal/30 transition-colors hover:bg-brand-navy"
                   >
-                    {t("hero.cta")}
+                    {boton.texto}
                   </Link>
                   <a
                     href="#como-funciona"
@@ -119,7 +120,7 @@ export default async function ParaClubesPage() {
                     {t("hero.ctaSecundario")}
                   </a>
                 </div>
-                <p className="text-sm text-zinc-600">{t("hero.condiciones")}</p>
+                <p className="text-sm text-zinc-600">{boton.condiciones}</p>
               </div>
             </div>
 
