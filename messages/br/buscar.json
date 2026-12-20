@@ -41,7 +41,9 @@
       "PT": "Portugal",
       "BR": "Brasil",
       "todos": "🌍 Todos os países"
-    }
+    },
+    "ocultar": "Ocultar",
+    "mostrarFiltros": "Mostrar filtros"
   },
   "resultados": {
     "ampliarRadio": "Ampliar o raio para {km} km",
