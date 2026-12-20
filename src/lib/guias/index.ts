@@ -5,6 +5,7 @@ import { GUIAS_DE_DEPORTE } from "@/content/guias/deportes";
 import { ideasDePatrocinio } from "@/content/guias/ideas-de-patrocinio";
 import { contratoDePatrocinio } from "@/content/guias/contrato-de-patrocinio";
 import { patrocinioDonacionMecenazgo } from "@/content/guias/patrocinio-donacion-mecenazgo";
+import { cuantoCobrarPatrocinio } from "@/content/guias/cuanto-cobrar-patrocinio";
 import { pedirPatrocinioPorCorreo } from "@/content/guias/pedir-patrocinio-por-correo";
 import { porQuePatrocinarUnClub, ventajasFiscalesDelPatrocinio } from "@/content/guias/para-empresas";
 
@@ -18,6 +19,7 @@ export const GUIAS: Guia[] = [
   pedirPatrocinioPorCorreo,
   contratoDePatrocinio,
   patrocinioDonacionMecenazgo,
+  cuantoCobrarPatrocinio,
   ideasDePatrocinio,
   porQuePatrocinarUnClub,
   ventajasFiscalesDelPatrocinio,

@@ -1,3 +1,4 @@
+import { PortadaAmpliable } from "../components/PortadaAmpliable";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getLocale } from "next-intl/server";
@@ -169,6 +170,9 @@ export default async function PaginaDeGuia({ params }: Parametros) {
                 sizes="(min-width: 1024px) 64rem, 100vw"
                 className="object-cover"
               />
+              {/* Muchas portadas son infografías con letra pequeña: se
+                  pueden abrir enteras para leerlas (Rafael, 20/12/2026). */}
+              <PortadaAmpliable src={guia.portada} alt={guia.portadaAlt} />
             </div>
           </div>
         </header>
