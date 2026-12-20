@@ -101,7 +101,9 @@ export default async function ParaEmpresasPage() {
                 {t("texto")}
               </p>
 
-              <div className="mt-9 flex flex-col items-center gap-3 lg:items-start">
+              {/* `lg:w-fit`: en el ordenador, el bloque mide lo que los dos
+                  botones, para poder centrar debajo el de registrarse. */}
+              <div className="mt-9 flex flex-col items-center gap-3 lg:w-fit lg:items-start">
                 <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
                   <Link
                     href="/buscar?busca=patrocinios"
@@ -117,6 +119,22 @@ export default async function ParaEmpresasPage() {
                   </Link>
                 </div>
                 <p className="text-base font-medium text-zinc-600">{t("gratis")}</p>
+
+                {/* Para la empresa que además quiere que la encuentren:
+                    su página, gratis (Rafael, 21/12/2026: no se veía
+                    dónde registrarse como empresa). */}
+                <div className="mt-3 flex w-full flex-col items-center gap-2 border-t border-zinc-200 pt-5 text-center">
+                  <Link
+                    href="/registro-empresa"
+                    className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-navy bg-white px-8 py-3 text-base font-bold text-titular transition-colors hover:bg-brand-navy hover:text-sobre-color"
+                  >
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+                    </svg>
+                    {t("ctaRegistro")}
+                  </Link>
+                  <p className="max-w-md text-sm text-zinc-600">{t("ctaRegistroTexto")}</p>
+                </div>
               </div>
             </div>
 

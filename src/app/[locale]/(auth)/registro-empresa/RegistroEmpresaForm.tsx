@@ -18,37 +18,20 @@ export function RegistroEmpresaForm({ desdeRed = false }: { desdeRed?: boolean }
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold text-zinc-900">{t("titulo")}</h1>
-        <p className="mt-1 text-sm text-zinc-500">{t("subtitulo")}</p>
+      {/* Solo el título, bien visible (Rafael, 21/12/2026: con los dos
+          recuadros de antes —«¿Eres un club?» y «no hace falta
+          cuenta»— había demasiado texto y un amigo suyo se confundió).
+          Si el nombre parece de un club, el aviso sale debajo del
+          campo; y abajo del todo sigue el enlace al registro de clubes. */}
+      <div className="text-center">
+        <span className="mx-auto mb-4 flex size-14 items-center justify-center rounded-2xl bg-brand-teal-light text-accion-tinta">
+          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+          </svg>
+        </span>
+        <h1 className="text-3xl font-extrabold tracking-tight text-titular">{t("titulo")}</h1>
+        <p className="mt-2 text-base text-zinc-600">{t("subtitulo")}</p>
       </div>
-
-      {/* Antes que nada: este formulario no es para clubes. Un club se
-          registró aquí por error el 20/12/2026 y no entendía por qué su
-          cuenta no era de club. */}
-      <div className="flex flex-col gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          <strong>{t("soyClubTitulo")}</strong> {t("soyClubTexto")}
-        </p>
-        <Link
-          href="/registro-club"
-          className="shrink-0 rounded-md bg-amber-900 px-3 py-2 text-center font-semibold text-sobre-color hover:bg-amber-950"
-        >
-          {t("soyClubBoton")}
-        </Link>
-      </div>
-
-      {/* Lo primero, para que nadie se registre creyendo que es
-          obligatorio: no lo es. */}
-      <p className="rounded-lg border border-teal-200 bg-teal-50 px-3 py-2 text-sm text-teal-900">
-        {t.rich("sinCuentaAviso", {
-          enlace: (texto) => (
-            <Link href="/buscar" className="font-medium underline">
-              {texto}
-            </Link>
-          ),
-        })}
-      </p>
 
       <form action={formAction} className="space-y-4">
         {desdeRed && <input type="hidden" name="desde" value="red" />}
