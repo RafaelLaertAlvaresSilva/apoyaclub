@@ -30,7 +30,7 @@ export const patrocinioDonacionMecenazgo: Guia = {
   portada: "/guias/patrocinio-donacion-mecenazgo.webp",
   portadaAlt: "Patrocinio, donación y mecenazgo comparados: qué es cada uno, cuándo lleva IVA o tiene ventajas fiscales y qué le conviene a cada club",
   publicada: "2026-12-19",
-  actualizada: "2026-12-19",
+  actualizada: "2026-12-20",
   resumen: [
     "Patrocinio: la empresa paga y el club le da publicidad a cambio. Vale con cualquier club, lleva IVA y el club hace factura.",
     "Donación: la empresa da sin recibir publicidad. Solo desgrava si el club está acogido a la Ley 49/2002, por ejemplo por estar declarado de utilidad pública.",
@@ -52,7 +52,7 @@ export const patrocinioDonacionMecenazgo: Guia = {
         ["", "Patrocinio", "Donación", "Convenio de colaboración"],
         ["Qué recibe la empresa", "Publicidad: logo, lonas, redes…", "Nada a cambio", "Que el club dé a conocer su ayuda"],
         ["Con qué clubes", "Con cualquiera", "Solo acogidos a la Ley 49/2002", "Solo acogidos a la Ley 49/2002"],
-        ["IVA", "Sí, 21 %", "No", "No"],
+        ["IVA", "Sí, 21 % (IGIC en Canarias)", "No", "No"],
         ["Qué papel hace el club", "Contrato y factura", "Certificado del donativo", "El convenio firmado"],
         ["Para la empresa", "Gasto de publicidad", "Deducción en el impuesto", "Gasto deducible"],
       ],
@@ -73,6 +73,12 @@ export const patrocinioDonacionMecenazgo: Guia = {
         "**Para la empresa es un gasto de publicidad**, y se deduce el IVA de la factura como el de cualquier proveedor.",
         "**El club se compromete a cumplir** lo que promete: por eso conviene un [contrato de patrocinio](/guias/contrato-de-patrocinio-deportivo) por escrito.",
       ],
+    },
+    {
+      tipo: "consejo",
+      titulo: "En Canarias, Ceuta y Melilla no hay IVA",
+      texto:
+        "Allí se aplica otro impuesto: en Canarias, el IGIC (su tipo general es del 7 %); en Ceuta y Melilla, el IPSI. Si el club y la empresa están en territorios distintos, por ejemplo uno en Canarias y otro en la península, pregunta a tu gestor cómo hay que facturarlo.",
     },
 
     { tipo: "apartado", id: "donacion", antetitulo: "Sin nada a cambio", titulo: "Donación: solo desgrava con algunos clubes" },

@@ -13,6 +13,9 @@ import type { Guia } from "@/lib/guias/tipos";
  * - Agencia Española de Protección de Datos (preguntas frecuentes, y
  *   Ley Orgánica 3/2018, art. 7): desde los 14 años consiente el menor;
  *   por debajo, quien tenga la patria potestad o la tutela.
+ * - Canarias, Ceuta y Melilla (20/12/2026): allí no se aplica el IVA
+ *   sino el IGIC (tipo general del 7 %, TaxDown e Infoautónomos) y el
+ *   IPSI. La nota remite al gestor para los casos entre territorios.
  * - Lo del IVA y el convenio de colaboración sale de la guía fiscal
  *   (`para-empresas.ts`), donde están sus fuentes.
  */
@@ -28,7 +31,7 @@ export const contratoDePatrocinio: Guia = {
   portada: "/guias/contrato-de-patrocinio.webp",
   portadaAlt: "Resumen de la guía: cláusulas que no pueden faltar, modelo sencillo de contrato, IVA y factura, quién firma las fotos de menores y el aviso de que lo revise un asesor",
   publicada: "2026-12-19",
-  actualizada: "2026-12-19",
+  actualizada: "2026-12-20",
   resumen: [
     "El contrato de patrocinio deja por escrito qué aporta la empresa, qué recibe a cambio, durante cuánto tiempo y qué pasa si alguien no cumple.",
     "No hace falta un documento largo: dos o tres páginas claras bastan para la mayoría de los patrocinios de un club de base.",
@@ -86,6 +89,12 @@ export const contratoDePatrocinio: Guia = {
       tipo: "parrafo",
       texto:
         "El patrocinio publicitario es una prestación de servicios: el club da publicidad a cambio de dinero, así que **lleva IVA y el club tiene que emitir factura**. Por eso conviene que el contrato diga si la cantidad acordada es con el IVA incluido o si se suma después. Si el patrocinio es en especie, también tiene tratamiento fiscal.",
+    },
+    {
+      tipo: "consejo",
+      titulo: "En Canarias, Ceuta y Melilla no hay IVA",
+      texto:
+        "Allí se aplica otro impuesto: en Canarias, el IGIC (su tipo general es del 7 %); en Ceuta y Melilla, el IPSI. Si el club y la empresa están en territorios distintos, por ejemplo uno en Canarias y otro en la península, pregunta a tu gestor cómo hay que facturarlo.",
     },
     {
       tipo: "parrafo",

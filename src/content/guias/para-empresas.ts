@@ -197,7 +197,7 @@ export const ventajasFiscalesDelPatrocinio: Guia = {
       tipo: "tabla",
       filas: [
         ["Forma", "Con qué clubes", "IVA", "Para tu empresa"],
-        ["Patrocinio publicitario", "Con cualquier club", "Sí, 21 %", "Gasto de publicidad"],
+        ["Patrocinio publicitario", "Con cualquier club", "Sí, 21 % (IGIC en Canarias)", "Gasto de publicidad"],
         ["Donación", "Solo con entidades de la Ley 49/2002", "No (no hay factura)", "Deducción del 40 % o 50 % en la cuota"],
         ["Convenio de colaboración", "Solo con entidades de la Ley 49/2002", "No", "Gasto deducible"],
       ],
@@ -213,6 +213,12 @@ export const ventajasFiscalesDelPatrocinio: Guia = {
       tipo: "parrafo",
       texto:
         "Que lleve IVA no suele ser un problema: si tu empresa repercute IVA en sus ventas, **se deduce el IVA de la factura del club** como el de cualquier otro proveedor. Y el importe del patrocinio, como cualquier gasto de publicidad relacionado con tu actividad, es en general un **gasto deducible** en el Impuesto sobre Sociedades o, si eres autónomo, en tu rendimiento de la actividad.",
+    },
+    {
+      tipo: "consejo",
+      titulo: "En Canarias, Ceuta y Melilla no hay IVA",
+      texto:
+        "Allí se aplica otro impuesto: en Canarias, el IGIC (su tipo general es del 7 %); en Ceuta y Melilla, el IPSI. Si el club y la empresa están en territorios distintos, por ejemplo uno en Canarias y otro en la península, pregunta a tu gestor cómo hay que facturarlo.",
     },
     {
       tipo: "checklist",

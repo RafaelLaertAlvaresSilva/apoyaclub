@@ -9,6 +9,9 @@ import type { Guia } from "@/lib/guias/tipos";
  * ejemplo están marcadas como inventadas y van en «euros», no con el
  * símbolo, para que la prueba de las guías no las confunda con precios.
  *
+ * Canarias, Ceuta y Melilla (20/12/2026): allí no se aplica el IVA
+ *   sino el IGIC (tipo general del 7 %, TaxDown e Infoautónomos) y el
+ *   IPSI. La nota remite al gestor para los casos entre territorios.
  * Lo del IVA remite a las guías del contrato y de ventajas fiscales,
  * donde están las fuentes (consulta V1342-25 de la DGT).
  */
@@ -136,6 +139,12 @@ export const cuantoCobrarPatrocinio: Guia = {
         "**Varias temporadas.** Puedes ofrecer un precio algo mejor a quien firme dos temporadas: al club le da tranquilidad.",
         "**Lo en especie también tiene precio.** Si una empresa te da el autobús, apunta cuánto te costaría pagarlo: así sabes qué le das a cambio.",
       ],
+    },
+    {
+      tipo: "consejo",
+      titulo: "En Canarias, Ceuta y Melilla no hay IVA",
+      texto:
+        "Allí se aplica otro impuesto: en Canarias, el IGIC (su tipo general es del 7 %); en Ceuta y Melilla, el IPSI. Si el club y la empresa están en territorios distintos, por ejemplo uno en Canarias y otro en la península, pregunta a tu gestor cómo hay que facturarlo.",
     },
     {
       tipo: "error",
