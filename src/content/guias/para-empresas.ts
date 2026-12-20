@@ -14,6 +14,9 @@ import type { Guia } from "@/lib/guias/tipos";
  * desactualizadas. Si cambia la ley, hay que revisar sobre todo los
  * porcentajes de la Ley 49/2002 (art. 19 y 20) y la fecha `actualizada`.
  *
+ * - Comparación con 1.000 euros (20/12/2026): tipo general del IS del
+ *   25 % (Ley 27/2014); los donativos no son gasto deducible (art. 15.e
+ *   LIS); deducción del art. 20 de la Ley 49/2002.
  * Fuentes comprobadas el 18/12/2026:
  * - Ley 49/2002, arts. 2, 16 y 25 (hacienda.gob.es).
  * - Agencia Tributaria: novedades del Real Decreto-ley 6/2023 en IRPF y
@@ -257,6 +260,41 @@ export const ventajasFiscalesDelPatrocinio: Guia = {
       texto:
         "Es un punto intermedio que regula el artículo 25 de la Ley 49/2002: la empresa ayuda a una actividad de interés general y **la entidad se compromete por escrito a dar a conocer esa colaboración**. Para la empresa, lo que aporta es **gasto deducible**, y según la consulta V1342-25 **no lleva IVA**. Pero, igual que la donación, **solo es posible con entidades acogidas a la Ley 49/2002**, y no se puede sumar a la deducción por donativos.",
     },
+    { tipo: "apartado", id: "que-sale-mas-a-cuenta", antetitulo: "Con números", titulo: "¿Qué le sale más a cuenta a tu empresa?" },
+    {
+      tipo: "parrafo",
+      texto:
+        "Un ejemplo con 1.000 euros, para una sociedad que tributa al tipo general del Impuesto sobre Sociedades, el 25 % (las empresas pequeñas pueden tener un tipo menor). Los números son orientativos: tu gestor los ajusta a tu caso.",
+    },
+    {
+      tipo: "tabla",
+      filas: [
+        ["", "Patrocinio", "Donación", "Convenio de colaboración"],
+        ["Con qué clubes", "Con cualquiera", "Solo acogidos a la Ley 49/2002", "Solo acogidos a la Ley 49/2002"],
+        ["Qué recibe tu empresa", "Publicidad", "Nada a cambio", "Que el club dé a conocer tu ayuda"],
+        ["Cómo desgrava", "Es un gasto: baja tu beneficio", "Se resta de lo que pagas de impuesto", "Es un gasto: baja tu beneficio"],
+        ["Ahorro en el impuesto", "250 euros (el 25 %)", "400 euros (500 el tercer año seguido)", "250 euros (el 25 %)"],
+        ["IVA", "21 %, que recuperas si tu actividad lleva IVA", "No", "No"],
+        ["Coste real", "750 euros, con publicidad", "600 euros (o 500)", "750 euros, con difusión"],
+      ],
+      nota: "La donación no es un gasto deducible (artículo 15 de la Ley del Impuesto sobre Sociedades): desgrava solo por la deducción del artículo 20 de la Ley 49/2002, con el límite del 15 % de la base imponible.",
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "**La donación es la que más desgrava**, pero solo con clubes acogidos a la Ley 49/2002, tu empresa no recibe publicidad a cambio y tiene un límite. **El patrocinio es lo que encaja con casi todos los clubes**: vale con cualquiera y tu empresa recibe algo a cambio, que es lo que hace que compense y que se renueve.",
+    },
+    {
+      tipo: "consejo",
+      titulo: "Si tu empresa no puede recuperar el IVA",
+      texto:
+        "Algunas actividades no llevan IVA en sus ventas (por ejemplo, la sanidad, parte de la enseñanza, los seguros o la banca), y esas empresas no recuperan el IVA de lo que pagan. Para ellas el patrocinio cuesta un 21 % más. Si el club está acogido a la Ley 49/2002, el convenio de colaboración les sale mejor: también es gasto deducible y no lleva IVA.",
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "**Si eres autónomo**, el patrocinio también es un gasto de tu actividad y desgrava según tu tramo de IRPF; la donación, con los porcentajes del IRPF de la tabla de arriba.",
+    },
     { tipo: "apartado", id: "como-saberlo", antetitulo: "Antes de firmar", titulo: "Cómo saber qué te corresponde" },
     {
       tipo: "lista",
@@ -288,6 +326,11 @@ export const ventajasFiscalesDelPatrocinio: Guia = {
     },
   ],
   preguntas: [
+    {
+      pregunta: "¿Qué desgrava más: patrocinar o donar a un club?",
+      respuesta:
+        "La donación desgrava más (el 40 % o el 50 % de lo donado se resta del impuesto, frente al 25 % que ahorra un gasto en una sociedad con el tipo general), pero solo con clubes acogidos a la Ley 49/2002 y sin recibir publicidad a cambio. El patrocinio vale con cualquier club y tu empresa recibe publicidad. Confírmalo con tu gestor.",
+    },
     {
       pregunta: "¿El patrocinio de un club deportivo lleva IVA?",
       respuesta:
