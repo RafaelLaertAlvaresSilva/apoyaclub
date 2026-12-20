@@ -5,7 +5,7 @@ import { BotonFavorito } from "@/components/Favoritos";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { filtrosAQueryString, OPCIONES_ORDEN } from "@/lib/buscar-params";
 import { CLASES_NIVEL_PATROCINIO, esPorPlazas, plazasLibres } from "@/lib/opportunities";
 import { etiquetador } from "@/lib/etiquetas-traducidas";
@@ -14,6 +14,8 @@ import { sinLineaDeDatos } from "@/lib/generador-oportunidades";
 import type { AppLocale } from "@/i18n/routing";
 import { BarraDePlazas } from "@/components/BarraDePlazas";
 import { AvisoYInvitacion } from "./AvisoYInvitacion";
+import { useEstadoFiltros } from "./EstadoFiltros";
+import { ContadorFiltros, contarFiltrosActivos, IconoFiltros } from "./FiltrosBuscador";
 import {
   agruparPorClub,
   type FiltrosBusqueda,
@@ -46,6 +48,11 @@ export function ResultadosBuscador({
   const [hayMas, setHayMas] = useState(paginaInicial.hayMas);
   const [total, setTotal] = useState(paginaInicial.total);
   const [cargando, setCargando] = useState(false);
+  // Con los filtros ocultos (en el ordenador), los resultados ocupan todo
+  // el ancho y cada oportunidad enseña su descripción completa.
+  const { ocultos, cambiarOcultos } = useEstadoFiltros();
+  const tFiltros = useTranslations("buscar.filtros");
+  const activos = contarFiltrosActivos(filtros);
 
   function cambiarVista(nueva: VistaBusqueda) {
     setVista(nueva);
@@ -86,6 +93,19 @@ export function ResultadosBuscador({
   return (
     <div className="min-w-0 flex-1 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+        {ocultos && (
+          <button
+            type="button"
+            onClick={() => cambiarOcultos(false)}
+            aria-expanded={false}
+            className="hidden items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2 text-sm font-medium text-zinc-700 shadow-sm transition-colors hover:bg-zinc-50 lg:flex"
+          >
+            <IconoFiltros />
+            {tFiltros("mostrarFiltros")}
+            {activos > 0 && <ContadorFiltros n={activos} />}
+          </button>
+        )}
         <div className="flex items-center gap-1 rounded-lg border border-zinc-200 bg-white p-1">
           <BotonVista
             activo={vista === "oportunidad"}
@@ -99,6 +119,7 @@ export function ResultadosBuscador({
           >
             {t("porClub")}
           </BotonVista>
+        </div>
         </div>
 
         <div className="flex items-center gap-2 text-sm">
@@ -136,6 +157,7 @@ export function ResultadosBuscador({
             <TarjetaOportunidad
               key={oportunidad.opportunityId}
               oportunidad={oportunidad}
+              textoCompleto={ocultos}
             />
           ))}
         </ul>
@@ -228,8 +250,11 @@ function Ubicacion({
 
 function TarjetaOportunidad({
   oportunidad,
+  textoCompleto = false,
 }: {
   oportunidad: ResultadoOportunidad;
+  /** Con los filtros ocultos hay sitio: la descripción entera (solo en el ordenador). */
+  textoCompleto?: boolean;
 }) {
   const E = etiquetador(useTranslations("common.etiquetas"));
   // En la moneda del club: reales si es de Brasil, euros si no.
@@ -286,7 +311,9 @@ function TarjetaOportunidad({
         />
       )}
 
-      <div>
+      {/* `flex-1`: si la tarjeta de al lado es más alta (lleva foto),
+          esta se estira y la descripción ocupa ese hueco. */}
+      <div className="flex flex-1 flex-col">
         <div className="flex flex-wrap items-center gap-2">
           <p className="font-semibold text-zinc-900">{oportunidad.title}</p>
           {/* La oportunidad al revés: el club necesita esto y da
@@ -317,9 +344,15 @@ function TarjetaOportunidad({
         {/* Sin la línea de cifras del club: repetida en cada tarjeta del
             mismo club no aporta nada (se ve en la ficha). */}
         {descripcion && (
-          <p className="mt-1 line-clamp-2 text-sm text-zinc-600">
-            {descripcion}
-          </p>
+          <>
+            <DescripcionQueLlena
+              texto={descripcion}
+              className={textoCompleto ? "lg:hidden" : ""}
+            />
+            {/* En el ordenador, con los filtros ocultos: entera, y lo
+                que recibe la empresa («• …») en una lista. */}
+            {textoCompleto && <DescripcionCompleta texto={descripcion} />}
+          </>
         )}
         {oportunidad.exclusivity && (
           <p className="mt-1 text-xs font-medium text-accion-tinta">
@@ -393,6 +426,80 @@ function TarjetaOportunidad({
         </span>
       </div>
     </li>
+  );
+}
+
+/**
+ * La descripción de la tarjeta, que ocupa todo el hueco que tiene.
+ *
+ * Rafael, 20/12/2026: una tarjeta sin foto al lado de otra con foto queda
+ * igual de alta (está bien), pero enseñaba dos líneas y «…» con medio
+ * hueco vacío. Ahora el texto va en una caja que crece con la tarjeta y
+ * se cortan las líneas que quepan en ella; como mínimo, dos.
+ */
+function DescripcionQueLlena({ texto, className = "" }: { texto: string; className?: string }) {
+  const caja = useRef<HTMLDivElement>(null);
+  const [lineas, setLineas] = useState(2);
+
+  useEffect(() => {
+    const elemento = caja.current;
+    if (!elemento) return;
+    const medir = () => {
+      const parrafo = elemento.firstElementChild as HTMLElement | null;
+      const alto = Number.parseFloat(getComputedStyle(parrafo ?? elemento).lineHeight) || 20;
+      setLineas(Math.max(2, Math.floor(elemento.clientHeight / alto)));
+    };
+    medir();
+    const observador = new ResizeObserver(medir);
+    observador.observe(elemento);
+    return () => observador.disconnect();
+  }, []);
+
+  return (
+    <div ref={caja} className={`relative mt-1 min-h-10 flex-1 ${className}`}>
+      <p
+        className="absolute inset-x-0 top-0 overflow-hidden text-sm leading-5 text-zinc-600"
+        style={{ display: "-webkit-box", WebkitBoxOrient: "vertical", WebkitLineClamp: lineas }}
+      >
+        {texto}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * La descripción entera de una oportunidad. Las que salen del generador
+ * llevan lo que recibe la empresa como «• uno. • otro.» seguido: aquí se
+ * pone cada cosa en su línea, que se lee de un vistazo.
+ */
+function DescripcionCompleta({ texto }: { texto: string }) {
+  const [inicio, ...puntos] = texto.split(/\s*•\s*/);
+  // Lo que va detrás del último punto («Las condiciones concretas se
+  // acuerdan con el club.») no es parte de la lista: va aparte.
+  let cierre = "";
+  if (puntos.length > 0) {
+    const ultimo = puntos[puntos.length - 1];
+    const corte = ultimo.search(/\.\s+[A-ZÁÉÍÓÚÑ]/);
+    if (corte !== -1) {
+      puntos[puntos.length - 1] = ultimo.slice(0, corte + 1);
+      cierre = ultimo.slice(corte + 1).trim();
+    }
+  }
+  return (
+    <div className="mt-2 hidden space-y-2 text-sm leading-relaxed text-zinc-600 lg:block">
+      {inicio && <p>{inicio}</p>}
+      {puntos.length > 0 && (
+        <ul className="space-y-1">
+          {puntos.filter(Boolean).map((punto) => (
+            <li key={punto} className="flex gap-2">
+              <span aria-hidden="true" className="mt-[7px] size-1.5 shrink-0 rounded-full bg-accion" />
+              <span>{punto}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {cierre && <p>{cierre}</p>}
+    </div>
   );
 }
 

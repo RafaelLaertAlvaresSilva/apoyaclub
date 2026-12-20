@@ -2,7 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/navigation";
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
+import { useEstadoFiltros } from "./EstadoFiltros";
 import { clasesInput } from "@/app/[locale]/panel/components/SeccionCard";
 import { filtrosAQueryString, RADIOS_KM } from "@/lib/buscar-params";
 import { etiquetador } from "@/lib/etiquetas-traducidas";
@@ -76,26 +77,6 @@ const OPCIONES_BUSCA: { id: NonNullable<FiltrosBusqueda["busca"]>; etiqueta: str
   { id: "necesidades", etiqueta: "Lo que necesitan" },
 ];
 
-/**
- * En el ordenador, los filtros se pueden ocultar para dar todo el ancho a
- * los resultados (Rafael, 20/12/2026). Se recuerda en este navegador; si
- * no deja guardar (modo privado), se oculta solo en esta visita.
- */
-const CLAVE_OCULTOS = "apoyaclub-buscar-filtros-ocultos";
-
-function ocultosAntes(): boolean {
-  try {
-    return window.localStorage.getItem(CLAVE_OCULTOS) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function escucharAlmacen(aviso: () => void) {
-  window.addEventListener("storage", aviso);
-  return () => window.removeEventListener("storage", aviso);
-}
-
 /** Cuántos filtros hay puestos, para decirlo en el botón cuando están ocultos. */
 export function contarFiltrosActivos(f: FiltrosBusqueda): number {
   const sueltos = [f.provincia, f.ubicacion, f.deporte, f.categoria, f.genero, f.nivelEquipo, f.periodo, f.necesidad];
@@ -130,21 +111,11 @@ export function FiltrosBuscador({
   const E = etiquetador(useTranslations("common.etiquetas"));
   const router = useRouter();
   const [abiertoEnMovil, setAbiertoEnMovil] = useState(false);
-  // En el servidor no hay almacenamiento: los filtros salen, y en el
-  // navegador se esconden si ya se habían ocultado antes.
-  const ocultosGuardado = useSyncExternalStore(escucharAlmacen, ocultosAntes, () => false);
-  const [ocultosAhora, setOcultosAhora] = useState<boolean | null>(null);
-  const ocultos = ocultosAhora ?? ocultosGuardado;
+  // En el ordenador se pueden ocultar; el botón para volver a
+  // mostrarlos está en la barra de los resultados.
+  const { ocultos, cambiarOcultos } = useEstadoFiltros();
   const activos = contarFiltrosActivos(filtrosIniciales);
 
-  function cambiarOcultos(valor: boolean) {
-    setOcultosAhora(valor);
-    try {
-      window.localStorage.setItem(CLAVE_OCULTOS, valor ? "1" : "0");
-    } catch {
-      // Sin almacenamiento: vale solo para esta visita.
-    }
-  }
   // La moneda del presupuesto: la del país elegido (reales en Brasil).
   // Con todos los países mezclados, euros.
   const moneda = simboloDeMoneda(filtrosIniciales.pais === "todos" ? null : filtrosIniciales.pais);
@@ -500,18 +471,7 @@ export function FiltrosBuscador({
 
       {/* Escritorio: panel fijo en la barra lateral, que se puede
           ocultar para que los resultados ocupen todo el ancho. */}
-      {ocultos ? (
-        <button
-          type="button"
-          onClick={() => cambiarOcultos(false)}
-          aria-expanded={false}
-          className="hidden shrink-0 items-center gap-2 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm font-medium text-zinc-700 shadow-sm transition-colors hover:bg-zinc-50 lg:flex"
-        >
-          <IconoFiltros />
-          {t("mostrarFiltros")}
-          {activos > 0 && <ContadorFiltros n={activos} />}
-        </button>
-      ) : (
+      {!ocultos && (
         <aside className="hidden w-72 shrink-0 rounded-xl border border-zinc-200 bg-white p-5 lg:block">
           <div className="mb-4 flex items-center justify-between border-b border-zinc-100 pb-3">
             <p className="flex items-center gap-2 font-semibold text-zinc-900">
@@ -538,10 +498,10 @@ export function FiltrosBuscador({
 }
 
 /** Las rayas con deslizadores de "Filtros" (Lucide, licencia ISC). */
-function IconoFiltros() {
+export function IconoFiltros() {
   return (
     <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
+      <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12" />
       <circle cx="16" cy="6" r="2" />
       <circle cx="10" cy="12" r="2" />
       <circle cx="18" cy="18" r="2" />
@@ -549,7 +509,7 @@ function IconoFiltros() {
   );
 }
 
-function ContadorFiltros({ n }: { n: number }) {
+export function ContadorFiltros({ n }: { n: number }) {
   return (
     <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-accion px-1.5 text-xs font-bold text-sobre-color">
       {n}

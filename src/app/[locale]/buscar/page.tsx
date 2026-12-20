@@ -6,6 +6,7 @@ import { parametrosAFiltros, type ParametrosURL } from "@/lib/buscar-params";
 import { buscarOportunidades, obtenerOpcionesEquipo, obtenerProvinciasDisponibles } from "@/lib/search";
 import { paisDeBusquedaDelIdioma } from "@/lib/search-types";
 import { FiltrosBuscador } from "./components/FiltrosBuscador";
+import { ProveedorEstadoFiltros } from "./components/EstadoFiltros";
 import { ResultadosBuscador } from "./components/ResultadosBuscador";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -50,6 +51,9 @@ export default async function PaginaBuscar({ searchParams }: { searchParams: Pro
           </div>
         </header>
 
+        {/* El proveedor: si los filtros están ocultos en el ordenador lo
+            saben los filtros y los resultados (EstadoFiltros). */}
+        <ProveedorEstadoFiltros>
         <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 sm:px-6 py-6 lg:flex-row lg:items-start">
           <FiltrosBuscador
             filtrosIniciales={filtros}
@@ -66,6 +70,7 @@ export default async function PaginaBuscar({ searchParams }: { searchParams: Pro
             paginaInicial={pagina}
           />
         </div>
+        </ProveedorEstadoFiltros>
       </main>
     </div>
   );
