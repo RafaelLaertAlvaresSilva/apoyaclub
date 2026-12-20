@@ -2,22 +2,40 @@
 
 import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { AvisoError } from "@/components/AvisoError";
 import { BotonEnviar } from "@/components/BotonEnviar";
 import { CLASES_CAMPO_ACCESO, CampoContrasena } from "@/components/CampoContrasena";
+import { pareceUnClub } from "@/lib/parece-un-club";
 import { registrarEmpresa } from "./actions";
 
 export function RegistroEmpresaForm({ desdeRed = false }: { desdeRed?: boolean }) {
   const t = useTranslations("auth.registroEmpresa");
   const tComun = useTranslations("auth.comun");
   const [estado, formAction] = useActionState(registrarEmpresa, null);
+  const [nombre, setNombre] = useState("");
+  const avisoDeClub = pareceUnClub(nombre);
 
   return (
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold text-zinc-900">{t("titulo")}</h1>
         <p className="mt-1 text-sm text-zinc-500">{t("subtitulo")}</p>
+      </div>
+
+      {/* Antes que nada: este formulario no es para clubes. Un club se
+          registró aquí por error el 20/12/2026 y no entendía por qué su
+          cuenta no era de club. */}
+      <div className="flex flex-col gap-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          <strong>{t("soyClubTitulo")}</strong> {t("soyClubTexto")}
+        </p>
+        <Link
+          href="/registro-club"
+          className="shrink-0 rounded-md bg-amber-900 px-3 py-2 text-center font-semibold text-sobre-color hover:bg-amber-950"
+        >
+          {t("soyClubBoton")}
+        </Link>
       </div>
 
       {/* Lo primero, para que nadie se registre creyendo que es
@@ -44,8 +62,28 @@ export function RegistroEmpresaForm({ desdeRed = false }: { desdeRed?: boolean }
             type="text"
             required
             autoComplete="organization"
+            value={nombre}
+            onChange={(e) => setNombre(e.target.value)}
+            aria-describedby={avisoDeClub ? "aviso-de-club" : undefined}
             className={CLASES_CAMPO_ACCESO}
           />
+          {avisoDeClub && (
+            <div id="aviso-de-club" className="mt-2 space-y-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-950">
+              <p>{t("pareceClub")}</p>
+              <Link href="/registro-club" className="inline-block font-semibold underline">
+                {t("soyClubBoton")}
+              </Link>
+              <label className="flex items-start gap-2">
+                <input
+                  type="checkbox"
+                  name="confirmaEmpresa"
+                  required
+                  className="mt-0.5 h-4 w-4 rounded border-amber-400 text-teal-600 focus:ring-accion-tinta"
+                />
+                <span>{t("confirmoEmpresa")}</span>
+              </label>
+            </div>
+          )}
         </div>
 
         <div>

@@ -11,6 +11,7 @@ import { registrarConsentimiento } from "@/lib/consent";
 import { CONSENT_TYPES, LEGAL_VERSIONS } from "@/lib/legal";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
+import { pareceUnClub } from "@/lib/parece-un-club";
 
 export type EstadoRegistro = { error: string } | null;
 
@@ -45,6 +46,11 @@ export async function registrarEmpresa(
   if (password.length < 8) return { error: tValidacion("passwordCorta") };
   if (password !== confirmarPassword) return { error: tValidacion("noCoinciden") };
   if (!aceptaTerminos) return { error: tValidacion("aceptarCondiciones") };
+  // Lo mismo que el aviso del formulario, por si llega sin él: un club
+  // no debe quedarse con una cuenta de empresa sin haberlo confirmado.
+  if (pareceUnClub(nombre) && formData.get("confirmaEmpresa") !== "on") {
+    return { error: (await getTranslations("auth.registroEmpresa"))("pareceClub") };
+  }
 
   const origin = (await headers()).get("origin");
   const locale = await getLocale();
