@@ -178,7 +178,7 @@ export const ventajasFiscalesDelPatrocinio: Guia = {
   portada: "/guias/ventajas-fiscales-patrocinio.webp",
   portadaAlt: "Un balón, una calculadora y una lista de ventajas fiscales del patrocinio deportivo sobre una mesa",
   publicada: "2026-12-19",
-  actualizada: "2026-12-19",
+  actualizada: "2026-12-20",
   resumen: [
     "El patrocinio publicitario es lo más habitual: el club factura un servicio de publicidad con el 21 % de IVA, y para tu empresa es un gasto de publicidad.",
     "Las deducciones por donativos (40 % en el Impuesto sobre Sociedades, 50 % si repites tres años) solo existen si el club está acogido a la Ley 49/2002: fundaciones, asociaciones de utilidad pública y federaciones.",
@@ -235,10 +235,10 @@ export const ventajasFiscalesDelPatrocinio: Guia = {
       tipo: "tabla",
       filas: [
         ["Quién dona", "Deducción", "Límite"],
-        ["Empresa (Impuesto sobre Sociedades)", "40 % de lo donado; 50 % si ha donado a la misma entidad los tres años anteriores, con un importe igual o mayor cada año", "15 % de la base imponible"],
+        ["Empresa (Impuesto sobre Sociedades)", "40 % de lo donado; 50 % si también donó a la misma entidad en los dos años anteriores (tres años seguidos), sin bajar el importe de un año a otro", "15 % de la base imponible"],
         ["Persona física (IRPF)", "80 % de los primeros 250 euros; 40 % del resto (45 % si repite tres años)", "10 % de la base liquidable"],
       ],
-      nota: "Porcentajes del Real Decreto-ley 6/2023, en vigor desde el 1 de enero de 2024, según la Agencia Tributaria. Hace falta el certificado de la donación que emite la entidad.",
+      nota: "Porcentajes de los artículos 19 y 20 de la Ley 49/2002, con los cambios del Real Decreto-ley 6/2023 en vigor desde el 1 de enero de 2024, según la Agencia Tributaria. Hace falta el certificado de la donación que emite la entidad.",
     },
     {
       tipo: "parrafo",
