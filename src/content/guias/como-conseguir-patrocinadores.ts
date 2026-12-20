@@ -293,7 +293,7 @@ export const comoConseguirPatrocinadores: Guia = {
         "**Guarda una prueba de cada cosa**: la foto del equipo con la camiseta, el enlace de cada publicación, la foto de la valla.",
         "**Dale las gracias en público**: una publicación mencionando al negocio, una foto en la entrega de trofeos.",
         "**Al final de la temporada, mándale un informe** con todo lo cumplido y las pruebas. Es el mejor argumento para renovar.",
-        "**Pide la renovación con tiempo**, uno o dos meses antes de que acabe el acuerdo, no la semana anterior.",
+        "**Pide la renovación con tiempo**, uno o dos meses antes de que acabe el acuerdo, no la semana anterior. Lo explicamos paso a paso en la guía de [cómo conseguir que tu patrocinador renueve](/guias/como-conseguir-que-el-patrocinador-renueve).",
       ],
     },
     {
@@ -372,6 +372,7 @@ export const comoConseguirPatrocinadores: Guia = {
   ],
   relacionadas: [
     "como-pedir-patrocinio-por-correo-modelos",
+    "como-conseguir-que-el-patrocinador-renueve",
     "ideas-de-patrocinio-para-clubes-deportivos",
     "como-hacer-un-dossier-de-patrocinio-deportivo",
     "por-que-patrocinar-un-club-deportivo-de-tu-barrio",
