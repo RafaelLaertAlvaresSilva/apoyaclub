@@ -2,6 +2,7 @@
 import { BotonInformacion } from "@/components/BotonInformacion";
 
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import type { ContactoEmpresa } from "@/lib/empresas";
 import { Campo, clasesInput } from "../../panel/components/SeccionCard";
 
@@ -16,8 +17,44 @@ import { Campo, clasesInput } from "../../panel/components/SeccionCard";
  * teléfono arrancado. El club la lee, le encaja, y no tiene a dónde ir
  * — que es exactamente lo que pasaba antes de esto.
  */
-export function CamposDeContacto({ contacto }: { contacto: ContactoEmpresa }) {
+export function CamposDeContacto({
+  contacto,
+  resumido = false,
+}: {
+  contacto: ContactoEmpresa;
+  /**
+   * En el formulario de una oferta, si ya hay correo o teléfono, no se
+   * vuelve a pedir (Rafael, 22/12/2026: «se pide dos veces»). Se enseña
+   * lo que hay y un botón para cambiarlo; los datos viajan igual, ocultos.
+   */
+  resumido?: boolean;
+}) {
   const t = useTranslations("empresa.panel");
+  const yaHayContacto = Boolean(contacto.email || contacto.telefono);
+  const [abierto, setAbierto] = useState(!(resumido && yaHayContacto));
+
+  if (!abierto) {
+    const datos = [contacto.email, contacto.telefono, contacto.nombre].filter(Boolean).join(" · ");
+    return (
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-zinc-200 bg-zinc-50/60 px-4 py-3">
+        <input type="hidden" name="contactoEmail" value={contacto.email ?? ""} />
+        <input type="hidden" name="contactoTelefono" value={contacto.telefono ?? ""} />
+        <input type="hidden" name="contactoNombre" value={contacto.nombre ?? ""} />
+        {contacto.publico && <input type="hidden" name="contactoPublico" value="on" />}
+        <p className="text-sm text-zinc-700">
+          <span className="font-medium text-zinc-900">{t("teContactanEn")}</span> {datos}
+        </p>
+        <button
+          type="button"
+          onClick={() => setAbierto(true)}
+          className="rounded-lg px-3 py-1.5 text-sm font-medium text-accion-tinta hover:bg-zinc-100"
+        >
+          {t("cambiar")}
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="rounded-lg border border-zinc-200 bg-zinc-50/60 p-4">
       <p className="text-sm font-medium text-zinc-900">

@@ -154,7 +154,7 @@ export function OfertaForm({
         />
       </Campo>
 
-      <CamposDeContacto contacto={contacto} />
+      <CamposDeContacto contacto={contacto} resumido />
 
       <AvisoError mensaje={estado?.error} />
       <AvisoExito mensaje={estado?.ok ? t("guardado") : null} />

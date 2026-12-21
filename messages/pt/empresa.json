@@ -92,7 +92,20 @@
       "ventaja": "Vantagem para a rede (opcional)",
       "ventajaAyuda": "Um desconto ou um detalhe para as empresas da rede.",
       "ventajaEjemplo": "10 % para empresas da rede"
-    }
+    },
+    "guardados": "Guardados",
+    "redEmpresas": "Rede de empresas",
+    "teContactanEn": "Contactam-te em:",
+    "bienvenidaTitulo": "O que podes fazer a partir daqui",
+    "bienvenidaTexto": "Três passos, pela ordem que quiseres. Nenhum é obrigatório.",
+    "paso1Titulo": "Procura clubes perto da tua empresa",
+    "paso1Texto": "Vê o que oferecem e de que precisam, guarda os que te interessam com o coração e escreve-lhes.",
+    "paso2Titulo": "Completa a tua ficha",
+    "paso2Texto": "Logótipo, a que se dedicam e como vos contactar. Assim os clubes e a rede de empresas sabem quem são.",
+    "paso3Titulo": "Publica o que podes oferecer",
+    "paso3Texto": "Um serviço, material ou dinheiro, e o que pedes em troca. Os clubes que procuram isso escrevem-te.",
+    "irAPublicar": "Publicar",
+    "hecho": "Feito"
   },
   "baja": {
     "titulo": "Deixar de receber avisos",

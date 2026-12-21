@@ -92,7 +92,20 @@
       "ventaja": "Perk for the network (optional)",
       "ventajaAyuda": "A discount or a little extra for businesses in the network.",
       "ventajaEjemplo": "10% off for network members"
-    }
+    },
+    "guardados": "Saved",
+    "redEmpresas": "Business network",
+    "teContactanEn": "Contact:",
+    "bienvenidaTitulo": "What you can do from here",
+    "bienvenidaTexto": "Three steps, in any order. None is required.",
+    "paso1Titulo": "Find clubs near your business",
+    "paso1Texto": "See what they offer and need, save the ones you like with the heart and write to them.",
+    "paso2Titulo": "Complete your profile",
+    "paso2Texto": "Logo, what you do and how to reach you, so clubs and the business network know who you are.",
+    "paso3Titulo": "Post what you can offer",
+    "paso3Texto": "A service, products or money, and what you ask in return. Clubs looking for exactly that will write to you.",
+    "irAPublicar": "Post",
+    "hecho": "Done"
   },
   "baja": {
     "titulo": "Stop receiving alerts",

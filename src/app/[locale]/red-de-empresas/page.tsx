@@ -90,6 +90,15 @@ export default async function PaginaRedDeEmpresas({ searchParams }: { searchPara
               <TituloConResalte texto={t("titulo")} resalta={t("resalta")} />
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-zinc-600">{t("texto")}</p>
+            <p className="mt-3 max-w-2xl text-sm text-zinc-500">
+              {t.rich("otroDirectorio", {
+                enlace: (trozo) => (
+                  <Link href="/empresas" className="font-medium text-accion-tinta underline">
+                    {trozo}
+                  </Link>
+                ),
+              })}
+            </p>
             <ul className="mt-6 flex flex-col gap-2 text-zinc-700 sm:flex-row sm:flex-wrap sm:gap-x-6">
               {(t.raw("ventajas") as string[]).map((ventaja) => (
                 <li key={ventaja} className="flex items-center gap-2">

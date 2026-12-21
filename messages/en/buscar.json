@@ -92,7 +92,8 @@
     "vacioTexto": "This fills up with what businesses publish. If you have one and can contribute something to a local club, be the first.",
     "publicarLoQueOfrezco": "Publish what I offer",
     "aCambio": "In return:",
-    "verEmpresa": "See business"
+    "verEmpresa": "See business",
+    "otraRed": "Looking for customers or suppliers among other businesses? That is the <enlace>business network</enlace>."
   },
   "fichaEmpresa": {
     "noEncontrada": "Business not found",
@@ -216,6 +217,7 @@
     "verFicha": "See profile and contact",
     "sinResultados": "No businesses match that filter",
     "vacioTitulo": "The network is just starting",
-    "vacioTexto": "Be one of the first: add your business for free and other local businesses that support sport will see you."
+    "vacioTexto": "Be one of the first: add your business for free and other local businesses that support sport will see you.",
+    "otroDirectorio": "This network is between businesses. What businesses offer to clubs is in <enlace>Businesses that help</enlace>."
   }
 }

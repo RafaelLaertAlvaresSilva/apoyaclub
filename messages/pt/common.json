@@ -62,7 +62,7 @@
     "paraClubes": "Para clubes",
     "paraEmpresas": "Para empresas",
     "buscarClubes": "Procurar clubes",
-    "empresas": "Empresas",
+    "empresas": "Empresas que ajudam",
     "irAMiPanel": "Ir para o meu painel",
     "creaTuPagina": "Cria a tua página",
     "abrirMenu": "Abrir o menu",
@@ -75,7 +75,8 @@
     "irALaPortada": "Ir para a página inicial do ApoyaClub",
     "volverALaPortada": "Voltar à página inicial",
     "quienesSomos": "Quem somos",
-    "guias": "Guias"
+    "guias": "Guias",
+    "redDeEmpresas": "Rede de empresas"
   },
   "idioma": {
     "elegir": "Idioma"

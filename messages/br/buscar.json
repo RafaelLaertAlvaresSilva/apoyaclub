@@ -92,7 +92,8 @@
     "vacioTexto": "Isto se enche com o que as empresas publicam. Se você tem uma e pode contribuir com algo para um clube do seu bairro, comece você.",
     "publicarLoQueOfrezco": "Publicar o que ofereço",
     "aCambio": "Em troca:",
-    "verEmpresa": "Ver empresa"
+    "verEmpresa": "Ver empresa",
+    "otraRed": "Procura clientes ou fornecedores entre outras empresas? Isso é a <enlace>rede de empresas</enlace>."
   },
   "fichaEmpresa": {
     "noEncontrada": "Empresa não encontrada",
@@ -216,6 +217,7 @@
     "verFicha": "Ver ficha e contatar",
     "sinResultados": "Não há empresas com esse filtro",
     "vacioTitulo": "A rede está começando",
-    "vacioTexto": "Seja uma das primeiras: cadastre sua empresa grátis e os outros negócios que apoiam o esporte na sua região vão ver você."
+    "vacioTexto": "Seja uma das primeiras: cadastre sua empresa grátis e os outros negócios que apoiam o esporte na sua região vão ver você.",
+    "otroDirectorio": "Esta rede é entre empresas. O que as empresas oferecem aos clubes está em <enlace>Empresas que ajudam</enlace>."
   }
 }

@@ -76,6 +76,17 @@ export default async function PaginaEmpresas({
             <p className="mt-2 max-w-2xl text-zinc-600">
               {t("intro")}
             </p>
+            {/* Dos directorios de empresas y nombres parecidos: cada uno
+                dice cuál es el otro (22/12/2026). */}
+            <p className="mt-3 max-w-2xl text-sm text-zinc-500">
+              {t.rich("otraRed", {
+                enlace: (trozo) => (
+                  <Link href="/red-de-empresas" className="font-medium text-accion-tinta underline">
+                    {trozo}
+                  </Link>
+                ),
+              })}
+            </p>
           </div>
         </header>
 

@@ -29,7 +29,14 @@ cualquier dispositivo.
 
 ## 1. Confirm signup
 
-**Subject:** `Confirma tu correo y activa tu club en ApoyaClub`
+**Subject:** `Confirma tu correo en ApoyaClub`
+
+Sirve para clubes y para empresas (22/12/2026: antes decía «activa tu
+club» también a las empresas). El registro guarda el tipo de cuenta en
+`role` y la plantilla lo mira con `{{ if eq .Data.role "empresa" }}`
+([Supabase: plantillas con condiciones](https://supabase.com/docs/guides/troubleshooting/customizing-emails-by-language-KZ_38Q)).
+El asunto queda neutro porque la documentación de Supabase no dice que
+admita condiciones.
 
 ```html
 <div style="margin:0;padding:24px 0;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
@@ -40,7 +47,7 @@ cualquier dispositivo.
     <div style="padding:32px;">
       <h1 style="margin:0 0 16px;font-size:22px;line-height:1.3;color:#0f172a;">Ya casi está</h1>
       <p style="margin:0 0 16px;font-size:16px;line-height:1.6;color:#334155;">
-        Has creado una cuenta de club en ApoyaClub. Solo falta confirmar que este correo es tuyo.
+        {{ if eq .Data.role "empresa" }}Has creado la cuenta de tu empresa en ApoyaClub. Es gratis. Solo falta confirmar que este correo es tuyo.{{ else }}Has creado una cuenta de club en ApoyaClub. Solo falta confirmar que este correo es tuyo.{{ end }}
       </p>
       <p style="margin:0 0 28px;">
         <a href="{{ .SiteURL }}/es/auth/confirm?token_hash={{ .TokenHash }}&type=signup"

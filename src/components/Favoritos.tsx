@@ -48,6 +48,8 @@ export function FavoritosProvider({ children }: { children: React.ReactNode }) {
   /** Lo de la cuenta, cuando hay cuenta. Null mientras no se sabe. */
   const [deLaCuenta, setDeLaCuenta] = useState<Favorito[] | null>(null);
   const [cargando, setCargando] = useState(true);
+  /** Si no se pudo guardar, se dice (antes el corazón se apagaba sin más). */
+  const [fallo, setFallo] = useState<string | null>(null);
 
   const conCuenta = deLaCuenta !== null;
   const favoritos = deLaCuenta ?? enElNavegador;
@@ -99,6 +101,8 @@ export function FavoritosProvider({ children }: { children: React.ReactNode }) {
         setDeLaCuenta((actuales) =>
           estaba ? [...(actuales ?? []), { tipo, id }] : quitar(actuales ?? []),
         );
+        setFallo(resultado.error);
+        window.setTimeout(() => setFallo(null), 5000);
       }
     },
     [conCuenta, favoritos],
@@ -107,6 +111,13 @@ export function FavoritosProvider({ children }: { children: React.ReactNode }) {
   return (
     <Contexto.Provider value={{ favoritos, conCuenta, cargando, alternar }}>
       {children}
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-4">
+        {fallo && (
+          <p className="pointer-events-auto rounded-lg bg-zinc-900 px-4 py-3 text-sm font-medium text-sobre-color shadow-lg">
+            {fallo}
+          </p>
+        )}
+      </div>
     </Contexto.Provider>
   );
 }
@@ -146,6 +157,9 @@ export function BotonFavorito({
     <button
       type="button"
       onClick={() => void alternar(tipo, id)}
+      // Mientras no se sabe si hay cuenta, esperar: si no, lo guardado
+      // iría al navegador de una empresa que sí tiene cuenta y se perdería.
+      disabled={cargando}
       aria-pressed={guardado}
       aria-label={guardado ? t("quitar", { nombre }) : t("guardar", { nombre })}
       title={guardado ? t("quitarDeGuardados") : t("guardarParaLuego")}

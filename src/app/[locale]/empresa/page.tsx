@@ -19,6 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 type FilaEmpresa = {
   name: string | null;
+  sector: string | null;
+  city: string | null;
   slug: string | null;
   open_to_sponsor: boolean;
   contact_name: string | null;
@@ -68,13 +70,18 @@ export default async function EmpresaPage() {
   const [{ data: empresa }, ofertas] = await Promise.all([
     supabase
       .from("companies")
-      .select("name, slug, open_to_sponsor, contact_name, contact_email, contact_phone, contact_public_consent")
+      .select("name, sector, city, slug, open_to_sponsor, contact_name, contact_email, contact_phone, contact_public_consent")
       .eq("id", user.id)
       .maybeSingle<FilaEmpresa>(),
     obtenerOfertasDeLaEmpresa(supabase, user.id),
   ]);
 
   const publicadas = ofertas.filter((oferta) => !oferta.archivadaEn).length;
+  // Primeros pasos (22/12/2026): la primera vez caía directa en un
+  // formulario largo sin saber para qué era la cuenta. Se quita sola
+  // cuando la ficha tiene algo y ya hay algo publicado.
+  const fichaHecha = Boolean(empresa?.sector || empresa?.city);
+  const verPrimerosPasos = !(fichaHecha && ofertas.length > 0);
 
   const contacto = {
     nombre: empresa?.contact_name ?? null,
@@ -100,6 +107,46 @@ export default async function EmpresaPage() {
 
       <TraerGuardados />
 
+      {verPrimerosPasos && (
+        <section className="rounded-xl border border-teal-200 bg-white p-5 shadow-sm sm:p-6">
+          <h2 className="text-lg font-semibold text-zinc-900">{t("bienvenidaTitulo")}</h2>
+          <p className="mt-1 text-sm text-zinc-600">{t("bienvenidaTexto")}</p>
+          <ol className="mt-4 grid gap-3 md:grid-cols-3">
+            {[
+              { n: 1, titulo: t("paso1Titulo"), texto: t("paso1Texto"), href: "/buscar", boton: t("buscarClubes"), hecho: false },
+              { n: 2, titulo: t("paso2Titulo"), texto: t("paso2Texto"), href: "/empresa/ficha", boton: t("miFicha"), hecho: fichaHecha },
+              { n: 3, titulo: t("paso3Titulo"), texto: t("paso3Texto"), href: "#publicar", boton: t("irAPublicar"), hecho: ofertas.length > 0 },
+            ].map((paso) => (
+              <li key={paso.n} className="flex flex-col rounded-lg border border-zinc-200 bg-zinc-50/60 p-4">
+                <p className="flex items-center gap-2 font-semibold text-zinc-900">
+                  <span
+                    aria-hidden="true"
+                    className={`flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                      paso.hecho ? "bg-accion text-sobre-color" : "bg-brand-teal-light text-accion-tinta"
+                    }`}
+                  >
+                    {paso.hecho ? "✓" : paso.n}
+                  </span>
+                  {paso.titulo}
+                </p>
+                <p className="mt-2 flex-1 text-sm text-zinc-600">{paso.texto}</p>
+                {paso.hecho ? (
+                  <p className="mt-3 text-sm font-medium text-accion-tinta">{t("hecho")}</p>
+                ) : paso.href.startsWith("#") ? (
+                  <a href={paso.href} className="mt-3 text-sm font-semibold text-accion-tinta hover:underline">
+                    {paso.boton} →
+                  </a>
+                ) : (
+                  <Link href={paso.href} className="mt-3 text-sm font-semibold text-accion-tinta hover:underline">
+                    {paso.boton} →
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+
       {/* Solo cuando hay algo publicado: el enlace a una ficha vacía no
           le sirve de nada a nadie. */}
       {publicadas > 0 && empresa?.slug && (
@@ -114,7 +161,9 @@ export default async function EmpresaPage() {
         </p>
       )}
 
-      <OfertasManager ofertas={ofertas} contacto={contacto} />
+      <div id="publicar" className="scroll-mt-24">
+        <OfertasManager ofertas={ofertas} contacto={contacto} />
+      </div>
     </div>
   );
 }

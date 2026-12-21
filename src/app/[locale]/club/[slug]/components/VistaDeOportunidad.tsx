@@ -5,6 +5,7 @@ import { nombreDelDeporte } from "@/lib/deportes";
 import { formatoDeValor, textoDelPrecio } from "@/lib/format";
 import type { AppLocale } from "@/i18n/routing";
 import { Header } from "@/components/Header";
+import { BotonFavorito } from "@/components/Favoritos";
 import { Link } from "@/i18n/navigation";
 import { BarraDePlazas } from "@/components/BarraDePlazas";
 import { beneficioEnTexto } from "@/lib/ficha-oportunidad";
@@ -122,6 +123,35 @@ export async function VistaDeOportunidad({
               />
             )}
           </div>
+
+          {/* Lo que la empresa necesita para decidir, arriba (22/12/2026:
+              en el móvil el precio y «Escribir al club» quedaban debajo de
+              todo el texto). Abajo se repiten, al acabar de leer. En papel
+              no sale: allí ya está el precio más abajo. */}
+          {!vistaPrevia && (
+            <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-zinc-200 bg-zinc-50 px-4 py-3 print:hidden">
+              <p className="mr-auto text-lg font-bold text-zinc-900">
+                {esNecesidad
+                  ? tp("loNecesitamos")
+                  : oportunidad.value > 0
+                    ? precio.format(oportunidad.value)
+                    : tPrecio("aConvenir")}
+                {!esNecesidad && oportunidad.value > 0 && esPorPlazas(oportunidad) && (
+                  <span className="ml-1 text-sm font-medium text-zinc-500">{t("oportunidades.porEmpresa")}</span>
+                )}
+              </p>
+              <BotonFavorito tipo="oportunidad" id={oportunidad.id} nombre={oportunidad.title} clases="text-2xl" />
+              <SolicitarContactoBoton
+                clubId={perfil.id}
+                clubName={perfil.name}
+                opportunityId={oportunidad.id}
+                opportunityTitle={oportunidad.title}
+                variante="primaria"
+              >
+                {t("oportunidades.solicitar")}
+              </SolicitarContactoBoton>
+            </div>
+          )}
 
           {/* Las fotos van justo debajo del titular y ANTES del texto:
               quien abre esto quiere ver qué le ofrecen, y una foto se

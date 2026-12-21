@@ -62,7 +62,7 @@
     "paraClubes": "For clubs",
     "paraEmpresas": "For businesses",
     "buscarClubes": "Find clubs",
-    "empresas": "Businesses",
+    "empresas": "Businesses that help",
     "irAMiPanel": "Go to my dashboard",
     "creaTuPagina": "Create your page",
     "abrirMenu": "Open menu",
@@ -75,7 +75,8 @@
     "irALaPortada": "Go to the ApoyaClub home page",
     "volverALaPortada": "Back to home",
     "quienesSomos": "About us",
-    "guias": "Guides"
+    "guias": "Guides",
+    "redDeEmpresas": "Business network"
   },
   "idioma": {
     "elegir": "Language"

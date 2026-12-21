@@ -60,6 +60,13 @@ const ENLACES_CON_SESION = [
   { href: "/empresas", clave: "empresas" },
 ] as const;
 
+/** Una empresa con sesión no busca «empresas que ayudan» (eso es para
+ * los clubes): lo suyo es la red entre empresas (22/12/2026). */
+const ENLACES_DE_EMPRESA = [
+  { href: "/buscar", clave: "buscarClubes" },
+  { href: "/red-de-empresas", clave: "redDeEmpresas" },
+] as const;
+
 export async function Header() {
   const t = await getTranslations("common.cabecera");
   const locale = await getLocale();
@@ -71,7 +78,7 @@ export async function Header() {
   const rol = user?.app_metadata?.role as Role | undefined;
   const accesoDirecto =
     user && rol ? { href: RUTA_POR_ROL[rol], etiqueta: t("irAMiPanel") } : null;
-  const enlaces: { href: string; etiqueta: string }[] = (accesoDirecto ? ENLACES_CON_SESION : ENLACES_DE_VISITA).map((enlace) => ({
+  const enlaces: { href: string; etiqueta: string }[] = (accesoDirecto ? (rol === "empresa" ? ENLACES_DE_EMPRESA : ENLACES_CON_SESION) : ENLACES_DE_VISITA).map((enlace) => ({
     href: enlace.href,
     etiqueta: t(enlace.clave),
   }));
