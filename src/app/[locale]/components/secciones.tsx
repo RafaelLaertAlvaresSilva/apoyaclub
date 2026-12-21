@@ -2962,6 +2962,26 @@ export async function PuertasDelHero({ enColumna = false }: { enColumna?: boolea
           </p>
         </div>
       ))}
+
+      {/* Para quien ya sabe a qué viene: directo a crear la cuenta, lo
+          mismo que «Crea tu página» de la cabecera (Rafael, 22/12/2026).
+          Pequeño a propósito: las dos puertas siguen siendo lo primero. */}
+      <p
+        className={`text-sm text-zinc-600 sm:col-span-2 ${
+          enColumna ? "text-center lg:col-span-1 lg:text-left" : "text-center"
+        }`}
+      >
+        {t("puertas.crearCuentaPregunta")}{" "}
+        <Link
+          href="/registro"
+          className="group inline-flex items-center gap-1 font-semibold text-accion-tinta underline-offset-4 hover:underline"
+        >
+          {t("puertas.crearCuenta")}
+          <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
+            →
+          </span>
+        </Link>
+      </p>
     </div>
   );
 }

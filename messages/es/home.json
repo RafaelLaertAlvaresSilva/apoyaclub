@@ -26,7 +26,9 @@
     "clubCta": "Soy un club",
     "clubPie": "Descubre qué puedes ofrecer. Un mes gratis, sin permanencia.",
     "empresaCta": "Soy una empresa o colaborador",
-    "empresaPie": "Encuentra oportunidades cerca de ti. Gratis y sin cuenta."
+    "empresaPie": "Encuentra oportunidades cerca de ti. Gratis y sin cuenta.",
+    "crearCuentaPregunta": "¿Ya lo tienes claro?",
+    "crearCuenta": "Crea tu cuenta"
   },
   "caminos": {
     "clubEtiqueta": "PARA CLUBES",

@@ -26,7 +26,9 @@
     "clubCta": "I'm a club",
     "clubPie": "Discover what you can offer. One month free, no commitment.",
     "empresaCta": "I'm a business or partner",
-    "empresaPie": "Find opportunities near you. Free, no account needed."
+    "empresaPie": "Find opportunities near you. Free, no account needed.",
+    "crearCuentaPregunta": "Already decided?",
+    "crearCuenta": "Create your account"
   },
   "caminos": {
     "clubEtiqueta": "FOR CLUBS",
