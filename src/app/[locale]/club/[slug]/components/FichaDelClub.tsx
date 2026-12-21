@@ -7,6 +7,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { CLASES_NIVEL_PATROCINIO, esPorPlazas, plazasLibres } from "@/lib/opportunities";
 import { etiquetador } from "@/lib/etiquetas-traducidas";
 import { formatoDeValor, textoDelPrecio, tienePrecio } from "@/lib/format";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { agruparEquiposPorSexo, agruparPatrocinadoresPorNivel } from "@/lib/club-mappers";
 import { SITE_URL } from "@/lib/site";
 import type { SocialLinks } from "@/lib/types";
@@ -271,6 +272,11 @@ export async function FichaDelClub({
                       {esPorPlazas(oportunidad) && tienePrecio(oportunidad) && (
                         <span className="ml-1 text-xs font-medium text-zinc-500">
                           {t("oportunidades.porEmpresa")}
+                        </span>
+                      )}
+                      {tienePrecio(oportunidad) && (
+                        <span className="ml-1 align-middle font-normal">
+                          <BotonInformacion texto={tPrecio("notaIva")} />
                         </span>
                       )}
                     </p>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { BotonFavorito } from "@/components/Favoritos";
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { useRouter } from "@/i18n/navigation";
 import { useEffect, useRef, useState } from "react";
 import { filtrosAQueryString, OPCIONES_ORDEN } from "@/lib/buscar-params";
@@ -402,6 +403,13 @@ function TarjetaOportunidad({
           {esPorPlazas(oportunidad) && tienePrecio(oportunidad) && (
             <span className="ml-1 text-[13px] font-medium text-zinc-600">
               {tTarjeta("porEmpresa")}
+            </span>
+          )}
+          {/* Nota del IVA (Rafael, 22/12/2026): cada club pone su precio
+              y no se sabe si lleva IVA. */}
+          {tienePrecio(oportunidad) && (
+            <span className="ml-1 align-middle font-normal">
+              <BotonInformacion texto={tPrecio("notaIva")} />
             </span>
           )}
         </p>

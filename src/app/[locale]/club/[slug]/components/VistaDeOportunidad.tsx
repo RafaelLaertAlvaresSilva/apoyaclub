@@ -6,6 +6,7 @@ import { formatoDeValor, textoDelPrecio } from "@/lib/format";
 import type { AppLocale } from "@/i18n/routing";
 import { Header } from "@/components/Header";
 import { BotonFavorito } from "@/components/Favoritos";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { Link } from "@/i18n/navigation";
 import { BarraDePlazas } from "@/components/BarraDePlazas";
 import { beneficioEnTexto } from "@/lib/ficha-oportunidad";
@@ -139,6 +140,11 @@ export async function VistaDeOportunidad({
                 {!esNecesidad && oportunidad.value > 0 && esPorPlazas(oportunidad) && (
                   <span className="ml-1 text-sm font-medium text-zinc-500">{t("oportunidades.porEmpresa")}</span>
                 )}
+                {!esNecesidad && oportunidad.value > 0 && (
+                  <span className="ml-1.5 align-middle font-normal">
+                    <BotonInformacion texto={tPrecio("notaIva")} />
+                  </span>
+                )}
               </p>
               <BotonFavorito tipo="oportunidad" id={oportunidad.id} nombre={oportunidad.title} clases="text-2xl" />
               <SolicitarContactoBoton
@@ -177,6 +183,9 @@ export async function VistaDeOportunidad({
                   {t("oportunidades.porEmpresa")}
                 </span>
               )}
+              <span className="ml-1.5 align-middle font-normal print:hidden">
+                <BotonInformacion texto={tPrecio("notaIva")} />
+              </span>
             </p>
           )}
           {/* Sin precio, se dice: una empresa que no ve ninguna cifra no

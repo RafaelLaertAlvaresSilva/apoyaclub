@@ -3,6 +3,7 @@ import { fotoDePortada } from "@/lib/fotos-de-oportunidad";
 import { Link } from "@/i18n/navigation";
 import { BarraDePlazas } from "@/components/BarraDePlazas";
 import { useLocale, useTranslations } from "next-intl";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { esPorPlazas } from "@/lib/opportunities";
 import { etiquetador } from "@/lib/etiquetas-traducidas";
 import { formatoDeValor } from "@/lib/format";
@@ -38,6 +39,7 @@ export function ListadoDeOportunidades({
   base?: string;
 }) {
   const t = useTranslations("club.listado");
+  const tPrecio = useTranslations("common.precio");
   const E = etiquetador(useTranslations("common.etiquetas"));
   const precio = formatoDeValor(useLocale() as AppLocale, paisDelClub);
 
@@ -122,7 +124,8 @@ export function ListadoDeOportunidades({
             <div className="mt-auto flex items-center justify-between gap-3 pt-2">
               {!esNecesidad && oportunidad.value > 0 ? (
                 <span className="font-semibold text-zinc-900">
-                  {precio.format(oportunidad.value)}
+                  {precio.format(oportunidad.value)}{" "}
+                  <BotonInformacion texto={tPrecio("notaIva")} />
                 </span>
               ) : (
                 <span />

@@ -270,7 +270,8 @@
   },
   "precio": {
     "necesidad": "In exchange for visibility",
-    "aConvenir": "Price on request"
+    "aConvenir": "Price on request",
+    "notaIva": "This amount may be subject to VAT. Check with the club and your accountant whether VAT applies."
   },
   "tituloPestana": {
     "avisoLegal": "Legal notice",

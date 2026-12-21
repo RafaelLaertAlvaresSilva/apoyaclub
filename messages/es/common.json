@@ -270,7 +270,8 @@
   },
   "precio": {
     "necesidad": "A cambio de visibilidad",
-    "aConvenir": "Precio a convenir"
+    "aConvenir": "Precio a convenir",
+    "notaIva": "Este valor puede llevar IVA. Aclara con el club y con tu gestoría si el IVA es aplicable o no."
   },
   "tituloPestana": {
     "avisoLegal": "Aviso legal",
