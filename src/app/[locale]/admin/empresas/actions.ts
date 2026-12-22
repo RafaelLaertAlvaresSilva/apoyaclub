@@ -1,7 +1,7 @@
 "use server";
 
 import { getLocale } from "next-intl/server";
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import { redirect } from "@/i18n/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -45,7 +45,7 @@ async function actualizarEmpresa(formData: FormData, cambios: Record<string, unk
   // vez de fingir que ha funcionado.
   if (!actualizadas || actualizadas.length === 0) return volverConAviso("sin-ficha");
 
-  revalidatePath(RUTA_EMPRESAS);
+  revalidarRuta(RUTA_EMPRESAS);
   return volverConAviso(aviso);
 }
 

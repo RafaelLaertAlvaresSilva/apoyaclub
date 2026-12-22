@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { cerrarSesion } from "@/app/[locale]/actions";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { cookieDelMenu } from "@/lib/menu-plegado";
@@ -181,7 +181,7 @@ const TODAS_LAS_RUTAS = GRUPOS.flatMap((grupo) => grupo.enlaces.map((enlace) => 
  * color del borde, nunca si lo lleva.
  */
 const CLASES_ENLACE =
-  "flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors";
+  "flex items-center gap-2 rounded-lg border px-3 py-2 text-sm transition-colors lg:py-1.5";
 
 /**
  * El icono de cada entrada (Lucide, licencia ISC). Con icono, el menú se
@@ -396,7 +396,7 @@ function Lista({
             /* Con fondo y no solo en gris: sobre una columna blanca, un
                título en texto pequeño se confundía con un enlace más y
                los cuatro apartados no se distinguían de un vistazo. */
-            <p className="mb-1 mt-4 rounded-lg bg-teal-100 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-teal-800">
+            <p className="mb-1 mt-4 rounded-lg bg-teal-100 px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-teal-800 lg:mt-3 lg:py-1">
               {t(`grupos.${CLAVE_DEL_GRUPO[grupo.titulo] ?? "cuenta"}`)}
             </p>
           )}
@@ -640,6 +640,21 @@ export function MenuDelPanel({
 
   const avisos = sinAbrir + vencidas + renovaciones;
 
+  // En un portátil el menú no cabe entero y se desplaza por dentro. Al
+  // entrar en una página de abajo («Tareas», «Renovaciones»...) se
+  // pintaba desde arriba y la entrada encendida quedaba escondida: se
+  // mueve el menú lo justo para que se vea. Solo el menú, no la página.
+  const columna = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const caja = columna.current;
+    const activa = caja?.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!caja || !activa) return;
+    const borde = caja.getBoundingClientRect();
+    const fila = activa.getBoundingClientRect();
+    if (fila.bottom > borde.bottom - 8) caja.scrollTop += fila.bottom - borde.bottom + 48;
+    else if (fila.top < borde.top + 8) caja.scrollTop -= borde.top - fila.top + 48;
+  }, [ruta, plegado]);
+
   return (
     <>
       {/* Ordenador, plegado: una franja estrecha con el botón para
@@ -680,7 +695,10 @@ export function MenuDelPanel({
             *
             * El 3rem son los `top-6` de arriba más el mismo hueco
             * abajo, para que no acabe pegado al borde de la ventana. */}
-        <div className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto overscroll-contain rounded-xl border border-zinc-200 bg-white p-2">
+        <div
+          ref={columna}
+          className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto overscroll-contain rounded-xl border border-zinc-200 bg-white p-2"
+        >
           <button
             type="button"
             onClick={() => cambiarPlegado(true)}

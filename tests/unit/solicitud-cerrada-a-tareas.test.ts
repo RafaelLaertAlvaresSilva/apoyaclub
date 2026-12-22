@@ -21,7 +21,7 @@ describe("de solicitud cerrada a Tareas", () => {
     expect(pagina).toContain("empresaInicial={empresaInicial}");
     const gestor = leer("src", "app", "[locale]", "panel", "tareas", "components", "TareasManager.tsx");
     expect(gestor).toContain('id="apuntar"');
-    expect(gestor).toContain("defaultValue={conocidaInicial ? undefined : (empresaInicial ?? undefined)}");
+    expect(gestor).toContain("useState(conocidaInicial ? \"\" : (empresaInicial ?? \"\"))");
   });
 
   it("la portada no promete un chat ni que las tareas se crean solas", () => {

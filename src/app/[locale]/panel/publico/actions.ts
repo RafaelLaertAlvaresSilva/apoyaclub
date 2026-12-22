@@ -1,7 +1,7 @@
 "use server";
 
 import { getTranslations } from "next-intl/server";
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import type { User } from "@supabase/supabase-js";
 import { avisarDeFallo } from "@/lib/monitoring";
 import { etiquetaEquipo } from "@/lib/opportunities";
@@ -108,7 +108,7 @@ export async function guardarPartido(
 
   if (error) return fallo("guardar el partido", error, t("podidoGuardarPartido"));
 
-  revalidatePath(RUTA_PUBLICO);
+  revalidarRuta(RUTA_PUBLICO);
   return { ok: true };
 }
 
@@ -131,7 +131,7 @@ export async function borrarPartido(
 
   if (error) return fallo("borrar el partido", error, t("podidoBorrarPartido"));
 
-  revalidatePath(RUTA_PUBLICO);
+  revalidarRuta(RUTA_PUBLICO);
   return { ok: true };
 }
 
@@ -164,7 +164,7 @@ export async function usarMediaEnLaFicha(): Promise<EstadoGuardado> {
 
   if (error) return fallo("copiar la media a la ficha", error, t("podidoGuardarMediaTuFicha"));
 
-  revalidatePath(RUTA_PUBLICO);
-  revalidatePath("/panel");
+  revalidarRuta(RUTA_PUBLICO);
+  revalidarRuta("/panel");
   return { ok: true };
 }

@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import { accesoAdminDeLaAccion } from "@/lib/acceso-admin-servidor";
 import { ciudadNormal, provinciaNormal, yaEnLaLista, type ClubCaptado } from "@/lib/captacion";
 import { contactosDeLaWeb } from "@/lib/captacion-web";
@@ -77,7 +77,7 @@ export async function apuntarClubDeGoogle(
     avisarDeFallo("captacion", "No se ha podido apuntar el club", error);
     return { error: "No se ha podido guardar. Inténtalo otra vez." };
   }
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
   return { ok: true };
 }
 
@@ -117,7 +117,7 @@ export async function apuntarClubAMano(
     avisarDeFallo("captacion", "No se ha podido apuntar el club a mano", error);
     return { error: "No se ha podido guardar. Inténtalo otra vez." };
   }
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
   return { ok: true };
 }
 
@@ -125,7 +125,7 @@ export async function cambiarEstadoCaptado(id: string, estado: string): Promise<
   const admin = await soloAdmin();
   if (!admin || !id || !esEstadoValido(estado)) return;
   await admin.from("admin_club_leads").update({ status: estado }).eq("id", id);
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
 }
 
 export async function cambiarProximoPasoCaptado(id: string, fecha: string): Promise<void> {
@@ -134,7 +134,7 @@ export async function cambiarProximoPasoCaptado(id: string, fecha: string): Prom
   const limpia = String(fecha ?? "").trim();
   if (limpia !== "" && !/^\d{4}-\d{2}-\d{2}$/.test(limpia)) return;
   await admin.from("admin_club_leads").update({ next_action_on: limpia || null }).eq("id", id);
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
 }
 
 /** Guarda los datos de contacto y las notas que Rafael corrige a mano. */
@@ -174,7 +174,7 @@ export async function guardarDatosCaptado(
     avisarDeFallo("captacion", "No se han podido guardar los datos", error);
     return { error: "No se ha podido guardar. Inténtalo otra vez." };
   }
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
   return { ok: true };
 }
 
@@ -197,7 +197,7 @@ export async function buscarRedesCaptado(id: string): Promise<{ encontrados: num
   if (!fila.facebook && redes.facebook) cambios.facebook = redes.facebook;
   if (Object.keys(cambios).length > 0) {
     await admin.from("admin_club_leads").update(cambios).eq("id", id);
-    revalidatePath(RUTA);
+    revalidarRuta(RUTA);
   }
   return { encontrados: Object.keys(cambios).length };
 }
@@ -206,7 +206,7 @@ export async function borrarCaptado(id: string): Promise<void> {
   const admin = await soloAdmin();
   if (!admin || !id) return;
   await admin.from("admin_club_leads").delete().eq("id", id);
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
 }
 
 /**
@@ -230,7 +230,7 @@ export async function marcarContactadoCaptado(id: string): Promise<void> {
   if (!fila.next_action_on || fila.next_action_on <= hoy || fila.next_action_on > volver) cambios.next_action_on = volver;
   if (Object.keys(cambios).length === 0) return;
   await admin.from("admin_club_leads").update(cambios).eq("id", id);
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
 }
 
 /**
@@ -285,7 +285,7 @@ export async function importarClubFederado(club: {
   };
   if (repetido) {
     await admin.from("admin_club_leads").update(datos).eq("id", repetido.id);
-    revalidatePath(RUTA);
+    revalidarRuta(RUTA);
     return { yaEstaba: true };
   }
 
@@ -307,6 +307,6 @@ export async function importarClubFederado(club: {
     avisarDeFallo("captacion", "No se ha podido importar un club federado", error);
     return { error: "No se ha podido guardar. Inténtalo otra vez." };
   }
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
   return { ok: true };
 }

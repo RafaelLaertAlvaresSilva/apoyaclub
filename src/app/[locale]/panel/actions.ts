@@ -1,7 +1,7 @@
 "use server";
 
 import { getLocale, getTranslations } from "next-intl/server";
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import type { User } from "@supabase/supabase-js";
 import { registrarConsentimiento } from "@/lib/consent";
 import { enviarEmailAvisoPatrocinador } from "@/lib/email/resend";
@@ -209,7 +209,7 @@ export async function guardarIdentidad(
 
   await guardarEscudoEnPortada(supabase, user.id, leerBooleano(formData, "escudoEnPortada"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -308,7 +308,7 @@ export async function guardarLoBasico(
     }
   }
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -326,7 +326,7 @@ export async function guardarLogo(url: string): Promise<EstadoGuardado> {
 
   if (error) return fallo("guardarLogo", error, t("podidoGuardarLogo"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -341,7 +341,7 @@ export async function guardarPortada(url: string): Promise<EstadoGuardado> {
 
   if (error) return fallo("guardarPortada", error, t("podidoGuardarPortada"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -368,7 +368,7 @@ export async function guardarPosicionPortada(posicion: number): Promise<EstadoGu
 
   if (error) return fallo("guardarPosicionPortada", error, t("podidoGuardarEncuadre"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -383,7 +383,7 @@ export async function quitarPortada(): Promise<EstadoGuardado> {
 
   if (error) return fallo("quitarPortada", error, t("podidoQuitarPortada"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -408,7 +408,7 @@ export async function agregarFoto(url: string): Promise<EstadoGuardado> {
 
   if (error) return fallo("guardarFoto", error, t("podidoGuardarFoto"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -433,7 +433,7 @@ export async function eliminarFoto(url: string): Promise<EstadoGuardado> {
 
   if (error) return fallo("quitarFoto", error, t("podidoQuitarFoto"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -489,7 +489,7 @@ export async function guardarNivelDeportivo(
 
   if (error) return fallo("guardarNivelDeportivo", error, t("podidoGuardarIntentaloNuevo"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -528,7 +528,7 @@ export async function agregarEquipo(
 
   if (error) return fallo("agregarEquipo", error, t("podidoAnadirEquipo"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -577,7 +577,7 @@ export async function actualizarEquipo(
 
   if (error) return fallo("actualizarEquipo", error, t("hanPodidoGuardarCambiosEquipo"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -603,7 +603,7 @@ export async function guardarFotoEquipo(equipoId: string, url: string | null): P
 
   if (error) return fallo("guardarFotoEquipo", error, t("podidoGuardarFoto"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -624,7 +624,7 @@ export async function eliminarEquipo(formData: FormData): Promise<EstadoGuardado
 
   if (error) return fallo("eliminarEquipo", error, t("podidoBorrarIntentaloNuevo"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -651,7 +651,7 @@ export async function guardarCantera(
 
   if (error) return fallo("guardarCantera", error, t("podidoGuardarIntentaloNuevo"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -696,8 +696,8 @@ export async function guardarTusNumeros(
 
   if (error) return fallo("guardarTusNumeros", error, t("podidoGuardarIntentaloNuevo"));
 
-  revalidatePath(RUTA_PANEL);
-  revalidatePath(`${RUTA_PANEL}/alcance`);
+  revalidarRuta(RUTA_PANEL);
+  revalidarRuta(`${RUTA_PANEL}/alcance`);
   return { ok: true };
 }
 
@@ -731,7 +731,7 @@ export async function guardarInstalaciones(
 
   if (error) return fallo("guardarInstalaciones", error, t("podidoGuardarIntentaloNuevo"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -756,7 +756,7 @@ export async function agregarFotoInstalacion(url: string): Promise<EstadoGuardad
 
   if (error) return fallo("agregarFotoInstalacion", error, t("podidoGuardarFoto"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -781,7 +781,7 @@ export async function eliminarFotoInstalacion(url: string): Promise<EstadoGuarda
 
   if (error) return fallo("eliminarFotoInstalacion", error, t("podidoQuitarFoto"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -814,7 +814,7 @@ export async function guardarHistoria(
 
   if (error) return fallo("guardarHistoria", error, t("podidoGuardarIntentaloNuevo"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -932,7 +932,7 @@ export async function guardarAudiencia(
 
   if (error) return fallo("guardarAudiencia", error, t("podidoGuardarIntentaloNuevo"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -964,7 +964,7 @@ export async function guardarComunidad(
 
   if (error) return fallo("guardarComunidad", error, t("podidoGuardarIntentaloNuevo"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -1022,7 +1022,7 @@ export async function agregarPatrocinador(
 
   if (error) return fallo("agregarPatrocinador", error, t("podidoAnadirPatrocinador"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
 
   // El agradecimiento sale aquí mismo, sin un segundo viaje. La casilla
   // del formulario viene marcada y el texto de al lado dice lo que va a
@@ -1093,7 +1093,7 @@ export async function editarPatrocinador(
 
   if (error) return fallo("editarPatrocinador", error, t("hanPodidoGuardarCambios"));
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
 
   // Mismo criterio que en el alta. Cubre el caso corriente de un
   // patrocinador que se dio de alta sin correo y al que se le añade
@@ -1162,7 +1162,7 @@ export async function moverPatrocinador(formData: FormData): Promise<void> {
     .eq("id", vecino.id)
     .eq("club_id", user.id);
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
 }
 
 /** Correo de la empresa patrocinadora, validado o vacío. */
@@ -1324,7 +1324,7 @@ export async function avisarPatrocinador(
   const resultado = await enviarAvisoAPatrocinador(supabase, user, id);
   if ("error" in resultado) return { error: resultado.error };
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 
@@ -1395,7 +1395,7 @@ export async function eliminarPatrocinador(formData: FormData): Promise<EstadoGu
     await supabase.storage.from(BUCKET_DOCUMENTOS).remove(rutasDeDocumentos);
   }
 
-  revalidatePath(RUTA_PANEL);
+  revalidarRuta(RUTA_PANEL);
   return { ok: true };
 }
 

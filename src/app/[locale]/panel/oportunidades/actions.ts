@@ -11,6 +11,7 @@ import {
 } from "@/lib/ficha-oportunidad";
 
 import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import { avisarDeFallo } from "@/lib/monitoring";
 import type { User } from "@supabase/supabase-js";
 import { leerCategoriaNecesidad } from "@/lib/opportunities";
@@ -82,7 +83,7 @@ const RUTA_OPORTUNIDADES = "/panel/oportunidades";
  * el tamaño que tiene esto no compensa.
  */
 function refrescarFichaPublica(): void {
-  revalidatePath(RUTA_OPORTUNIDADES);
+  revalidarRuta(RUTA_OPORTUNIDADES);
   revalidatePath("/[locale]/club/[slug]", "page");
   revalidatePath("/[locale]/club/[slug]/oportunidades", "page");
   revalidatePath("/[locale]/club/[slug]/necesidades", "page");

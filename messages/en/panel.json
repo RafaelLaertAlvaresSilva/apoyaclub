@@ -1084,6 +1084,8 @@
     "empresaAyuda": "Your sponsors and the businesses you’ve already added here.",
     "eligeEmpresa": "Choose a business…",
     "otraEmpresa": "Another business (type it)",
+    "empresaParecida": "You already have “{nombre}”. If it's the same company, pick it from the list so its tasks and report stay together.",
+    "usarEmpresaParecida": "Use “{nombre}”",
     "nombreEmpresa": "Business name",
     "noHaceFaltaRegistrada": "It doesn’t need to be registered on ApoyaClub.",
     "empresaEjemplo": "Ramírez Hardware",

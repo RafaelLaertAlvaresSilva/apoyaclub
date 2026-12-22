@@ -331,3 +331,56 @@ export function empresasConocidasDe(
 
   return empresas.sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
 }
+
+/**
+ * Palabras que no distinguen a una empresa de otra: «Grupo Roca
+ * Inmobiliaria, S.L.» y «Roca inmobiliaria» son la misma para el club.
+ */
+const PALABRAS_DE_RELLENO = new Set([
+  "grupo", "sl", "slu", "sa", "sau", "sll", "cb", "scp", "slne", "coop",
+  "lda", "ltda", "me", "eireli", "ltd", "inc", "llc", "y", "e", "de", "del", "la", "el", "los", "las",
+]);
+
+function palabrasClave(nombre: string): string[] {
+  return nombre
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("es")
+    .replace(/\./g, "")
+    .split(/[^a-z0-9ñ]+/)
+    .filter((palabra) => palabra.length > 0 && !PALABRAS_DE_RELLENO.has(palabra));
+}
+
+/**
+ * Si el nombre escrito a mano se parece a una empresa que el club ya
+ * tiene, la devuelve, para avisar antes de crear una segunda.
+ *
+ * Una misma empresa apuntada con dos nombres («Roca inmobiliaria» y
+ * «Grupo Roca Inmobiliaria») parte en dos sus tareas y su informe de
+ * progreso. Se considera parecida cuando, quitando mayúsculas, tildes,
+ * puntos y palabras como «Grupo» o «S.L.», todas las palabras de una
+ * están en la otra. Si coincide exactamente con una conocida no se
+ * avisa: es esa.
+ */
+export function empresaParecida(
+  nombre: string,
+  conocidas: EmpresaConocida[],
+): EmpresaConocida | null {
+  const escrito = nombre.trim();
+  if (escrito.length < 3) return null;
+  const clave = palabrasClave(escrito);
+  if (clave.length === 0) return null;
+
+  for (const empresa of conocidas) {
+    if (empresa.nombre.trim() === escrito) return null;
+  }
+
+  for (const empresa of conocidas) {
+    const otra = palabrasClave(empresa.nombre);
+    if (otra.length === 0) continue;
+    const [corta, larga] = clave.length <= otra.length ? [clave, otra] : [otra, clave];
+    if (corta.join(" ").length < 3) continue;
+    if (corta.every((palabra) => larga.includes(palabra))) return empresa;
+  }
+  return null;
+}

@@ -1084,6 +1084,8 @@
     "empresaAyuda": "Os seus patrocinadores e as empresas que você já registrou aqui.",
     "eligeEmpresa": "Escolha uma empresa…",
     "otraEmpresa": "Outra empresa (escrever)",
+    "empresaParecida": "Você já tem “{nombre}”. Se for a mesma empresa, escolha-a na lista para que as tarefas e o relatório fiquem juntos.",
+    "usarEmpresaParecida": "Usar “{nombre}”",
     "nombreEmpresa": "Nome da empresa",
     "noHaceFaltaRegistrada": "Não é preciso estar cadastrada no ApoyaClub.",
     "empresaEjemplo": "Drogaria Ramos",

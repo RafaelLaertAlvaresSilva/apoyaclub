@@ -1,7 +1,7 @@
 "use server";
 
 import { getLocale, getTranslations } from "next-intl/server";
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import { redirect } from "@/i18n/navigation";
 import { fechaDeAccesoValida, fechaDelPlazo, finalDelDia } from "@/lib/acceso-gratuito";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -92,7 +92,7 @@ async function actualizarClub(
   if ("error" in contexto) return volverConAviso("no-admin");
 
   await contexto.admin.from("clubs").update(cambios).eq("id", id);
-  revalidatePath(RUTA_CLUBES);
+  revalidarRuta(RUTA_CLUBES);
 
   // Con aviso, como el de regalar acceso. Suspender un club le tumba la
   // página pública y le corta el panel, y hasta ahora no decía nada:
@@ -197,7 +197,7 @@ export async function darAccesoGratuito(formData: FormData): Promise<void> {
     })
     .eq("id", id);
 
-  revalidatePath(RUTA_CLUBES);
+  revalidarRuta(RUTA_CLUBES);
   return volverConAviso("regalado");
 }
 
@@ -227,7 +227,7 @@ export async function cambiarPaisClub(formData: FormData): Promise<void> {
   // de la cuenta, que ya tiene el nuevo.
   await contexto.admin.from("clubs").update({ country: pais }).eq("id", id);
 
-  revalidatePath(RUTA_CLUBES);
+  revalidarRuta(RUTA_CLUBES);
   return volverConAviso("pais-cambiado");
 }
 
@@ -296,6 +296,6 @@ export async function pasarASeisMesesGratis(formData: FormData): Promise<void> {
     })
     .eq("id", id);
 
-  revalidatePath(RUTA_CLUBES);
+  revalidarRuta(RUTA_CLUBES);
   return volverConAviso("pasado-a-seis-meses");
 }

@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import { avisarDeFallo } from "@/lib/monitoring";
 import { limpiar, type Favorito, type TipoFavorito } from "@/lib/favoritos";
 import { createClient } from "@/lib/supabase/server";
@@ -62,7 +62,7 @@ export async function alternarFavoritoEnCuenta(
       return { error: "No se ha podido quitar. Inténtalo de nuevo." };
     }
 
-    revalidatePath("/favoritos");
+    revalidarRuta("/favoritos");
     return { ok: true, guardado: false };
   }
 
@@ -75,7 +75,7 @@ export async function alternarFavoritoEnCuenta(
     return { error: "No se ha podido guardar. Inténtalo de nuevo." };
   }
 
-  revalidatePath("/favoritos");
+  revalidarRuta("/favoritos");
   return { ok: true, guardado: true };
 }
 
@@ -121,6 +121,6 @@ export async function subirFavoritosDelNavegador(
     return { error: "No se han podido guardar." };
   }
 
-  revalidatePath("/favoritos");
+  revalidarRuta("/favoritos");
   return { subidos: limpios.length };
 }

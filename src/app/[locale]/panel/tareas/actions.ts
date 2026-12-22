@@ -1,7 +1,7 @@
 "use server";
 
 import { getTranslations } from "next-intl/server";
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import type { User } from "@supabase/supabase-js";
 import { avisarDeFallo } from "@/lib/monitoring";
 import { createClient } from "@/lib/supabase/server";
@@ -131,8 +131,8 @@ export async function crearTareas(_previo: EstadoGuardado, formData: FormData): 
 
   if (error) return fallo("crear las tareas", error, t("podidoGuardarIntentaloNuevo"));
 
-  revalidatePath(RUTA_TAREAS);
-  revalidatePath("/panel");
+  revalidarRuta(RUTA_TAREAS);
+  revalidarRuta("/panel");
   return { ok: true };
 }
 
@@ -169,8 +169,8 @@ export async function editarTarea(_previo: EstadoGuardado, formData: FormData): 
 
   if (error) return fallo("editar la tarea", error, t("podidoGuardarIntentaloNuevo"));
 
-  revalidatePath(RUTA_TAREAS);
-  revalidatePath("/panel");
+  revalidarRuta(RUTA_TAREAS);
+  revalidarRuta("/panel");
   return { ok: true };
 }
 
@@ -217,8 +217,8 @@ export async function cambiarEstadoTarea(
     return fallo("cambiar el estado de la tarea", error, t("podidoGuardarIntentaloNuevo"));
   }
 
-  revalidatePath(RUTA_TAREAS);
-  revalidatePath("/panel");
+  revalidarRuta(RUTA_TAREAS);
+  revalidarRuta("/panel");
   return { ok: true };
 }
 
@@ -238,8 +238,8 @@ export async function borrarTarea(_previo: EstadoGuardado, formData: FormData): 
 
   if (error) return fallo("borrar la tarea", error, t("podidoBorrarIntentaloNuevo"));
 
-  revalidatePath(RUTA_TAREAS);
-  revalidatePath("/panel");
+  revalidarRuta(RUTA_TAREAS);
+  revalidarRuta("/panel");
   return { ok: true };
 }
 
@@ -294,7 +294,7 @@ export async function repetirTarea(_previo: EstadoGuardado, formData: FormData):
 
   if (error) return fallo("repetir la tarea", error, t("podidoRepetirIntentaloNuevo"));
 
-  revalidatePath(RUTA_TAREAS);
-  revalidatePath("/panel");
+  revalidarRuta(RUTA_TAREAS);
+  revalidarRuta("/panel");
   return { ok: true };
 }

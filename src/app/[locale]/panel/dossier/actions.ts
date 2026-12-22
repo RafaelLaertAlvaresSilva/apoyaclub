@@ -2,7 +2,7 @@
 
 import { getTranslations } from "next-intl/server";
 import { randomBytes } from "crypto";
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import type { User } from "@supabase/supabase-js";
 import { seccionesValidas, type DossierRow } from "@/lib/dossier-mappers";
 import { enlaceValidoParaQr, opcionesDelFormulario, opcionesParaGuardar } from "@/lib/dossier-opciones";
@@ -147,7 +147,7 @@ export async function guardarConfiguracionDossier(
 
   if (error) return { error: t("podidoGuardarConfiguracionDossier") };
 
-  revalidatePath(RUTA_DOSSIER);
+  revalidarRuta(RUTA_DOSSIER);
 
   return {
     ok: true,

@@ -1,7 +1,7 @@
 "use server";
 
 import { getTranslations } from "next-intl/server";
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import type { User } from "@supabase/supabase-js";
 import { enviarEmailRespuestaDelClub } from "@/lib/email/resend";
 import { SITE_URL } from "@/lib/site";
@@ -73,7 +73,7 @@ export async function cambiarEstadoSolicitud(formData: FormData): Promise<void> 
     .eq("id", id)
     .eq("club_id", user.id);
 
-  revalidatePath(RUTA_SOLICITUDES);
+  revalidarRuta(RUTA_SOLICITUDES);
 
   const nuevoEstado = status as ContactRequestStatus;
   const hayNovedadParaLaEmpresa =

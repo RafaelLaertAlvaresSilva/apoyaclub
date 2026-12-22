@@ -95,8 +95,15 @@ export function LoginForm() {
             {t("noMeLlego")}
           </Link>
         </div>
-        <p className="text-xs text-zinc-400">
-          {t("eresEmpresa")}
+        {/* Las empresas ya pueden tener cuenta (guardados, ficha,
+            ofertas), así que aquí no se les dice que no la necesitan:
+            se explica para qué sirve y se deja a mano el buscador, que
+            sigue sin pedirla. */}
+        <p className="text-xs text-zinc-500">
+          {t("eresEmpresa")}{" "}
+          <Link href="/buscar" className="font-medium text-accion-tinta hover:underline">
+            {t("buscarClubesSinCuenta")}
+          </Link>
         </p>
       </div>
     </div>

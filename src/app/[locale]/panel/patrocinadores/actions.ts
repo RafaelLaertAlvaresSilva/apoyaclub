@@ -1,7 +1,7 @@
 "use server";
 
 import { getTranslations } from "next-intl/server";
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import { avisarDeFallo } from "@/lib/monitoring";
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
@@ -159,7 +159,7 @@ export async function subirDocumento(
     };
   }
 
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
   return { ok: true };
 }
 
@@ -200,5 +200,5 @@ export async function borrarDocumento(formData: FormData): Promise<void> {
   }
 
   await supabase.storage.from(BUCKET_DOCUMENTOS).remove([documento.storage_path]);
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
 }

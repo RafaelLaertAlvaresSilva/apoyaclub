@@ -2,7 +2,7 @@
 
 import { getLocale } from "next-intl/server";
 import { headers } from "next/headers";
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import { redirect } from "@/i18n/navigation";
 import { PORCENTAJE_POR_DEFECTO } from "@/lib/acceso-admin";
 import { accesoAdminDeLaAccion } from "@/lib/acceso-admin-servidor";
@@ -92,7 +92,7 @@ export async function crearRepresentante(formData: FormData): Promise<void> {
   }
 
   await mandarCorreoDeContrasena(email, pais);
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
   return volver("creado");
 }
 
@@ -131,7 +131,7 @@ export async function desactivarRepresentante(formData: FormData): Promise<void>
     app_metadata: { ...contexto.usuario.app_metadata, activo: false },
     ban_duration: "876000h",
   });
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
   return volver("desactivado");
 }
 
@@ -143,7 +143,7 @@ export async function reactivarRepresentante(formData: FormData): Promise<void> 
     app_metadata: { ...contexto.usuario.app_metadata, activo: true },
     ban_duration: "none",
   });
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
   return volver("reactivado");
 }
 
@@ -175,6 +175,6 @@ export async function cambiarCorreoRepresentante(formData: FormData): Promise<vo
 
   const pais = esPaisValido(contexto.usuario.app_metadata.pais) ? contexto.usuario.app_metadata.pais : "ES";
   await mandarCorreoDeContrasena(nuevo, pais);
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
   return volver("correo-cambiado");
 }

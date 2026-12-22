@@ -1,7 +1,7 @@
 "use server";
 
 import { getTranslations } from "next-intl/server";
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import type { User } from "@supabase/supabase-js";
 import { avisarDeFallo } from "@/lib/monitoring";
 import { normalizarProvincia } from "@/lib/provincia";
@@ -159,7 +159,7 @@ export async function crearOferta(
 
   if (error) return fallo("crear la oferta", error, t("podidoPublicarIntentaloNuevo"));
 
-  revalidatePath(RUTA_EMPRESA);
+  revalidarRuta(RUTA_EMPRESA);
   return { ok: true };
 }
 
@@ -200,7 +200,7 @@ export async function editarOferta(
 
   if (error) return fallo("editar la oferta", error, t("podidoGuardarIntentaloNuevo"));
 
-  revalidatePath(RUTA_EMPRESA);
+  revalidarRuta(RUTA_EMPRESA);
   return { ok: true };
 }
 
@@ -222,7 +222,7 @@ export async function cambiarEstadoOferta(formData: FormData): Promise<EstadoGua
 
   if (error) return fallo("cambiar el estado", error, t("podidoCambiarIntentaloNuevo"));
 
-  revalidatePath(RUTA_EMPRESA);
+  revalidarRuta(RUTA_EMPRESA);
   return { ok: true };
 }
 
@@ -250,7 +250,7 @@ export async function archivarOferta(formData: FormData): Promise<EstadoGuardado
 
   if (error) return fallo("archivar la oferta", error, t("podidoArchivarIntentaloNuevo"));
 
-  revalidatePath(RUTA_EMPRESA);
+  revalidarRuta(RUTA_EMPRESA);
   return { ok: true };
 }
 
@@ -270,7 +270,7 @@ export async function borrarOferta(formData: FormData): Promise<EstadoGuardado> 
 
   if (error) return fallo("borrar la oferta", error, t("podidoBorrarIntentaloNuevo"));
 
-  revalidatePath(RUTA_EMPRESA);
+  revalidarRuta(RUTA_EMPRESA);
   return { ok: true };
 }
 
@@ -321,8 +321,8 @@ export async function guardarFichaEmpresa(
 
   if (error) return fallo("guardar la ficha", error, t("podidoGuardarIntentaloNuevo"));
 
-  revalidatePath(RUTA_EMPRESA);
-  revalidatePath("/empresas");
-  revalidatePath("/red-de-empresas");
+  revalidarRuta(RUTA_EMPRESA);
+  revalidarRuta("/empresas");
+  revalidarRuta("/red-de-empresas");
   return { ok: true };
 }

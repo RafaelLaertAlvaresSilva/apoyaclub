@@ -1,7 +1,7 @@
 "use server";
 
 import { getTranslations } from "next-intl/server";
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import { avisarDeFallo } from "@/lib/monitoring";
 import { createClient } from "@/lib/supabase/server";
 import type { Role } from "@/lib/types";
@@ -78,7 +78,7 @@ export async function guardarRenovacion(
     };
   }
 
-  revalidatePath(RUTA);
-  revalidatePath("/panel");
+  revalidarRuta(RUTA);
+  revalidarRuta("/panel");
   return { ok: true };
 }

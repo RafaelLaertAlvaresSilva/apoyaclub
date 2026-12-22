@@ -7,6 +7,7 @@ import { BotonEnviar } from "@/components/BotonEnviar";
 import { Campo, SeccionCard, clasesInput, clasesTextarea } from "../../components/SeccionCard";
 import {
   agruparPorEmpresa,
+  empresaParecida,
   estadoVisible,
   hoyISO,
   type EmpresaConocida,
@@ -389,6 +390,11 @@ function SelectorDeEmpresa({
   const elegida = empresasConocidas.find((empresa) => empresa.nombre === eleccion);
   const esOtra = eleccion === OTRA;
 
+  // Lo que se escribe a mano, para avisar si se parece a una empresa
+  // que ya está en la lista (y no partir sus tareas en dos).
+  const [escrita, setEscrita] = useState(conocidaInicial ? "" : (empresaInicial ?? ""));
+  const parecida = esOtra ? empresaParecida(escrita, empresasConocidas) : null;
+
   return (
     <div className="flex flex-col gap-3">
       {empresasConocidas.length > 0 && (
@@ -423,11 +429,25 @@ function SelectorDeEmpresa({
             name="empresa"
             required
             maxLength={120}
-            defaultValue={conocidaInicial ? undefined : (empresaInicial ?? undefined)}
+            value={escrita}
+            onChange={(evento) => setEscrita(evento.target.value)}
             placeholder={t("empresaEjemplo")}
             className={clasesInput}
           />
         </Campo>
+      )}
+
+      {parecida && (
+        <p role="status" className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+          {t("empresaParecida", { nombre: parecida.nombre })}{" "}
+          <button
+            type="button"
+            onClick={() => setEleccion(parecida.nombre)}
+            className="font-semibold text-accion-tinta underline hover:no-underline"
+          >
+            {t("usarEmpresaParecida", { nombre: parecida.nombre })}
+          </button>
+        </p>
       )}
 
       {/* Elegida de la lista: el nombre viaja aquí, y con él el

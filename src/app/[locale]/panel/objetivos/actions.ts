@@ -1,7 +1,7 @@
 "use server";
 
 import { getTranslations } from "next-intl/server";
-import { revalidatePath } from "next/cache";
+import { revalidarRuta } from "@/lib/revalidar";
 import type { User } from "@supabase/supabase-js";
 import { avisarDeFallo } from "@/lib/monitoring";
 import { nombreParaComparar, sonElMismoNombre } from "@/lib/buscar-empresas";
@@ -112,7 +112,7 @@ export async function guardarObjetivo(
     return { error: t("podidoGuardarIntentaloOtraVez") };
   }
 
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
   return { ok: true };
 }
 
@@ -137,7 +137,7 @@ export async function cambiarEstadoObjetivo(formData: FormData): Promise<void> {
     .eq("id", id)
     .eq("club_id", sesion.user.id);
 
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
 }
 
 /** Cambia (o quita) la fecha de volver a llamar. */
@@ -156,7 +156,7 @@ export async function cambiarProximoPaso(formData: FormData): Promise<void> {
     .eq("id", id)
     .eq("club_id", sesion.user.id);
 
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
 }
 
 export async function borrarObjetivo(formData: FormData): Promise<void> {
@@ -167,7 +167,7 @@ export async function borrarObjetivo(formData: FormData): Promise<void> {
   if (!id) return;
 
   await sesion.supabase.from("club_prospects").delete().eq("id", id).eq("club_id", sesion.user.id);
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
 }
 
 /**
@@ -210,7 +210,7 @@ export async function apuntarNegocioEncontrado(datos: {
     return { error: t("podidoGuardarIntentaloOtraVez") };
   }
 
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
   return { ok: true };
 }
 
@@ -243,7 +243,7 @@ export async function marcarEscritoPorWhatsApp(id: string): Promise<void> {
   if (Object.keys(cambios).length === 0) return;
 
   await sesion.supabase.from("club_prospects").update(cambios).eq("id", id).eq("club_id", sesion.user.id);
-  revalidatePath(RUTA);
+  revalidarRuta(RUTA);
 }
 
 /**
@@ -287,8 +287,8 @@ export async function anadirAPatrocinadores(id: string): Promise<{ ok: true } | 
     }
   }
 
-  revalidatePath(RUTA);
-  revalidatePath("/panel/patrocinadores");
-  revalidatePath("/panel");
+  revalidarRuta(RUTA);
+  revalidarRuta("/panel/patrocinadores");
+  revalidarRuta("/panel");
   return { ok: true };
 }
