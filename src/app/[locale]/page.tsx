@@ -181,12 +181,14 @@ export default async function Home() {
           </div>
         </section>
         <SeccionVideo />
+        {/* La respuesta a "no tenemos tiempo" (Rafael, 11/12/2026), ahora
+            antes de «Cómo funciona» (Rafael, 22/12/2026): primero se quita
+            la objeción y luego se explican los pasos. Sustituye a las
+            cifras del mercado del patrocinio (`SeccionSector`), que siguen
+            en `secciones.tsx`. */}
+        <SeccionSinTiempo />
         <SeccionComoFunciona />
         <SeccionHerramientasClave />
-        {/* Antes del precio, la respuesta a "no tenemos tiempo" (Rafael,
-            11/12/2026). Sustituye a las cifras del mercado del
-            patrocinio (`SeccionSector`), que siguen en `secciones.tsx`. */}
-        <SeccionSinTiempo />
         <SeccionPrecio compacta />
         <SeccionGuias />
         <SeccionCtaFinal conEmpresas />
