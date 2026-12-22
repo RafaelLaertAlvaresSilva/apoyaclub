@@ -375,6 +375,16 @@ export function empresaParecida(
     if (empresa.nombre.trim() === escrito) return null;
   }
 
+  // Primero la que tiene las mismas palabras («roca inmobiliaria» →
+  // «Roca inmobiliaria»), y solo si no hay, la que las contiene
+  // («Grupo Roca Inmobiliaria»): si no, se proponía la menos parecida.
+  const minusculas = escrito.toLocaleLowerCase("es");
+  const mismoNombre = conocidas.find((empresa) => empresa.nombre.trim().toLocaleLowerCase("es") === minusculas);
+  if (mismoNombre) return mismoNombre;
+  const unida = clave.join(" ");
+  const igual = conocidas.find((empresa) => palabrasClave(empresa.nombre).join(" ") === unida);
+  if (igual) return igual;
+
   for (const empresa of conocidas) {
     const otra = palabrasClave(empresa.nombre);
     if (otra.length === 0) continue;

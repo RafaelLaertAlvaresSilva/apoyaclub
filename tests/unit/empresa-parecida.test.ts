@@ -18,6 +18,15 @@ describe("empresaParecida", () => {
     expect(empresaParecida("Alvamar", conocidas)?.nombre).toBe("Alvamar Construcciones");
   });
 
+  it("prefiere la que tiene las mismas palabras a la que solo las contiene", () => {
+    const dos = [
+      { id: "1", nombre: "Grupo Roca Inmobiliaria" },
+      { id: null, nombre: "Roca inmobiliaria" },
+    ];
+    expect(empresaParecida("roca inmobiliaria", dos)?.nombre).toBe("Roca inmobiliaria");
+    expect(empresaParecida("Roca", dos)?.nombre).toBe("Grupo Roca Inmobiliaria");
+  });
+
   it("no avisa con empresas distintas", () => {
     expect(empresaParecida("Panadería Lola", conocidas)).toBeNull();
     expect(empresaParecida("Roca Talleres", conocidas)).toBeNull();
