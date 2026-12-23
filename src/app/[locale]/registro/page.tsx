@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Header } from "@/components/Header";
 import { FondoDeAcceso } from "@/components/FondoDeAcceso";
+import { botonPrincipalSegunPlazas } from "../components/AvisoSeisMeses";
 
 /**
  * La bifurcación del registro.
@@ -54,6 +55,9 @@ const OPCIONES = [
 
 export default async function RegistroPage() {
   const t = await getTranslations("auth.elegirRegistro");
+  // Mientras queden plazas de la campaña, la tarjeta del club dice los
+  // 6 meses (se dan a cualquier registro de club, ver registro-club).
+  const campana = (await botonPrincipalSegunPlazas()).piloto;
 
   return (
     <>
@@ -99,7 +103,7 @@ export default async function RegistroPage() {
                   {t(`${opcion.clave}.titulo`)}
                 </h2>
                 <p className="mt-1 text-sm font-bold text-accion-tinta">
-                  {t(`${opcion.clave}.precio`)}
+                  {opcion.clave === "club" && campana ? t("club.precioCampana") : t(`${opcion.clave}.precio`)}
                 </p>
                 <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 sm:text-base">
                   {t(`${opcion.clave}.texto`)}

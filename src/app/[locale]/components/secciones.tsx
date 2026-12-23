@@ -2916,12 +2916,16 @@ export async function FuncionesDestacadas({ enColumna = false }: { enColumna?: b
  */
 export async function PuertasDelHero({ enColumna = false }: { enColumna?: boolean }) {
   const t = await getTranslations("home");
+  // Debajo de «Soy un club» decía «Un mes gratis» con la franja de
+  // arriba anunciando 6 meses (24/12/2026): mientras queden plazas, lo
+  // de la campaña; después, lo de siempre.
+  const campana = (await botonPrincipalSegunPlazas()).piloto;
 
   const puertas = [
     {
       href: "/para-clubes",
       cta: t("puertas.clubCta"),
-      pie: t("puertas.clubPie"),
+      pie: campana ? t("puertas.clubPieCampana") : t("puertas.clubPie"),
       // En el club el pie va entero igual; en la empresa, lo de "gratis
       // y sin cuenta" en negrita, que es lo que le quita el miedo.
       resaltaFinal: false,
