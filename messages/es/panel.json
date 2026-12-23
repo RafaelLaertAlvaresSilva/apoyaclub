@@ -382,6 +382,7 @@
     "titulosAscensosHitosDeportivos": "Títulos, ascensos, hitos deportivos…",
     "web": "Web",
     "paginaPublicaYaEsta": "Tu página pública ya está en <enlace>{ruta}</enlace>. Compártela con las empresas que quieras.",
+    "paginaPublicaEscondida": "Tu página estará en <fuerte>{ruta}</fuerte>, pero ahora mismo no se ve en la web porque está oculta o en pruebas. Mira cómo la verá una empresa en la <enlace>vista previa</enlace>.",
     "imagenesTitulo": "Escudo, portada y fotos, en un momento",
     "imagenesTexto": "Guarda primero el nombre y la localidad de tu club, aquí abajo. En cuanto lo hagas aparecen aquí los botones para subir tu escudo, la foto de portada y las del club.",
     "cambiarLogo": "Cambiar logo",
@@ -1207,7 +1208,8 @@
     "borrar": "Borrar",
     "volverALlamar": "Volver a llamar el",
     "guardar": "Guardar",
-    "tocaHoy": "Toca hoy — era el {fecha}",
+    "tocaHoyCorto": "Toca hoy",
+    "seTePaso": "Se te pasó: era el {fecha}",
     "cerrar": "Cerrar",
     "escribirle": "Escribirle",
     "resumen": {
@@ -1936,7 +1938,7 @@
         "consejo": "Mejor tres o cuatro bien elegidas que veinte. Siempre podéis añadir más."
       },
       "compartir": {
-        "nombre": "¡Lista!",
+        "nombre": "Darla a conocer",
         "titulo": "Vuestra página ya se puede enseñar",
         "texto": "Ahora toca darla a conocer: mirad cómo ha quedado y descargad el dossier para mandarlo a cinco empresas de vuestra zona.",
         "verPagina": "Ver mi página",

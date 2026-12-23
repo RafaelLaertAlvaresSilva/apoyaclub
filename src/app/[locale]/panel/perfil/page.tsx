@@ -11,6 +11,8 @@ import {
 import { primerosPasos } from "@/lib/onboarding";
 import { huecosDelPerfil } from "@/lib/profile-completion";
 import { createClient } from "@/lib/supabase/server";
+import { leerVisibilidadDelClub } from "@/lib/modo-pruebas";
+import { SITE_URL } from "@/lib/site";
 import { BarraProgreso } from "../components/BarraProgreso";
 import { PanelTabs } from "../components/PanelTabs";
 import { tituloDelPanel } from "@/lib/titulo-del-panel";
@@ -64,6 +66,21 @@ export default async function PerfilDelClubPage() {
     ]);
 
   const perfil = filaClub ? clubRowToProfile(filaClub) : null;
+
+  // La dirección de la página, entera, para copiarla y mandarla. Si el
+  // club está oculto o en pruebas, esa dirección da «club no
+  // encontrado»: entonces se avisa y se lleva a la vista previa.
+  const locale = await getLocale();
+  const { modoPruebas, ocultoPorElClub } = perfil
+    ? await leerVisibilidadDelClub(supabase, user.id)
+    : { modoPruebas: false, ocultoPorElClub: false };
+  const paginaDelClub = perfil?.slug
+    ? {
+        url: `${SITE_URL}/${locale}/club/${perfil.slug}`,
+        escondida: modoPruebas || ocultoPorElClub,
+        vistaPrevia: `/${locale}/vista-previa`,
+      }
+    : null;
   const equipos = (filasEquipos ?? []).map(clubTeamRowToTeam);
   const patrocinadores = (filasPatrocinadores ?? []).map(clubSponsorRowToSponsor);
 
@@ -85,7 +102,7 @@ export default async function PerfilDelClubPage() {
           métricas de la portada. */}
       {huecos.length > 0 && <BarraProgreso porcentaje={porcentaje} huecos={huecos} lista={lista} />}
 
-      <PanelTabs userId={user.id} perfil={perfil} equipos={equipos} />
+      <PanelTabs userId={user.id} perfil={perfil} equipos={equipos} paginaDelClub={paginaDelClub} />
     </div>
   );
 }

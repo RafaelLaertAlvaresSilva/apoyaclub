@@ -427,6 +427,7 @@
     "titulosAscensosHitosDeportivos": "Titles, promotions, sporting milestones…",
     "web": "Website",
     "paginaPublicaYaEsta": "Your public page is live at <enlace>{ruta}</enlace>. Share it with any businesses you like.",
+    "paginaPublicaEscondida": "Your page will be at <fuerte>{ruta}</fuerte>, but right now it isn't shown on the site because it's hidden or in test mode. See how a business will see it in the <enlace>preview</enlace>.",
     "imagenesTitulo": "Crest, cover and photos, in a moment",
     "imagenesTexto": "First save your club’s name and town, down below. As soon as you do, the buttons to upload your crest, cover photo and club photos will appear here.",
     "cambiarLogo": "Change logo",
@@ -1254,7 +1255,8 @@
     "borrar": "Delete",
     "volverALlamar": "Call back on",
     "guardar": "Save",
-    "tocaHoy": "Due today — it was set for {fecha}",
+    "tocaHoyCorto": "Due today",
+    "seTePaso": "Overdue: it was set for {fecha}",
     "cerrar": "Close",
     "escribirle": "Write to them",
     "resumen": {
@@ -1936,7 +1938,7 @@
         "consejo": "Three or four well-chosen ones are better than twenty. You can always add more."
       },
       "compartir": {
-        "nombre": "Ready!",
+        "nombre": "Share it",
         "titulo": "Your page is ready to show",
         "texto": "Now it's time to spread the word: see how it looks and download the dossier to send to five companies in your area.",
         "verPagina": "See my page",

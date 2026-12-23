@@ -107,7 +107,11 @@ export default async function SuscripcionPage({
   ]);
 
   const escondido = await estaEscondido(supabase, user.id);
-  const planActual = esPlanValido(filaSuscripcion?.plan) ? PLANES[filaSuscripcion.plan] : null;
+  // Sin suscripción en Stripe el club todavía no ha elegido plan (está
+  // en su periodo gratis): la columna `plan` trae el valor por defecto y
+  // la cabecera decía «Plan Mensual» a quien no había elegido nada.
+  const planActual =
+    filaSuscripcion?.stripe_subscription_id && esPlanValido(filaSuscripcion.plan) ? PLANES[filaSuscripcion.plan] : null;
   const plazasFundadorLibres = typeof plazasLibres === "number" ? plazasLibres : 0;
 
   const suscripcion = subscriptionRowToInfo(

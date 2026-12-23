@@ -18,12 +18,17 @@ import { Campo, SeccionCard, clasesInput, clasesTextarea } from "./SeccionCard";
 import { ImageUploader } from "./ImageUploader";
 import { PortadaEditor } from "./PortadaEditor";
 
+/** La dirección pública del club y si ahora mismo se ve en la web. */
+export type PaginaDelClub = { url: string; escondida: boolean; vistaPrevia: string };
+
 export function IdentidadForm({
   userId,
   perfil,
+  paginaDelClub = null,
 }: {
   userId: string;
   perfil: ClubProfile | null;
+  paginaDelClub?: PaginaDelClub | null;
 }) {
   const t = useTranslations("panel.perfil");
   const tComun = useTranslations("panel.comun");
@@ -68,12 +73,28 @@ export function IdentidadForm({
       titulo={t("identidad")}
       descripcion={t("comoSePresentaTu")}
     >
-      {perfil?.slug && (
+      {/* Antes enseñaba solo «/club/…» (no servía para copiarlo) y
+          enlazaba a la página pública también cuando estaba oculta o en
+          pruebas, y ahí salía «No encontramos este club». */}
+      {paginaDelClub && !paginaDelClub.escondida && (
         <p className="mb-6 rounded-lg border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-800">
           {t.rich("paginaPublicaYaEsta", {
-            ruta: `/club/${perfil.slug}`,
+            ruta: paginaDelClub.url.replace(/^https?:\/\//, ""),
             enlace: (trozo) => (
-              <a href={`/club/${perfil.slug}`} target="_blank" rel="noreferrer" className="font-medium underline">
+              <a href={paginaDelClub.url} target="_blank" rel="noreferrer" className="break-all font-medium underline">
+                {trozo}
+              </a>
+            ),
+          })}
+        </p>
+      )}
+      {paginaDelClub?.escondida && (
+        <p className="mb-6 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          {t.rich("paginaPublicaEscondida", {
+            ruta: paginaDelClub.url.replace(/^https?:\/\//, ""),
+            fuerte: (trozo) => <span className="break-all font-medium">{trozo}</span>,
+            enlace: (trozo) => (
+              <a href={paginaDelClub.vistaPrevia} target="_blank" rel="noreferrer" className="font-medium underline">
                 {trozo}
               </a>
             ),

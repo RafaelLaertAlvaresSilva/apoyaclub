@@ -31,6 +31,11 @@ export function SelectorDePlan({
   const planes = PLANES_EN_ORDEN.filter(
     (plan) => !plan.limitado || plazasFundadorLibres > 0,
   );
+  // Mientras queden plazas de fundador, el recomendado es el fundador:
+  // es el más barato, y recomendar el de temporada al lado parecía
+  // aconsejar pagar más. Sin plazas, vuelve a ser el de temporada.
+  const esRecomendado = (plan: (typeof PLANES_EN_ORDEN)[number]) =>
+    plazasFundadorLibres > 0 ? plan.limitado === true : plan.destacado === true;
 
   return (
     <div>
@@ -40,14 +45,14 @@ export function SelectorDePlan({
             key={plan.id}
             action={iniciarSuscripcion}
             className={`flex flex-col rounded-xl border bg-white p-5 ${
-              plan.destacado ? "border-2 border-teal-600" : "border-zinc-200"
+              esRecomendado(plan) ? "border-2 border-teal-600" : "border-zinc-200"
             }`}
           >
             <input type="hidden" name="plan" value={plan.id} />
 
             <div className="flex items-baseline justify-between gap-2">
               <h3 className="text-sm font-semibold text-zinc-900">{tHome(`${textos}.${plan.id}.nombre`)}</h3>
-              {plan.destacado && (
+              {esRecomendado(plan) && (
                 <span className="rounded-full bg-teal-50 px-2 py-0.5 text-xs font-medium text-teal-700">
                   {t("recomendado")}
                 </span>

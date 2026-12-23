@@ -126,7 +126,12 @@ export function FilaObjetivo({
         </button>
         {toca && prospecto.proximoPaso && (
           <span className="text-xs font-medium text-amber-700">
-            {t("tocaHoy", { fecha: fechaDelPaso(prospecto.proximoPaso, intlLocale) })}
+            {/* Hoy, «toca hoy»; si la fecha ya pasó, se dice que se pasó:
+                antes ponía «Toca hoy — era el 9 de diciembre» dos
+                semanas después. */}
+            {prospecto.proximoPaso === hoy
+              ? t("tocaHoyCorto")
+              : t("seTePaso", { fecha: fechaDelPaso(prospecto.proximoPaso, intlLocale) })}
           </span>
         )}
       </form>

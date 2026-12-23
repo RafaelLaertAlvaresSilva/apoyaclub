@@ -427,6 +427,7 @@
     "titulosAscensosHitosDeportivos": "Títulos, subidas de divisão, marcos esportivos…",
     "web": "Site",
     "paginaPublicaYaEsta": "A sua página pública já está em <enlace>{ruta}</enlace>. Compartilhe-a com as empresas que quiser.",
+    "paginaPublicaEscondida": "A sua página vai ficar em <fuerte>{ruta}</fuerte>, mas agora ela não aparece no site porque está oculta ou em teste. Veja como uma empresa vai vê-la na <enlace>pré-visualização</enlace>.",
     "imagenesTitulo": "Escudo, capa e fotos, num instante",
     "imagenesTexto": "Salve primeiro o nome e a cidade do seu clube, aqui abaixo. Assim que fizer isso, aparecem aqui os botões para enviar o escudo, a foto de capa e as fotos do clube.",
     "cambiarLogo": "Mudar logotipo",
@@ -1254,7 +1255,8 @@
     "borrar": "Apagar",
     "volverALlamar": "Ligar de novo em",
     "guardar": "Salvar",
-    "tocaHoy": "É hoje — era em {fecha}",
+    "tocaHoyCorto": "É hoje",
+    "seTePaso": "Passou: era em {fecha}",
     "cerrar": "Fechar",
     "escribirle": "Escrever para ela",
     "resumen": {
@@ -1936,7 +1938,7 @@
         "consejo": "Melhor três ou quatro bem escolhidas do que vinte. Sempre dá para adicionar mais."
       },
       "compartir": {
-        "nombre": "Pronta!",
+        "nombre": "Divulgar",
         "titulo": "Sua página já pode ser mostrada",
         "texto": "Agora é divulgar: veja como ficou e baixe o dossiê para mandar a cinco empresas da sua região.",
         "verPagina": "Ver minha página",

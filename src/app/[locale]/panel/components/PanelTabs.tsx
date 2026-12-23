@@ -11,15 +11,18 @@ import { HistoriaForm } from "./HistoriaForm";
 import { IdentidadForm } from "./IdentidadForm";
 import { InstalacionesForm } from "./InstalacionesForm";
 import { NivelDeportivoForm } from "./NivelDeportivoForm";
+import type { PaginaDelClub } from "./IdentidadForm";
 
 export function PanelTabs({
   userId,
   perfil,
   equipos,
+  paginaDelClub = null,
 }: {
   userId: string;
   perfil: ClubProfile | null;
   equipos: ClubTeam[];
+  paginaDelClub?: PaginaDelClub | null;
 }) {
   const t = useTranslations("panel.menu");
   const contenedor = useRef<HTMLDivElement>(null);
@@ -165,7 +168,7 @@ export function PanelTabs({
           </p>
         )}
 
-        {pestanaActiva === "identidad" && <IdentidadForm userId={userId} perfil={perfil} />}
+        {pestanaActiva === "identidad" && <IdentidadForm userId={userId} perfil={perfil} paginaDelClub={paginaDelClub} />}
         {pestanaActiva === "nivel" && perfilCreado && (
           <NivelDeportivoForm perfil={perfil} userId={userId} />
         )}
