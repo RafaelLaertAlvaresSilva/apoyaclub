@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { grafoDePreguntas } from "@/lib/datos-estructurados";
+import { preguntasConLaCampana, type PreguntaFrecuente } from "@/lib/faq-clubes";
 import { Link } from "@/i18n/navigation";
 import { Header } from "@/components/Header";
 import { VideoDeLaPortada } from "../components/VideoDeLaPortada";
@@ -57,8 +58,11 @@ export default async function ParaClubesPage() {
   const locale = await getLocale();
   const tMenu = await getTranslations("home.paraClubes.menu");
   const t = await getTranslations("home");
-  const preguntas = t.raw("faq.preguntas") as { pregunta: string; respuesta: string }[];
   const boton = await botonPrincipalSegunPlazas();
+  const preguntas = preguntasConLaCampana(
+    t.raw("faq.preguntas") as PreguntaFrecuente[],
+    boton.piloto ? t("faq.respuestaPrecioCampana") : null,
+  );
 
   return (
     <div className="flex flex-1 flex-col bg-zinc-50">

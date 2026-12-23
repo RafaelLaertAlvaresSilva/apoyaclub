@@ -321,6 +321,36 @@
         "texto": "Your notebook of who you're going to pitch to, sorted by where each name comes from: the club's families, whoever already sponsors a rival, local shops. With each one's status and the next step noted down."
       },
       {
+        "clave": "buscar-negocios",
+        "titulo": "Find businesses nearby",
+        "corto": "Local businesses, with their phone number.",
+        "texto": "Choose the kind of business you want (cafés, garages, opticians…) and the ones near you appear, with their phone number and Google rating. Add them to your list in one click."
+      },
+      {
+        "clave": "correos",
+        "titulo": "Emails ready to send",
+        "corto": "A message for every situation.",
+        "texto": "For a business that knows you and one that doesn't, to ask for a service, follow up, reply, renew or keep the door open when they say no. Adapt them to your voice and send."
+      },
+      {
+        "clave": "contrato",
+        "titulo": "Sponsorship contract",
+        "corto": "A template with your club's details.",
+        "texto": "A contract template filled in with the club's and the sponsor's details, in Word or PDF, to review with your accountant. And a place to keep contracts and invoices."
+      },
+      {
+        "clave": "renovaciones",
+        "titulo": "Renewals",
+        "corto": "When each deal ends and when to write.",
+        "texto": "How long each sponsorship lasts, what you agreed and when it's time to talk, with the renewal message already drafted. Almost no sponsor is lost because they say no: they're lost because nobody asked again."
+      },
+      {
+        "clave": "enlazar",
+        "titulo": "Link and badge for your website",
+        "corto": "For your website and Instagram.",
+        "texto": "Your page's link, a line for your Instagram bio and a «Support us on ApoyaClub» button for the club's website: businesses that already follow you can see how to sponsor you."
+      },
+      {
         "clave": "accion-social",
         "titulo": "The club's community work",
         "corto": "What your club does off the pitch.",
@@ -522,7 +552,11 @@
       "Tasks with your sponsors",
       "Sponsorship report for each business",
       "Visit and contact statistics",
-      "Who to write to: your list of businesses, with follow-up"
+      "Who to write to: your list of businesses, with follow-up",
+      "Find businesses near your club, with their phone number",
+      "Emails drafted for every situation",
+      "Sponsorship contract and renewal reminders",
+      "Link and badge for your website and Instagram"
     ],
     "cta": "Try 1 month free",
     "subtitulo": "The same product in all three. The only thing that changes is how you pay.",
@@ -553,6 +587,7 @@
   },
   "faq": {
     "titulo": "Frequently asked questions",
+    "respuestaPrecioCampana": "While places last, until 31 January, your club gets 6 months free, with no card and no commitment. After that you choose how to pay: €199/year on the Founder plan (only for the first 50 places, with the price frozen), €249/year per season, or €29.90/month with no commitment. VAT is included in all three and the product is the same.",
     "preguntas": [
       {
         "pregunta": "What exactly is ApoyaClub?",
@@ -560,10 +595,11 @@
       },
       {
         "pregunta": "Does ApoyaClub find businesses for me?",
-        "respuesta": "No, and it's worth being clear about it: you approach the businesses, because you're the one who knows your area and the people in it. What ApoyaClub does is make sure that approach has something behind it —a serious page, a sponsorship pack in one click, a price you can defend— and that it doesn't fall apart afterwards: what you've promised each business, whether it's done, and a report to show them when it's time to renew."
+        "respuesta": "No, and it's worth being clear about it: you approach the businesses, because you're the one who knows your area and the people in it. What ApoyaClub does is make sure that approach has something behind it —a serious page, a sponsorship pack in one click, a price you can defend— and that it doesn't fall apart afterwards: what you've promised each business, whether it's done, and a report to show them when it's time to renew. We do make it easier: from your dashboard you can find businesses near your club, with their phone number, and write to them with a message that's already drafted."
       },
       {
         "pregunta": "How much does it cost for a club?",
+        "clave": "precio",
         "respuesta": "The first month is free. After that you choose how to pay: €199/year on the Founder plan (only for the first 50 places, with the price frozen), €249/year per season, or €29.90/month with no commitment. VAT is included in all three and the product is the same."
       },
       {

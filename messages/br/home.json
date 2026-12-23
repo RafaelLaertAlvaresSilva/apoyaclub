@@ -321,6 +321,36 @@
         "texto": "O caderno de para quem você vai propor algo, ordenado pela origem de cada nome: as famílias do clube, quem já patrocina um rival, o comércio da região. Com o status de cada uma e o próximo passo anotado."
       },
       {
+        "clave": "buscar-negocios",
+        "titulo": "Buscar negócios perto",
+        "corto": "Comércios da sua região, com o telefone.",
+        "texto": "Você escolhe que tipo de negócio quer (cafés, oficinas, óticas…) e aparecem os da sua região, com o telefone e a nota do Google. Você os adiciona à sua lista com um clique."
+      },
+      {
+        "clave": "correos",
+        "titulo": "E-mails já prontos",
+        "corto": "Uma mensagem para cada situação.",
+        "texto": "Para a empresa que já conhece o clube e para a que não conhece, para pedir um serviço, insistir, responder, renovar ou se despedir quando dizem não. Você adapta ao seu jeito e envia."
+      },
+      {
+        "clave": "contrato",
+        "titulo": "Contrato de patrocínio",
+        "corto": "Um modelo com os dados do seu clube.",
+        "texto": "Um modelo de contrato preenchido com os dados do clube e do patrocinador, em Word ou em PDF, para revisar com o seu contador. E um lugar para guardar contratos e notas fiscais."
+      },
+      {
+        "clave": "renovaciones",
+        "titulo": "Renovações",
+        "corto": "Quando vence cada acordo e quando escrever.",
+        "texto": "Até quando vai cada patrocínio, o que foi combinado e quando é hora de conversar, com a mensagem de renovação já pronta. Quase nenhum patrocinador se perde porque diz não: perde-se porque ninguém voltou a perguntar."
+      },
+      {
+        "clave": "enlazar",
+        "titulo": "Link e selo para o seu site",
+        "corto": "Para o seu site e o seu Instagram.",
+        "texto": "O link da sua página, um texto para a bio do Instagram e um botão «Apoie-nos no ApoyaClub» para o site do clube: as empresas que já seguem vocês veem como patrocinar."
+      },
+      {
         "clave": "accion-social",
         "titulo": "Ação social do clube",
         "corto": "O que o seu clube faz fora de campo.",
@@ -522,7 +552,11 @@
       "Tarefas com os seus patrocinadores",
       "Relatório de patrocínio para cada empresa",
       "Estatísticas de visitas e contatos",
-      "A quem escrever: a sua lista de empresas, com acompanhamento"
+      "A quem escrever: a sua lista de empresas, com acompanhamento",
+      "Buscar negócios perto do seu clube, com o telefone",
+      "E-mails já prontos para cada situação",
+      "Contrato de patrocínio e avisos de renovação",
+      "Link e selo para o seu site e o seu Instagram"
     ],
     "cta": "Experimente 1 mês grátis",
     "subtitulo": "O mesmo produto nos três. A única coisa que muda é a forma de pagar.",
@@ -553,6 +587,7 @@
   },
   "faq": {
     "titulo": "Perguntas frequentes",
+    "respuestaPrecioCampana": "Enquanto houver vagas, o seu clube tem 6 meses grátis, sem cartão e sem fidelidade. Depois você escolhe como pagar: R$ 590/ano com o plano Fundador (só para os primeiros 50 clubes do Brasil, com o preço congelado), R$ 790/ano no plano anual ou R$ 89/mês sem fidelidade. O produto é o mesmo nos três.",
     "preguntas": [
       {
         "pregunta": "O que é exatamente o ApoyaClub?",
@@ -560,10 +595,11 @@
       },
       {
         "pregunta": "O ApoyaClub procura as empresas por mim?",
-        "respuesta": "Não, e convém dizê-lo claramente: é você quem se dirige às empresas, porque é você quem conhece o seu bairro e as pessoas do seu bairro. O que o ApoyaClub faz é garantir que essa abordagem tem algo por trás —uma página séria, um dossiê num clique, um preço que consegue defender— e que depois não se perde: o que prometeu a cada empresa, se está feito, e um relatório para lhe mostrar quando chegar a hora de renovar."
+        "respuesta": "Não, e convém dizê-lo claramente: é você quem se dirige às empresas, porque é você quem conhece o seu bairro e as pessoas do seu bairro. O que o ApoyaClub faz é garantir que essa abordagem tem algo por trás —uma página séria, um dossiê num clique, um preço que consegue defender— e que depois não se perde: o que prometeu a cada empresa, se está feito, e um relatório para lhe mostrar quando chegar a hora de renovar. Mas a gente facilita: no painel você busca negócios perto do seu clube, com o telefone, e escreve para eles com uma mensagem já pronta."
       },
       {
         "pregunta": "Quanto custa para um clube?",
+        "clave": "precio",
         "respuesta": "O primeiro mês é grátis. Depois você escolhe como pagar: R$ 590/ano com o plano Fundador (só para os primeiros 50 clubes do Brasil, com o preço congelado), R$ 790/ano no plano anual ou R$ 89/mês sem fidelidade. O produto é o mesmo nos três."
       },
       {

@@ -31,10 +31,13 @@ describe("las herramientas de la página para clubes", () => {
     texto: string;
   }[];
 
-  it("siguen siendo doce", () => {
+  it("siguen siendo diecisiete", () => {
     // Escrito a mano a propósito: si alguien añade o quita una, que se
-    // entere y mire si el resto sigue cuadrando.
-    expect(lista).toHaveLength(12);
+    // entere y mire si el resto sigue cuadrando (la rejilla del
+    // ordenador cuenta con nueve pequeñas de tres en tres). El
+    // 24/12/2026 se añadieron buscar negocios, correos, contrato,
+    // renovaciones y enlace.
+    expect(lista).toHaveLength(17);
   });
 
   it("cada una tiene clave, título, línea corta y párrafo largo", () => {

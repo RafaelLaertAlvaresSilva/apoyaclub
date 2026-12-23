@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { origenDeCampana } from "@/lib/piloto";
+import { botonPrincipalSegunPlazas } from "../../components/AvisoSeisMeses";
 import { RegistroClubForm } from "./RegistroClubForm";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,6 +23,10 @@ export default async function RegistroClubPage({
   // Desde apoyaclub.com/6mesesgratis: el formulario lo dice arriba y manda la
   // marca. Si ya no quedan plazas lo decide el servidor al registrar.
   // `a` = de qué anuncio de la campaña llega (ver `origenDeCampana`).
+  // Mientras queden plazas, el formulario anuncia los 6 meses aunque se
+  // llegue desde la cabecera o el pie (sin `?piloto=1`): el registro los
+  // da igual (ver `actions.ts`), y decía «el primer mes es gratis».
   const { piloto, a } = await searchParams;
-  return <RegistroClubForm piloto={piloto === "1"} origen={origenDeCampana(a)} />;
+  const quedanPlazas = (await botonPrincipalSegunPlazas()).piloto;
+  return <RegistroClubForm piloto={piloto === "1" || quedanPlazas} origen={origenDeCampana(a)} />;
 }

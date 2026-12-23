@@ -27,9 +27,11 @@ export async function registrarClub(
   const aceptaTerminos = formData.get("aceptaTerminos") === "on";
   // Opcional y desmarcado: permiso para enseñar su escudo en la portada.
   const escudoEnPortada = formData.get("escudoEnPortada") === "on";
-  // Viene de apoyaclub.com/6mesesgratis (la campaña): 6 meses gratis si
-  // quedan plazas. Se comprueba aquí, no en el navegador.
-  const quierePiloto = formData.get("piloto") === "1";
+  // 6 meses gratis si quedan plazas del país del club, venga de donde
+  // venga (Rafael, 24/12/2026). Antes solo se daban a quien llegaba
+  // desde apoyaclub.com/6mesesgratis: quien se registraba desde la
+  // cabecera, el pie o «Crea tu cuenta» se quedaba con un mes aunque
+  // quedaran plazas. Se comprueba aquí, no en el navegador.
   // De qué anuncio de la campaña llega, si llega de uno (?a=A).
   const origen = origenDeCampana(formData.get("origen"));
 
@@ -75,7 +77,7 @@ export async function registrarClub(
   if (data.user) {
     try {
       const admin = createAdminClient();
-      const piloto = quierePiloto && ((await plazasPilotoDisponibles(admin, pais)) ?? 0) > 0;
+      const piloto = ((await plazasPilotoDisponibles(admin, pais)) ?? 0) > 0;
       await admin.auth.admin.updateUserById(data.user.id, {
         // `piloto` también aquí y no en `user_metadata`: el propio
         // usuario puede cambiar su `user_metadata`, y así se daría 6

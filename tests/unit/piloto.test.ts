@@ -42,6 +42,9 @@ describe("programa piloto (migración 0057)", () => {
     // Y solo si quedan plazas, las del país del club (migración 0058),
     // y no ha pasado la fecha de fin (`plazasPilotoDisponibles`).
     expect(accion).toContain("plazasPilotoDisponibles(admin, pais)");
+    // Y se dan vengas de donde vengas (24/12/2026): no depende de una
+    // marca del formulario, que solo ponía la página de la campaña.
+    expect(accion).not.toContain('formData.get("piloto")');
     // Ni el piloto ni el anuncio en los datos que manda el registro
     // (`data` de signUp = user_metadata, que el usuario sí puede cambiar).
     expect(accion).not.toMatch(/(?<!app_meta)data:\s*\{[^}]*(piloto|origen)/);

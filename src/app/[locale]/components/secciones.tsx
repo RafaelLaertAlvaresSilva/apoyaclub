@@ -11,6 +11,7 @@ import { QuePuedesOfrecer } from "./QuePuedesOfrecer";
 import { DemoDelBuscador } from "./DemoDelBuscador";
 import { botonPrincipalSegunPlazas } from "./AvisoSeisMeses";
 import { plazasFundadorLibres } from "@/lib/plazas-fundador";
+import { preguntasConLaCampana, type PreguntaFrecuente } from "@/lib/faq-clubes";
 import { paisDelIdioma } from "@/lib/paises";
 
 /**
@@ -81,6 +82,16 @@ const ICONO_DE_HERRAMIENTA: Record<string, string> = {
     "M3 6h11v11H3zM14 10h4l3 3v4h-7zM7.5 17a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0M16 17a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0",
   // Tu página: una ventana de navegador.
   pagina: "M3 5h18v14H3zM3 9h18M6.5 7h.01M9 7h.01",
+  // Buscar negocios cerca: una chincheta de mapa.
+  "buscar-negocios": "M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12ZM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5",
+  // Correos ya redactados: un bocadillo con renglones.
+  correos: "M4 5h16v11H9l-5 4zM8 9h8M8 12h5",
+  // Contrato: una hoja con la firma abajo.
+  contrato: "M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14h7M9 18c1-1.2 2-1.2 3 0s2 1.2 3 0",
+  // Renovaciones: dos flechas en círculo.
+  renovaciones: "M20 11a8 8 0 0 0-14.5-4.5M4 4v3h3M4 13a8 8 0 0 0 14.5 4.5M20 20v-3h-3",
+  // Enlace y sello: dos eslabones.
+  enlazar: "M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1",
   // Las dos que siguen no son herramientas del panel: son para las
   // pastillas del hero, que comparten este mismo mapa.
   // Ideas: una bombilla.
@@ -1723,8 +1734,9 @@ export async function SeccionPanelYHerramientas() {
         {/* Rejilla de tamaños distintos (12 columnas en el ordenador):
             el dossier en grande, ocupando dos filas, porque es lo que
             más vende; luego dos filas de tres y una de cuatro. Las
-            tarjetas que no tienen sitio asignado aquí caen en una de
-            cuatro columnas. En el teléfono es una sola columna y los
+            tarjetas que no tienen sitio asignado aquí van de tres en
+            tres (cuatro columnas cada una): con las cinco nuevas del
+            24/12/2026 son nueve, tres filas justas. En el teléfono es una sola columna y los
             dibujos se esconden, salvo el del dossier: ahí la sección
             ya fue una vez la más larga de la página. */}
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:gap-5">
@@ -1732,7 +1744,7 @@ export async function SeccionPanelYHerramientas() {
             <div
               key={herramienta.clave}
               className={`flex flex-col rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-6 ${
-                CELDA_HERRAMIENTA[herramienta.clave] ?? "lg:col-span-3"
+                CELDA_HERRAMIENTA[herramienta.clave] ?? "lg:col-span-4"
               }`}
             >
               <details className="group">
@@ -2386,7 +2398,11 @@ export async function SeccionPrecio({ compacta = false }: { compacta?: boolean }
  * le resuelve la declaración. */
 export async function SeccionFaq({ limite }: { limite?: number } = {}) {
   const t = await getTranslations("home");
-  const todas = t.raw("faq.preguntas") as { pregunta: string; respuesta: string }[];
+  const campana = (await botonPrincipalSegunPlazas()).piloto;
+  const todas = preguntasConLaCampana(
+    t.raw("faq.preguntas") as PreguntaFrecuente[],
+    campana ? t("faq.respuestaPrecioCampana") : null,
+  );
   const preguntas = limite ? todas.slice(0, limite) : todas;
   const hayMas = preguntas.length < todas.length;
 
