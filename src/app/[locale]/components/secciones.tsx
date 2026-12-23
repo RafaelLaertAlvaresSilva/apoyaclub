@@ -10,6 +10,8 @@ import { FormularioContacto } from "./FormularioContacto";
 import { QuePuedesOfrecer } from "./QuePuedesOfrecer";
 import { DemoDelBuscador } from "./DemoDelBuscador";
 import { botonPrincipalSegunPlazas } from "./AvisoSeisMeses";
+import { plazasFundadorLibres } from "@/lib/plazas-fundador";
+import { paisDelIdioma } from "@/lib/paises";
 
 /**
  * Las secciones largas de la portada, sueltas.
@@ -2228,6 +2230,13 @@ export async function SeccionPrecio({ compacta = false }: { compacta?: boolean }
   // decir «Primer mes gratis» con la franja de arriba diciendo otra cosa
   // (Rafael, 20/12/2026). Cuando se acaban, vuelve sola a lo de siempre.
   const boton = await botonPrincipalSegunPlazas();
+  // Mientras queden plazas de fundador, la tarjeta resaltada es la del
+  // fundador, como en la suscripción del panel (Rafael, 24/12/2026): es
+  // la más barata y la que se acaba. Sin plazas, o si no se puede
+  // saber, vuelve a resaltarse la de temporada.
+  const quedanFundador = ((await plazasFundadorLibres(paisDelIdioma(locale))) ?? 0) > 0;
+  const resaltado = (plan: (typeof PLANES_EN_ORDEN)[number]) =>
+    quedanFundador ? plan.limitado === true : plan.destacado === true;
   const franja = boton.piloto
     ? franjaBase.map((b) =>
         b.clave === "segura"
@@ -2279,7 +2288,7 @@ export async function SeccionPrecio({ compacta = false }: { compacta?: boolean }
             <div
               key={plan.id}
               className={`flex h-full flex-col rounded-3xl bg-white p-8 ${
-                plan.destacado
+                resaltado(plan)
                   ? "border-2 border-brand-teal shadow-xl shadow-brand-teal/15"
                   : "border border-zinc-200 shadow-sm"
               }`}
@@ -2313,7 +2322,7 @@ export async function SeccionPrecio({ compacta = false }: { compacta?: boolean }
               <Link
                 href={boton.href}
                 className={`mt-auto inline-flex w-full items-center justify-center rounded-2xl px-6 py-4 text-base font-bold transition-colors ${
-                  plan.destacado
+                  resaltado(plan)
                     ? "bg-brand-teal-dark text-sobre-color shadow-lg shadow-brand-teal/30 hover:bg-brand-navy"
                     : "border border-zinc-300 text-titular hover:bg-zinc-50"
                 }`}
