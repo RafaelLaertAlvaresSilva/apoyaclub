@@ -8,17 +8,28 @@ import { TextoGuia } from "./TextoGuia";
  * los recuadros rompen el ritmo para que la guía no sea un muro de
  * párrafos.
  */
-export function BloquesGuia({ bloques, paraEmpresas = false }: { bloques: Bloque[]; paraEmpresas?: boolean }) {
+/** `campana`: si quedan plazas de los 6 meses gratis. Sin ella, las
+ * llamadas dicen el mes gratis de siempre (antes decían «6 meses»
+ * siempre, también cuando la promoción hubiera terminado). */
+export function BloquesGuia({
+  bloques,
+  paraEmpresas = false,
+  campana = true,
+}: {
+  bloques: Bloque[];
+  paraEmpresas?: boolean;
+  campana?: boolean;
+}) {
   return (
     <div className="text-[1.0625rem] leading-[1.8] text-zinc-700">
       {bloques.map((bloque, i) => (
-        <BloqueGuia key={i} bloque={bloque} paraEmpresas={paraEmpresas} />
+        <BloqueGuia key={i} bloque={bloque} paraEmpresas={paraEmpresas} campana={campana} />
       ))}
     </div>
   );
 }
 
-function BloqueGuia({ bloque, paraEmpresas }: { bloque: Bloque; paraEmpresas: boolean }) {
+function BloqueGuia({ bloque, paraEmpresas, campana }: { bloque: Bloque; paraEmpresas: boolean; campana: boolean }) {
   switch (bloque.tipo) {
     case "parrafo":
       return (
@@ -184,14 +195,14 @@ function BloqueGuia({ bloque, paraEmpresas }: { bloque: Bloque; paraEmpresas: bo
       return (
         <aside className="mt-10 overflow-hidden rounded-3xl bg-brand-navy-dark p-7 text-sobre-color shadow-xl shadow-brand-navy/20 sm:p-8">
           <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">
-            {paraEmpresas ? "ApoyaClub · Gratis para empresas" : "ApoyaClub · 6 meses gratis"}
+            {paraEmpresas ? "ApoyaClub · Gratis para empresas" : campana ? "ApoyaClub · 6 meses gratis" : "ApoyaClub · 1 mes gratis"}
           </p>
           <p className="mt-2 text-xl font-extrabold leading-snug sm:text-2xl">{bloque.titulo}</p>
           <p className="mt-2 text-[1rem] leading-relaxed text-sobre-color/75">{bloque.texto}</p>
           {/* Las guías para empresas no venden la suscripción de los clubes:
               llevan al buscador, que es gratis y sin cuenta. */}
           <Link
-            href={paraEmpresas ? "/buscar" : "/6mesesgratis?a=GUIA"}
+            href={paraEmpresas ? "/buscar" : campana ? "/6mesesgratis?a=GUIA" : "/registro-club"}
             className="mt-5 inline-flex min-h-11 items-center rounded-full bg-accion px-6 font-bold text-sobre-color hover:bg-accion-fuerte"
           >
             {paraEmpresas ? "Buscar clubes →" : "Empieza gratis →"}

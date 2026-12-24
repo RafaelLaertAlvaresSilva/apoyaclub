@@ -20,6 +20,7 @@ import {
   palabrasDe,
 } from "@/lib/guias";
 import { BloquesGuia } from "../components/BloquesGuia";
+import { botonPrincipalSegunPlazas } from "../../components/AvisoSeisMeses";
 import { TarjetaDeGuia } from "../components/TarjetaDeGuia";
 
 /**
@@ -32,6 +33,11 @@ import { TarjetaDeGuia } from "../components/TarjetaDeGuia";
  */
 
 type Parametros = { params: Promise<{ locale: string; slug: string }> };
+
+// Una vez por hora se vuelve a mirar si quedan plazas de los 6 meses
+// gratis: las guías son estáticas y, sin esto, seguirían anunciándolos
+// después del 31 de enero o con las plazas cubiertas.
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return GUIAS.map((g) => ({ slug: g.slug }));
@@ -69,6 +75,7 @@ export default async function PaginaDeGuia({ params }: Parametros) {
   // Las guías para empresas llevan al buscador de clubes (gratis y sin
   // cuenta), no a la suscripción de los clubes.
   const paraEmpresas = guia.categoria === "empresas";
+  const campana = (await botonPrincipalSegunPlazas()).piloto;
   const llamada = paraEmpresas
     ? {
         href: "/buscar",
@@ -82,15 +89,16 @@ export default async function PaginaDeGuia({ params }: Parametros) {
         finalBoton: "Buscar clubes",
       }
     : {
-        href: "/6mesesgratis?a=GUIA",
+        href: campana ? "/6mesesgratis?a=GUIA" : "/registro-club",
         lateralTitulo: "Consigue tus patrocinadores con ApoyaClub",
-        lateralTexto: "Página del club, más de 150 ideas, un dossier para cada empresa y el seguimiento de cada patrocinador.",
-        lateralBoton: "6 meses gratis →",
+        lateralTexto: "Página del club, más de 100 ideas, un dossier para cada empresa y el seguimiento de cada patrocinador.",
+        lateralBoton: campana ? "6 meses gratis →" : "Prueba 1 mes gratis →",
         finalAntetitulo: "Para clubes deportivos",
         finalTitulo: "Pon en práctica esta guía con ApoyaClub",
         finalTexto:
-          "Crea la página de tu club, elige tus oportunidades de patrocinio, prepara un dossier para cada empresa y lleva el seguimiento de tus patrocinadores. Los primeros clubes tienen 6 meses gratis.",
-        finalBoton: "Quiero mis 6 meses gratis",
+          "Crea la página de tu club, elige tus oportunidades de patrocinio, prepara un dossier para cada empresa y lleva el seguimiento de tus patrocinadores." +
+          (campana ? " Los primeros clubes tienen 6 meses gratis." : " El primer mes es gratis."),
+        finalBoton: campana ? "Quiero mis 6 meses gratis" : "Empieza tu mes gratis",
       };
 
   const indice = indiceDe(guia);
@@ -206,7 +214,7 @@ export default async function PaginaDeGuia({ params }: Parametros) {
               </details>
 
               <div className="mt-12">
-                <BloquesGuia bloques={guia.cuerpo} paraEmpresas={paraEmpresas} />
+                <BloquesGuia bloques={guia.cuerpo} paraEmpresas={paraEmpresas} campana={campana} />
               </div>
 
               {/* ============ PREGUNTAS FRECUENTES ============ */}

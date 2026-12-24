@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { GUIAS, NOMBRE_CATEGORIA, hayGuiasEn, type CategoriaDeGuia } from "@/lib/guias";
 import Image from "next/image";
 import { TarjetaDeGuia } from "./components/TarjetaDeGuia";
+import { botonPrincipalSegunPlazas } from "../components/AvisoSeisMeses";
 
 /**
  * El índice de las guías: la más reciente en grande y el resto por tema.
@@ -63,6 +64,7 @@ function esTema(valor: string | undefined): valor is CategoriaDeGuia {
 }
 
 export default async function IndiceDeGuias({ searchParams }: { searchParams: Promise<{ tema?: string }> }) {
+  const campana = (await botonPrincipalSegunPlazas()).piloto;
   const locale = await getLocale();
   if (!hayGuiasEn(locale)) permanentRedirect("/es/guias");
 
@@ -192,11 +194,12 @@ export default async function IndiceDeGuias({ searchParams }: { searchParams: Pr
               ApoyaClub te ayuda a poner en práctica estas guías: página del club, oportunidades de patrocinio, un dossier
               para cada empresa y el seguimiento de cada patrocinador.
             </p>
+            {/* Los 6 meses solo mientras queden plazas; después, el mes de siempre. */}
             <Link
-              href="/6mesesgratis?a=GUIA"
+              href={campana ? "/6mesesgratis?a=GUIA" : "/registro-club"}
               className="mt-8 inline-flex min-h-12 items-center rounded-full bg-accion px-8 text-lg font-bold text-sobre-color hover:bg-accion-fuerte"
             >
-              Empieza con 6 meses gratis
+              {campana ? "Empieza con 6 meses gratis" : "Empieza con un mes gratis"}
             </Link>
           </div>
         </section>

@@ -120,7 +120,7 @@ function guiaDeDeporte(d: DatosDeporte): Guia {
       tipo: "llamada",
       titulo: `Prepara los patrocinios de tu club de ${d.nombre} con ApoyaClub`,
       texto:
-        "Tu página de club, las ideas de patrocinio, un dossier para cada empresa y el seguimiento de lo que prometes, en un solo sitio. Los primeros clubes tienen 6 meses gratis.",
+        "Tu página de club, las ideas de patrocinio, un dossier para cada empresa y el seguimiento de lo que prometes, en un solo sitio.",
     },
     { tipo: "apartado", id: "ejemplo", antetitulo: "Antes de empezar", titulo: "Así se vería la página de tu club" },
     {
