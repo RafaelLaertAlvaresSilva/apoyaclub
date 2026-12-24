@@ -1,4 +1,5 @@
 import { NIVELES_PATROCINADOR, etiquetaNivelPatrocinador } from "@/lib/types";
+import { enlacesDeRedes } from "@/lib/redes-sociales";
 import type {
   ClubProfile,
   ClubSponsor,
@@ -130,7 +131,8 @@ export function clubRowToProfile(row: ClubRow): ClubProfile {
     facilitiesAddress: row.facilities_address ?? null,
     facilitiesPhotos: row.facilities_photos ?? [],
     website: row.website,
-    socialLinks: row.social_links ?? {},
+    // Arregladas al leer, también las que ya estaban guardadas como «@usuario».
+    socialLinks: enlacesDeRedes(row.social_links ?? {}),
     description: row.description,
     logoUrl: row.logo_url,
     coverUrl: row.cover_url ?? null,
