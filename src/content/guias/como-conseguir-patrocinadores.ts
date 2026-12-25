@@ -104,7 +104,7 @@ export const comoConseguirPatrocinadores: Guia = {
       tipo: "consejo",
       titulo: "No inventes ni redondees hacia arriba",
       texto:
-        "Si un día la empresa va a un partido y ve 40 personas donde le dijiste 400, has perdido el patrocinio y la confianza. Mejor un dato modesto y verdadero que uno grande que no se sostiene.",
+        "Si un día la empresa va a un partido y ve 40 personas donde le dijiste 400, has perdido el patrocinio y la confianza. Mejor un dato modesto y verdadero que uno grande que no se sostiene. Y si tus números son pequeños, empieza por darte a conocer: lo explicamos en [cómo promocionar un club deportivo](/guias/como-promocionar-un-club-deportivo).",
     },
     {
       tipo: "apartado",
@@ -424,6 +424,6 @@ export const comoConseguirPatrocinadores: Guia = {
     "como-conseguir-que-el-patrocinador-renueve",
     "ideas-de-patrocinio-para-clubes-deportivos",
     "como-hacer-un-dossier-de-patrocinio-deportivo",
-    "por-que-patrocinar-un-club-deportivo-de-tu-barrio",
+    "como-promocionar-un-club-deportivo",
   ],
 };
