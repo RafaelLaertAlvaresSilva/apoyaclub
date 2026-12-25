@@ -1,5 +1,19 @@
 import type { Guia } from "@/lib/guias/tipos";
 
+/**
+ * Guía principal para clubes (la que apunta a «conseguir patrocinio
+ * deportivo»). Reforzada el 26/12/2026: resumen de los 7 pasos, datos con
+ * fuente, forma de medir para la empresa y preguntas de Search Console.
+ *
+ * Fuentes (abiertas el 26/12/2026):
+ * - CSD, Estadística de Deporte Federado 2025: 4.381,2 mil licencias
+ *   federadas en 2025. (El número de clubes no se usa: bajó por un cambio
+ *   en el registro, lo dice la propia estadística.)
+ *   https://www.educacionfpydeportes.gob.es/va/dam/jcr:502bb031-390e-4eb7-8152-866d1c9a9632/estadistica-de-deporte-federado-2025.pdf
+ * - Nielsen, Global Trust in Advertising 2015: el 83 % confía en las
+ *   recomendaciones de amigos y familia.
+ *   https://www.nielsen.com/insights/2015/global-trust-in-advertising/
+ */
 export const comoConseguirPatrocinadores: Guia = {
   slug: "como-conseguir-patrocinadores-para-un-club-deportivo",
   categoria: "clubes",
@@ -12,7 +26,7 @@ export const comoConseguirPatrocinadores: Guia = {
   portada: "/guias/como-conseguir-patrocinadores.webp",
   portadaAlt: "El dueño de un negocio local, sonriente en la grada de un pabellón, con la camiseta del equipo que patrocina",
   publicada: "2026-11-25",
-  actualizada: "2026-12-18",
+  actualizada: "2026-12-26",
   resumen: [
     "Para conseguir patrocinio deportivo hay que cambiar el enfoque: una empresa no patrocina para «ayudar», sino para llegar a las familias de su zona y que la recuerden. Tu trabajo es enseñarle qué recibe a cambio.",
     "Haz inventario de lo que tiene tu club (jugadores, familias, partidos, redes, eventos) y conviértelo en propuestas concretas: la equipación del infantil, el torneo de Navidad, tres publicaciones en redes.",
@@ -20,6 +34,20 @@ export const comoConseguirPatrocinadores: Guia = {
     "Lo que hace que un patrocinador repita es que vea lo que ha recibido: cumple lo prometido, guarda las pruebas y enséñaselas antes de pedir la renovación.",
   ],
   cuerpo: [
+    { tipo: "parrafo", texto: "**Los siete pasos, de un vistazo** (abajo tienes cada uno explicado, con ejemplos):" },
+    {
+      tipo: "lista",
+      numerada: true,
+      elementos: [
+        "**Haz inventario** de lo que tiene tu club: equipos, familias, partidos, redes y eventos.",
+        "**Conviértelo en propuestas concretas**, de distintos tamaños, que digan qué recibe la empresa.",
+        "**Empieza por quien ya te conoce**: familias del club y comercios del barrio.",
+        "**Prepara un dossier distinto** para cada empresa.",
+        "**Pide en persona** o con un mensaje corto y una propuesta concreta.",
+        "**Cierra el acuerdo por escrito.**",
+        "**Cumple, demuéstralo y pide la renovación** con tiempo.",
+      ],
+    },
     {
       tipo: "apartado",
       id: "que-busca-una-empresa",
@@ -35,6 +63,11 @@ export const comoConseguirPatrocinadores: Guia = {
       tipo: "parrafo",
       texto:
         "Un negocio de barrio que patrocina a un club busca, sobre todo, tres cosas: que **las familias de la zona le conozcan** y le elijan, una **imagen de negocio cercano** que apoya a los niños y niñas del barrio, y una **relación** con un grupo de personas que compran, recomiendan y vuelven. Tu club tiene las tres. Solo hay que contarlo bien.",
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "Y no es poca gente: en España hay más de **4,3 millones de licencias federadas** ([Consejo Superior de Deportes, 2025](https://www.educacionfpydeportes.gob.es/va/dam/jcr:502bb031-390e-4eb7-8152-866d1c9a9632/estadistica-de-deporte-federado-2025.pdf)), y detrás de cada deportista de base hay una familia que compra en su barrio. Además, la recomendación de alguien conocido es la publicidad en la que más se confía: el 83 % de las personas confía en lo que le recomiendan amigos y familia ([Nielsen, 2015](https://www.nielsen.com/insights/2015/global-trust-in-advertising/)). Eso es justo lo que pasa en un club: las familias se recomiendan entre ellas los negocios que les apoyan.",
     },
     {
       tipo: "tarjetas",
@@ -101,6 +134,12 @@ export const comoConseguirPatrocinadores: Guia = {
       tipo: "parrafo",
       texto:
         "Los distintos tipos de patrocinio (en dinero o en especie, por niveles, para un equipo o para un evento) los tienes ordenados en [tipos de patrocinio deportivo](/guias/tipos-de-patrocinio-deportivo). Si no sabes por dónde empezar, en [ApoyaClub](/para-clubes) tienes más de 100 ideas de patrocinio: eliges las que encajan con tu club y decides las condiciones de cada una.",
+    },
+    {
+      tipo: "consejo",
+      titulo: "Dale a la empresa una forma de saber que le compensa",
+      texto:
+        "Lo que más convence a un comercio es poder contar lo que le trae el club. Propón un descuento o una ventaja solo para las familias del club: cada vez que alguien lo usa, la empresa sabe que llega por el patrocinio. Lo explicamos para las empresas en [cómo medir el retorno de un patrocinio](/guias/retorno-del-patrocinio-deportivo), y puedes enseñárselo.",
     },
     {
       tipo: "apartado",
@@ -272,7 +311,7 @@ export const comoConseguirPatrocinadores: Guia = {
       tipo: "consejo",
       titulo: "Pregunta a tu gestoría",
       texto:
-        "Cómo se factura el patrocinio y qué impuestos tiene depende de la forma jurídica de tu club y de la empresa. Antes de firmar el primero, consúltalo con quien os lleve las cuentas.",
+        "Cómo se factura el patrocinio y qué impuestos tiene depende de la forma jurídica de tu club y de la empresa. Antes de firmar el primero, consúltalo con quien os lleve las cuentas. Si es la empresa la que pregunta por los impuestos, mándale la guía de [ventajas fiscales del patrocinio deportivo](/guias/ventajas-fiscales-del-patrocinio-deportivo).",
     },
     {
       tipo: "apartado",
@@ -319,6 +358,16 @@ export const comoConseguirPatrocinadores: Guia = {
     },
   ],
   preguntas: [
+    {
+      pregunta: "Busco patrocinio deportivo para mi club: ¿por dónde empiezo?",
+      respuesta:
+        "Por apuntar lo que tiene tu club (equipos, familias, partidos, redes) y convertirlo en dos o tres propuestas concretas, por ejemplo la equipación de un equipo o el nombre de un torneo. Después, haz una lista de negocios cercanos, empezando por los de las familias del club, y ve a verlos con un dossier corto.",
+    },
+    {
+      pregunta: "¿Qué empresas suelen estar interesadas en patrocinar a un club deportivo?",
+      respuesta:
+        "Sobre todo negocios que quieren llegar a las familias de su zona: bares y restaurantes, panaderías, ópticas, clínicas de fisioterapia o dentales, academias, autoescuelas, talleres, inmobiliarias y gimnasios. También las empresas que ya patrocinan a otros clubes, porque ya creen en el patrocinio deportivo.",
+    },
     {
       pregunta: "¿Dónde puedo buscar patrocinio deportivo para mi club?",
       respuesta:
