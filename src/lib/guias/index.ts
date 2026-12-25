@@ -9,12 +9,16 @@ import { cuantoCobrarPatrocinio } from "@/content/guias/cuanto-cobrar-patrocinio
 import { queElPatrocinadorRenueve } from "@/content/guias/que-el-patrocinador-renueve";
 import { pedirPatrocinioPorCorreo } from "@/content/guias/pedir-patrocinio-por-correo";
 import { porQuePatrocinarUnClub, ventajasFiscalesDelPatrocinio } from "@/content/guias/para-empresas";
+import { retornoDelPatrocinio } from "@/content/guias/retorno-del-patrocinio";
+import { tiposDePatrocinio } from "@/content/guias/tipos-de-patrocinio";
 
 export type { Bloque, CategoriaDeGuia, Guia } from "./tipos";
 
 /** Las guías publicadas, de la más nueva a la más antigua. Una guía
  * nueva se añade aquí arriba. */
 export const GUIAS: Guia[] = [
+  tiposDePatrocinio,
+  retornoDelPatrocinio,
   comoHacerUnDossierDePatrocinio,
   comoConseguirPatrocinadores,
   pedirPatrocinioPorCorreo,

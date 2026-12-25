@@ -166,7 +166,7 @@ export const porQuePatrocinarUnClub: Guia = {
         "En ApoyaClub puedes buscar clubes por deporte y por localidad, ver lo que ofrece cada uno y escribirles directamente, gratis y sin registrarte. También puedes preguntar en los clubes donde juegan los hijos de tus empleados o clientes.",
     },
   ],
-  relacionadas: ["ventajas-fiscales-del-patrocinio-deportivo", "ideas-de-patrocinio-para-clubes-deportivos", "patrocinio-para-clubes-de-futbol"],
+  relacionadas: ["ventajas-fiscales-del-patrocinio-deportivo", "retorno-del-patrocinio-deportivo", "ideas-de-patrocinio-para-clubes-deportivos"],
 };
 
 export const ventajasFiscalesDelPatrocinio: Guia = {
@@ -285,6 +285,11 @@ export const ventajasFiscalesDelPatrocinio: Guia = {
         "**La donación es la que más desgrava**, pero solo con clubes acogidos a la Ley 49/2002, tu empresa no recibe publicidad a cambio y tiene un límite. **El patrocinio es lo que encaja con casi todos los clubes**: vale con cualquiera y tu empresa recibe algo a cambio, que es lo que hace que compense y que se renueve.",
     },
     {
+      tipo: "parrafo",
+      texto:
+        "Los impuestos son solo una parte de la cuenta. Para saber si el patrocinio te trae clientes y te compensa, mira [cómo medir el retorno de un patrocinio deportivo](/guias/retorno-del-patrocinio-deportivo).",
+    },
+    {
       tipo: "consejo",
       titulo: "Si tu empresa no puede recuperar el IVA",
       texto:
@@ -352,5 +357,5 @@ export const ventajasFiscalesDelPatrocinio: Guia = {
         "No. Solo las entidades acogidas a la Ley 49/2002: fundaciones, asociaciones declaradas de utilidad pública y federaciones deportivas, entre otras. Un club que no esté declarado de utilidad pública no da derecho a esa deducción.",
     },
   ],
-  relacionadas: ["por-que-patrocinar-un-club-deportivo-de-tu-barrio", "ideas-de-patrocinio-para-clubes-deportivos", "como-conseguir-patrocinadores-para-un-club-deportivo"],
+  relacionadas: ["retorno-del-patrocinio-deportivo", "por-que-patrocinar-un-club-deportivo-de-tu-barrio", "ideas-de-patrocinio-para-clubes-deportivos"],
 };
