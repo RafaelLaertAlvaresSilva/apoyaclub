@@ -18,25 +18,31 @@ import type { Guia } from "@/lib/guias/tipos";
  *   IPSI. La nota remite al gestor para los casos entre territorios.
  * - Lo del IVA y el convenio de colaboración sale de la guía fiscal
  *   (`para-empresas.ts`), donde están sus fuentes.
+ *
+ * 26/12/2026: modelo en Word para descargar (public/descargas/, se genera
+ * con el script de /home/claude/trabajo/contrato/gen.js) porque Search
+ * Console daba «modelo contrato patrocinio deportivo» en el puesto 31.
+ * Añade exclusividad, protección de datos y contacto, y un anexo con las
+ * contraprestaciones.
  */
 export const contratoDePatrocinio: Guia = {
   slug: "contrato-de-patrocinio-deportivo",
   categoria: "clubes",
   titulo: "Contrato de patrocinio deportivo: qué debe incluir y modelo para adaptar",
-  tituloSeo: "Contrato de patrocinio deportivo: cláusulas y modelo",
+  tituloSeo: "Modelo de contrato de patrocinio deportivo (Word gratis)",
   descripcion:
-    "Qué debe incluir un contrato de patrocinio entre un club deportivo y una empresa: cláusulas, IVA, fotos de menores y un modelo sencillo para adaptar con tu asesor.",
+    "Modelo de contrato de patrocinio deportivo en Word, gratis, y qué debe incluir: cláusulas, IVA, fotos de menores y contraprestaciones. Para adaptar con tu asesor.",
   entradilla:
-    "Un patrocinio que se cierra con un apretón de manos suele acabar en malentendidos: qué se prometió, cuándo se pagaba, si la lona iba en el campo o en la grada. Ponerlo por escrito no tiene que ser complicado. Aquí tienes lo que no puede faltar y un modelo sencillo para adaptar.",
+    "Un patrocinio que se cierra con un apretón de manos suele acabar en malentendidos: qué se prometió, cuándo se pagaba, si la lona iba en el campo o en la grada. Ponerlo por escrito no tiene que ser complicado. Aquí tienes lo que no puede faltar y un modelo en Word para descargar y adaptar.",
   portada: "/guias/contrato-de-patrocinio.webp",
   portadaAlt: "Resumen de la guía: cláusulas que no pueden faltar, modelo sencillo de contrato, IVA y factura, quién firma las fotos de menores y el aviso de que lo revise un asesor",
   publicada: "2026-12-19",
-  actualizada: "2026-12-20",
+  actualizada: "2026-12-26",
   resumen: [
     "El contrato de patrocinio deja por escrito qué aporta la empresa, qué recibe a cambio, durante cuánto tiempo y qué pasa si alguien no cumple.",
     "No hace falta un documento largo: dos o tres páginas claras bastan para la mayoría de los patrocinios de un club de base.",
     "El patrocinio publicitario lleva IVA, así que el club tiene que hacer factura. Y si salen fotos de jugadores menores, hace falta el consentimiento de las familias.",
-    "Usa el modelo como punto de partida y haz que lo revise un asesor o tu federación antes de firmarlo.",
+    "Descarga el modelo en Word, úsalo como punto de partida y haz que lo revise un asesor o tu federación antes de firmarlo.",
   ],
   cuerpo: [
     { tipo: "apartado", id: "que-es", antetitulo: "Lo básico", titulo: "Qué es un contrato de patrocinio" },
@@ -125,6 +131,12 @@ export const contratoDePatrocinio: Guia = {
         "Este modelo es un punto de partida para un patrocinio de una temporada. Cambia lo que está entre corchetes, borra lo que no aplique y **haz que lo revise un asesor antes de firmarlo**.",
     },
     {
+      tipo: "consejo",
+      titulo: "Descárgalo en Word, gratis",
+      texto:
+        "[Descargar el modelo de contrato de patrocinio deportivo (Word)](/descargas/modelo-contrato-patrocinio-deportivo.docx). Trae unas instrucciones para rellenarlo, el contrato completo (también con exclusividad, protección de datos y contacto) y un anexo para escribir cada contraprestación con detalle. No hace falta registrarse.",
+    },
+    {
       tipo: "ejemplo",
       titulo: "Contrato de patrocinio deportivo (modelo)",
       lineas: [
@@ -164,10 +176,15 @@ export const contratoDePatrocinio: Guia = {
       tipo: "llamada",
       titulo: "Lo acordado y lo cumplido, en un solo sitio",
       texto:
-        "En ApoyaClub apuntas lo que has acordado con cada patrocinador, vas marcando lo que cumples con su foto o su enlace, y al final de la temporada sale el informe para el patrocinador ya hecho.",
+        "En ApoyaClub el contrato sale ya rellenado con los datos del club y del patrocinador, en Word o en PDF, para revisarlo con vuestro gestor. Después apuntas lo acordado, vas marcando lo que cumples con su foto o su enlace, y al final de la temporada sale el informe para el patrocinador ya hecho.",
     },
   ],
   preguntas: [
+    {
+      pregunta: "¿Dónde descargo un modelo de contrato de patrocinio deportivo?",
+      respuesta:
+        "En esta misma guía tienes un modelo en Word, gratis y sin registrarte, con instrucciones para rellenarlo y un anexo para las contraprestaciones. Es un punto de partida: adáptalo a tu caso y haz que lo revise un asesor o tu federación antes de firmarlo.",
+    },
     {
       pregunta: "¿Es obligatorio firmar un contrato de patrocinio?",
       respuesta:

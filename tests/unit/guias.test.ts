@@ -45,6 +45,13 @@ describe("las guías publicadas", () => {
         const enlaces = [...JSON.stringify(guia).matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1]);
         for (const href of enlaces) expect(href).not.toMatch(/^\/(es|pt|en|br)\//);
       });
+
+      it("los archivos para descargar que enlaza existen en public/", () => {
+        const archivos = [...JSON.stringify(guia).matchAll(/\]\((\/[^)]*\.(?:docx|pdf))\)/g)].map((m) => m[1]);
+        for (const archivo of archivos) {
+          expect(existsSync(join(process.cwd(), "public", archivo)), `falta ${archivo}`).toBe(true);
+        }
+      });
     });
   }
 

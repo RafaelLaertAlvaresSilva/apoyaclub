@@ -47,6 +47,8 @@ describe("el middleware y los archivos estáticos", () => {
     // El manifiesto de la app (src/app/manifest.ts): se redirigía a
     // /es/manifest.webmanifest, que no existe (Search Console, dic. 2026).
     "/manifest.webmanifest",
+    // Los modelos para descargar desde las guías (dic. 2026).
+    "/descargas/modelo-contrato-patrocinio-deportivo.docx",
   ])("%s se sirve tal cual, sin pasar por el idioma", (ruta) => {
     expect(patron.test(ruta), `${ruta} acabaría redirigida a /es${ruta}`).toBe(false);
   });
