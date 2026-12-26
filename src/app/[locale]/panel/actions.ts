@@ -6,6 +6,7 @@ import type { User } from "@supabase/supabase-js";
 import { registrarConsentimiento } from "@/lib/consent";
 import { enviarEmailAvisoPatrocinador } from "@/lib/email/resend";
 import { geocodificarDireccion } from "@/lib/geocoding";
+import { paisDeLaCuenta } from "@/lib/paises";
 import { consumirLimite } from "@/lib/rate-limit";
 import { SITE_URL } from "@/lib/site";
 import { CONSENT_TYPES, LEGAL_VERSIONS } from "@/lib/legal";
@@ -192,7 +193,7 @@ export async function guardarIdentidad(
   // radio en km. Si Nominatim no responde, no se tocan `latitude`/
   // `longitude` (se quedan con lo que hubiera antes, si algo) en vez de
   // bloquear el guardado del resto del formulario.
-  const coordenadas = await geocodificarDireccion({ city, province, postalCode });
+  const coordenadas = await geocodificarDireccion({ city, province, postalCode, pais: paisDeLaCuenta(user.app_metadata) });
   if (coordenadas) {
     datosClub.latitude = coordenadas.latitude;
     datosClub.longitude = coordenadas.longitude;
@@ -281,7 +282,12 @@ export async function guardarLoBasico(
   // las coordenadas serían las del centro del pueblo y se perdería
   // precisión en el buscador por distancia.
   const { data: previo } = await supabase.from("clubs").select("postal_code").eq("id", user.id).maybeSingle<{ postal_code: string | null }>();
-  const coordenadas = await geocodificarDireccion({ city, province, postalCode: previo?.postal_code ?? null });
+  const coordenadas = await geocodificarDireccion({
+    city,
+    province,
+    postalCode: previo?.postal_code ?? null,
+    pais: paisDeLaCuenta(user.app_metadata),
+  });
   if (coordenadas) {
     datosClub.latitude = coordenadas.latitude;
     datosClub.longitude = coordenadas.longitude;

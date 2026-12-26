@@ -44,6 +44,29 @@ function normalizar(texto: string): string {
   return texto.toLowerCase().replace(/\s+/g, " ").trim();
 }
 
+/**
+ * En qué países busca Nominatim. Antes, siempre solo en España: una
+ * ciudad de Brasil o de Portugal no se encontraba, o peor, se encontraba
+ * una de España con el mismo nombre (Rafael, 26/12/2026, con un club de
+ * Tarauacá). «todos» (el buscador en inglés) busca en los tres.
+ */
+export function paisesDeBusqueda(pais: string | null | undefined): string {
+  if (pais === "PT") return "pt";
+  if (pais === "BR") return "br";
+  if (pais === "todos") return "es,pt,br";
+  return "es";
+}
+
+/**
+ * La clave de la caché. España conserva la de siempre (sin prefijo), para
+ * no perder lo ya guardado; los otros países llevan delante su código,
+ * para que «Valença» de Portugal y la de Brasil no se pisen.
+ */
+export function claveDeCache(texto: string, pais: string | null | undefined): string {
+  const paises = paisesDeBusqueda(pais);
+  return paises === "es" ? normalizar(texto) : `${paises}|${normalizar(texto)}`;
+}
+
 async function leerDeCache(
   clave: string,
 ): Promise<{ encontrado: boolean; coordenadas: Coordenadas | null } | null> {
@@ -97,6 +120,8 @@ export async function geocodificarDireccion(partes: {
   city?: string | null;
   province?: string | null;
   postalCode?: string | null;
+  /** ES, PT, BR o «todos». Sin él, España, como antes. */
+  pais?: string | null;
 }): Promise<Coordenadas | null> {
   const texto = [partes.postalCode, partes.city, partes.province]
     .map((parte) => parte?.trim())
@@ -105,7 +130,7 @@ export async function geocodificarDireccion(partes: {
 
   if (!texto) return null;
 
-  const clave = normalizar(texto);
+  const clave = claveDeCache(texto, partes.pais);
 
   const enCache = await leerDeCache(clave);
   if (enCache) return enCache.coordenadas;
@@ -127,7 +152,7 @@ export async function geocodificarDireccion(partes: {
     url.searchParams.set("q", texto);
     url.searchParams.set("format", "jsonv2");
     url.searchParams.set("limit", "1");
-    url.searchParams.set("countrycodes", "es");
+    url.searchParams.set("countrycodes", paisesDeBusqueda(partes.pais));
 
     const respuesta = await fetch(url, {
       headers: {

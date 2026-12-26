@@ -167,6 +167,7 @@ async function resolverCentro(
   return geocodificarDireccion({
     city: filtros.ubicacion,
     province: filtros.provincia,
+    pais: filtros.pais,
   });
 }
 
