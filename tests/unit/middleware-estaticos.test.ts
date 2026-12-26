@@ -49,6 +49,7 @@ describe("el middleware y los archivos estáticos", () => {
     "/manifest.webmanifest",
     // Los modelos para descargar desde las guías (dic. 2026).
     "/descargas/modelo-contrato-patrocinio-deportivo.docx",
+    "/descargas/plantilla-dossier-patrocinio-deportivo.docx",
   ])("%s se sirve tal cual, sin pasar por el idioma", (ruta) => {
     expect(patron.test(ruta), `${ruta} acabaría redirigida a /es${ruta}`).toBe(false);
   });
