@@ -22,6 +22,13 @@ import {
 } from "../actions";
 import { EscribirCorreo } from "./EscribirCorreo";
 
+/**
+ * En el móvil, cada botón mide al menos 44 px de alto (el mínimo que
+ * recomiendan Apple y el W3C para tocar con el dedo); antes medían 28-34 px.
+ * Desde «sm» vuelven al tamaño compacto de escritorio (Rafael, 26/12/2026).
+ */
+const TOCABLE = "inline-flex min-h-11 items-center justify-center px-3 py-2 text-sm sm:min-h-0 sm:py-1 sm:text-xs";
+
 /** Una empresa de la lista, con lo que el club hace con ella. */
 export function FilaObjetivo({
   prospecto,
@@ -97,7 +104,7 @@ export function FilaObjetivo({
           <input type="hidden" name="id" value={prospecto.id} />
           <button
             type="submit"
-            className="text-xs text-zinc-400 transition-colors hover:text-red-600"
+            className="-m-3 p-3 text-xs text-zinc-400 transition-colors hover:text-red-600 sm:m-0 sm:p-0"
           >
             {t("borrar")}
           </button>
@@ -116,11 +123,11 @@ export function FilaObjetivo({
           type="date"
           name="proximoPaso"
           defaultValue={prospecto.proximoPaso ?? ""}
-          className="rounded-lg border border-zinc-300 px-2 py-1 text-xs text-zinc-700"
+          className="min-h-11 rounded-lg border border-zinc-300 px-2 py-2 text-sm text-zinc-700 sm:min-h-0 sm:py-1 sm:text-xs"
         />
         <button
           type="submit"
-          className="rounded-lg border border-zinc-300 px-2.5 py-1 text-xs font-medium text-zinc-600 transition-colors hover:bg-zinc-100"
+          className={`${TOCABLE} rounded-lg border border-zinc-300 font-medium text-zinc-600 transition-colors hover:bg-zinc-100 sm:px-2.5`}
         >
           {t("guardar")}
         </button>
@@ -136,13 +143,13 @@ export function FilaObjetivo({
         )}
       </form>
 
-      <div className="mt-3 flex flex-wrap items-center gap-1">
+      <div className="mt-3 flex flex-wrap items-center gap-2 sm:gap-1">
         {/* Lo que el club viene a hacer aquí: escribirle. Va delante de
             los botones de estado, que son para después. */}
         <button
           type="button"
           onClick={() => setEscribiendo((valor) => !valor)}
-          className="mr-1 rounded-lg bg-brand-teal-dark px-3 py-1 text-xs font-medium text-sobre-color transition-colors hover:bg-brand-navy"
+          className={`${TOCABLE} mr-1 rounded-lg bg-brand-teal-dark font-medium text-sobre-color transition-colors hover:bg-brand-navy`}
         >
           {escribiendo ? t("cerrar") : t("escribirle")}
         </button>
@@ -154,7 +161,7 @@ export function FilaObjetivo({
             rel="noopener noreferrer"
             onClick={() => empezar(() => marcarEscritoPorWhatsApp(prospecto.id))}
             title={tWhatsApp("ayuda")}
-            className="mr-1 inline-flex items-center gap-1.5 rounded-lg bg-[#1f9d55] px-3 py-1 text-xs font-semibold transition-colors hover:bg-[#178246]"
+            className={`${TOCABLE} mr-1 gap-1.5 rounded-lg bg-[#1f9d55] font-semibold transition-colors hover:bg-[#178246]`}
             style={{ color: "#FFFFFF" }}
           >
             <svg aria-hidden="true" viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
@@ -170,7 +177,7 @@ export function FilaObjetivo({
             <input type="hidden" name="estado" value={estado.id} />
             <button
               type="submit"
-              className="rounded-lg border border-zinc-300 px-2.5 py-1 text-xs font-medium text-zinc-600 transition-colors hover:border-teal-500 hover:text-teal-700"
+              className={`${TOCABLE} rounded-lg border border-zinc-300 font-medium text-zinc-600 transition-colors hover:border-teal-500 hover:text-teal-700 sm:px-2.5`}
             >
               {t(`estados.${estado.id}`)}
             </button>
@@ -201,7 +208,7 @@ export function FilaObjetivo({
                     setErrorAlPasar("error" in r ? r.error : null);
                   })
                 }
-                className="rounded-lg bg-brand-teal-dark px-3 py-1 text-xs font-semibold text-sobre-color transition-colors hover:bg-brand-navy disabled:opacity-60"
+                className={`${TOCABLE} rounded-lg bg-brand-teal-dark font-semibold text-sobre-color transition-colors hover:bg-brand-navy disabled:opacity-60`}
               >
                 {t("patrocinador.boton")}
               </button>
