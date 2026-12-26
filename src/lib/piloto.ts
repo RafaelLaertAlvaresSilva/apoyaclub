@@ -9,6 +9,10 @@ import type { Pais } from "@/lib/paises";
  * Son 20 POR PAÍS (migración 0058): España, Portugal y Brasil tienen
  * cada uno las suyas.
  *
+ * Solo ocupan plaza las cuentas con el correo confirmado o registradas
+ * en las últimas 48 horas (migración 0068): los registros de prueba sin
+ * confirmar la dejan libre a los dos días.
+ *
  * Para cambiar el número de plazas basta con tocar esta línea: la
  * página y el registro leen de aquí.
  */
