@@ -240,6 +240,7 @@ export const subvencionesParaClubes: Guia = {
     },
   ],
   relacionadas: [
+    "como-crear-un-club-deportivo",
     "como-conseguir-patrocinadores-para-un-club-deportivo",
     "patrocinio-donacion-o-mecenazgo-club-deportivo",
     "como-hacer-un-dossier-de-patrocinio-deportivo",
