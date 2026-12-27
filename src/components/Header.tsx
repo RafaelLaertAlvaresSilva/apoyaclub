@@ -49,6 +49,10 @@ const ENLACES_DE_VISITA = [
   { href: "/para-clubes", clave: "paraClubes" },
   { href: "/para-empresas", clave: "paraEmpresas" },
   { href: "/buscar", clave: "buscarClubes" },
+  // Las empresas que ayudan, también sin sesión (Rafael, 28/12/2026):
+  // un club que todavía no se ha registrado ve a quién podría escribir,
+  // y una empresa ve que hay otras apoyando.
+  { href: "/empresas", clave: "empresas" },
   { href: "/quienes-somos", clave: "quienesSomos" },
 ] as const;
 
