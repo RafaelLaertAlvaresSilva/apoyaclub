@@ -420,6 +420,7 @@ export const comoConseguirPatrocinadores: Guia = {
     },
   ],
   relacionadas: [
+    "subvenciones-para-clubes-deportivos",
     "como-pedir-patrocinio-por-correo-modelos",
     "como-conseguir-que-el-patrocinador-renueve",
     "ideas-de-patrocinio-para-clubes-deportivos",

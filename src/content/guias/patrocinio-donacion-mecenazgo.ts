@@ -192,6 +192,7 @@ export const patrocinioDonacionMecenazgo: Guia = {
     },
   ],
   relacionadas: [
+    "subvenciones-para-clubes-deportivos",
     "ventajas-fiscales-del-patrocinio-deportivo",
     "contrato-de-patrocinio-deportivo",
     "como-conseguir-patrocinadores-para-un-club-deportivo",

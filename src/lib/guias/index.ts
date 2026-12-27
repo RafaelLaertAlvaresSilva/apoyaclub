@@ -12,12 +12,14 @@ import { porQuePatrocinarUnClub, ventajasFiscalesDelPatrocinio } from "@/content
 import { retornoDelPatrocinio } from "@/content/guias/retorno-del-patrocinio";
 import { tiposDePatrocinio } from "@/content/guias/tipos-de-patrocinio";
 import { promocionarUnClub } from "@/content/guias/promocionar-un-club";
+import { subvencionesParaClubes } from "@/content/guias/subvenciones-para-clubes";
 
 export type { Bloque, CategoriaDeGuia, Guia } from "./tipos";
 
 /** Las guías publicadas, de la más nueva a la más antigua. Una guía
  * nueva se añade aquí arriba. */
 export const GUIAS: Guia[] = [
+  subvencionesParaClubes,
   promocionarUnClub,
   tiposDePatrocinio,
   retornoDelPatrocinio,
