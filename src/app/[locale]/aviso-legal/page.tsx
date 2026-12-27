@@ -1,3 +1,5 @@
+import { AvisoLegalPt } from "@/components/legal/TextosLegalesPt";
+import { AvisoLegalBr } from "@/components/legal/TextosLegalesBr";
 import { getTranslations } from "next-intl/server";
 import { DatosDelTitular } from "@/components/DatosDelTitular";
 import { Link } from "@/i18n/navigation";
@@ -20,7 +22,13 @@ export async function generateMetadata(): Promise<Metadata> {
  * sustituirse por los reales antes de publicar, junto con la revisión
  * de un abogado.
  */
-export default function AvisoLegalPage() {
+export default async function AvisoLegalPage({ params }: { params: Promise<{ locale: string }> }) {
+  // Portugal y Brasil tienen su propio texto, escrito para su ley
+  // (27/12/2026); el inglés sigue mostrando el de España con el aviso.
+  const { locale } = await params;
+  if (locale === "pt") return <AvisoLegalPt />;
+  if (locale === "br") return <AvisoLegalBr />;
+
   return (
     <LegalPageShell
       titulo="Aviso legal"

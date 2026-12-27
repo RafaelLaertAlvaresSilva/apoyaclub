@@ -1,6 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { SelectorDeIdioma } from "@/components/SelectorDeIdioma";
+import { hayCalculadoraEn } from "@/lib/calculadora-textos";
 import { hayGuiasEn } from "@/lib/guias";
 
 // Cada columna apunta a la página de su público, no a la portada. La
@@ -74,6 +75,11 @@ export function Footer() {
             {hayGuiasEn(locale) && (
               <Link href="/guias" className="flex min-h-11 items-center text-sm font-medium text-sobre-color/70 hover:text-sobre-color sm:min-h-9">
                 {t("guias")}
+              </Link>
+            )}
+            {hayCalculadoraEn(locale) && (
+              <Link href="/calculadora-patrocinio" className="flex min-h-11 items-center text-sm font-medium text-sobre-color/70 hover:text-sobre-color sm:min-h-9">
+                {t("calculadora")}
               </Link>
             )}
             <Link href="/para-clubes#contacto" className="flex min-h-11 items-center text-sm font-medium text-sobre-color/70 hover:text-sobre-color sm:min-h-9">

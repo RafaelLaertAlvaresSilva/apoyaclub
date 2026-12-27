@@ -1,17 +1,42 @@
 import { describe, expect, it } from "vitest";
-import { GUIAS, guiaPorSlug, guiasRelacionadas, indiceDe, minutosDeLectura, textoPlano, trozosDe } from "@/lib/guias";
+import {
+  GUIAS,
+  GUIAS_BR,
+  GUIAS_PT,
+  guiaPorSlug,
+  guiasDe,
+  guiasRelacionadas,
+  hayGuiasEn,
+  indiceDe,
+  minutosDeLectura,
+  textoPlano,
+  trozosDe,
+} from "@/lib/guias";
 import { cabeceraLinkSeo } from "@/lib/enlaces-seo";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 
-describe("las guías publicadas", () => {
+describe.each([
+  ["España", GUIAS],
+  ["Brasil", GUIAS_BR],
+  ["Portugal", GUIAS_PT],
+] as const)("las guías publicadas (%s)", (_pais, lista) => {
   it("tienen slugs únicos y en minúsculas con guiones", () => {
-    const slugs = GUIAS.map((g) => g.slug);
+    const slugs = lista.map((g) => g.slug);
+    expect(slugs.length).toBeGreaterThan(0);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 
-  for (const guia of GUIAS) {
+  it("solo enlazan a guías de su propio idioma", () => {
+    const propias = new Set(lista.map((g) => g.slug));
+    for (const guia of lista) {
+      const aGuias = [...JSON.stringify(guia).matchAll(/\]\(\/guias\/([^)#?]+)\)/g)].map((m) => m[1]);
+      for (const slug of aGuias) expect(propias.has(slug), `${guia.slug} enlaza a ${slug}`).toBe(true);
+    }
+  });
+
+  for (const guia of lista) {
     describe(guia.slug, () => {
       it("tiene resumen, preguntas frecuentes y portada que existe", () => {
         expect(guia.resumen.length).toBeGreaterThanOrEqual(3);
@@ -55,11 +80,37 @@ describe("las guías publicadas", () => {
     });
   }
 
+});
+
+describe("las guías por idioma", () => {
   it("busca por slug y sugiere relacionadas sin repetir la propia", () => {
     const guia = GUIAS[0];
     expect(guiaPorSlug(guia.slug)).toBe(guia);
     expect(guiaPorSlug("no-existe")).toBeUndefined();
     expect(guiasRelacionadas(guia).map((g) => g.slug)).not.toContain(guia.slug);
+  });
+
+  it("las de Brasil solo se encuentran en /br, y las de España solo en /es", () => {
+    const br = GUIAS_BR[0];
+    expect(guiaPorSlug(br.slug, "br")).toBe(br);
+    expect(guiaPorSlug(br.slug, "es")).toBeUndefined();
+    expect(guiaPorSlug(GUIAS[0].slug, "br")).toBeUndefined();
+    expect(guiasDe("br")).toBe(GUIAS_BR);
+    for (const g of guiasRelacionadas(br, "br")) expect(GUIAS_BR).toContain(g);
+  });
+
+  it("hay guías en España, Brasil y Portugal, no en inglés", () => {
+    expect(hayGuiasEn("es")).toBe(true);
+    expect(hayGuiasEn("br")).toBe(true);
+    expect(hayGuiasEn("pt")).toBe(true);
+    expect(hayGuiasEn("en")).toBe(false);
+  });
+
+  it("las de Portugal solo se encuentran en /pt", () => {
+    const pt = GUIAS_PT[0];
+    expect(guiaPorSlug(pt.slug, "pt")).toBe(pt);
+    expect(guiaPorSlug(pt.slug, "br")).toBeUndefined();
+    expect(guiaPorSlug(pt.slug, "es")).toBeUndefined();
   });
 });
 
@@ -80,10 +131,21 @@ describe("el texto de las guías", () => {
 });
 
 describe("enlaces para Google en las guías", () => {
-  it("solo anuncian la versión en español", () => {
+  it("una guía solo anuncia su propia dirección", () => {
     const link = cabeceraLinkSeo("https://apoyaclub.com", "/es/guias/una-guia") ?? "";
     expect(link).toContain('<https://apoyaclub.com/es/guias/una-guia>; rel="canonical"');
     expect(link).not.toContain("/pt/guias");
+    expect(link).not.toContain("/en/guias");
+    expect(link).not.toContain("/br/guias");
+    const br = cabeceraLinkSeo("https://apoyaclub.com", "/br/guias/um-guia") ?? "";
+    expect(br).toContain('<https://apoyaclub.com/br/guias/um-guia>; rel="canonical"');
+    expect(br).not.toContain("/es/guias");
+  });
+
+  it("el índice de guías anuncia España, Portugal y Brasil, no inglés", () => {
+    const link = cabeceraLinkSeo("https://apoyaclub.com", "/es/guias") ?? "";
+    expect(link).toContain('<https://apoyaclub.com/br/guias>; rel="alternate"; hreflang="pt-BR"');
+    expect(link).toContain('<https://apoyaclub.com/pt/guias>; rel="alternate"; hreflang="pt-PT"');
     expect(link).not.toContain("/en/guias");
   });
 

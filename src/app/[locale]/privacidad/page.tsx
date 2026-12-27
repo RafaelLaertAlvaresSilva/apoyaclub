@@ -1,3 +1,5 @@
+import { PrivacidadPt } from "@/components/legal/TextosLegalesPt";
+import { PrivacidadBr } from "@/components/legal/TextosLegalesBr";
 import { getTranslations } from "next-intl/server";
 import { DatosDelTitular } from "@/components/DatosDelTitular";
 import { TITULAR } from "@/lib/titular";
@@ -22,7 +24,13 @@ export async function generateMetadata(): Promise<Metadata> {
  * exportar/eliminar cuenta ya implementadas) para que el abogado
  * ajuste la redacción, no la invente desde cero.
  */
-export default function PrivacidadPage() {
+export default async function PrivacidadPage({ params }: { params: Promise<{ locale: string }> }) {
+  // Portugal y Brasil tienen su propio texto, escrito para su ley
+  // (27/12/2026); el inglés sigue mostrando el de España con el aviso.
+  const { locale } = await params;
+  if (locale === "pt") return <PrivacidadPt />;
+  if (locale === "br") return <PrivacidadBr />;
+
   return (
     <LegalPageShell
       titulo="Política de privacidad"

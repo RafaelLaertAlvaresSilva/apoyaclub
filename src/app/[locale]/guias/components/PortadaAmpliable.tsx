@@ -15,7 +15,15 @@ import { useEffect, useRef, useState } from "react";
  * y la página de detrás fuera del lector de pantalla. La imagen grande
  * no se descarga hasta que alguien la abre.
  */
-export function PortadaAmpliable({ src, alt }: { src: string; alt: string }) {
+export function PortadaAmpliable({
+  src,
+  alt,
+  textos,
+}: {
+  src: string;
+  alt: string;
+  textos: { ampliarImagen: string; cerrarImagen: string; deslizaImagen: string };
+}) {
   const dialogo = useRef<HTMLDialogElement>(null);
   const [abierta, setAbierta] = useState(false);
 
@@ -39,14 +47,14 @@ export function PortadaAmpliable({ src, alt }: { src: string; alt: string }) {
       <button
         type="button"
         onClick={abrir}
-        aria-label="Ampliar imagen"
+        aria-label={textos.ampliarImagen}
         className="absolute inset-0 z-10 flex cursor-zoom-in items-end justify-end p-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-sobre-color"
       >
         <span className="pointer-events-none inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-xs font-medium text-sobre-color backdrop-blur-sm">
           <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="h-3.5 w-3.5">
             <path d="M3 3h5v2H5v3H3V3Zm9 0h5v5h-2V5h-3V3ZM3 12h2v3h3v2H3v-5Zm12 0h2v5h-5v-2h3v-3Z" />
           </svg>
-          Ampliar imagen
+          {textos.ampliarImagen}
         </span>
       </button>
 
@@ -61,12 +69,12 @@ export function PortadaAmpliable({ src, alt }: { src: string; alt: string }) {
         {abierta && (
           <div className="relative flex h-full w-full flex-col">
             <div className="flex items-center justify-between gap-3 px-4 py-3 text-sm text-sobre-color">
-              <span className="sm:hidden">Desliza para ver toda la imagen</span>
+              <span className="sm:hidden">{textos.deslizaImagen}</span>
               <span className="hidden sm:inline" />
               <button
                 type="button"
                 onClick={cerrar}
-                aria-label="Cerrar imagen"
+                aria-label={textos.cerrarImagen}
                 className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-sobre-color hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-sobre-color"
               >
                 <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="h-5 w-5">

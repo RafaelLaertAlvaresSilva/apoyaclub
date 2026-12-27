@@ -115,8 +115,13 @@ export function grafoDeGuia(
     publicada: string;
     actualizada: string;
     palabras: number;
+    /** El idioma de la guía: "es" (España), "br" (Brasil) o "pt" (Portugal). */
+    idioma?: "es" | "br" | "pt";
   },
 ): Nodo {
+  const idioma = datos.idioma ?? "es";
+  const enPortugues = idioma !== "es";
+  const raiz = `${siteUrl}/${idioma}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -128,13 +133,13 @@ export function grafoDeGuia(
         datePublished: datos.publicada,
         dateModified: datos.actualizada,
         wordCount: datos.palabras,
-        inLanguage: "es",
+        inLanguage: idioma === "br" ? "pt-BR" : idioma === "pt" ? "pt-PT" : "es",
         mainEntityOfPage: datos.url,
         author: {
           "@type": "Person",
           "@id": `${siteUrl}/#fundador`,
           name: "Rafael Alvares",
-          url: `${siteUrl}/es/quienes-somos`,
+          url: `${raiz}/quienes-somos`,
         },
         publisher: {
           "@type": "Organization",
@@ -146,8 +151,8 @@ export function grafoDeGuia(
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Inicio", item: `${siteUrl}/es` },
-          { "@type": "ListItem", position: 2, name: "Guías", item: `${siteUrl}/es/guias` },
+          { "@type": "ListItem", position: 1, name: enPortugues ? "Início" : "Inicio", item: raiz },
+          { "@type": "ListItem", position: 2, name: enPortugues ? "Guias" : "Guías", item: `${raiz}/guias` },
           { "@type": "ListItem", position: 3, name: datos.titulo, item: datos.url },
         ],
       },

@@ -15,10 +15,17 @@ export function LegalPageShell({
   titulo,
   actualizado,
   children,
+  textoEnIdioma = false,
 }: {
   titulo: string;
   actualizado: string;
   children: React.ReactNode;
+  /**
+   * true cuando el texto está escrito en el idioma de la página (las
+   * versiones de Portugal y de Brasil, 27/12/2026): entonces no sale el
+   * aviso de «solo en español».
+   */
+  textoEnIdioma?: boolean;
 }) {
   const t = useTranslations("common.componentes");
   const tLegal = useTranslations("common.legal");
@@ -28,7 +35,7 @@ export function LegalPageShell({
   // legal que nadie ha leído). En portugués y en inglés se dice arriba,
   // en su idioma, y el texto se marca como español para los lectores
   // de pantalla.
-  const enOtroIdioma = locale !== "es";
+  const enOtroIdioma = locale !== "es" && !textoEnIdioma;
   return (
     <>
       <Header />
@@ -45,7 +52,9 @@ export function LegalPageShell({
 
         <div lang={enOtroIdioma ? "es" : undefined}>
         <h1 className="mt-4 text-2xl font-semibold text-zinc-900">{titulo}</h1>
-        <p className="mt-1 text-sm text-zinc-500">Última actualización: {actualizado}</p>
+        <p className="mt-1 text-sm text-zinc-500">
+          {textoEnIdioma ? tLegal("ultimaActualizacion", { fecha: actualizado }) : `Última actualización: ${actualizado}`}
+        </p>
 
         <AvisoRevisionJuridica />
 

@@ -1,3 +1,5 @@
+import { CookiesPt } from "@/components/legal/TextosLegalesPt";
+import { CookiesBr } from "@/components/legal/TextosLegalesBr";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { LegalPageShell } from "@/components/LegalPageShell";
@@ -19,7 +21,13 @@ export async function generateMetadata(): Promise<Metadata> {
  * cookies (técnica). Si en el futuro se añade analítica o publicidad,
  * esta página y el banner deben actualizarse antes de activarlas.
  */
-export default function CookiesPage() {
+export default async function CookiesPage({ params }: { params: Promise<{ locale: string }> }) {
+  // Portugal y Brasil tienen su propio texto, escrito para su ley
+  // (27/12/2026); el inglés sigue mostrando el de España con el aviso.
+  const { locale } = await params;
+  if (locale === "pt") return <CookiesPt />;
+  if (locale === "br") return <CookiesBr />;
+
   return (
     <LegalPageShell titulo="Política de cookies" actualizado={formatearFechaLegal(LEGAL_VERSIONS.cookies)}>
       <section>

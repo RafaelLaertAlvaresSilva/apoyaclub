@@ -5,7 +5,7 @@ import { SITE_URL } from "@/lib/site";
 import { createPublicClient } from "@/lib/supabase/public";
 import { clubesParaPatrocinar, combinaciones, delPais } from "@/lib/patrocinar";
 import { paisDeBusquedaDelIdioma } from "@/lib/search-types";
-import { GUIAS, IDIOMAS_DE_GUIAS } from "@/lib/guias";
+import { IDIOMAS_DE_GUIAS, guiasDe } from "@/lib/guias";
 
 /**
  * Mapa del sitio (Fase 15). Hasta ahora las páginas de club tenían
@@ -176,10 +176,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Mejor un mapa sin estas páginas que un 500.
   }
 
-  // Las guías, solo en los idiomas en que existen (de momento, español).
+  // Las guías, solo en los idiomas en que existen (España, Portugal y
+  // Brasil), cada idioma con las suyas.
   const guias: MetadataRoute.Sitemap = IDIOMAS_DE_GUIAS.flatMap((locale) => [
     { url: `${SITE_URL}/${locale}/guias`, lastModified: ahora, changeFrequency: "weekly" as const, priority: 0.8 },
-    ...GUIAS.map((guia) => ({
+    ...guiasDe(locale).map((guia) => ({
       url: `${SITE_URL}/${locale}/guias/${guia.slug}`,
       lastModified: new Date(`${guia.actualizada}T00:00:00Z`),
       changeFrequency: "monthly" as const,
@@ -187,5 +188,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   ]);
 
-  return [...estaticas, ...fichasDeClub, ...fichasDeEmpresa, ...paginasDePatrocinio, ...guias];
+  // La calculadora de patrocinio, en España, Portugal y Brasil.
+  const calculadora: MetadataRoute.Sitemap = (["es", "pt", "br"] as const).map((locale) => ({
+    url: `${SITE_URL}/${locale}/calculadora-patrocinio`,
+    lastModified: ahora,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...estaticas, ...fichasDeClub, ...fichasDeEmpresa, ...paginasDePatrocinio, ...guias, ...calculadora];
 }

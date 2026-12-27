@@ -1,9 +1,18 @@
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { NOMBRE_CATEGORIA, minutosDeLectura, type Guia } from "@/lib/guias";
+import { TEXTOS_GUIAS, minutosDeLectura, type Guia, type IdiomaDeGuia } from "@/lib/guias";
 
 /** La tarjeta de una guía en el índice y en "Sigue leyendo". */
-export function TarjetaDeGuia({ guia, destacada = false }: { guia: Guia; destacada?: boolean }) {
+export function TarjetaDeGuia({
+  guia,
+  destacada = false,
+  idioma = "es",
+}: {
+  guia: Guia;
+  destacada?: boolean;
+  idioma?: IdiomaDeGuia;
+}) {
+  const tx = TEXTOS_GUIAS[idioma];
   return (
     <Link
       href={`/guias/${guia.slug}`}
@@ -22,7 +31,7 @@ export function TarjetaDeGuia({ guia, destacada = false }: { guia: Guia; destaca
       </div>
       <div className={`flex flex-1 flex-col ${destacada ? "p-7 sm:p-10 lg:justify-center" : "p-6"}`}>
         <p className="text-xs font-bold uppercase tracking-wider text-accion-tinta">
-          {NOMBRE_CATEGORIA[guia.categoria]} · {minutosDeLectura(guia)} min
+          {tx.categorias[guia.categoria]} · {minutosDeLectura(guia)} min
         </p>
         <h3
           className={`mt-2 font-extrabold leading-snug tracking-tight text-titular group-hover:text-accion-tinta ${
@@ -34,7 +43,7 @@ export function TarjetaDeGuia({ guia, destacada = false }: { guia: Guia; destaca
         <p className={`mt-3 leading-relaxed text-zinc-600 ${destacada ? "text-base sm:text-lg" : "line-clamp-3 text-[0.95rem]"}`}>
           {guia.entradilla}
         </p>
-        <span className="mt-auto pt-5 font-semibold text-accion-tinta">Leer la guía →</span>
+        <span className="mt-auto pt-5 font-semibold text-accion-tinta">{tx.leerLaGuia}</span>
       </div>
     </Link>
   );

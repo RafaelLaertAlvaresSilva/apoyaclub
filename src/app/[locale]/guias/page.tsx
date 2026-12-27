@@ -3,7 +3,7 @@ import { getLocale } from "next-intl/server";
 import { permanentRedirect } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { Header } from "@/components/Header";
-import { GUIAS, NOMBRE_CATEGORIA, hayGuiasEn, type CategoriaDeGuia } from "@/lib/guias";
+import { TEXTOS_GUIAS, guiasDe, hayGuiasEn, type CategoriaDeGuia } from "@/lib/guias";
 import Image from "next/image";
 import { TarjetaDeGuia } from "./components/TarjetaDeGuia";
 import { botonPrincipalSegunPlazas } from "../components/AvisoSeisMeses";
@@ -15,13 +15,17 @@ import { botonPrincipalSegunPlazas } from "../components/AvisoSeisMeses";
  * que la sección está viva y tenga un motivo para volver. Cuando una
  * guía se publica, se quita de esa lista.
  */
-export const metadata: Metadata = {
-  title: { absolute: "Guías de patrocinio deportivo para clubes y empresas | ApoyaClub" },
-  description:
-    "Guías prácticas para conseguir patrocinadores para tu club deportivo y para que las empresas patrocinen al club de su zona: pasos, ejemplos, ideas y errores que evitar.",
-  // Con un tema elegido es la misma página filtrada: para Google, la de todas.
-  alternates: { canonical: "/es/guias" },
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const idioma = hayGuiasEn(locale) ? locale : "es";
+  const tx = TEXTOS_GUIAS[idioma].indice;
+  return {
+    title: { absolute: tx.metaTitulo },
+    description: tx.metaDescripcion,
+    // Con un tema elegido es la misma página filtrada: para Google, la de todas.
+    alternates: { canonical: `/${idioma}/guias` },
+  };
+}
 
 /** Guías anunciadas que aún no están escritas. Vacía cuando no hay ninguna. */
 const PROXIMAMENTE: { categoria: CategoriaDeGuia; titulo: string }[] = [];
@@ -32,28 +36,24 @@ const PROXIMAMENTE: { categoria: CategoriaDeGuia; titulo: string }[] = [];
  * sin JavaScript y se pueden compartir. Si un tema aún no tiene guías,
  * se enseña lo que viene de ese tema en vez de una página vacía.
  */
-const FILTROS: { tema: CategoriaDeGuia | null; texto: string; icono: string; color: string }[] = [
+const FILTROS: { tema: CategoriaDeGuia | null; icono: string; color: string }[] = [
   {
     tema: null,
-    texto: "Todas las guías",
     icono: "M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20",
     color: "text-brand-navy",
   },
   {
     tema: "clubes",
-    texto: "Para clubes",
     icono: "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75",
     color: "text-teal-600",
   },
   {
     tema: "empresas",
-    texto: "Para empresas",
     icono: "M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18zM6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4",
     color: "text-blue-700",
   },
   {
     tema: "ideas",
-    texto: "Ideas de patrocinio",
     icono: "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4",
     color: "text-violet-600",
   },
@@ -67,12 +67,16 @@ export default async function IndiceDeGuias({ searchParams }: { searchParams: Pr
   const campana = (await botonPrincipalSegunPlazas()).piloto;
   const locale = await getLocale();
   if (!hayGuiasEn(locale)) permanentRedirect("/es/guias");
+  const idioma = locale;
+  const tx = TEXTOS_GUIAS[idioma];
 
   const { tema: temaPedido } = await searchParams;
   const tema = esTema(temaPedido) ? temaPedido : null;
-  const guias = tema ? GUIAS.filter((g) => g.categoria === tema) : GUIAS;
+  const todas = guiasDe(idioma);
+  const guias = tema ? todas.filter((g) => g.categoria === tema) : todas;
   const [destacada, ...resto] = guias;
-  const proximamente = tema ? PROXIMAMENTE.filter((p) => p.categoria === tema) : PROXIMAMENTE;
+  const anunciadas = idioma === "es" ? PROXIMAMENTE : [];
+  const proximamente = tema ? anunciadas.filter((p) => p.categoria === tema) : anunciadas;
 
   return (
     <div className="flex flex-1 flex-col bg-zinc-50">
@@ -94,25 +98,26 @@ export default async function IndiceDeGuias({ searchParams }: { searchParams: Pr
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
                 <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
               </svg>
-              Guías de ApoyaClub
+              {tx.indice.etiqueta}
             </span>
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] tracking-tight text-titular sm:text-6xl">
-              Patrocinio deportivo, explicado{" "}
+              {tx.indice.tituloAntes}{" "}
               <span className="relative mt-2 inline-block px-4 py-1 sm:px-6">
                 <span aria-hidden="true" className="absolute inset-0 -skew-x-6 -rotate-1 rounded-lg bg-gradient-to-r from-teal-500 to-teal-400 shadow-lg shadow-teal-500/25" />
-                <span className="relative italic text-sobre-color">paso a paso</span>
+                <span className="relative italic text-sobre-color">{tx.indice.tituloResaltado}</span>
               </span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-zinc-700">
-              Guías prácticas para que los clubes consigan y cuiden a sus patrocinadores, y para que las empresas
-              descubran lo que el club de su zona puede hacer por ellas. Con ejemplos reales y sin rodeos.
+              {tx.indice.entradilla}
             </p>
-            <nav aria-label="Temas de las guías" className="mt-8 flex flex-wrap justify-center gap-3">
-              {FILTROS.map((f) => {
+            <nav aria-label={tx.indice.temas} className="mt-8 flex flex-wrap justify-center gap-3">
+              {/* Solo los temas que tienen guías en este idioma (en Brasil, de
+                  momento, solo «Para clubes»). */}
+              {FILTROS.filter((f) => !f.tema || todas.some((g) => g.categoria === f.tema)).map((f) => {
                 const activo = f.tema === tema;
                 return (
                   <Link
-                    key={f.texto}
+                    key={f.tema ?? "todas"}
                     href={f.tema ? `/guias?tema=${f.tema}` : "/guias"}
                     scroll={false}
                     aria-current={activo ? "page" : undefined}
@@ -125,7 +130,7 @@ export default async function IndiceDeGuias({ searchParams }: { searchParams: Pr
                     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`h-5 w-5 ${activo ? "text-teal-300" : f.color}`}>
                       <path d={f.icono} />
                     </svg>
-                    {f.texto}
+                    {f.tema ? tx.categorias[f.tema] : tx.indice.todas}
                   </Link>
                 );
               })}
@@ -137,36 +142,36 @@ export default async function IndiceDeGuias({ searchParams }: { searchParams: Pr
           <div className="mx-auto max-w-6xl">
             {tema && (
               <h2 className="mb-6 text-2xl font-extrabold tracking-tight text-titular">
-                {NOMBRE_CATEGORIA[tema]}
+                {tx.categorias[tema]}
                 {guias.length > 0 && (
                   <span className="ml-2 text-base font-semibold text-zinc-500">
-                    {guias.length === 1 ? "1 guía" : `${guias.length} guías`}
+                    {tx.indice.nGuias(guias.length)}
                   </span>
                 )}
               </h2>
             )}
             {!destacada && (
               <p className="rounded-2xl border border-zinc-200 bg-white p-6 text-zinc-700">
-                Estamos preparando las primeras guías de este tema. Abajo tienes las que vienen.{" "}
+                {tx.indice.sinGuias}{" "}
                 <Link href="/guias" scroll={false} className="font-semibold text-accion-tinta underline underline-offset-2">
-                  Ver todas las guías
+                  {tx.indice.verTodas}
                 </Link>
               </p>
             )}
-            {destacada && <TarjetaDeGuia guia={destacada} destacada />}
+            {destacada && <TarjetaDeGuia guia={destacada} destacada idioma={idioma} />}
 
             {resto.length > 0 && (
               <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {resto.map((g) => (
-                  <TarjetaDeGuia key={g.slug} guia={g} />
+                  <TarjetaDeGuia key={g.slug} guia={g} idioma={idioma} />
                 ))}
               </div>
             )}
 
             {proximamente.length > 0 && (
             <div className="mt-16">
-              <h2 className="text-2xl font-extrabold tracking-tight text-titular">Próximamente</h2>
-              <p className="mt-2 text-zinc-600">Publicamos una guía nueva cada semana.</p>
+              <h2 className="text-2xl font-extrabold tracking-tight text-titular">{tx.indice.proximamente}</h2>
+              <p className="mt-2 text-zinc-600">{tx.indice.proximamenteTexto}</p>
               <ul className="mt-6 grid gap-4 sm:grid-cols-2">
                 {proximamente.map((p) => (
                   <li key={p.titulo} className="flex items-start gap-4 rounded-2xl border border-dashed border-zinc-300 bg-white/60 p-5">
@@ -175,7 +180,7 @@ export default async function IndiceDeGuias({ searchParams }: { searchParams: Pr
                     </span>
                     <span>
                       <span className="block text-xs font-bold uppercase tracking-wider text-zinc-500">
-                        {NOMBRE_CATEGORIA[p.categoria]}
+                        {tx.categorias[p.categoria]}
                       </span>
                       <span className="mt-1 block font-semibold leading-snug text-zinc-700">{p.titulo}</span>
                     </span>
@@ -189,17 +194,16 @@ export default async function IndiceDeGuias({ searchParams }: { searchParams: Pr
 
         <section className="bg-brand-navy-dark px-4 py-16 text-center text-sobre-color sm:px-6">
           <div className="mx-auto max-w-2xl">
-            <h2 className="text-3xl font-extrabold leading-tight tracking-tight">¿Llevas un club deportivo?</h2>
+            <h2 className="text-3xl font-extrabold leading-tight tracking-tight">{tx.indice.finalTitulo}</h2>
             <p className="mt-4 text-lg leading-relaxed text-sobre-color/75">
-              ApoyaClub te ayuda a poner en práctica estas guías: página del club, oportunidades de patrocinio, un dossier
-              para cada empresa y el seguimiento de cada patrocinador.
+              {tx.indice.finalTexto}
             </p>
             {/* Los 6 meses solo mientras queden plazas; después, el mes de siempre. */}
             <Link
               href={campana ? "/6mesesgratis?a=GUIA" : "/registro-club"}
               className="mt-8 inline-flex min-h-12 items-center rounded-full bg-accion px-8 text-lg font-bold text-sobre-color hover:bg-accion-fuerte"
             >
-              {campana ? "Empieza con 6 meses gratis" : "Empieza con un mes gratis"}
+              {tx.indice.finalBoton(campana)}
             </Link>
           </div>
         </section>

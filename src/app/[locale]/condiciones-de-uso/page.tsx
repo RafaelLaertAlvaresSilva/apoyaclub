@@ -1,3 +1,5 @@
+import { CondicionesPt } from "@/components/legal/TextosLegalesPt";
+import { CondicionesBr } from "@/components/legal/TextosLegalesBr";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Metadata } from "next";
@@ -20,7 +22,13 @@ export async function generateMetadata(): Promise<Metadata> {
  * patrocinio) para que el abogado parta de la realidad del servicio,
  * no de un texto genérico.
  */
-export default function CondicionesDeUsoPage() {
+export default async function CondicionesDeUsoPage({ params }: { params: Promise<{ locale: string }> }) {
+  // Portugal y Brasil tienen su propio texto, escrito para su ley
+  // (27/12/2026); el inglés sigue mostrando el de España con el aviso.
+  const { locale } = await params;
+  if (locale === "pt") return <CondicionesPt />;
+  if (locale === "br") return <CondicionesBr />;
+
   return (
     <LegalPageShell
       titulo="Condiciones de uso"

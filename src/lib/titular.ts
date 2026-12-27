@@ -42,9 +42,17 @@ export const TITULAR_COMPLETO = Boolean(TITULAR.nombre && TITULAR.nif && TITULAR
  * vale que la página diga claramente que está incompleta a que publique
  * "domicilio en [dirección completa]" y parezca que nadie la ha leído.
  */
-export function fraseDeIdentificacion(): string | null {
+export function fraseDeIdentificacion(idioma: "es" | "pt" | "br" = "es"): string | null {
   if (!TITULAR_COMPLETO) return null;
 
+  if (idioma === "pt") {
+    const registo = TITULAR.registro ? `, inscrito em ${TITULAR.registro}` : "";
+    return `${TITULAR.nombre}, com número de identificação fiscal espanhol (NIF) ${TITULAR.nif}, morada em ${TITULAR.direccion} e email de contacto ${TITULAR.email}${registo}.`;
+  }
+  if (idioma === "br") {
+    const registro = TITULAR.registro ? `, inscrito em ${TITULAR.registro}` : "";
+    return `${TITULAR.nombre}, com número de identificação fiscal espanhol (NIF) ${TITULAR.nif}, endereço físico em ${TITULAR.direccion} e endereço eletrônico ${TITULAR.email}${registro}.`;
+  }
   const registro = TITULAR.registro ? `, inscrito en ${TITULAR.registro}` : "";
   return `${TITULAR.nombre}, con NIF ${TITULAR.nif}, domicilio en ${TITULAR.direccion} y correo electrónico de contacto ${TITULAR.email}${registro}.`;
 }

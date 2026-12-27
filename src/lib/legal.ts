@@ -32,9 +32,19 @@ export const CONSENT_TYPES = {
 
 export type ConsentType = (typeof CONSENT_TYPES)[keyof typeof CONSENT_TYPES];
 
-/** Fecha de una versión legal en formato largo en español (ej. "31 de agosto de 2026"). */
-export function formatearFechaLegal(fechaIso: string): string {
-  return new Date(`${fechaIso}T00:00:00Z`).toLocaleDateString("es-ES", {
+/**
+ * Fechas de los textos legales de Portugal y Brasil (27/12/2026): están
+ * escritos para la ley de cada país, no traducidos, y tienen su propia
+ * fecha de actualización.
+ */
+export const LEGAL_VERSIONS_PAIS = {
+  pt: { legalNotice: "2026-12-27", privacy: "2026-12-27", cookies: "2026-12-27", terms: "2026-12-27" },
+  br: { legalNotice: "2026-12-27", privacy: "2026-12-27", cookies: "2026-12-27", terms: "2026-12-27" },
+} as const;
+
+/** Fecha de una versión legal en formato largo (por defecto en español: "31 de agosto de 2026"). */
+export function formatearFechaLegal(fechaIso: string, intlLocale = "es-ES"): string {
+  return new Date(`${fechaIso}T00:00:00Z`).toLocaleDateString(intlLocale, {
     day: "numeric",
     month: "long",
     year: "numeric",

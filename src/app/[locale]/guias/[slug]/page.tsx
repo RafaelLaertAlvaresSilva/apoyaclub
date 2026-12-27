@@ -9,15 +9,16 @@ import { DatosEstructurados } from "@/components/DatosEstructurados";
 import { grafoDeGuia, grafoDePreguntas } from "@/lib/datos-estructurados";
 import { SITE_URL } from "@/lib/site";
 import {
-  GUIAS,
-  NOMBRE_CATEGORIA,
+  TEXTOS_GUIAS,
   fechaLarga,
   guiaPorSlug,
+  guiasDe,
   guiasRelacionadas,
   hayGuiasEn,
   indiceDe,
   minutosDeLectura,
   palabrasDe,
+  type IdiomaDeGuia,
 } from "@/lib/guias";
 import { BloquesGuia } from "../components/BloquesGuia";
 import { botonPrincipalSegunPlazas } from "../../components/AvisoSeisMeses";
@@ -39,17 +40,21 @@ type Parametros = { params: Promise<{ locale: string; slug: string }> };
 // después del 31 de enero o con las plazas cubiertas.
 export const revalidate = 3600;
 
-export function generateStaticParams() {
-  return GUIAS.map((g) => ({ slug: g.slug }));
+// Cada idioma con guías tiene las suyas (las de Brasil no son
+// traducciones de las de España): solo se generan las de ese idioma.
+export function generateStaticParams({ params }: { params: { locale: string } }) {
+  return hayGuiasEn(params.locale) ? guiasDe(params.locale).map((g) => ({ slug: g.slug })) : [];
 }
 
 export async function generateMetadata({ params }: Parametros): Promise<Metadata> {
-  const { slug } = await params;
-  const guia = guiaPorSlug(slug);
+  const { slug, locale } = await params;
+  const idioma: IdiomaDeGuia = hayGuiasEn(locale) ? locale : "es";
+  const guia = guiaPorSlug(slug, idioma);
   if (!guia) return { robots: { index: false } };
   return {
     title: { absolute: guia.tituloSeo },
     description: guia.descripcion,
+    alternates: { canonical: `/${idioma}/guias/${guia.slug}` },
     openGraph: {
       type: "article",
       title: guia.titulo,
@@ -65,11 +70,16 @@ export async function generateMetadata({ params }: Parametros): Promise<Metadata
 export default async function PaginaDeGuia({ params }: Parametros) {
   const { slug } = await params;
   const locale = await getLocale();
-  // Solo en español por ahora: desde otro idioma se va a la versión
-  // en español en vez de dar un error.
+  // Los idiomas sin guías (/pt, /en) van a la de España en vez de dar
+  // un error.
   if (!hayGuiasEn(locale)) permanentRedirect(`/es/guias/${slug}`);
+  const idioma = locale;
+  const tx = TEXTOS_GUIAS[idioma];
 
-  const guia = guiaPorSlug(slug);
+  const guia = guiaPorSlug(slug, idioma);
+  // Antes, /pt/guias/<guía de España> llevaba a la de España: se sigue
+  // haciendo para no romper enlaces viejos.
+  if (!guia && idioma !== "es" && guiaPorSlug(slug, "es")) permanentRedirect(`/es/guias/${slug}`);
   if (!guia) notFound();
 
   // Las guías para empresas llevan al buscador de clubes (gratis y sin
@@ -77,34 +87,22 @@ export default async function PaginaDeGuia({ params }: Parametros) {
   const paraEmpresas = guia.categoria === "empresas";
   const campana = (await botonPrincipalSegunPlazas()).piloto;
   const llamada = paraEmpresas
-    ? {
-        href: "/buscar",
-        lateralTitulo: "Encuentra clubes para patrocinar",
-        lateralTexto: "Busca clubes de tu zona por deporte, mira lo que ofrecen y escríbeles. Gratis y sin registrarte.",
-        lateralBoton: "Buscar clubes →",
-        finalAntetitulo: "Para empresas",
-        finalTitulo: "Encuentra el club de tu zona",
-        finalTexto:
-          "En ApoyaClub los clubes enseñan qué ofrecen y a qué precio. Buscar es gratis, no hace falta crear una cuenta y escribes directamente al club.",
-        finalBoton: "Buscar clubes",
-      }
+    ? { href: "/buscar", ...tx.empresa }
     : {
         href: campana ? "/6mesesgratis?a=GUIA" : "/registro-club",
-        lateralTitulo: "Consigue tus patrocinadores con ApoyaClub",
-        lateralTexto: "Página del club, más de 100 ideas, un dossier para cada empresa y el seguimiento de cada patrocinador.",
-        lateralBoton: campana ? "6 meses gratis →" : "Prueba 1 mes gratis →",
-        finalAntetitulo: "Para clubes deportivos",
-        finalTitulo: "Pon en práctica esta guía con ApoyaClub",
-        finalTexto:
-          "Crea la página de tu club, elige tus oportunidades de patrocinio, prepara un dossier para cada empresa y lleva el seguimiento de tus patrocinadores." +
-          (campana ? " Los primeros clubes tienen 6 meses gratis." : " El primer mes es gratis."),
-        finalBoton: campana ? "Quiero mis 6 meses gratis" : "Empieza tu mes gratis",
+        lateralTitulo: tx.club.lateralTitulo,
+        lateralTexto: tx.club.lateralTexto,
+        lateralBoton: tx.club.lateralBoton(campana),
+        finalAntetitulo: tx.club.finalAntetitulo,
+        finalTitulo: tx.club.finalTitulo,
+        finalTexto: tx.club.finalTexto(campana),
+        finalBoton: tx.club.finalBoton(campana),
       };
 
   const indice = indiceDe(guia);
   const minutos = minutosDeLectura(guia);
-  const relacionadas = guiasRelacionadas(guia);
-  const url = `${SITE_URL}/es/guias/${guia.slug}`;
+  const relacionadas = guiasRelacionadas(guia, idioma);
+  const url = `${SITE_URL}/${idioma}/guias/${guia.slug}`;
 
   return (
     <div className="flex flex-1 flex-col bg-zinc-50">
@@ -117,6 +115,7 @@ export default async function PaginaDeGuia({ params }: Parametros) {
           publicada: guia.publicada,
           actualizada: guia.actualizada,
           palabras: palabrasDe(guia),
+          idioma,
         })}
       />
       <DatosEstructurados datos={grafoDePreguntas(guia.preguntas)} />
@@ -126,17 +125,17 @@ export default async function PaginaDeGuia({ params }: Parametros) {
         {/* ============ CABECERA DE LA GUÍA ============ */}
         <header className="border-b border-zinc-200 bg-white px-4 pb-10 pt-8 sm:px-6 sm:pt-12">
           <div className="mx-auto max-w-3xl">
-            <nav aria-label="Migas de pan" className="text-sm text-zinc-500">
+            <nav aria-label={tx.migas} className="text-sm text-zinc-500">
               <ol className="flex flex-wrap items-center gap-1.5">
                 <li>
-                  <Link href="/" className="hover:text-titular">Inicio</Link>
+                  <Link href="/" className="hover:text-titular">{tx.inicio}</Link>
                 </li>
                 <li aria-hidden="true">›</li>
                 <li>
-                  <Link href="/guias" className="hover:text-titular">Guías</Link>
+                  <Link href="/guias" className="hover:text-titular">{tx.guias}</Link>
                 </li>
                 <li aria-hidden="true">›</li>
-                <li className="font-medium text-zinc-700">{NOMBRE_CATEGORIA[guia.categoria]}</li>
+                <li className="font-medium text-zinc-700">{tx.categorias[guia.categoria]}</li>
               </ol>
             </nav>
 
@@ -156,14 +155,14 @@ export default async function PaginaDeGuia({ params }: Parametros) {
                 />
                 <span>
                   <span className="block font-semibold text-titular">Rafael Alvares</span>
-                  <span className="block">Fisioterapeuta deportivo y fundador de ApoyaClub</span>
+                  <span className="block">{tx.autorCargo}</span>
                 </span>
               </Link>
               <span className="hidden h-8 w-px bg-zinc-200 sm:block" aria-hidden="true" />
               <span className="whitespace-nowrap">
-                Actualizada el <time dateTime={guia.actualizada}>{fechaLarga(guia.actualizada)}</time>
+                {tx.actualizadaEl} <time dateTime={guia.actualizada}>{fechaLarga(guia.actualizada, idioma)}</time>
                 <span aria-hidden="true"> · </span>
-                {minutos} min de lectura
+                {tx.minLectura(minutos)}
               </span>
             </div>
           </div>
@@ -180,7 +179,11 @@ export default async function PaginaDeGuia({ params }: Parametros) {
               />
               {/* Muchas portadas son infografías con letra pequeña: se
                   pueden abrir enteras para leerlas (Rafael, 20/12/2026). */}
-              <PortadaAmpliable src={guia.portada} alt={guia.portadaAlt} />
+              <PortadaAmpliable
+                src={guia.portada}
+                alt={guia.portadaAlt}
+                textos={{ ampliarImagen: tx.ampliarImagen, cerrarImagen: tx.cerrarImagen, deslizaImagen: tx.deslizaImagen }}
+              />
             </div>
           </div>
         </header>
@@ -193,7 +196,7 @@ export default async function PaginaDeGuia({ params }: Parametros) {
             <article className="mx-auto w-full min-w-0 max-w-[44rem] lg:mx-0 lg:justify-self-end">
               <section aria-labelledby="en-resumen" className="rounded-3xl bg-brand-navy-dark p-6 text-sobre-color shadow-xl shadow-brand-navy/15 sm:p-8">
                 <h2 id="en-resumen" className="text-xs font-bold uppercase tracking-wider text-brand-teal">
-                  En resumen
+                  {tx.enResumen}
                 </h2>
                 <ul className="mt-4 space-y-3.5">
                   {guia.resumen.map((frase, i) => (
@@ -207,21 +210,21 @@ export default async function PaginaDeGuia({ params }: Parametros) {
 
               <details className="group mt-8 rounded-2xl border border-zinc-200 bg-white p-5 lg:hidden">
                 <summary className="flex cursor-pointer list-none items-center justify-between font-bold text-titular">
-                  En esta guía
+                  {tx.enEstaGuia}
                   <span aria-hidden="true" className="text-zinc-400 transition group-open:rotate-180">⌄</span>
                 </summary>
-                <ListaDelIndice indice={indice} />
+                <ListaDelIndice indice={indice} preguntas={tx.preguntasFrecuentes} />
               </details>
 
               <div className="mt-12">
-                <BloquesGuia bloques={guia.cuerpo} paraEmpresas={paraEmpresas} campana={campana} />
+                <BloquesGuia bloques={guia.cuerpo} paraEmpresas={paraEmpresas} campana={campana} idioma={idioma} />
               </div>
 
               {/* ============ PREGUNTAS FRECUENTES ============ */}
               <section aria-labelledby="preguntas" className="mt-16 scroll-mt-28" id="preguntas-frecuentes">
-                <p className="text-xs font-bold uppercase tracking-wider text-accion-tinta">Dudas</p>
+                <p className="text-xs font-bold uppercase tracking-wider text-accion-tinta">{tx.dudas}</p>
                 <h2 id="preguntas" className="mt-2 text-2xl font-extrabold tracking-tight text-titular sm:text-3xl">
-                  Preguntas frecuentes
+                  {tx.preguntasFrecuentes}
                 </h2>
                 <div className="mt-6 divide-y divide-zinc-200 overflow-hidden rounded-2xl border border-zinc-200 bg-white">
                   {guia.preguntas.map((p) => (
@@ -239,7 +242,7 @@ export default async function PaginaDeGuia({ params }: Parametros) {
               </section>
 
               {/* ============ AUTOR ============ */}
-              <section aria-label="Sobre el autor" className="mt-14 flex flex-col gap-5 rounded-3xl border border-zinc-200 bg-white p-6 sm:flex-row sm:items-center sm:p-8">
+              <section aria-label={tx.sobreElAutor} className="mt-14 flex flex-col gap-5 rounded-3xl border border-zinc-200 bg-white p-6 sm:flex-row sm:items-center sm:p-8">
                 <Image
                   src="/rafael-alvares-polo.webp"
                   alt="Rafael Alvares, fundador de ApoyaClub"
@@ -248,15 +251,11 @@ export default async function PaginaDeGuia({ params }: Parametros) {
                   className="h-24 w-24 shrink-0 rounded-2xl object-cover sm:h-28 sm:w-28"
                 />
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-accion-tinta">Escrito por</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-accion-tinta">{tx.escritoPor}</p>
                   <p className="mt-1 text-lg font-extrabold text-titular">Rafael Alvares</p>
-                  <p className="mt-2 leading-relaxed text-zinc-600">
-                    Fisioterapeuta deportivo con más de diez años en el deporte de base: Real Federación Española de
-                    Balonmano, Club Balonmano Benidorm, Club Balonmano Guadalajara y Club Rugby Alcalá. Ha visto de
-                    cerca lo que cuesta a los clubes encontrar patrocinadores, y por eso creó ApoyaClub.
-                  </p>
+                  <p className="mt-2 leading-relaxed text-zinc-600">{tx.autorBio}</p>
                   <Link href="/quienes-somos" className="mt-3 inline-flex min-h-11 items-center font-semibold text-accion-tinta hover:underline">
-                    Conoce su historia →
+                    {tx.conoceSuHistoria}
                   </Link>
                 </div>
               </section>
@@ -264,9 +263,9 @@ export default async function PaginaDeGuia({ params }: Parametros) {
 
             <aside className="hidden lg:block">
               <div className="sticky top-28 space-y-6">
-                <nav aria-label="En esta guía" className="rounded-2xl border border-zinc-200 bg-white p-5">
-                  <p className="font-bold text-titular">En esta guía</p>
-                  <ListaDelIndice indice={indice} />
+                <nav aria-label={tx.enEstaGuia} className="rounded-2xl border border-zinc-200 bg-white p-5">
+                  <p className="font-bold text-titular">{tx.enEstaGuia}</p>
+                  <ListaDelIndice indice={indice} preguntas={tx.preguntasFrecuentes} />
                 </nav>
                 <div className="rounded-2xl bg-brand-teal-light p-5">
                   <p className="font-bold leading-snug text-titular">{llamada.lateralTitulo}</p>
@@ -302,10 +301,10 @@ export default async function PaginaDeGuia({ params }: Parametros) {
         {relacionadas.length > 0 && (
           <section className="px-4 py-16 sm:px-6">
             <div className="mx-auto max-w-6xl">
-              <h2 className="text-2xl font-extrabold tracking-tight text-titular">Sigue leyendo</h2>
+              <h2 className="text-2xl font-extrabold tracking-tight text-titular">{tx.sigueLeyendo}</h2>
               <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {relacionadas.map((g) => (
-                  <TarjetaDeGuia key={g.slug} guia={g} />
+                  <TarjetaDeGuia key={g.slug} guia={g} idioma={idioma} />
                 ))}
               </div>
             </div>
@@ -316,7 +315,7 @@ export default async function PaginaDeGuia({ params }: Parametros) {
   );
 }
 
-function ListaDelIndice({ indice }: { indice: { id: string; titulo: string }[] }) {
+function ListaDelIndice({ indice, preguntas }: { indice: { id: string; titulo: string }[]; preguntas: string }) {
   return (
     <ol className="mt-3 space-y-1">
       {indice.map((apartado, i) => (
@@ -336,7 +335,7 @@ function ListaDelIndice({ indice }: { indice: { id: string; titulo: string }[] }
           className="flex gap-2.5 rounded-lg px-2 py-1.5 text-sm leading-snug text-zinc-600 hover:bg-zinc-50 hover:text-titular"
         >
           <span className="w-4 shrink-0 font-semibold text-accion-tinta">?</span>
-          Preguntas frecuentes
+          {preguntas}
         </a>
       </li>
     </ol>

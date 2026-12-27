@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import type { Bloque } from "@/lib/guias";
+import { TEXTOS_GUIAS, type Bloque, type IdiomaDeGuia } from "@/lib/guias";
 import { TextoGuia } from "./TextoGuia";
 
 /**
@@ -15,21 +15,33 @@ export function BloquesGuia({
   bloques,
   paraEmpresas = false,
   campana = true,
+  idioma = "es",
 }: {
   bloques: Bloque[];
   paraEmpresas?: boolean;
   campana?: boolean;
+  idioma?: IdiomaDeGuia;
 }) {
   return (
     <div className="text-[1.0625rem] leading-[1.8] text-zinc-700">
       {bloques.map((bloque, i) => (
-        <BloqueGuia key={i} bloque={bloque} paraEmpresas={paraEmpresas} campana={campana} />
+        <BloqueGuia key={i} bloque={bloque} paraEmpresas={paraEmpresas} campana={campana} idioma={idioma} />
       ))}
     </div>
   );
 }
 
-function BloqueGuia({ bloque, paraEmpresas, campana }: { bloque: Bloque; paraEmpresas: boolean; campana: boolean }) {
+function BloqueGuia({
+  bloque,
+  paraEmpresas,
+  campana,
+  idioma,
+}: {
+  bloque: Bloque;
+  paraEmpresas: boolean;
+  campana: boolean;
+  idioma: IdiomaDeGuia;
+}) {
   switch (bloque.tipo) {
     case "parrafo":
       return (
@@ -195,7 +207,7 @@ function BloqueGuia({ bloque, paraEmpresas, campana }: { bloque: Bloque; paraEmp
       return (
         <aside className="mt-10 overflow-hidden rounded-3xl bg-brand-navy-dark p-7 text-sobre-color shadow-xl shadow-brand-navy/20 sm:p-8">
           <p className="text-xs font-bold uppercase tracking-wider text-brand-teal">
-            {paraEmpresas ? "ApoyaClub · Gratis para empresas" : campana ? "ApoyaClub · 6 meses gratis" : "ApoyaClub · 1 mes gratis"}
+            {paraEmpresas ? TEXTOS_GUIAS[idioma].empresa.etiquetaLlamada : TEXTOS_GUIAS[idioma].club.etiquetaLlamada(campana)}
           </p>
           <p className="mt-2 text-xl font-extrabold leading-snug sm:text-2xl">{bloque.titulo}</p>
           <p className="mt-2 text-[1rem] leading-relaxed text-sobre-color/75">{bloque.texto}</p>
@@ -205,7 +217,7 @@ function BloqueGuia({ bloque, paraEmpresas, campana }: { bloque: Bloque; paraEmp
             href={paraEmpresas ? "/buscar" : campana ? "/6mesesgratis?a=GUIA" : "/registro-club"}
             className="mt-5 inline-flex min-h-11 items-center rounded-full bg-accion px-6 font-bold text-sobre-color hover:bg-accion-fuerte"
           >
-            {paraEmpresas ? "Buscar clubes →" : "Empieza gratis →"}
+            {paraEmpresas ? TEXTOS_GUIAS[idioma].empresa.botonLlamada : TEXTOS_GUIAS[idioma].club.botonLlamada}
           </Link>
         </aside>
       );

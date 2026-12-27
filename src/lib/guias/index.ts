@@ -16,7 +16,12 @@ import { subvencionesParaClubes } from "@/content/guias/subvenciones-para-clubes
 import { crearUnClubDeportivo } from "@/content/guias/crear-un-club-deportivo";
 import { organizarUnTorneo } from "@/content/guias/organizar-un-torneo";
 
+import { GUIAS_BR } from "@/content/guias-br";
+import { GUIAS_PT } from "@/content/guias-pt";
+import { TEXTOS_GUIAS, type IdiomaDeGuia } from "./textos";
+
 export type { Bloque, CategoriaDeGuia, Guia } from "./tipos";
+export { TEXTOS_GUIAS, type IdiomaDeGuia } from "./textos";
 
 /** Las guías publicadas, de la más nueva a la más antigua. Una guía
  * nueva se añade aquí arriba. */
@@ -40,30 +45,36 @@ export const GUIAS: Guia[] = [
   ...GUIAS_DE_DEPORTE,
 ];
 
-/** Las guías solo están en español por ahora (los clubes y empresas que
- * llegan hoy son de España). Cuando haya traducción, se añade aquí. */
-export const IDIOMAS_DE_GUIAS = ["es"] as const;
+/** Las guías de Brasil, escritas para clubes brasileños (no son
+ * traducciones). */
+export { GUIAS_BR, GUIAS_PT };
 
-export function hayGuiasEn(idioma: string): boolean {
+/** Los idiomas que tienen guías. Desde inglés (/en) se va a las de
+ * España. */
+export const IDIOMAS_DE_GUIAS = ["es", "br", "pt"] as const;
+
+export function hayGuiasEn(idioma: string): idioma is IdiomaDeGuia {
   return (IDIOMAS_DE_GUIAS as readonly string[]).includes(idioma);
 }
 
-export const NOMBRE_CATEGORIA: Record<CategoriaDeGuia, string> = {
-  clubes: "Para clubes",
-  empresas: "Para empresas",
-  ideas: "Ideas de patrocinio",
-};
-
-export function guiaPorSlug(slug: string): Guia | undefined {
-  return GUIAS.find((g) => g.slug === slug);
+/** Las guías de un idioma, de la más nueva a la más antigua. */
+export function guiasDe(idioma: IdiomaDeGuia): Guia[] {
+  return idioma === "br" ? GUIAS_BR : idioma === "pt" ? GUIAS_PT : GUIAS;
 }
 
-export function guiasRelacionadas(guia: Guia): Guia[] {
+/** El nombre del tema en español (para el resto de idiomas, `TEXTOS_GUIAS`). */
+export const NOMBRE_CATEGORIA: Record<CategoriaDeGuia, string> = TEXTOS_GUIAS.es.categorias;
+
+export function guiaPorSlug(slug: string, idioma: IdiomaDeGuia = "es"): Guia | undefined {
+  return guiasDe(idioma).find((g) => g.slug === slug);
+}
+
+export function guiasRelacionadas(guia: Guia, idioma: IdiomaDeGuia = "es"): Guia[] {
   const elegidas = guia.relacionadas
-    .map(guiaPorSlug)
+    .map((slug) => guiaPorSlug(slug, idioma))
     .filter((g): g is Guia => g !== undefined && g.slug !== guia.slug);
   // Si aún no hay bastantes, se completa con las más recientes.
-  for (const otra of GUIAS) {
+  for (const otra of guiasDe(idioma)) {
     if (elegidas.length >= 3) break;
     if (otra.slug !== guia.slug && !elegidas.includes(otra)) elegidas.push(otra);
   }
@@ -122,9 +133,9 @@ export function minutosDeLectura(guia: Guia): number {
   return Math.max(1, Math.round(palabrasDe(guia) / 220));
 }
 
-/** "24 de noviembre de 2026". */
-export function fechaLarga(fecha: string): string {
-  return new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
+/** "24 de noviembre de 2026" ("24 de novembro de 2026" en Brasil). */
+export function fechaLarga(fecha: string, idioma: IdiomaDeGuia = "es"): string {
+  return new Intl.DateTimeFormat(TEXTOS_GUIAS[idioma].intl, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(
     new Date(`${fecha}T00:00:00Z`),
   );
 }

@@ -133,7 +133,7 @@ export const comoConseguirPatrocinadores: Guia = {
     {
       tipo: "parrafo",
       texto:
-        "Los distintos tipos de patrocinio (en dinero o en especie, por niveles, para un equipo o para un evento) los tienes ordenados en [tipos de patrocinio deportivo](/guias/tipos-de-patrocinio-deportivo). Si no sabes por dónde empezar, en [ApoyaClub](/para-clubes) tienes más de 100 ideas de patrocinio: eliges las que encajan con tu club y decides las condiciones de cada una.",
+        "Los distintos tipos de patrocinio (en dinero o en especie, por niveles, para un equipo o para un evento) los tienes ordenados en [tipos de patrocinio deportivo](/guias/tipos-de-patrocinio-deportivo). Para saber cuánto pedir en cada nivel, prueba nuestra [calculadora de patrocinio](/calculadora-patrocinio): parte de lo que cuesta vuestra temporada. Si no sabes por dónde empezar, en [ApoyaClub](/para-clubes) tienes más de 100 ideas de patrocinio: eliges las que encajan con tu club y decides las condiciones de cada una.",
     },
     {
       tipo: "consejo",

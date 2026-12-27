@@ -44,8 +44,10 @@ const EN_PORTADA = [
  * traducidas.
  */
 export async function SeccionGuias() {
-  if (!hayGuiasEn(await getLocale())) return null;
-  const guias = EN_PORTADA.map(guiaPorSlug).filter((g): g is Guia => g !== undefined);
+  // De momento solo en la portada en español: las guías de Brasil son
+  // otras y esta sección enseña tres concretas de España.
+  if ((await getLocale()) !== "es" || !hayGuiasEn("es")) return null;
+  const guias = EN_PORTADA.map((slug) => guiaPorSlug(slug)).filter((g): g is Guia => g !== undefined);
   if (guias.length === 0) return null;
 
   return (

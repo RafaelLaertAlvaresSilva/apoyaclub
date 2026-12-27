@@ -35,11 +35,26 @@ export function cabeceraLinkSeo(siteUrl: string, pathname: string): string | nul
   // /pt/patrocinar/futbol, /br/patrocinar/futbol/las-palmas…). Como en
   // el sitemap, solo la canónica.
   if (resto[0] === "patrocinar") return enlaces.join(", ");
-  // Las guías solo existen en español (`IDIOMAS_DE_GUIAS`): anunciar
-  // versiones en otros idiomas mandaría a Google a redirecciones.
-  if (resto[0] === "guias") {
+  // La calculadora existe en España, Portugal y Brasil (no en inglés).
+  if (resto[0] === "calculadora-patrocinio") {
     enlaces.push(`<${url("es")}>; rel="alternate"; hreflang="es"`);
+    enlaces.push(`<${url("pt")}>; rel="alternate"; hreflang="${LANG_HTML.pt}"`);
+    enlaces.push(`<${url("br")}>; rel="alternate"; hreflang="${LANG_HTML.br}"`);
     enlaces.push(`<${url("es")}>; rel="alternate"; hreflang="x-default"`);
+    return enlaces.join(", ");
+  }
+
+  // Las guías existen en España, Portugal y Brasil (`IDIOMAS_DE_GUIAS`),
+  // y no son traducciones: cada una tiene su slug. El índice (/guias) sí
+  // existe en los tres; una guía, solo en el suyo. Anunciar otras
+  // versiones mandaría a Google a redirecciones o 404.
+  if (resto[0] === "guias") {
+    if (resto.length === 1 || !resto[1]) {
+      enlaces.push(`<${url("es")}>; rel="alternate"; hreflang="es"`);
+      enlaces.push(`<${url("pt")}>; rel="alternate"; hreflang="${LANG_HTML.pt}"`);
+      enlaces.push(`<${url("br")}>; rel="alternate"; hreflang="${LANG_HTML.br}"`);
+      enlaces.push(`<${url("es")}>; rel="alternate"; hreflang="x-default"`);
+    }
     return enlaces.join(", ");
   }
   for (const locale of routing.locales) {
