@@ -14,12 +14,14 @@ import { tiposDePatrocinio } from "@/content/guias/tipos-de-patrocinio";
 import { promocionarUnClub } from "@/content/guias/promocionar-un-club";
 import { subvencionesParaClubes } from "@/content/guias/subvenciones-para-clubes";
 import { crearUnClubDeportivo } from "@/content/guias/crear-un-club-deportivo";
+import { organizarUnTorneo } from "@/content/guias/organizar-un-torneo";
 
 export type { Bloque, CategoriaDeGuia, Guia } from "./tipos";
 
 /** Las guías publicadas, de la más nueva a la más antigua. Una guía
  * nueva se añade aquí arriba. */
 export const GUIAS: Guia[] = [
+  organizarUnTorneo,
   crearUnClubDeportivo,
   subvencionesParaClubes,
   promocionarUnClub,

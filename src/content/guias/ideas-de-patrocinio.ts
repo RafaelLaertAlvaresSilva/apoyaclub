@@ -257,6 +257,7 @@ export const ideasDePatrocinio: Guia = {
     },
   ],
   relacionadas: [
+    "como-organizar-un-torneo-deportivo",
     "como-hacer-un-dossier-de-patrocinio-deportivo",
     "como-conseguir-patrocinadores-para-un-club-deportivo",
     "tipos-de-patrocinio-deportivo",
