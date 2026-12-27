@@ -8,6 +8,7 @@ import type { User } from "@supabase/supabase-js";
 import { redirect as redirectLocalizado } from "@/i18n/navigation";
 import { SITE_URL } from "@/lib/site";
 import { llevaIvaEspanol, tipoDeIvaDeStripe } from "@/lib/iva-espana";
+import { federacionDeLaCuenta, priceIdFederado } from "@/lib/federaciones";
 import { paisDeLaCuenta } from "@/lib/paises";
 import { esPlanValido, monedaDelPais, priceIdDelPlan, type PlanId } from "@/lib/planes";
 import type Stripe from "stripe";
@@ -63,10 +64,15 @@ export async function iniciarSuscripcion(formData: FormData): Promise<void> {
   const { supabase, user } = contexto;
 
   const solicitado = String(formData.get("plan") ?? "");
-  const planId: PlanId = esPlanValido(solicitado) ? solicitado : "temporada";
   // La moneda la decide el país de la cuenta del club, que él no puede
   // cambiar: un club de Brasil paga en reales, el resto en euros.
   const moneda = monedaDelPais(paisDeLaCuenta(user.app_metadata));
+  // Club que se registró con el código de su federación (migración
+  // 0069): el anual le sale más barato de por vida (20 % en euros, 25 %
+  // en reales), con su propio precio de Stripe y sin gastar plazas de
+  // Fundador. El mensual sigue a su precio normal.
+  const federado = federacionDeLaCuenta(user.app_metadata) !== null && solicitado !== "mensual";
+  const planId: PlanId = federado ? "temporada" : esPlanValido(solicitado) ? solicitado : "temporada";
 
   const { data: filaClub } = await supabase
     .from("clubs")
@@ -91,7 +97,7 @@ export async function iniciarSuscripcion(formData: FormData): Promise<void> {
   // plaza y habría que devolverle el dinero a uno. Si ya no quedan, se
   // le manda de vuelta con un aviso en vez de cobrarle un precio que ya
   // no le corresponde.
-  if (planId === "fundador") {
+  if (planId === "fundador" && !federado) {
     const { data: plaza } = await supabase.rpc("reservar_plaza_fundador", { p_club_id: user.id });
     if (plaza == null) {
       return redirectLocalizado({ href: `${RUTA_SUSCRIPCION}?error=sin-plazas`, locale });
@@ -106,7 +112,7 @@ export async function iniciarSuscripcion(formData: FormData): Promise<void> {
 
   let priceId: string;
   try {
-    priceId = priceIdDelPlan(planId, moneda);
+    priceId = federado ? priceIdFederado(moneda) : priceIdDelPlan(planId, moneda);
   } catch (excepcion) {
     console.error("[stripe] Plan sin precio configurado:", excepcion);
     return redirectLocalizado({ href: `${RUTA_SUSCRIPCION}?error=checkout`, locale });
@@ -135,9 +141,9 @@ export async function iniciarSuscripcion(formData: FormData): Promise<void> {
       line_items: [{ price: priceId, quantity: 1, ...(tipoDeIva ? { tax_rates: [tipoDeIva] } : {}) }],
       subscription_data: {
         ...(diasDePrueba > 0 ? { trial_period_days: diasDePrueba } : {}),
-        metadata: { plan: planId },
+        metadata: { plan: planId, ...(federado ? { federado: "1" } : {}) },
       },
-      metadata: { plan: planId, club_id: user.id },
+      metadata: { plan: planId, club_id: user.id, ...(federado ? { federado: "1" } : {}) },
       // Si el club ya tuvo un cliente de Stripe antes (p. ej. canceló y
       // vuelve a suscribirse), se reutiliza en vez de crear uno nuevo.
       customer: filaClub?.stripe_customer_id ?? undefined,

@@ -13,6 +13,9 @@ import { createClient } from "@/lib/supabase/server";
 import { intlLocaleDe } from "@/config/locales";
 import { PLANES, esPlanValido, llevaIva, monedaDelPais, precioFormateado } from "@/lib/planes";
 import { paisDeLaCuenta } from "@/lib/paises";
+import { federacionDeLaCuenta, precioFederadoFormateado } from "@/lib/federaciones";
+import { buscarFederacion } from "@/lib/federaciones-servidor";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { vigilarPagoBrasil } from "@/lib/pago-brasil";
 import { obtenerStripe } from "@/lib/stripe/client";
 import { abrirPortalCliente } from "./actions";
@@ -69,6 +72,12 @@ export default async function SuscripcionPage({
   // La moneda la decide el país del club: Brasil, en reales y sin IVA.
   const pais = paisDeLaCuenta(user.app_metadata);
   const moneda = monedaDelPais(pais);
+  // Club con código de federación (migración 0069): su anual cuesta
+  // menos (20 % en euros, 25 % en reales), como en `actions.ts`.
+  const codigoFederacion = federacionDeLaCuenta(user.app_metadata);
+  const federacion = codigoFederacion
+    ? { nombre: (await buscarFederacion(createAdminClient(), codigoFederacion))?.nombre ?? codigoFederacion }
+    : null;
 
   // Vuelve de pagar un plan de Brasil: se comprueba aquí mismo que la
   // tarjeta sea brasileña, sin esperar al webhook, para poder decírselo.
@@ -197,7 +206,10 @@ export default async function SuscripcionPage({
         <p className="mt-1 text-sm text-zinc-500">
           {planActual
             ? `${t(llevaIva(moneda) ? "precioConIva" : "precioSinIva", {
-                precio: precioFormateado(planActual, intlLocale, moneda),
+                precio:
+                  federacion && planActual.intervalo === "anio"
+                    ? precioFederadoFormateado(intlLocale, moneda)
+                    : precioFormateado(planActual, intlLocale, moneda),
                 periodo: tPlanes(planActual.intervalo === "mes" ? "alMes" : "alAnio"),
               })}${
                 planActual.id === "fundador" && filaSuscripcion?.founder_number
@@ -300,6 +312,7 @@ export default async function SuscripcionPage({
             <SelectorDePlan
               moneda={moneda}
               plazasFundadorLibres={plazasFundadorLibres}
+              federacion={federacion}
               textoBoton={suscripcion.status === "canceled" ? t("volverASuscribirse") : t("elegirPlan")}
             />
           </div>

@@ -183,7 +183,8 @@
       "recomendado": "Recomendado",
       "quedan": "Restam {n}",
       "ivaIncluido": "{periodo}, IVA incluído",
-      "empiezas": "Nada é cobrado até terminar o seu período grátis: <fuerte>30 dias</fuerte>, ou <fuerte>6 meses</fuerte> se você entrou com os 6 meses grátis. Se um único patrocinador deixar R$ 800, o ano inteiro já está pago."
+      "empiezas": "Nada é cobrado até terminar o seu período grátis: <fuerte>30 dias</fuerte>, ou <fuerte>6 meses</fuerte> se você entrou com os 6 meses grátis. Se um único patrocinador deixar R$ 800, o ano inteiro já está pago.",
+      "precioFederacion": "Preço da {federacion}: {descuento} % mais barato, para sempre."
     }
   },
   "privacidad": {

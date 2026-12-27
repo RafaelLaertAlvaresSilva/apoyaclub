@@ -8,6 +8,8 @@ import { TIPO_IVA } from "@/lib/admin-finanzas";
  *   lo que paga el club
  *   − el IVA que va dentro del precio (no es dinero del negocio: se liquida;
  *     en Brasil no hay, ver `conIva`)
+ *   − la parte de su federación, si el club entró con su código (migración
+ *     0069: 10 %, o 15 % desde 20 clubes de pago, del precio sin IVA)
  *   − lo que Stripe se queda de ese cobro (la comisión real, no una estimada)
  *   = lo que queda; y de eso, su porcentaje (30 %).
  *
@@ -36,10 +38,13 @@ export type Cobro = {
    * Sin decir nada, sí (España y Portugal).
    */
   conIva?: boolean;
+  /** El % que se lleva la federación del club, si entró con su código. Sin él, 0. */
+  porcentajeFederacion?: number;
 };
 
 export type CobroConParte = Cobro & {
   ivaCentimos: number;
+  federacionCentimos: number;
   netoCentimos: number;
   parteCentimos: number;
 };
@@ -50,6 +55,7 @@ export type MesDeComision = {
   cobros: CobroConParte[];
   cobradoCentimos: number;
   ivaCentimos: number;
+  federacionCentimos: number;
   stripeCentimos: number;
   netoCentimos: number;
   parteCentimos: number;
@@ -62,12 +68,15 @@ export function ivaIncluido(conIvaCentimos: number, tipo = TIPO_IVA): number {
 
 export function parteDelCobro(cobro: Cobro, porcentaje: number): CobroConParte {
   const ivaCentimos = cobro.conIva === false ? 0 : ivaIncluido(cobro.cobradoCentimos);
+  // La federación se lleva su parte del precio sin IVA, antes que nadie.
+  const federacionCentimos = Math.round(((cobro.cobradoCentimos - ivaCentimos) * (cobro.porcentajeFederacion ?? 0)) / 100);
   // Un cobro devuelto entero puede dejar la comisión de Stripe sin
   // nada de qué salir: entonces no hay parte, pero tampoco se resta.
-  const netoCentimos = Math.max(0, cobro.cobradoCentimos - ivaCentimos - cobro.stripeCentimos);
+  const netoCentimos = Math.max(0, cobro.cobradoCentimos - ivaCentimos - federacionCentimos - cobro.stripeCentimos);
   return {
     ...cobro,
     ivaCentimos,
+    federacionCentimos,
     netoCentimos,
     parteCentimos: Math.round((netoCentimos * porcentaje) / 100),
   };
@@ -105,6 +114,7 @@ export function comisionPorMes(cobros: Cobro[], porcentaje: number, desde: strin
       cobros: [],
       cobradoCentimos: 0,
       ivaCentimos: 0,
+      federacionCentimos: 0,
       stripeCentimos: 0,
       netoCentimos: 0,
       parteCentimos: 0,
@@ -113,6 +123,7 @@ export function comisionPorMes(cobros: Cobro[], porcentaje: number, desde: strin
     mes.cobros.push(conParte);
     mes.cobradoCentimos += conParte.cobradoCentimos;
     mes.ivaCentimos += conParte.ivaCentimos;
+    mes.federacionCentimos += conParte.federacionCentimos;
     mes.stripeCentimos += conParte.stripeCentimos;
     mes.netoCentimos += conParte.netoCentimos;
     mes.parteCentimos += conParte.parteCentimos;

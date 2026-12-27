@@ -9,6 +9,8 @@ import { registrarConsentimiento } from "@/lib/consent";
 import { CONSENT_TYPES, LEGAL_VERSIONS } from "@/lib/legal";
 import { avisarAlEquipo } from "@/lib/avisos-equipo";
 import { esPaisValido, NOMBRE_DEL_PAIS, paisDelIdioma } from "@/lib/paises";
+import { buscarFederacionActiva } from "@/lib/federaciones-servidor";
+import { normalizarCodigoFederacion } from "@/lib/federaciones";
 import { origenDeCampana, plazasPilotoDisponibles } from "@/lib/piloto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -35,6 +37,11 @@ export async function registrarClub(
   // De qué anuncio de la campaña llega, si llega de uno (?a=A).
   const origen = origenDeCampana(formData.get("origen"));
 
+  // Código de su federación (migración 0069), opcional. Solo vale si la
+  // federación existe y está activa: si no, se le avisa en vez de
+  // registrarlo sin el descuento que cree que tiene.
+  const codigoEscrito = String(formData.get("federacion") ?? "").trim();
+
   if (!nombre) {
     return { error: tValidacion("nombreClub") };
   }
@@ -58,6 +65,19 @@ export async function registrarClub(
   // del idioma de la web.
   const paisElegido = formData.get("pais");
   const pais = esPaisValido(paisElegido) ? paisElegido : paisDelIdioma(locale);
+
+  // El código tiene que ser de una federación activa de su mismo país:
+  // el precio (euros o reales) y la parte de la federación van por país.
+  let federacion: { codigo: string; nombre: string } | null = null;
+  if (codigoEscrito) {
+    const encontrada = normalizarCodigoFederacion(codigoEscrito)
+      ? await buscarFederacionActiva(createAdminClient(), codigoEscrito)
+      : null;
+    if (!encontrada || encontrada.pais !== pais) {
+      return { error: tValidacion("codigoFederacion") };
+    }
+    federacion = { codigo: encontrada.codigo, nombre: encontrada.nombre };
+  }
 
   const { data, error } = await supabase.auth.signUp({
     email,
@@ -88,6 +108,10 @@ export async function registrarClub(
           role: "club",
           ...(piloto ? { piloto: true } : {}),
           ...(origen ? { origen_campana: origen } : {}),
+          // La federación, aquí y no en `user_metadata`: decide su precio
+          // (20 % menos en el anual), su prueba (2 meses) y a qué
+          // federación se le paga su parte. El club no la puede cambiar.
+          ...(federacion ? { federacion: federacion.codigo } : {}),
           // Aquí y no en `user_metadata` por lo mismo que el piloto: es
           // lo que decide qué representante lo lleva (y cobra por él).
           pais,
@@ -112,8 +136,13 @@ export async function registrarClub(
             `Club: ${nombre}`,
             `Correo: ${email}`,
             `País: ${NOMBRE_DEL_PAIS[pais]} · web en /${locale}`,
-            piloto ? "Con los 6 meses gratis (programa piloto)." : "Con el mes de prueba normal.",
+            piloto
+              ? "Con los 6 meses gratis (programa piloto)."
+              : federacion
+                ? "Con los 2 meses gratis de su federación."
+                : "Con el mes de prueba normal.",
             origen ? `Viene de la campaña: ${origen}` : null,
+            federacion ? `Con el código de federación ${federacion.codigo} (${federacion.nombre}).` : null,
             "Todavía tiene que confirmar el correo.",
           ],
         });

@@ -736,7 +736,8 @@
       "recomendado": "Recomendado",
       "quedan": "Quedan {n}",
       "ivaIncluido": "{periodo}, IVA incluido",
-      "empiezas": "No se cobra nada hasta que termine tu periodo gratis: <fuerte>30 días</fuerte>, o <fuerte>6 meses</fuerte> si entraste con los 6 meses gratis. Si un solo patrocinador te deja 300 €, ya has cubierto el año entero."
+      "empiezas": "No se cobra nada hasta que termine tu periodo gratis: <fuerte>30 días</fuerte>, o <fuerte>6 meses</fuerte> si entraste con los 6 meses gratis. Si un solo patrocinador te deja 300 €, ya has cubierto el año entero.",
+      "precioFederacion": "Precio de {federacion}: {descuento} % menos, de por vida."
     }
   },
   "comun": {

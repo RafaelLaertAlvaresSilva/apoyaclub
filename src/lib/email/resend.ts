@@ -311,19 +311,22 @@ export async function enviarEmailBienvenidaClub({
   panelUrl,
   idioma,
   piloto = false,
+  federacion = false,
 }: {
   clubEmail: string;
   clubName: string;
   panelUrl: string;
   /** Del programa piloto (migración 0057): 6 meses gratis, no uno. */
   piloto?: boolean;
+  /** Con código de federación (migración 0069): 2 meses gratis. El piloto, si le toca, gana. */
+  federacion?: boolean;
   /** El idioma del destinatario ("es", "pt", "en"). Sin él, español. */
   idioma?: string;
 }): Promise<ResultadoEnvioEmail> {
   const t = await traductorEmails(idioma);
 
   const cuerpo = `
-    <p style="margin:0 0 16px;">${t(piloto ? "bienvenidaClub.textoPiloto" : "bienvenidaClub.texto")}</p>
+    <p style="margin:0 0 16px;">${t(piloto ? "bienvenidaClub.textoPiloto" : federacion ? "bienvenidaClub.textoFederacion" : "bienvenidaClub.texto")}</p>
     <ol style="margin:0 0 24px;padding-left:20px;color:#3f3f46;line-height:1.7;">
       <li>${t("bienvenidaClub.paso1")}</li>
       <li>${t("bienvenidaClub.paso2")}</li>

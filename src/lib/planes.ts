@@ -191,6 +191,13 @@ export function priceIdDelPlan(planId: PlanId, moneda: Moneda = "EUR"): string {
 
 /** Plan al que corresponde un Price de Stripe, o null si no es ninguno. */
 export function planDelPriceId(priceId: string): PlanId | null {
+  // El anual de los clubes federados (migración 0069), en euros o en
+  // reales, es el de temporada con descuento: para todo lo demás cuenta
+  // como temporada.
+  for (const variable of ["STRIPE_PRICE_FEDERADO", "STRIPE_PRICE_FEDERADO_BRL"]) {
+    const federado = process.env[variable];
+    if (federado && federado === priceId) return "temporada";
+  }
   for (const plan of PLANES_EN_ORDEN) {
     const configurado =
       process.env[plan.variableEntorno] ??

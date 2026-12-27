@@ -24,6 +24,7 @@ export async function cobrosDeClubes(
   idsClubes: string[],
   {
     enMonedaDelCobro = false,
+    porcentajeFederacion,
   }: {
     /**
      * En la moneda en que pagó el club, no en euros. Para el
@@ -33,6 +34,8 @@ export async function cobrosDeClubes(
      * mismo cambio que usó Stripe.
      */
     enMonedaDelCobro?: boolean;
+    /** El % de la federación de cada club que entró con su código (migración 0069). */
+    porcentajeFederacion?: Map<string, number>;
   } = {},
 ): Promise<Cobro[]> {
   if (idsClubes.length === 0) return [];
@@ -89,6 +92,7 @@ export async function cobrosDeClubes(
         // Los planes en reales (Brasil) no llevan IVA, ni los clubes de
         // Canarias, Ceuta o Melilla (`lib/iva-espana.ts`).
         conIva: cargo.currency !== "brl" && !fueraDelIvaEspanol({ province: fila.province, postalCode: fila.postal_code }),
+        porcentajeFederacion: porcentajeFederacion?.get(fila.id) ?? 0,
       });
     }
   }

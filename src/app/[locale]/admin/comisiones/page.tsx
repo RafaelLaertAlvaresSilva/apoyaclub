@@ -7,6 +7,8 @@ import { accesoAdminDeLaPagina } from "@/lib/acceso-admin-servidor";
 import { obtenerUsuariosPorRol } from "@/lib/admin-users";
 import { comisionPorMes, type MesDeComision } from "@/lib/comisiones";
 import { cobrosDeClubes } from "@/lib/comisiones-stripe";
+import { porcentajesDeFederacionPorClub } from "@/lib/federaciones-servidor";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { BANDERA_DEL_PAIS, type Pais } from "@/lib/paises";
 import { AdminNav } from "../components/AdminNav";
 import { CABECERA_TABLA } from "../components/estilos";
@@ -79,10 +81,14 @@ export default async function ComisionesPage({ searchParams }: { searchParams: P
   let falloStripe = false;
 
   if (liquidacion) {
-    const idsDelPais = clubes.filter((club) => club.pais === liquidacion.pais).map((club) => club.id);
+    const delPais = clubes.filter((club) => club.pais === liquidacion.pais);
+    const idsDelPais = delPais.map((club) => club.id);
     try {
+      // Lo que se lleva la federación de los clubes que entraron con su
+      // código se resta antes de su parte (migración 0069).
+      const porcentajeFederacion = await porcentajesDeFederacionPorClub(createAdminClient(), delPais);
       meses = comisionPorMes(
-        await cobrosDeClubes(idsDelPais, { enMonedaDelCobro: liquidacion.pais === "BR" }),
+        await cobrosDeClubes(idsDelPais, { enMonedaDelCobro: liquidacion.pais === "BR", porcentajeFederacion }),
         liquidacion.porcentaje,
         liquidacion.desde,
       );
@@ -92,6 +98,8 @@ export default async function ComisionesPage({ searchParams }: { searchParams: P
   }
 
   const total = meses.reduce((suma, mes) => suma + mes.parteCentimos, 0);
+  // La columna de la federación solo sale si algún cobro la tiene.
+  const conFederacion = meses.some((mes) => mes.federacionCentimos > 0);
 
   // En reales para Brasil (lo que dice su contrato), en euros el resto.
   const formatoMoneda = new Intl.NumberFormat(idioma, {
@@ -160,6 +168,7 @@ export default async function ComisionesPage({ searchParams }: { searchParams: P
                 porcentaje: liquidacion.porcentaje,
                 pais: liquidacion.pais,
               })}
+              {conFederacion && <> {t("notaFederacion")}</>}
             </p>
           </section>
 
@@ -179,6 +188,7 @@ export default async function ComisionesPage({ searchParams }: { searchParams: P
                     <th className="px-4 py-3 font-medium">{t("mes")}</th>
                     <th className="px-4 py-3 text-right font-medium">{t("cobrado")}</th>
                     <th className="px-4 py-3 text-right font-medium">{t("iva")}</th>
+                    {conFederacion && <th className="px-4 py-3 text-right font-medium">{t("federacion")}</th>}
                     <th className="px-4 py-3 text-right font-medium">{t("stripe")}</th>
                     <th className="px-4 py-3 text-right font-medium">{t("queda")}</th>
                     <th className="px-4 py-3 text-right font-medium">
@@ -199,6 +209,9 @@ export default async function ComisionesPage({ searchParams }: { searchParams: P
                       </td>
                       <td className="px-4 py-3 text-right tabular-nums">{importe(mes.cobradoCentimos)}</td>
                       <td className="px-4 py-3 text-right tabular-nums">−{importe(mes.ivaCentimos)}</td>
+                      {conFederacion && (
+                        <td className="px-4 py-3 text-right tabular-nums">−{importe(mes.federacionCentimos)}</td>
+                      )}
                       <td className="px-4 py-3 text-right tabular-nums">−{importe(mes.stripeCentimos)}</td>
                       <td className="px-4 py-3 text-right tabular-nums">{importe(mes.netoCentimos)}</td>
                       <td className="px-4 py-3 text-right tabular-nums text-accion-tinta">{importe(mes.parteCentimos)}</td>
@@ -211,6 +224,9 @@ export default async function ComisionesPage({ searchParams }: { searchParams: P
                         </td>
                         <td className="px-4 py-2 text-right tabular-nums">{importe(cobro.cobradoCentimos)}</td>
                         <td className="px-4 py-2 text-right tabular-nums">−{importe(cobro.ivaCentimos)}</td>
+                        {conFederacion && (
+                          <td className="px-4 py-2 text-right tabular-nums">−{importe(cobro.federacionCentimos)}</td>
+                        )}
                         <td className="px-4 py-2 text-right tabular-nums">−{importe(cobro.stripeCentimos)}</td>
                         <td className="px-4 py-2 text-right tabular-nums">{importe(cobro.netoCentimos)}</td>
                         <td className="px-4 py-2 text-right tabular-nums">{importe(cobro.parteCentimos)}</td>

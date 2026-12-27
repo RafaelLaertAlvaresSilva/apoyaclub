@@ -9,6 +9,7 @@ const ENLACES = [
   { id: "finanzas", href: "/admin/finanzas", soloAdmin: true },
   { id: "comisiones", href: "/admin/comisiones", soloAdmin: false },
   { id: "representantes", href: "/admin/representantes", soloAdmin: true },
+  { id: "federaciones", href: "/admin/federaciones", soloAdmin: true },
   { id: "bajas", href: "/admin/bajas", soloAdmin: true },
 ] as const;
 

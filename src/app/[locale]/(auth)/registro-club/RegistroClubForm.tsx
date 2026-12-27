@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useActionState } from "react";
 import { AvisoError } from "@/components/AvisoError";
 import { BotonEnviar } from "@/components/BotonEnviar";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { CLASES_CAMPO_ACCESO, CampoContrasena } from "@/components/CampoContrasena";
 import { PAISES, paisDelIdioma } from "@/lib/paises";
 import { registrarClub } from "./actions";
@@ -12,9 +13,15 @@ import { registrarClub } from "./actions";
 export function RegistroClubForm({
   piloto = false,
   origen = null,
+  pedirFederacion = false,
+  codigoFederacion = null,
 }: {
   piloto?: boolean;
   origen?: string | null;
+  /** Si hay alguna federación activa (migración 0069). */
+  pedirFederacion?: boolean;
+  /** El código que llega en el enlace de la federación (?f=), ya puesto. */
+  codigoFederacion?: string | null;
 }) {
   const t = useTranslations("auth.registroClub");
   const tComun = useTranslations("auth.comun");
@@ -31,11 +38,9 @@ export function RegistroClubForm({
         </h1>
         {/* En el piloto no: dice "el primer mes es gratis" y el
             recuadro de abajo dice 6 meses. */}
-        {!piloto && (
-          <p className="mt-1 text-sm text-zinc-500">
-            {t("subtitulo")}
-          </p>
-        )}
+        {/* Con el enlace de su federación, sin texto debajo del título
+            (Rafael, 27/12/2026): «el primer mes es gratis» no sería verdad. */}
+        {!piloto && !codigoFederacion && <p className="mt-1 text-sm text-zinc-500">{t("subtitulo")}</p>}
       </div>
 
       {piloto && (
@@ -74,6 +79,26 @@ export function RegistroClubForm({
             ))}
           </select>
         </div>
+
+        {pedirFederacion && (
+          <div>
+            <label htmlFor="federacion" className="mb-1 flex items-center gap-2 text-sm font-medium text-zinc-700">
+              {t("federacion")}
+              <BotonInformacion texto={t("federacionAyuda")} />
+            </label>
+            <input
+              id="federacion"
+              name="federacion"
+              type="text"
+              defaultValue={codigoFederacion ?? ""}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              maxLength={20}
+              className={CLASES_CAMPO_ACCESO}
+            />
+          </div>
+        )}
 
         <div>
           <label htmlFor="email" className="mb-1 block text-sm font-medium text-zinc-700">

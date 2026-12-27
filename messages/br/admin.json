@@ -8,7 +8,8 @@
     "miComision": "Minha comissão",
     "representantes": "Representantes",
     "bajas": "Cancelamentos",
-    "captacion": "Captação"
+    "captacion": "Captação",
+    "federaciones": "Federações"
   },
   "paises": {
     "ES": "Espanha",
@@ -159,7 +160,9 @@
     "columnaTuParte": "Sua parte ({porcentaje} %)",
     "cobros": "{n, plural, one {# cobrança} other {# cobranças}}",
     "panel": "Painel de administração",
-    "comoSeCalculaSinIva": "Como é calculado, em cada cobrança: o que o clube paga, menos o que a Stripe fica dessa cobrança (no Brasil não há IVA). Do que sobra, {porcentaje} %. Contam todos os clubes {pais, select, BR {do Brasil} PT {de Portugal} other {da Espanha}} e os reembolsos já estão descontados. Valores em reais."
+    "comoSeCalculaSinIva": "Como é calculado, em cada cobrança: o que o clube paga, menos o que a Stripe fica dessa cobrança (no Brasil não há IVA). Do que sobra, {porcentaje} %. Contam todos os clubes {pais, select, BR {do Brasil} PT {de Portugal} other {da Espanha}} e os reembolsos já estão descontados. Valores em reais.",
+    "federacion": "Federação",
+    "notaFederacion": "Nos clubes que entraram com o código da sua federação, antes da taxa da Stripe é descontada a parte da federação (10 %, ou 15 % a partir de 20 clubes pagantes)."
   },
   "empresas": {
     "alta": "Cadastro",

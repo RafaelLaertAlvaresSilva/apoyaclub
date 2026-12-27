@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import type { AppLocale } from "@/i18n/routing";
 import { LOCALE_CONFIG } from "@/config/locales";
 import { idiomaDe } from "@/lib/idioma-usuario";
+import { federacionDeLaCuenta } from "@/lib/federaciones";
 import { esDelPiloto } from "@/lib/piloto";
 import {
   enviarEmailBienvenidaClub,
@@ -139,6 +140,7 @@ export async function enviarBienvenidas(admin: ClienteAdmin, ahora = new Date())
         panelUrl: urlEn(idioma, "/panel"),
         idioma,
         piloto: esDelPiloto(usuario.app_metadata),
+        federacion: federacionDeLaCuenta(usuario.app_metadata) !== null,
       });
     } else {
       resultado = await enviarEmailBienvenidaEmpresa({

@@ -183,7 +183,8 @@
       "recomendado": "Recommended",
       "quedan": "{n} left",
       "ivaIncluido": "{periodo}, VAT included",
-      "empiezas": "Nothing is charged until your free period ends: <fuerte>30 days</fuerte>, or <fuerte>6 months</fuerte> if you joined with the 6 months free. If a single sponsor gives you €300, you have already covered the whole year."
+      "empiezas": "Nothing is charged until your free period ends: <fuerte>30 days</fuerte>, or <fuerte>6 months</fuerte> if you joined with the 6 months free. If a single sponsor gives you €300, you have already covered the whole year.",
+      "precioFederacion": "{federacion} price: {descuento}% less, for life."
     }
   },
   "privacidad": {

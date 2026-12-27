@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { BotonEnviar } from "@/components/BotonEnviar";
 import { useIntlLocale } from "@/i18n/use-intl-locale";
+import { DESCUENTO_FEDERADO, precioFederadoFormateado } from "@/lib/federaciones";
 import { PLANES_EN_ORDEN, llevaIva, precioFormateado, type Moneda } from "@/lib/planes";
 import { iniciarSuscripcion } from "../actions";
 
@@ -17,25 +18,35 @@ export function SelectorDePlan({
   moneda = "EUR",
   plazasFundadorLibres,
   textoBoton,
+  federacion = null,
 }: {
   /** La del país del club: Brasil paga en reales y sin IVA. */
   moneda?: Moneda;
   plazasFundadorLibres: number;
   textoBoton: string;
+  /**
+   * La federación del club, si se registró con su código (migración
+   * 0069): se le ofrece el anual a su precio (20 % menos en euros, 25 %
+   * en reales, de por vida) y
+   * no el de Fundador, que costaría lo mismo y gastaría una plaza.
+   */
+  federacion?: { nombre: string } | null;
 }) {
   const t = useTranslations("panel.suscripcion.selector");
   const tPlanes = useTranslations("home.planes");
   const tHome = useTranslations("home");
   const textos = moneda === "BRL" ? "planesBrl" : "planes";
   const intlLocale = useIntlLocale();
-  const planes = PLANES_EN_ORDEN.filter(
-    (plan) => !plan.limitado || plazasFundadorLibres > 0,
+  const planes = PLANES_EN_ORDEN.filter((plan) =>
+    federacion ? !plan.limitado : !plan.limitado || plazasFundadorLibres > 0,
   );
+  const conPrecioFederado = (plan: (typeof PLANES_EN_ORDEN)[number]) =>
+    federacion !== null && plan.intervalo === "anio";
   // Mientras queden plazas de fundador, el recomendado es el fundador:
   // es el más barato, y recomendar el de temporada al lado parecía
   // aconsejar pagar más. Sin plazas, vuelve a ser el de temporada.
   const esRecomendado = (plan: (typeof PLANES_EN_ORDEN)[number]) =>
-    plazasFundadorLibres > 0 ? plan.limitado === true : plan.destacado === true;
+    federacion ? plan.destacado === true : plazasFundadorLibres > 0 ? plan.limitado === true : plan.destacado === true;
 
   return (
     <div>
@@ -65,7 +76,7 @@ export function SelectorDePlan({
             </div>
 
             <p className="mt-3 text-3xl font-semibold tabular-nums text-zinc-900">
-              {precioFormateado(plan, intlLocale, moneda)}
+              {conPrecioFederado(plan) ? precioFederadoFormateado(intlLocale, moneda) : precioFormateado(plan, intlLocale, moneda)}
             </p>
             <p className="text-sm text-zinc-500">
               {llevaIva(moneda)
@@ -73,7 +84,11 @@ export function SelectorDePlan({
                 : tPlanes(plan.intervalo === "mes" ? "alMes" : "alAnio")}
             </p>
 
-            <p className="mt-3 text-sm font-medium text-zinc-700">{tHome(`${textos}.${plan.id}.reclamo`)}</p>
+            <p className="mt-3 text-sm font-medium text-zinc-700">
+              {conPrecioFederado(plan) && federacion
+                ? t("precioFederacion", { federacion: federacion.nombre, descuento: DESCUENTO_FEDERADO[moneda] })
+                : tHome(`${textos}.${plan.id}.reclamo`)}
+            </p>
             <p className="mt-1 flex-1 text-sm text-zinc-500">{tHome(`${textos}.${plan.id}.detalle`)}</p>
 
             <div className="mt-5">
