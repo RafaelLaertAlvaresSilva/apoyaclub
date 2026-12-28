@@ -129,6 +129,12 @@ export const comoConseguirPatrocinio: Guia = {
         "Como falar com vocês: nome, WhatsApp e redes.",
       ],
     },
+    {
+      tipo: "consejo",
+      titulo: "Modelo grátis",
+      texto:
+        "Página por página, com um exemplo e um modelo em Word para baixar: [como fazer um mídia kit para clube esportivo](/guias/como-fazer-midia-kit-para-clube-esportivo).",
+    },
 
     { tipo: "apartado", id: "fechar", antetitulo: "Passo 5", titulo: "Feche por escrito e entregue o que prometeu" },
     {
@@ -178,5 +184,5 @@ export const comoConseguirPatrocinio: Guia = {
         "É recomendável sempre: o que a empresa recebe, por quanto tempo, o valor e as datas de pagamento. Evita mal-entendidos e passa seriedade. Para impostos e notas fiscais, consulte o contador do clube.",
     },
   ],
-  relacionadas: ["lei-de-incentivo-ao-esporte-para-clubes"],
+  relacionadas: ["como-fazer-midia-kit-para-clube-esportivo", "lei-de-incentivo-ao-esporte-para-clubes"],
 };
