@@ -1,7 +1,7 @@
 import { PortadaAmpliable } from "../components/PortadaAmpliable";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { Header } from "@/components/Header";
@@ -12,7 +12,6 @@ import {
   TEXTOS_GUIAS,
   fechaLarga,
   guiaPorSlug,
-  guiasDe,
   guiasRelacionadas,
   hayGuiasEn,
   indiceDe,
@@ -35,16 +34,12 @@ import { TarjetaDeGuia } from "../components/TarjetaDeGuia";
 
 type Parametros = { params: Promise<{ locale: string; slug: string }> };
 
-// Una vez por hora se vuelve a mirar si quedan plazas de los 6 meses
-// gratis: las guías son estáticas y, sin esto, seguirían anunciándolos
-// después del 31 de enero o con las plazas cubiertas.
-export const revalidate = 3600;
-
-// Cada idioma con guías tiene las suyas (las de Brasil no son
-// traducciones de las de España): solo se generan las de ese idioma.
-export function generateStaticParams({ params }: { params: { locale: string } }) {
-  return hayGuiasEn(params.locale) ? guiasDe(params.locale).map((g) => ({ slug: g.slug })) : [];
-}
+// Las guías se generan en cada visita, como el índice de guías: la
+// cabecera mira si hay sesión (cookies) y eso no se puede hacer en una
+// página estática. Con la página estática (revalidate +
+// generateStaticParams), desde el lote 120 todas las guías daban error
+// 500 en producción (28/12/2026).
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Parametros): Promise<Metadata> {
   const { slug, locale } = await params;
@@ -68,8 +63,11 @@ export async function generateMetadata({ params }: Parametros): Promise<Metadata
 }
 
 export default async function PaginaDeGuia({ params }: Parametros) {
-  const { slug } = await params;
-  const locale = await getLocale();
+  const { slug, locale } = await params;
+  // Con el idioma de la dirección, no con getLocale(): getLocale() lee
+  // las cabeceras y, en una página estática, eso daba error 500 en
+  // todas las guías (28/12/2026).
+  setRequestLocale(locale);
   // Los idiomas sin guías (/pt, /en) van a la de España en vez de dar
   // un error.
   if (!hayGuiasEn(locale)) permanentRedirect(`/es/guias/${slug}`);
