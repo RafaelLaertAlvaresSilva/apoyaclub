@@ -1,7 +1,8 @@
 import { getLocale } from "next-intl/server";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
-import { NOMBRE_CATEGORIA, guiaPorSlug, hayGuiasEn, minutosDeLectura, type Guia } from "@/lib/guias";
+import { TEXTOS_GUIAS, guiaPorSlug, hayGuiasEn, minutosDeLectura, type Guia, type IdiomaDeGuia } from "@/lib/guias";
+import { TEXTOS_CALCULADORA } from "@/lib/calculadora-textos";
 
 /** Las guías que se enseñan en la portada: la principal primero. */
 /** Cuadrado de color con un icono de línea para cada guía: sin fotos,
@@ -29,46 +30,116 @@ const ICONOS: { color: string; trazo: string; foto: string; alt: string }[] = [
   },
 ];
 
-const EN_PORTADA = [
-  "como-conseguir-patrocinadores-para-un-club-deportivo",
-  "como-hacer-un-dossier-de-patrocinio-deportivo",
-  "patrocinio-para-clubes-de-voleibol",
+/** Las guías de la portada de cada país (Portugal y Brasil desde el
+ * 28/12/2026). Allí hay dos guías: la tercera tarjeta es la calculadora. */
+/** Portugal y Brasil: la foto del dossier lleva texto en español, así
+ * que la segunda tarjeta lleva la del apretón de manos (la empresa que
+ * dona o patrocina) y la tercera, la calculadora, la de voleibol. */
+const ICONOS_PT_BR: typeof ICONOS = [
+  ICONOS[0],
+  {
+    color: "bg-orange-500",
+    trazo: "M4 21h16M5 21V10M19 21V10M9 21v-7M15 21v-7M3 10l9-6 9 6",
+    foto: "/como-funciona/acuerdo.webp",
+    alt: "Un empresario y un representante del club se dan la mano",
+  },
+  {
+    color: "bg-sky-600",
+    trazo: "M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01",
+    foto: ICONOS[2].foto,
+    alt: ICONOS[2].alt,
+  },
 ];
+
+const EN_PORTADA: Record<IdiomaDeGuia, string[]> = {
+  es: [
+    "como-conseguir-patrocinadores-para-un-club-deportivo",
+    "como-hacer-un-dossier-de-patrocinio-deportivo",
+    "patrocinio-para-clubes-de-voleibol",
+  ],
+  pt: ["como-conseguir-patrocinio-para-um-clube-desportivo", "mecenato-desportivo-donativos-clubes"],
+  br: ["como-conseguir-patrocinio-para-clube-esportivo", "lei-de-incentivo-ao-esporte-para-clubes"],
+};
+
+const TEXTOS = {
+  es: {
+    antetitulo: "Guías gratis",
+    titulo: "Aprende a conseguir patrocinio deportivo",
+    texto: "Paso a paso, con ejemplos de correos y dossieres para copiar. Úsalas aunque no tengas cuenta.",
+    verTodas: "Ver todas las guías →",
+    abrirCalculadora: "Abrir la calculadora →",
+  },
+  pt: {
+    antetitulo: "Guias gratuitos",
+    titulo: "Aprenda a conseguir patrocínio desportivo",
+    texto: "Passo a passo, com exemplos para copiar. Pode usá-los mesmo sem ter conta.",
+    verTodas: "Ver todos os guias →",
+    abrirCalculadora: "Abrir a calculadora →",
+  },
+  br: {
+    antetitulo: "Guias grátis",
+    titulo: "Aprenda a conseguir patrocínio esportivo",
+    texto: "Passo a passo, com exemplos para copiar. Use mesmo sem ter conta.",
+    verTodas: "Ver todos os guias →",
+    abrirCalculadora: "Abrir a calculadora →",
+  },
+} as const;
 
 /**
  * «Aprende a conseguir patrocinio»: tres guías en la portada (Rafael,
  * 18/12/2026, tras ver en Search Console que las búsquedas grandes
  * —«conseguir patrocinio deportivo»— salían más allá del puesto 70).
  * Enlazarlas desde la portada les da peso ante Google y lleva a quien
- * llega a la web a lo más útil. Solo en español: las guías aún no están
- * traducidas.
+ * llega a la web a lo más útil. En Portugal y Brasil, sus dos guías y la
+ * calculadora. En inglés no sale: no hay guías.
  */
 export async function SeccionGuias() {
-  // De momento solo en la portada en español: las guías de Brasil son
-  // otras y esta sección enseña tres concretas de España.
-  if ((await getLocale()) !== "es" || !hayGuiasEn("es")) return null;
-  const guias = EN_PORTADA.map((slug) => guiaPorSlug(slug)).filter((g): g is Guia => g !== undefined);
+  const locale = await getLocale();
+  if (!hayGuiasEn(locale)) return null;
+  const idioma: IdiomaDeGuia = locale;
+  const tx = TEXTOS[idioma];
+  const tg = TEXTOS_GUIAS[idioma];
+  const guias = EN_PORTADA[idioma].map((slug) => guiaPorSlug(slug, idioma)).filter((g): g is Guia => g !== undefined);
   if (guias.length === 0) return null;
+
+  const tarjetas = guias.map((guia) => ({
+    href: `/guias/${guia.slug}`,
+    antetitulo: `${tg.categorias[guia.categoria]} · ${minutosDeLectura(guia)} min`,
+    titulo: guia.titulo,
+    texto: guia.descripcion,
+    boton: tg.leerLaGuia,
+  }));
+  if (idioma !== "es") {
+    const calc = TEXTOS_CALCULADORA[idioma];
+    tarjetas.push({
+      href: "/calculadora-patrocinio",
+      antetitulo: calc.etiqueta,
+      titulo: calc.titulo,
+      texto: calc.entradilla,
+      boton: tx.abrirCalculadora,
+    });
+  }
 
   return (
     <section id="guias" className="scroll-mt-32 bg-white px-4 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-accion-tinta">Guías gratis</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-accion-tinta">{tx.antetitulo}</p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-titular sm:text-4xl">
-            Aprende a conseguir patrocinio deportivo
+            {tx.titulo}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-zinc-600">
-            Paso a paso, con ejemplos de correos y dossieres para copiar. Úsalas aunque no tengas cuenta.
+            {tx.texto}
           </p>
         </div>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {guias.map((guia, i) => {
-            const icono = ICONOS[i % ICONOS.length];
+          {tarjetas.map((tarjeta, i) => {
+            const iconos = idioma === "es" ? ICONOS : ICONOS_PT_BR;
+            const icono = iconos[i % iconos.length];
             return (
               <Link
-                key={guia.slug}
-                href={`/guias/${guia.slug}`}
+                key={tarjeta.href}
+                href={tarjeta.href}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-teal-300 hover:shadow-lg"
               >
                 <div className="relative aspect-[16/9] overflow-hidden bg-zinc-100">
@@ -87,11 +158,11 @@ export async function SeccionGuias() {
                   </svg>
                 </span>
                 <p className="mt-5 text-xs font-bold uppercase tracking-wider text-accion-tinta">
-                  {NOMBRE_CATEGORIA[guia.categoria]} · {minutosDeLectura(guia)} min
+                  {tarjeta.antetitulo}
                 </p>
-                <h3 className="mt-2 text-lg font-extrabold leading-snug text-titular group-hover:text-accion-tinta">{guia.titulo}</h3>
-                <p className="mt-3 line-clamp-3 text-[0.95rem] leading-relaxed text-zinc-600">{guia.descripcion}</p>
-                <span className="mt-auto pt-5 font-semibold text-accion-tinta">Leer la guía →</span>
+                <h3 className="mt-2 text-lg font-extrabold leading-snug text-titular group-hover:text-accion-tinta">{tarjeta.titulo}</h3>
+                <p className="mt-3 line-clamp-3 text-[0.95rem] leading-relaxed text-zinc-600">{tarjeta.texto}</p>
+                <span className="mt-auto pt-5 font-semibold text-accion-tinta">{tarjeta.boton}</span>
                 </div>
               </Link>
             );
@@ -99,7 +170,7 @@ export async function SeccionGuias() {
         </div>
         <p className="mt-10 text-center">
           <Link href="/guias" className="font-semibold text-accion-tinta hover:underline">
-            Ver todas las guías →
+            {tx.verTodas}
           </Link>
         </p>
       </div>
