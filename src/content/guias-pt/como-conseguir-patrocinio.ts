@@ -32,7 +32,7 @@ export const comoConseguirPatrocinioPt: Guia = {
   resumen: [
     "Antes de pedir, defina o que o clube oferece e por quanto: a marca na camisola, uma lona no pavilhão, publicações nas redes, um torneio com o nome da empresa.",
     "Comece pelas empresas que já conhecem o clube: os pais dos atletas, o comércio do bairro e quem já trabalha convosco.",
-    "Escreva a cada empresa uma mensagem curta e personalizada, com o dossiê e um pedido de dez minutos de conversa.",
+    "Escreva a cada empresa uma mensagem curta e personalizada, com o dossier e um pedido de dez minutos de conversa.",
     "Feche por escrito, cumpra o que prometeu e envie um relatório no fim da época. Se a empresa não quer publicidade, o caminho é o mecenato desportivo.",
   ],
   cuerpo: [
@@ -89,20 +89,20 @@ export const comoConseguirPatrocinioPt: Guia = {
       lineas: [
         "Olá, [nome]! Sou o [o seu nome], do [clube]. Temos [número] atletas de [modalidade] a treinar aqui em [localidade], muitos deles clientes vossos.",
         "Estamos à procura de empresas da zona para a próxima época e pensei na [empresa]: a vossa marca nos equipamentos e nas publicações dos jogos, que as famílias acompanham todas as semanas.",
-        "Envio-lhe o dossiê com as opções. Posso passar aí dez minutos esta semana para lhe explicar?",
+        "Envio-lhe o dossier com as opções. Posso passar aí dez minutos esta semana para lhe explicar?",
       ],
     },
     {
       tipo: "error",
       titulo: "O erro mais comum",
       texto:
-        "Enviar a mesma mensagem a 50 empresas, sem nome e sem dizer o que a empresa ganha. Dez mensagens personalizadas, com o dossiê e um pedido de conversa, costumam render mais do que cem genéricas.",
+        "Enviar a mesma mensagem a 50 empresas, sem nome e sem dizer o que a empresa ganha. Dez mensagens personalizadas, com o dossier e um pedido de conversa, costumam render mais do que cem genéricas.",
     },
 
-    { tipo: "apartado", id: "dossie", antetitulo: "Passo 4", titulo: "Prepare um dossiê curto" },
+    { tipo: "apartado", id: "dossier", antetitulo: "Passo 4", titulo: "Prepare um dossier curto" },
     {
       tipo: "checklist",
-      titulo: "O que não pode faltar no dossiê",
+      titulo: "O que não pode faltar no dossier",
       elementos: [
         "Quem é o clube, em poucas linhas, e a modalidade.",
         "Números verdadeiros: atletas, equipas, jogos por época e seguidores nas redes.",
@@ -110,6 +110,12 @@ export const comoConseguirPatrocinioPt: Guia = {
         "As opções de patrocínio, com o que inclui cada uma e o preço.",
         "Como falar convosco: nome, telefone, email e redes.",
       ],
+    },
+    {
+      tipo: "consejo",
+      titulo: "Modelo grátis",
+      texto:
+        "Página a página, com um exemplo e um modelo em Word para descarregar: [como fazer um dossier de patrocínio desportivo](/guias/como-fazer-um-dossier-de-patrocinio-desportivo).",
     },
 
     { tipo: "apartado", id: "fechar", antetitulo: "Passo 5", titulo: "Feche por escrito e cumpra o que prometeu" },
@@ -136,14 +142,14 @@ export const comoConseguirPatrocinioPt: Guia = {
       tipo: "llamada",
       titulo: "Faça tudo isto num só sítio",
       texto:
-        "Na ApoyaClub cria a página do clube com as opções de patrocínio e o preço, a partir de mais de 100 ideias. Procura negócios perto do clube, prepara um dossiê à medida de cada empresa e acompanha o que promete a cada patrocinador para enviar o relatório no fim. E há mais ferramentas lá dentro.",
+        "Na ApoyaClub cria a página do clube com as opções de patrocínio e o preço, a partir de mais de 100 ideias. Procura negócios perto do clube, prepara um dossier à medida de cada empresa e acompanha o que promete a cada patrocinador para enviar o relatório no fim. E há mais ferramentas lá dentro.",
     },
   ],
   preguntas: [
     {
       pregunta: "Como conseguir patrocínio para um clube pequeno?",
       respuesta:
-        "Comece pelas empresas que já conhecem o clube: pais dos atletas, comércio do bairro e fornecedores. Ofereça opções concretas (equipamentos, lonas, redes sociais, eventos) com o que inclui cada uma e o preço, aborde com uma mensagem personalizada e envie um dossiê curto.",
+        "Comece pelas empresas que já conhecem o clube: pais dos atletas, comércio do bairro e fornecedores. Ofereça opções concretas (equipamentos, lonas, redes sociais, eventos) com o que inclui cada uma e o preço, aborde com uma mensagem personalizada e envie um dossier curto.",
     },
     {
       pregunta: "O que oferecer a um patrocinador?",
@@ -161,5 +167,5 @@ export const comoConseguirPatrocinioPt: Guia = {
         "É recomendável sempre: o que a empresa recebe, durante quanto tempo, o valor e as datas de pagamento. Evita mal-entendidos e transmite seriedade. Para impostos e faturação, consulte o contabilista certificado do clube.",
     },
   ],
-  relacionadas: ["mecenato-desportivo-donativos-clubes"],
+  relacionadas: ["como-fazer-um-dossier-de-patrocinio-desportivo", "mecenato-desportivo-donativos-clubes"],
 };

@@ -245,12 +245,12 @@ export const TEXTOS_GUIAS: Record<IdiomaDeGuia, TextosDeGuias> = {
     deslizaImagen: "Deslize para ver a imagem toda",
     club: {
       lateralTitulo: "Consiga os seus patrocinadores com a ApoyaClub",
-      lateralTexto: "Página do clube, mais de 100 ideias, um dossiê para cada empresa e o acompanhamento de cada patrocinador.",
+      lateralTexto: "Página do clube, mais de 100 ideias, um dossier para cada empresa e o acompanhamento de cada patrocinador.",
       lateralBoton: (c) => (c ? "6 meses grátis →" : "Experimente 1 mês grátis →"),
       finalAntetitulo: "Para clubes desportivos",
       finalTitulo: "Ponha este guia em prática com a ApoyaClub",
       finalTexto: (c) =>
-        "Crie a página do seu clube, escolha as suas oportunidades de patrocínio, prepare um dossiê para cada empresa e acompanhe os seus patrocinadores." +
+        "Crie a página do seu clube, escolha as suas oportunidades de patrocínio, prepare um dossier para cada empresa e acompanhe os seus patrocinadores." +
         (c ? " Os primeiros clubes têm 6 meses grátis." : " O primeiro mês é grátis."),
       finalBoton: (c) => (c ? "Quero os meus 6 meses grátis" : "Comece o seu mês grátis"),
       etiquetaLlamada: (c) => (c ? "ApoyaClub · 6 meses grátis" : "ApoyaClub · 1 mês grátis"),
@@ -286,7 +286,7 @@ export const TEXTOS_GUIAS: Record<IdiomaDeGuia, TextosDeGuias> = {
       proximamenteTexto: "Publicamos guias novos com frequência.",
       finalTitulo: "Gere um clube desportivo?",
       finalTexto:
-        "A ApoyaClub ajuda-o a pôr estes guias em prática: página do clube, oportunidades de patrocínio, um dossiê para cada empresa e o acompanhamento de cada patrocinador.",
+        "A ApoyaClub ajuda-o a pôr estes guias em prática: página do clube, oportunidades de patrocínio, um dossier para cada empresa e o acompanhamento de cada patrocinador.",
       finalBoton: (c) => (c ? "Comece com 6 meses grátis" : "Comece com um mês grátis"),
     },
   },

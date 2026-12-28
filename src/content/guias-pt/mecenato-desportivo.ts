@@ -119,7 +119,7 @@ export const mecenatoDesportivo: Guia = {
       tipo: "llamada",
       titulo: "Encontre as empresas que vão apoiar o seu clube",
       texto:
-        "Na ApoyaClub cria a página do clube com o que pode oferecer, procura negócios perto do clube, prepara um dossiê à medida de cada empresa e acompanha o que promete a cada patrocinador. E há mais ferramentas lá dentro.",
+        "Na ApoyaClub cria a página do clube com o que pode oferecer, procura negócios perto do clube, prepara um dossier à medida de cada empresa e acompanha o que promete a cada patrocinador. E há mais ferramentas lá dentro.",
     },
   ],
   preguntas: [

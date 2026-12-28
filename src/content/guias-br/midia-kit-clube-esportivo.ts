@@ -180,11 +180,28 @@ export const midiaKitClubeEsportivo: Guia = {
         { icono: "🧩", titulo: "Tudo para todos", texto: "Se não foi pensado para o negócio dela, a empresa não vê o seu lugar." },
       ],
     },
+    { tipo: "apartado", id: "na-apoyaclub", antetitulo: "Mais fácil", titulo: "Ou monte o mídia kit na ApoyaClub" },
+    {
+      tipo: "parrafo",
+      texto:
+        "O modelo em Word serve para começar. Se preferir não montar tudo à mão, na [ApoyaClub](/para-clubes) o clube preenche os seus dados uma vez e o mídia kit é gerado com eles, quantas vezes precisar:",
+    },
+    {
+      tipo: "lista",
+      elementos: [
+        "**Mais informação do clube:** quem são, a história, as equipes com a categoria e o nível, as categorias de base (só em totais), o público e as instalações, além dos patrocinadores atuais.",
+        "**As cotas com foto e valor:** cada oportunidade de patrocínio com o que inclui, o preço e a sua foto. Para ter ideias, há mais de 100 já pensadas.",
+        "**Um mídia kit para cada empresa:** escolha que partes e que cotas entram e em que ordem, sem mexer no resto.",
+        "**Em PDF e em Word:** o PDF para enviar e o Word para retocar o que quiser.",
+        "**Um link para o WhatsApp:** o mídia kit abre no celular da empresa sem ela precisar de conta, e o link pode ter data para expirar.",
+        "**Um QR code:** na página do contato, leva a empresa direto para a página do clube, para o vídeo de apresentação ou para o link que você escolher.",
+      ],
+    },
     {
       tipo: "llamada",
       titulo: "O seu mídia kit, sem começar do zero",
       texto:
-        "Na ApoyaClub você cria a página do clube, cadastra as cotas de patrocínio com o valor e baixa um dossiê diferente para cada empresa em PDF ou Word, já com os dados do clube.",
+        "Crie a página do clube, cadastre as cotas de patrocínio e baixe um mídia kit diferente para cada empresa, com os dados do clube sempre atualizados.",
     },
   ],
   preguntas: [
