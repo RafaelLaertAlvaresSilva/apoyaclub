@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Link, usePathname } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { LANG_HTML, NOMBRE_DEL_IDIOMA } from "@/config/locales";
+import { Bandera } from "@/components/Bandera";
 
 /**
  * El cambio de idioma: español, portugués e inglés.
@@ -58,12 +59,13 @@ function Selector({ compacto, consulta }: { compacto: boolean; consulta: string 
             locale={locale}
             hrefLang={LANG_HTML[locale]}
             aria-current={locale === actual ? "true" : undefined}
-            className={`inline-flex min-h-11 items-center rounded-md px-2.5 text-sm sm:min-h-9 ${
+            className={`inline-flex min-h-11 items-center gap-1.5 rounded-md px-2.5 text-sm sm:min-h-9 ${
               locale === actual
                 ? "font-semibold text-sobre-color"
                 : "text-sobre-color/55 hover:text-sobre-color"
             }`}
           >
+            <Bandera locale={locale} />
             {NOMBRE_DEL_IDIOMA[locale]}
           </Link>
         ))}
@@ -110,8 +112,9 @@ function DesplegableDeIdioma({
         onClick={() => setAbierto((antes) => !antes)}
         aria-expanded={abierto}
         aria-label={`${etiqueta}: ${NOMBRE_DEL_IDIOMA[actual]}`}
-        className="inline-flex h-10 items-center gap-1 rounded-lg border border-zinc-200 px-2.5 text-sm font-semibold uppercase text-zinc-700 transition-colors hover:bg-zinc-100"
+        className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-zinc-200 px-2.5 text-sm font-semibold uppercase text-zinc-700 transition-colors hover:bg-zinc-100"
       >
+        <Bandera locale={actual} />
         {actual}
         <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" className="h-4 w-4 text-zinc-400">
           <path
@@ -136,7 +139,10 @@ function DesplegableDeIdioma({
                   locale === actual ? "font-semibold text-accion-tinta" : "text-zinc-700"
                 }`}
               >
-                {NOMBRE_DEL_IDIOMA[locale]}
+                <span className="flex items-center gap-2.5">
+                  <Bandera locale={locale} />
+                  {NOMBRE_DEL_IDIOMA[locale]}
+                </span>
                 <span className="text-xs uppercase text-zinc-400">{locale}</span>
               </Link>
             </li>
