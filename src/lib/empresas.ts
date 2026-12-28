@@ -90,6 +90,8 @@ export type OfertaPublica = {
   empresaSector: string | null;
   empresaLocalidad: string | null;
   empresaLogoUrl: string | null;
+  /** País de la empresa (ES, PT o BR; migración 0070). Decide la moneda. */
+  empresaPais: string;
 };
 
 type FilaOferta = {
@@ -113,6 +115,8 @@ type FilaOfertaPublica = Omit<FilaOferta, "status" | "archived_at"> & {
   company_sector: string | null;
   company_city: string | null;
   company_logo_url: string | null;
+  /** Desde la migración 0070; antes de aplicarla no viene. */
+  company_country?: string | null;
 };
 
 /** `numeric` llega como texto desde Postgres. */
@@ -156,6 +160,7 @@ export function filaAOfertaPublica(fila: FilaOfertaPublica): OfertaPublica {
     empresaSector: fila.company_sector,
     empresaLocalidad: fila.company_city,
     empresaLogoUrl: fila.company_logo_url,
+    empresaPais: fila.company_country ?? "ES",
   };
 }
 
@@ -181,7 +186,13 @@ export async function obtenerOfertasDeLaEmpresa(
   return data.map(filaAOferta);
 }
 
-export type FiltrosDeOfertas = { categoria?: CategoriaNecesidad; provincia?: string; tipo?: TipoDeOferta };
+export type FiltrosDeOfertas = {
+  categoria?: CategoriaNecesidad;
+  provincia?: string;
+  tipo?: TipoDeOferta;
+  /** Solo las empresas de este país (ES, PT o BR): cada web ve las suyas. */
+  pais?: string;
+};
 
 /** Lo que ofrecen las empresas, para que lo vea un club. */
 export async function buscarOfertasDeEmpresas(
@@ -189,17 +200,24 @@ export async function buscarOfertasDeEmpresas(
   filtros: FiltrosDeOfertas = {},
   limite = 100,
 ): Promise<OfertaPublica[]> {
-  let consulta = supabase
-    .from("company_offers_public")
-    .select("*")
-    .order("created_at", { ascending: false })
-    .limit(limite);
+  const consultar = (conPais: boolean) => {
+    let consulta = supabase
+      .from("company_offers_public")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(limite);
 
-  if (filtros.categoria) consulta = consulta.eq("category", filtros.categoria);
-  if (filtros.provincia) consulta = consulta.eq("province", filtros.provincia);
-  if (filtros.tipo) consulta = consulta.eq("offer_type", filtros.tipo);
+    if (filtros.categoria) consulta = consulta.eq("category", filtros.categoria);
+    if (filtros.provincia) consulta = consulta.eq("province", filtros.provincia);
+    if (filtros.tipo) consulta = consulta.eq("offer_type", filtros.tipo);
+    if (conPais && filtros.pais) consulta = consulta.eq("company_country", filtros.pais);
+    return consulta.returns<FilaOfertaPublica[]>();
+  };
 
-  const { data, error } = await consulta.returns<FilaOfertaPublica[]>();
+  let { data, error } = await consultar(true);
+  // Sin la migración 0070 la vista no tiene el país: mejor todas las
+  // empresas que ninguna.
+  if (error && filtros.pais) ({ data, error } = await consultar(false));
 
   // La vista puede no existir todavía (migración sin aplicar): la
   // página se sigue viendo, vacía, en vez de romperse entera.
@@ -224,11 +242,14 @@ export async function obtenerOfertasPublicas(
 }
 
 /** Las provincias en las que hay alguna oferta, para el filtro. */
-export async function provinciasConOfertas(supabase: SupabaseClient): Promise<string[]> {
-  const { data, error } = await supabase
-    .from("company_offers_public")
-    .select("province")
-    .returns<{ province: string | null }[]>();
+export async function provinciasConOfertas(supabase: SupabaseClient, pais?: string): Promise<string[]> {
+  const consultar = (conPais: boolean) => {
+    let consulta = supabase.from("company_offers_public").select("province");
+    if (conPais && pais) consulta = consulta.eq("company_country", pais);
+    return consulta.returns<{ province: string | null }[]>();
+  };
+  let { data, error } = await consultar(true);
+  if (error && pais) ({ data, error } = await consultar(false));
 
   if (error || !data) return [];
   return [...new Set(data.map((fila) => fila.province).filter((valor): valor is string => !!valor))].sort(

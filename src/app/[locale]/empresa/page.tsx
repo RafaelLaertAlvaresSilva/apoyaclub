@@ -11,6 +11,8 @@ import { createClient } from "@/lib/supabase/server";
 import { EmpresaNav } from "./components/EmpresaNav";
 import { OfertasManager } from "./components/OfertasManager";
 import { TraerGuardados } from "./components/TraerGuardados";
+import { esPaisValido, paisDelIdioma } from "@/lib/paises";
+import { monedaDelPais } from "@/lib/planes";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("empresa.panel");
@@ -66,6 +68,13 @@ export default async function EmpresaPage() {
     const locale = await getLocale();
     return redirect({ href: "/empresa/ficha?red=1", locale });
   }
+
+  // El país de la empresa (migración 0070): el de su cuenta o, en las
+  // que se registraron antes de elegirlo, el del idioma de la web en que
+  // se registraron. Lo mismo que hace el trigger de la base de datos.
+  const paisDeLaEmpresa = esPaisValido(user.app_metadata?.pais)
+    ? user.app_metadata.pais
+    : paisDelIdioma(String(user.user_metadata?.idioma ?? "es"));
 
   const [{ data: empresa }, ofertas] = await Promise.all([
     supabase
@@ -162,7 +171,7 @@ export default async function EmpresaPage() {
       )}
 
       <div id="publicar" className="scroll-mt-24">
-        <OfertasManager ofertas={ofertas} contacto={contacto} />
+        <OfertasManager ofertas={ofertas} contacto={contacto} moneda={monedaDelPais(paisDeLaEmpresa)} />
       </div>
     </div>
   );

@@ -1,17 +1,21 @@
 "use client";
 
 import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useActionState, useState } from "react";
 import { AvisoError } from "@/components/AvisoError";
 import { BotonEnviar } from "@/components/BotonEnviar";
 import { CLASES_CAMPO_ACCESO, CampoContrasena } from "@/components/CampoContrasena";
 import { pareceUnClub } from "@/lib/parece-un-club";
+import { PAISES, paisDelIdioma } from "@/lib/paises";
 import { registrarEmpresa } from "./actions";
 
 export function RegistroEmpresaForm({ desdeRed = false }: { desdeRed?: boolean }) {
   const t = useTranslations("auth.registroEmpresa");
   const tComun = useTranslations("auth.comun");
+  // El país de la empresa decide en qué web sale en «Empresas que
+  // ayudan» (migración 0070). Marcado el del idioma, que es lo normal.
+  const paisInicial = paisDelIdioma(useLocale());
   const [estado, formAction] = useActionState(registrarEmpresa, null);
   const [nombre, setNombre] = useState("");
   const avisoDeClub = pareceUnClub(nombre);
@@ -67,6 +71,19 @@ export function RegistroEmpresaForm({ desdeRed = false }: { desdeRed?: boolean }
               </label>
             </div>
           )}
+        </div>
+
+        <div>
+          <label htmlFor="pais" className="mb-1 block text-sm font-medium text-zinc-700">
+            {t("pais")}
+          </label>
+          <select id="pais" name="pais" defaultValue={paisInicial} className={CLASES_CAMPO_ACCESO}>
+            {PAISES.map((pais) => (
+              <option key={pais} value={pais}>
+                {t(`paises.${pais}`)}
+              </option>
+            ))}
+          </select>
         </div>
 
         <div>

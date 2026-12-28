@@ -5,6 +5,7 @@ import { LOCALE_CONFIG } from "@/config/locales";
 import type { AppLocale } from "@/i18n/routing";
 import { notFound } from "next/navigation";
 import Image from "next/image";
+import { monedaDelPais } from "@/lib/planes";
 import { Header } from "@/components/Header";
 import { Link } from "@/i18n/navigation";
 import { obtenerOfertasPublicas } from "@/lib/empresas";
@@ -76,7 +77,8 @@ export default async function PaginaEmpresa({ params }: { params: Promise<{ slug
   const locale = (await getLocale()) as AppLocale;
   const formatoEuros = new Intl.NumberFormat(LOCALE_CONFIG[locale].intlLocale, {
     style: "currency",
-    currency: "EUR",
+    // La moneda de la empresa (todas sus ofertas son del mismo país).
+    currency: monedaDelPais(ofertas[0]?.empresaPais),
     maximumFractionDigits: 0,
   });
   const donde = [empresa.city, empresa.province].filter(Boolean).join(", ");

@@ -12,6 +12,7 @@ import { CONSENT_TYPES, LEGAL_VERSIONS } from "@/lib/legal";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { pareceUnClub } from "@/lib/parece-un-club";
+import { esPaisValido, NOMBRE_DEL_PAIS, paisDelIdioma } from "@/lib/paises";
 
 export type EstadoRegistro = { error: string } | null;
 
@@ -54,6 +55,8 @@ export async function registrarEmpresa(
 
   const origin = (await headers()).get("origin");
   const locale = await getLocale();
+  const paisElegido = formData.get("pais");
+  const pais = esPaisValido(paisElegido) ? paisElegido : paisDelIdioma(locale);
   const supabase = await createClient();
 
   const { data, error } = await supabase.auth.signUp({
@@ -75,7 +78,7 @@ export async function registrarEmpresa(
       // servicio: en user_metadata lo podría cambiar el propio usuario
       // y ascenderse a club.
       await admin.auth.admin.updateUserById(data.user.id, {
-        app_metadata: { role: "empresa", ...(desdeRed ? { desde_red: true } : {}) },
+        app_metadata: { role: "empresa", pais, ...(desdeRed ? { desde_red: true } : {}) },
       });
 
       // La ficha se crea ya, con el nombre puesto. El disparador de la
@@ -95,7 +98,7 @@ export async function registrarEmpresa(
       if ((data.user.identities?.length ?? 0) > 0) {
         await avisarAlEquipo({
           asunto: `🏢 Nueva empresa: ${nombre}`,
-          lineas: [`Empresa: ${nombre}`, `Correo: ${email}`, `Web en /${locale}`, "Todavía tiene que confirmar el correo."],
+          lineas: [`Empresa: ${nombre}`, `Correo: ${email}`, `País: ${NOMBRE_DEL_PAIS[pais]} · web en /${locale}`, "Todavía tiene que confirmar el correo."],
           enlace: { texto: "Abrir Administración → Empresas", url: `${SITE_URL}/es/admin/empresas` },
         });
       }

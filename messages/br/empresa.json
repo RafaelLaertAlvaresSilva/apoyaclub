@@ -21,7 +21,7 @@
     "provincia": "Estado",
     "dejaloBlancoSiPuedes": "Deixe em branco se consegue chegar a toda a Espanha.",
     "alicante": "Alicante",
-    "importe": "Valor (€)",
+    "importe": "Valor ({simbolo})",
     "orientativoAcabaisAcordarClub": "Indicativo. O valor final é combinado entre você e o clube.",
     "detalle": "Detalhe",
     "frecuenciaParaCuantasPersonas": "Com que frequência, para quantas pessoas, em que condições.",

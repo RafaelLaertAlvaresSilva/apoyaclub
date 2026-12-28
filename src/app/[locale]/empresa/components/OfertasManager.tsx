@@ -32,9 +32,12 @@ const COLOR_ESTADO: Record<EstadoOferta, string> = {
 export function OfertasManager({
   ofertas,
   contacto,
+  moneda = "EUR",
 }: {
   ofertas: OfertaDeEmpresa[];
   contacto: ContactoEmpresa;
+  /** La del país de la empresa: reales en Brasil, euros en España y Portugal. */
+  moneda?: "EUR" | "BRL";
 }) {
   const t = useTranslations("empresa.panel");
   const [creando, setCreando] = useState(ofertas.length === 0);
@@ -50,7 +53,7 @@ export function OfertasManager({
           titulo={t("publicaOfreces")}
           descripcion={t("saleDirectorioEmpresasVen")}
         >
-          <OfertaForm contacto={contacto} alTerminar={() => setCreando(false)} />
+          <OfertaForm contacto={contacto} moneda={moneda} alTerminar={() => setCreando(false)} />
         </SeccionCard>
       ) : (
         <button
@@ -69,6 +72,7 @@ export function OfertasManager({
               key={oferta.id}
               oferta={oferta}
               contacto={contacto}
+              moneda={moneda}
               editando={editando === oferta.id}
               alEditar={() => setEditando(oferta.id)}
               alCerrar={() => setEditando(null)}
@@ -88,6 +92,7 @@ export function OfertasManager({
                 key={oferta.id}
                 oferta={oferta}
                 contacto={contacto}
+                moneda={moneda}
                 editando={false}
                 alEditar={() => setEditando(oferta.id)}
                 alCerrar={() => setEditando(null)}
@@ -103,12 +108,14 @@ export function OfertasManager({
 function TarjetaOferta({
   oferta,
   contacto,
+  moneda,
   editando,
   alEditar,
   alCerrar,
 }: {
   oferta: OfertaDeEmpresa;
   contacto: ContactoEmpresa;
+  moneda: "EUR" | "BRL";
   editando: boolean;
   alEditar: () => void;
   alCerrar: () => void;
@@ -118,7 +125,7 @@ function TarjetaOferta({
   const intlLocale = useIntlLocale();
   const formatoEuros = new Intl.NumberFormat(intlLocale, {
     style: "currency",
-    currency: "EUR",
+    currency: moneda,
     maximumFractionDigits: 0,
   });
   // Pasan por `useActionState` y no por un `<form action={...}>` pelado
@@ -140,7 +147,7 @@ function TarjetaOferta({
   if (editando) {
     return (
       <div className="rounded-xl border border-teal-300 bg-white p-5">
-        <OfertaForm oferta={oferta} contacto={contacto} alTerminar={alCerrar} />
+        <OfertaForm oferta={oferta} contacto={contacto} moneda={moneda} alTerminar={alCerrar} />
       </div>
     );
   }

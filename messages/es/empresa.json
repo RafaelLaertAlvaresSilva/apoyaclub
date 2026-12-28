@@ -21,7 +21,7 @@
     "provincia": "Provincia",
     "dejaloBlancoSiPuedes": "Déjalo en blanco si puedes llegar a toda España.",
     "alicante": "Alicante",
-    "importe": "Importe (€)",
+    "importe": "Importe ({simbolo})",
     "orientativoAcabaisAcordarClub": "Orientativo. Lo acabáis de acordar el club y tú.",
     "detalle": "Detalle",
     "frecuenciaParaCuantasPersonas": "Con qué frecuencia, para cuántas personas, en qué condiciones.",

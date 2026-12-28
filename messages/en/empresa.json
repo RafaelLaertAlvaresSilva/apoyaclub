@@ -21,7 +21,7 @@
     "provincia": "Province",
     "dejaloBlancoSiPuedes": "Leave it blank if you can reach the whole country.",
     "alicante": "Alicante",
-    "importe": "Amount (€)",
+    "importe": "Amount ({simbolo})",
     "orientativoAcabaisAcordarClub": "A guide figure. You and the club agree the final amount.",
     "detalle": "Details",
     "frecuenciaParaCuantasPersonas": "How often, for how many people, on what terms.",

@@ -30,12 +30,15 @@ import { CamposDeContacto } from "./CamposDeContacto";
 export function OfertaForm({
   oferta,
   contacto,
+  moneda = "EUR",
   alTerminar,
 }: {
   /** Si viene, se edita; si no, se crea una nueva. */
   oferta?: OfertaDeEmpresa;
   /** El de la empresa, para rellenarlo ya puesto. */
   contacto: ContactoEmpresa;
+  /** La del país de la empresa, para la etiqueta del valor. */
+  moneda?: "EUR" | "BRL";
   alTerminar?: () => void;
 }) {
   const t = useTranslations("empresa.panel");
@@ -118,7 +121,7 @@ export function OfertaForm({
       </div>
 
       {tipo === "money" && (
-        <Campo etiqueta={t("importe")} ayuda={t("orientativoAcabaisAcordarClub")}>
+        <Campo etiqueta={t("importe", { simbolo: moneda === "BRL" ? "R$" : "€" })} ayuda={t("orientativoAcabaisAcordarClub")}>
           <input
             name="valor"
             type="number"

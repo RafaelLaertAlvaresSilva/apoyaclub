@@ -14,6 +14,8 @@ import {
 } from "@/lib/empresas";
 import { CATEGORIAS_NECESIDAD, leerCategoriaNecesidad } from "@/lib/opportunities";
 import { createPublicClient } from "@/lib/supabase/public";
+import { paisDelIdioma } from "@/lib/paises";
+import { monedaDelPais } from "@/lib/planes";
 
 export async function generateMetadata(): Promise<Metadata> {
   const tMetadatos = await getTranslations("buscar.directorioEmpresas");
@@ -53,10 +55,13 @@ export default async function PaginaEmpresas({
   const tipo = tipoParam ? (leerTipoDeOferta(tipoParam) ?? undefined) : undefined;
   const provincia = unParametro(params.provincia);
 
+  // Cada web, las empresas de su país (Rafael, 28/12/2026): /br las de
+  // Brasil, /pt las de Portugal, /es (y /en) las de España.
+  const pais = paisDelIdioma(await getLocale());
   const supabase = createPublicClient();
   const [ofertas, provincias] = await Promise.all([
-    buscarOfertasDeEmpresas(supabase, { categoria, provincia, tipo }),
-    provinciasConOfertas(supabase),
+    buscarOfertasDeEmpresas(supabase, { categoria, provincia, tipo, pais }),
+    provinciasConOfertas(supabase, pais),
   ]);
 
   return (
@@ -184,7 +189,8 @@ async function TarjetaOfertaPublica({ oferta }: { oferta: OfertaPublica }) {
   const locale = (await getLocale()) as AppLocale;
   const formatoEuros = new Intl.NumberFormat(LOCALE_CONFIG[locale].intlLocale, {
     style: "currency",
-    currency: "EUR",
+    // La moneda de la empresa: reales en Brasil, euros en España y Portugal.
+    currency: monedaDelPais(oferta.empresaPais),
     maximumFractionDigits: 0,
   });
 

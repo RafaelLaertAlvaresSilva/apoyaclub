@@ -6,6 +6,8 @@ import {
   TIPOS_DE_OFERTA,
   filaAOferta,
   filaAOfertaPublica,
+  buscarOfertasDeEmpresas,
+  provinciasConOfertas,
   leerEstadoOferta,
   leerTipoDeOferta,
   resumenDeOferta,
@@ -91,6 +93,76 @@ describe("leer una oferta de la base de datos", () => {
     expect(publica.empresaNombre).toBe("Fisio Benidorm");
     expect(publica.empresaSlug).toBe("fisio-benidorm");
     expect(publica.titulo).toBe(fila.title);
+  });
+});
+
+/**
+ * Cada país ve solo sus empresas en «Empresas que ayudan» (migración
+ * 0070). Un falso cliente de Supabase que apunta los filtros y puede
+ * fallar como si la vista aún no tuviera la columna del país.
+ */
+function clienteFalso({ sinColumnaPais = false } = {}) {
+  const llamadas: { eq: [string, unknown][] }[] = [];
+  const cliente = {
+    from: () => {
+      const llamada = { eq: [] as [string, unknown][] };
+      llamadas.push(llamada);
+      const consulta = {
+        select: () => consulta,
+        order: () => consulta,
+        limit: () => consulta,
+        eq: (col: string, valor: unknown) => {
+          llamada.eq.push([col, valor]);
+          return consulta;
+        },
+        returns: async () => {
+          const conPais = llamada.eq.some(([col]) => col === "company_country");
+          if (conPais && sinColumnaPais) return { data: null, error: { message: "column does not exist" } };
+          return { data: [], error: null };
+        },
+      };
+      return consulta;
+    },
+  };
+  return { cliente: cliente as never, llamadas };
+}
+
+describe("empresas por país", () => {
+  it("filtra las ofertas y las provincias por el país de la empresa", async () => {
+    const { cliente, llamadas } = clienteFalso();
+    await buscarOfertasDeEmpresas(cliente, { pais: "BR" });
+    await provinciasConOfertas(cliente, "BR");
+    expect(llamadas).toHaveLength(2);
+    for (const llamada of llamadas) expect(llamada.eq).toContainEqual(["company_country", "BR"]);
+  });
+
+  it("sin la migración aplicada, enseña todas en vez de ninguna", async () => {
+    const { cliente, llamadas } = clienteFalso({ sinColumnaPais: true });
+    await buscarOfertasDeEmpresas(cliente, { pais: "PT" });
+    expect(llamadas).toHaveLength(2);
+    expect(llamadas[1].eq).not.toContainEqual(["company_country", "PT"]);
+  });
+
+  it("sin país guardado, la empresa es de España", () => {
+    const fila = {
+      id: "of-2",
+      company_id: "emp-2",
+      title: "Material deportivo",
+      description: null,
+      offer_type: "product",
+      category: null,
+      value: null,
+      wants: null,
+      province: null,
+      created_at: "2026-12-28T00:00:00Z",
+      company_slug: "x",
+      company_name: "X",
+      company_sector: null,
+      company_city: null,
+      company_logo_url: null,
+    };
+    expect(filaAOfertaPublica(fila).empresaPais).toBe("ES");
+    expect(filaAOfertaPublica({ ...fila, company_country: "BR" }).empresaPais).toBe("BR");
   });
 });
 
