@@ -57,7 +57,7 @@ export const comoConseguirPatrocinioPt: Guia = {
       tipo: "consejo",
       titulo: "Ofereça vários níveis de valor",
       texto:
-        "Um patrocinador principal, alguns oficiais e vários colaboradores. Assim cabem desde a maior empresa da terra até à pastelaria da esquina. Para saber quanto pedir em cada nível, use a nossa [calculadora de patrocínio](/calculadora-patrocinio), que parte de quanto custa a vossa época.",
+        "Um patrocinador principal, alguns oficiais e vários colaboradores. Assim cabem desde a maior empresa da terra até à pastelaria da esquina. Para saber quanto pedir em cada nível, use a nossa [calculadora de patrocínio](/calculadora-patrocinio), que parte de quanto custa a vossa época, e o guia [quanto cobrar por um patrocínio](/guias/quanto-cobrar-por-um-patrocinio-desportivo).",
     },
 
     { tipo: "apartado", id: "a-quem-pedir", antetitulo: "Passo 2", titulo: "Escolha bem a quem pedir" },

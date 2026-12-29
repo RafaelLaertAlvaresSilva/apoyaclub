@@ -112,7 +112,7 @@ export const dossierDePatrocinioPt: Guia = {
     {
       tipo: "parrafo",
       texto:
-        "Para saber quanto pedir em cada nível, use a [calculadora de patrocínio](/calculadora-patrocinio): parte de quanto custa a época do clube e divide o que falta entre o principal, os oficiais e os colaboradores. Se a empresa preferir apoiar sem publicidade, explique-lhe o [mecenato desportivo](/guias/mecenato-desportivo-donativos-clubes).",
+        "Para saber quanto pedir em cada nível, use a [calculadora de patrocínio](/calculadora-patrocinio): parte de quanto custa a época do clube e divide o que falta entre o principal, os oficiais e os colaboradores. Para explicar o preço à empresa, veja [quanto cobrar por um patrocínio](/guias/quanto-cobrar-por-um-patrocinio-desportivo). Se a empresa preferir apoiar sem publicidade, explique-lhe o [mecenato desportivo](/guias/mecenato-desportivo-donativos-clubes).",
     },
 
     { tipo: "apartado", id: "exemplo", antetitulo: "Exemplo", titulo: "Um exemplo de dossier para um clube de andebol" },
@@ -230,5 +230,5 @@ export const dossierDePatrocinioPt: Guia = {
         "Para enviar, em PDF: vê-se igual em qualquer telemóvel ou computador e ninguém o altera sem querer. O Word é para si, para o adaptar a cada empresa antes de o converter em PDF.",
     },
   ],
-  relacionadas: ["como-conseguir-patrocinio-para-um-clube-desportivo", "mecenato-desportivo-donativos-clubes"],
+  relacionadas: ["quanto-cobrar-por-um-patrocinio-desportivo", "como-conseguir-patrocinio-para-um-clube-desportivo", "mecenato-desportivo-donativos-clubes"],
 };
