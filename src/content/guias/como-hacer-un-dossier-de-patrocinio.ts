@@ -22,7 +22,7 @@ export const comoHacerUnDossierDePatrocinio: Guia = {
   portada: "/guias/dossier-de-patrocinio.webp",
   portadaAlt: "Una persona del club enseña un dossier de patrocinio impreso al dueño de un negocio, en el mostrador de su tienda",
   publicada: "2026-12-06",
-  actualizada: "2026-12-26",
+  actualizada: "2026-12-29",
   resumen: [
     "Un dossier de patrocinio deportivo es un documento corto que presenta tu club a una empresa y le explica qué recibe a cambio de patrocinarlo.",
     "Con cuatro o cinco páginas basta: quiénes sois, vuestros números reales, fotos, las oportunidades de patrocinio que encajan con esa empresa y un contacto claro.",
@@ -129,16 +129,7 @@ export const comoHacerUnDossierDePatrocinio: Guia = {
         "**Un dato que le toque de cerca:** cuántas familias del club viven en su barrio, o que el campo está al lado de su local.",
       ],
     },
-    {
-      tipo: "parrafo",
-      texto:
-        "En [ApoyaClub](/para-clubes) el dossier se monta con los datos de tu club: para cada empresa eliges qué oportunidades le enseñas y en qué orden, y lo descargas en PDF o en Word.",
-    },
-    {
-      tipo: "llamada",
-      titulo: "Tu dossier, sin empezar de cero",
-      texto: "Crea la página de tu club, apunta tus oportunidades de patrocinio y descarga un dossier distinto para cada empresa en PDF o Word.",
-    },
+
     {
       tipo: "apartado",
       id: "diseno",
@@ -171,6 +162,28 @@ export const comoHacerUnDossierDePatrocinio: Guia = {
         { icono: "📎", titulo: "Adjunto en frío", texto: "Un PDF de un desconocido no se abre. Primero habla; luego envíalo." },
         { icono: "🧩", titulo: "Todo para todos", texto: "Si no está adaptado a su negocio, la empresa no encuentra su sitio." },
       ],
+    },
+    { tipo: "apartado", id: "en-apoyaclub", antetitulo: "Más fácil", titulo: "O móntalo en ApoyaClub" },
+    {
+      tipo: "parrafo",
+      texto:
+        "La plantilla en Word sirve para empezar. Si prefieres no montarlo todo a mano, en [ApoyaClub](/para-clubes) el club rellena sus datos una vez y el dossier se genera con ellos, cada vez que lo necesites:",
+    },
+    {
+      tipo: "lista",
+      elementos: [
+        "**Más información del club:** quiénes sois, la historia, los equipos con su categoría y nivel, la cantera (solo en totales), el público y las instalaciones, además de los patrocinadores actuales.",
+        "**Las oportunidades con foto y precio:** cada oportunidad de patrocinio con lo que incluye, el precio y su foto. Para sacar ideas, hay más de 100 ya pensadas.",
+        "**Un dossier para cada empresa:** eliges qué apartados y qué oportunidades entran y en qué orden, sin tocar lo demás.",
+        "**En PDF y en Word:** el PDF para enviarlo y el Word para retocar lo que quieras.",
+        "**Un enlace para mandarlo por WhatsApp o correo:** el dossier se abre en el móvil de la empresa sin que necesite cuenta, y el enlace puede caducar en la fecha que elijas.",
+        "**Un código QR:** junto al contacto, lleva a la empresa a la página del club, al vídeo de presentación o al enlace que elijas.",
+      ],
+    },
+    {
+      tipo: "llamada",
+      titulo: "Tu dossier, sin empezar de cero",
+      texto: "Crea la página de tu club, apunta tus oportunidades de patrocinio y descarga un dossier distinto para cada empresa, siempre con los datos del club al día.",
     },
   ],
   preguntas: [
