@@ -110,7 +110,7 @@ export const quantoCobrarPorUmPatrocinio: Guia = {
     {
       tipo: "parrafo",
       texto:
-        "Nem todas as empresas podem pagar o mesmo. Se só tem uma proposta grande, perde a pastelaria; se só tem pequenas, deixa dinheiro na mesa com a maior empresa da terra. O melhor é ter **de três a cinco propostas de tamanhos diferentes**.",
+        "Nem todas as empresas podem pagar o mesmo. Se só tem uma proposta grande, perde a pastelaria; se só tem pequenas, deixa dinheiro na mesa com a maior empresa da terra. O melhor é ter **de três a cinco propostas de tamanhos diferentes**. Se lhe faltarem ideias, veja [50 ideias de patrocínio para clubes desportivos](/guias/ideias-de-patrocinio-para-clubes-desportivos).",
     },
     {
       tipo: "tabla",

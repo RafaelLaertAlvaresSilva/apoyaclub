@@ -167,5 +167,5 @@ export const comoConseguirPatrocinioPt: Guia = {
         "É recomendável sempre: o que a empresa recebe, durante quanto tempo, o valor e as datas de pagamento. Evita mal-entendidos e transmite seriedade. Para impostos e faturação, consulte o contabilista certificado do clube.",
     },
   ],
-  relacionadas: ["como-fazer-um-dossier-de-patrocinio-desportivo", "mecenato-desportivo-donativos-clubes"],
+  relacionadas: ["ideias-de-patrocinio-para-clubes-desportivos", "como-fazer-um-dossier-de-patrocinio-desportivo", "mecenato-desportivo-donativos-clubes"],
 };
