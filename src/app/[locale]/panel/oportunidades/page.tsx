@@ -19,6 +19,7 @@ import { lineaDeDatosDelClub } from "./linea-de-datos";
 import { OportunidadesManager } from "./components/OportunidadesManager";
 import { tituloDelPanel } from "@/lib/titulo-del-panel";
 import { hayCalculadoraEn } from "@/lib/calculadora-textos";
+import { BotonInformacion } from "@/components/BotonInformacion";
 import { CabeceraDePagina } from "../components/CabeceraDePagina";
 
 export async function generateMetadata() {
@@ -93,17 +94,23 @@ export default async function OportunidadesPage() {
         </div>
       ) : (
         <>
-        {/* ¿Qué precio pongo? La calculadora, a mano (Rafael, 30/12/2026). */}
+        {/* ¿Qué precio pongo? La calculadora, a mano (Rafael, 30/12/2026):
+            un botón con su icono y la explicación en una (i), para que no
+            ocupe sitio. */}
         {hayCalculadoraEn(await getLocale()) && (
-          <p className="rounded-xl border border-teal-200 bg-teal-50 px-5 py-3 text-sm text-zinc-700">
-            {t.rich("ayudaPrecio", {
-              enlace: (trozo) => (
-                <Link href="/calculadora-patrocinio" className="font-semibold text-teal-700 hover:underline">
-                  {trozo}
-                </Link>
-              ),
-            })}
-          </p>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/calculadora-patrocinio"
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-teal-200 bg-teal-50 px-3 text-sm font-semibold text-teal-800 transition-colors hover:bg-teal-100"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                <rect x="5" y="3" width="14" height="18" rx="2" />
+                <path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" />
+              </svg>
+              {t("calculadoraEnlace")}
+            </Link>
+            <BotonInformacion texto={t("calculadoraAyuda")} />
+          </div>
         )}
         <GeneradorDeOportunidades
           perfil={{ topCategoryMalePhoto: perfil.topCategoryMalePhoto, topCategoryFemalePhoto: perfil.topCategoryFemalePhoto }}
