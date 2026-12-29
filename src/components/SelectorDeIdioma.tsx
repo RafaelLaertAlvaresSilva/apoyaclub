@@ -7,6 +7,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { LANG_HTML, NOMBRE_DEL_IDIOMA } from "@/config/locales";
 import { Bandera } from "@/components/Bandera";
+import { destinoEn } from "@/lib/destino-idioma";
 
 /**
  * El cambio de idioma: español, portugués e inglés.
@@ -47,7 +48,8 @@ function Selector({ compacto, consulta }: { compacto: boolean; consulta: string 
   const t = useTranslations("common.idioma");
   const actual = useLocale() as AppLocale;
   const ruta = usePathname();
-  const destino = consulta ? `${ruta}?${consulta}` : ruta;
+  const destinoActual = consulta ? `${ruta}?${consulta}` : ruta;
+  const destino = (locale: AppLocale) => destinoEn(locale, actual, ruta, destinoActual);
 
   if (!compacto) {
     return (
@@ -55,7 +57,7 @@ function Selector({ compacto, consulta }: { compacto: boolean; consulta: string 
         {routing.locales.map((locale) => (
           <Link
             key={locale}
-            href={destino}
+            href={destino(locale)}
             locale={locale}
             hrefLang={LANG_HTML[locale]}
             aria-current={locale === actual ? "true" : undefined}
@@ -82,7 +84,7 @@ function DesplegableDeIdioma({
   etiqueta,
 }: {
   actual: AppLocale;
-  destino: string;
+  destino: (locale: AppLocale) => string;
   etiqueta: string;
 }) {
   const [abierto, setAbierto] = useState(false);
@@ -130,7 +132,7 @@ function DesplegableDeIdioma({
           {routing.locales.map((locale) => (
             <li key={locale}>
               <Link
-                href={destino}
+                href={destino(locale)}
                 locale={locale}
                 hrefLang={LANG_HTML[locale]}
                 aria-current={locale === actual ? "true" : undefined}
@@ -152,3 +154,4 @@ function DesplegableDeIdioma({
     </div>
   );
 }
+
