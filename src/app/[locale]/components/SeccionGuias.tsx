@@ -51,6 +51,10 @@ const ICONOS_PT_BR: typeof ICONOS = [
   },
 ];
 
+/** España: las tres guías y, cuarta, la calculadora con la foto del
+ * apretón de manos (no sale en la portada de España). */
+const ICONOS_ES: typeof ICONOS = [...ICONOS, { ...ICONOS_PT_BR[2], foto: "/como-funciona/acuerdo.webp", alt: "Un empresario y un representante del club se dan la mano" }];
+
 const EN_PORTADA: Record<IdiomaDeGuia, string[]> = {
   es: [
     "como-conseguir-patrocinadores-para-un-club-deportivo",
@@ -109,7 +113,9 @@ export async function SeccionGuias() {
     texto: guia.descripcion,
     boton: tg.leerLaGuia,
   }));
-  if (idioma !== "es") {
+  // La calculadora, en los tres países (España desde el 30/12/2026, como
+  // cuarta tarjeta: Rafael no la encontraba en la web).
+  {
     const calc = TEXTOS_CALCULADORA[idioma];
     tarjetas.push({
       href: "/calculadora-patrocinio",
@@ -132,9 +138,9 @@ export async function SeccionGuias() {
             {tx.texto}
           </p>
         </div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className={`mt-12 grid gap-5 ${tarjetas.length === 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
           {tarjetas.map((tarjeta, i) => {
-            const iconos = idioma === "es" ? ICONOS : ICONOS_PT_BR;
+            const iconos = idioma === "es" ? ICONOS_ES : ICONOS_PT_BR;
             const icono = iconos[i % iconos.length];
             return (
               <Link
@@ -147,7 +153,7 @@ export async function SeccionGuias() {
                     src={icono.foto}
                     alt={icono.alt}
                     fill
-                    sizes="(min-width: 768px) 22rem, 100vw"
+                    sizes={tarjetas.length === 4 ? "(min-width: 1024px) 17rem, (min-width: 640px) 50vw, 100vw" : "(min-width: 768px) 22rem, 100vw"}
                     className="object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
                 </div>

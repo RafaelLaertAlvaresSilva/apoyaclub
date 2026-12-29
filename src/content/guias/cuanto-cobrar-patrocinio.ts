@@ -27,7 +27,7 @@ export const cuantoCobrarPatrocinio: Guia = {
   portada: "/guias/cuanto-cobrar-patrocinio.webp",
   portadaAlt: "Resumen de la guía: el método de las tres preguntas, el ejemplo de una lona, los tamaños de patrocinio, los detalles que cambian el precio y los errores típicos",
   publicada: "2026-12-20",
-  actualizada: "2026-12-20",
+  actualizada: "2026-12-30",
   resumen: [
     "No hay una tarifa oficial: el precio depende de tu club, de tu zona y de lo que ofreces. Lo que sí puedes es calcularlo con tus números.",
     "Empieza por lo que te cuesta a ti (camisetas, lona, impresión) y súmale lo que necesitas cubrir. Ese es tu precio mínimo.",
@@ -128,6 +128,11 @@ export const cuantoCobrarPatrocinio: Guia = {
         ["En especie", "Material, transporte, fisioterapia o imprenta a cambio de visibilidad", "La empresa que prefiere dar lo que hace"],
       ],
       nota: "Tienes cincuenta ideas, de todos los tamaños, en la guía de ideas de patrocinio.",
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "Para repartirlo en números, usa la [calculadora de patrocinio](/calculadora-patrocinio): pones cuánto cuesta la temporada y lo que ya tienes, y reparte lo que falta entre un patrocinador principal, varios oficiales y colaboradores, con precios redondeados.",
     },
 
     { tipo: "apartado", id: "detalles", antetitulo: "Que no se te olvide", titulo: "Detalles que cambian el precio" },

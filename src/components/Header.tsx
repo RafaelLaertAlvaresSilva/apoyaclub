@@ -9,6 +9,7 @@ import { CerrarSesionBoton } from "@/components/CerrarSesionBoton";
 import { MenuDeLaCabecera } from "@/components/MenuDeLaCabecera";
 import { SelectorDeIdioma } from "@/components/SelectorDeIdioma";
 import { hayGuiasEn } from "@/lib/guias";
+import { hayCalculadoraEn } from "@/lib/calculadora-textos";
 
 /**
  * Cabecera pública compartida.
@@ -89,6 +90,12 @@ export async function Header() {
   // Las guías, donde existen (de momento solo en español): enlazadas
   // desde todas las páginas para que Google y quien busca las encuentre.
   if (hayGuiasEn(locale)) enlaces.push({ href: "/guias", etiqueta: t("guias") });
+  // La calculadora de patrocinio, para clubes con y sin sesión (Rafael,
+  // 30/12/2026: solo se encontraba buscándola en Google). A una empresa
+  // con sesión no le sirve: es para que el club ponga precios.
+  if (hayCalculadoraEn(locale) && rol !== "empresa") {
+    enlaces.push({ href: "/calculadora-patrocinio", etiqueta: t("calculadora") });
+  }
 
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white print:hidden">

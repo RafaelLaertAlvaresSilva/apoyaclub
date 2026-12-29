@@ -18,6 +18,7 @@ import { GeneradorDeOportunidades } from "./components/GeneradorDeOportunidades"
 import { lineaDeDatosDelClub } from "./linea-de-datos";
 import { OportunidadesManager } from "./components/OportunidadesManager";
 import { tituloDelPanel } from "@/lib/titulo-del-panel";
+import { hayCalculadoraEn } from "@/lib/calculadora-textos";
 import { CabeceraDePagina } from "../components/CabeceraDePagina";
 
 export async function generateMetadata() {
@@ -92,6 +93,18 @@ export default async function OportunidadesPage() {
         </div>
       ) : (
         <>
+        {/* ¿Qué precio pongo? La calculadora, a mano (Rafael, 30/12/2026). */}
+        {hayCalculadoraEn(await getLocale()) && (
+          <p className="rounded-xl border border-teal-200 bg-teal-50 px-5 py-3 text-sm text-zinc-700">
+            {t.rich("ayudaPrecio", {
+              enlace: (trozo) => (
+                <Link href="/calculadora-patrocinio" className="font-semibold text-teal-700 hover:underline">
+                  {trozo}
+                </Link>
+              ),
+            })}
+          </p>
+        )}
         <GeneradorDeOportunidades
           perfil={{ topCategoryMalePhoto: perfil.topCategoryMalePhoto, topCategoryFemalePhoto: perfil.topCategoryFemalePhoto }}
           equipos={equipos}
