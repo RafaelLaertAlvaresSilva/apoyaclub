@@ -63,7 +63,7 @@ export const comoConseguirPatrocinio: Guia = {
       tipo: "consejo",
       titulo: "Ofereça várias faixas de valor",
       texto:
-        "Um patrocinador master, alguns oficiais e vários apoiadores. Assim cabem desde a indústria da cidade até a padaria da esquina, e ninguém fica de fora por não poder pagar a cota mais alta. Para saber quanto pedir em cada nível, use a nossa [calculadora de patrocínio](/calculadora-patrocinio), que parte de quanto custa a temporada de vocês.",
+        "Um patrocinador master, alguns oficiais e vários apoiadores. Assim cabem desde a indústria da cidade até a padaria da esquina, e ninguém fica de fora por não poder pagar a cota mais alta. Para saber quanto pedir em cada nível, use a nossa [calculadora de patrocínio](/calculadora-patrocinio), que parte de quanto custa a temporada de vocês, e o guia [quanto cobrar de patrocínio](/guias/quanto-cobrar-de-patrocinio-esportivo).",
     },
 
     { tipo: "apartado", id: "a-quem-pedir", antetitulo: "Passo 2", titulo: "Escolha bem a quem pedir" },

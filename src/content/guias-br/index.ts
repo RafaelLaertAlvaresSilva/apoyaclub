@@ -2,10 +2,11 @@ import type { Guia } from "@/lib/guias/tipos";
 import { comoConseguirPatrocinio } from "./como-conseguir-patrocinio";
 import { leiDeIncentivoAoEsporte } from "./lei-de-incentivo-ao-esporte";
 import { midiaKitClubeEsportivo } from "./midia-kit-clube-esportivo";
+import { quantoCobrarDePatrocinio } from "./quanto-cobrar-de-patrocinio";
 
 /**
  * Los guias para clubes de Brasil (/br/guias), escritos para el mercado
  * brasileño con sus leyes y fuentes (Rafael, 27/12/2026). No son
  * traducciones de los de España. El más nuevo, arriba.
  */
-export const GUIAS_BR: Guia[] = [midiaKitClubeEsportivo, comoConseguirPatrocinio, leiDeIncentivoAoEsporte];
+export const GUIAS_BR: Guia[] = [quantoCobrarDePatrocinio, midiaKitClubeEsportivo, comoConseguirPatrocinio, leiDeIncentivoAoEsporte];

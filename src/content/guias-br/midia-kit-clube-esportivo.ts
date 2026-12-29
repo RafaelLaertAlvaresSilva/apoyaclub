@@ -113,7 +113,7 @@ export const midiaKitClubeEsportivo: Guia = {
     {
       tipo: "parrafo",
       texto:
-        "Para saber quanto pedir em cada cota, use a [calculadora de patrocínio](/calculadora-patrocinio): ela parte de quanto custa a temporada do clube e divide o que falta entre master, oficiais e apoiadores.",
+        "Para saber quanto pedir em cada cota, use a [calculadora de patrocínio](/calculadora-patrocinio): ela parte de quanto custa a temporada do clube e divide o que falta entre master, oficiais e apoiadores. Para explicar o valor à empresa, veja [quanto cobrar de patrocínio](/guias/quanto-cobrar-de-patrocinio-esportivo).",
     },
 
     { tipo: "apartado", id: "exemplo", antetitulo: "Exemplo", titulo: "Um exemplo de mídia kit para um clube de vôlei" },
@@ -231,5 +231,5 @@ export const midiaKitClubeEsportivo: Guia = {
         "Sim, em PDF, depois de uma primeira conversa. Mandar o arquivo como primeira mensagem, sem apresentação, costuma ficar sem resposta.",
     },
   ],
-  relacionadas: ["como-conseguir-patrocinio-para-clube-esportivo", "lei-de-incentivo-ao-esporte-para-clubes"],
+  relacionadas: ["quanto-cobrar-de-patrocinio-esportivo", "como-conseguir-patrocinio-para-clube-esportivo", "lei-de-incentivo-ao-esporte-para-clubes"],
 };
