@@ -259,7 +259,7 @@
       "duracion": "Toda a temporada"
     },
     "cantera-material": {
-      "titulo": "Material esportivo para a categorias de base",
+      "titulo": "Material esportivo para as categorias de base",
       "queEs": "Bolas, coletes e cones para as equipes de base, que é onde mais se gasta e há menos orçamento.",
       "queRecibe": "A sua marca no material com que as crianças treinam todas as semanas.",
       "duracion": "Toda a temporada"
@@ -283,10 +283,10 @@
       "duracion": "Uma sessão"
     },
     "cantera-escuela": {
-      "titulo": "Patrocinador da escola ou do colônia de férias",
-      "queEs": "A escola de verão, o colônia de férias de fim de ano ou as atividades de captação nas escolas.",
+      "titulo": "Patrocinador da escolinha ou da colônia de férias",
+      "queEs": "A escolinha, a colônia de férias de fim de ano ou as atividades de captação nas escolas.",
       "queRecibe": "A sua marca numa atividade que chega a crianças que ainda não são do clube, e às suas famílias.",
-      "duracion": "A duração do colônia de férias"
+      "duracion": "A duração da colônia de férias"
     },
     "jugadores-del-mes": {
       "titulo": "Jogador ou jogadora do mês",

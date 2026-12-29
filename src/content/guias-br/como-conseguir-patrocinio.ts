@@ -184,5 +184,5 @@ export const comoConseguirPatrocinio: Guia = {
         "É recomendável sempre: o que a empresa recebe, por quanto tempo, o valor e as datas de pagamento. Evita mal-entendidos e passa seriedade. Para impostos e notas fiscais, consulte o contador do clube.",
     },
   ],
-  relacionadas: ["como-fazer-midia-kit-para-clube-esportivo", "lei-de-incentivo-ao-esporte-para-clubes"],
+  relacionadas: ["ideias-de-patrocinio-para-clubes-esportivos", "como-fazer-midia-kit-para-clube-esportivo", "lei-de-incentivo-ao-esporte-para-clubes"],
 };

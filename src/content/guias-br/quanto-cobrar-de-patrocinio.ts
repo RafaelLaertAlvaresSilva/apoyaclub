@@ -108,7 +108,7 @@ export const quantoCobrarDePatrocinio: Guia = {
     {
       tipo: "parrafo",
       texto:
-        "Nem toda empresa pode pagar o mesmo. Se você só tem uma cota grande, perde a padaria; se só tem pequenas, deixa dinheiro na mesa com a maior empresa da cidade. O melhor é ter **de três a cinco opções de tamanhos diferentes**.",
+        "Nem toda empresa pode pagar o mesmo. Se você só tem uma cota grande, perde a padaria; se só tem pequenas, deixa dinheiro na mesa com a maior empresa da cidade. O melhor é ter **de três a cinco opções de tamanhos diferentes**. Se faltar inspiração, veja [50 ideias de patrocínio para clubes esportivos](/guias/ideias-de-patrocinio-para-clubes-esportivos).",
     },
     {
       tipo: "tabla",
