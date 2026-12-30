@@ -32,7 +32,8 @@
     "derechosReservados": "Todos los derechos reservados.",
     "quienesSomos": "Quiénes somos",
     "guias": "Guías",
-    "calculadora": "Calculadora de patrocinio"
+    "calculadora": "Calculadora de patrocinio",
+    "generadorIdeas": "Generador de ideas de patrocinio"
   },
   "componentes": {
     "aceptar": "Aceptar",

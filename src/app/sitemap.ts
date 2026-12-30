@@ -196,5 +196,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...estaticas, ...fichasDeClub, ...fichasDeEmpresa, ...paginasDePatrocinio, ...guias, ...calculadora];
+  // El generador de ideas de patrocinio, en los mismos tres (30/12/2026).
+  const generador: MetadataRoute.Sitemap = (["es", "pt", "br"] as const).map((locale) => ({
+    url: `${SITE_URL}/${locale}/generador-ideas-patrocinio`,
+    lastModified: ahora,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...estaticas, ...fichasDeClub, ...fichasDeEmpresa, ...paginasDePatrocinio, ...guias, ...calculadora, ...generador];
 }
