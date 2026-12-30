@@ -87,6 +87,11 @@ export function Footer() {
                 {t("generadorIdeas")}
               </Link>
             )}
+            {hayCalculadoraEn(locale) && (
+              <Link href="/generador-carta-patrocinio" className="flex min-h-11 items-center text-sm font-medium text-sobre-color/70 hover:text-sobre-color sm:min-h-9">
+                {t("generadorCarta")}
+              </Link>
+            )}
             <Link href="/para-clubes#contacto" className="flex min-h-11 items-center text-sm font-medium text-sobre-color/70 hover:text-sobre-color sm:min-h-9">
               {t("contacto")}
             </Link>

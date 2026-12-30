@@ -33,7 +33,8 @@
     "quienesSomos": "Quem somos",
     "guias": "Guias",
     "calculadora": "Calculadora de patrocínio",
-    "generadorIdeas": "Gerador de ideias de patrocínio"
+    "generadorIdeas": "Gerador de ideias de patrocínio",
+    "generadorCarta": "Carta para pedir patrocínio"
   },
   "componentes": {
     "aceptar": "Aceitar",

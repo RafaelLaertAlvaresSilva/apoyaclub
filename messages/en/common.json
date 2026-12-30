@@ -33,7 +33,8 @@
     "quienesSomos": "About us",
     "guias": "Guides",
     "calculadora": "Sponsorship calculator",
-    "generadorIdeas": "Sponsorship ideas generator"
+    "generadorIdeas": "Sponsorship ideas generator",
+    "generadorCarta": "Sponsorship request letter"
   },
   "componentes": {
     "aceptar": "Accept",

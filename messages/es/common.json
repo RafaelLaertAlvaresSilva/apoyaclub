@@ -33,7 +33,8 @@
     "quienesSomos": "Quiénes somos",
     "guias": "Guías",
     "calculadora": "Calculadora de patrocinio",
-    "generadorIdeas": "Generador de ideas de patrocinio"
+    "generadorIdeas": "Generador de ideas de patrocinio",
+    "generadorCarta": "Carta para pedir patrocinio"
   },
   "componentes": {
     "aceptar": "Aceptar",
