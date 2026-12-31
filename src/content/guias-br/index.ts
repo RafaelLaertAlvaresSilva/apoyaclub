@@ -1,3 +1,4 @@
+import { ideiasParaOSeuNegocioBr } from "./ideias-para-o-seu-negocio";
 import { escolherClubeParaPatrocinarBr } from "./escolher-clube-para-patrocinar";
 import type { Guia } from "@/lib/guias/tipos";
 import { comoConseguirPatrocinio } from "./como-conseguir-patrocinio";
@@ -11,4 +12,4 @@ import { ideiasDePatrocinio } from "./ideias-de-patrocinio";
  * brasileño con sus leyes y fuentes (Rafael, 27/12/2026). No son
  * traducciones de los de España. El más nuevo, arriba.
  */
-export const GUIAS_BR: Guia[] = [escolherClubeParaPatrocinarBr, ideiasDePatrocinio, quantoCobrarDePatrocinio, midiaKitClubeEsportivo, comoConseguirPatrocinio, leiDeIncentivoAoEsporte];
+export const GUIAS_BR: Guia[] = [ideiasParaOSeuNegocioBr, escolherClubeParaPatrocinarBr, ideiasDePatrocinio, quantoCobrarDePatrocinio, midiaKitClubeEsportivo, comoConseguirPatrocinio, leiDeIncentivoAoEsporte];
