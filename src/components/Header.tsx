@@ -10,6 +10,7 @@ import { MenuDeLaCabecera } from "@/components/MenuDeLaCabecera";
 import { SelectorDeIdioma } from "@/components/SelectorDeIdioma";
 import { hayGuiasEn } from "@/lib/guias";
 import { hayCalculadoraEn } from "@/lib/calculadora-textos";
+import type { Herramienta } from "@/components/MenuDeLaCabecera";
 
 /**
  * Cabecera pública compartida.
@@ -87,15 +88,23 @@ export async function Header() {
     href: enlace.href,
     etiqueta: t(enlace.clave),
   }));
-  // Las guías, donde existen (de momento solo en español): enlazadas
-  // desde todas las páginas para que Google y quien busca las encuentre.
-  if (hayGuiasEn(locale)) enlaces.push({ href: "/guias", etiqueta: t("guias") });
-  // La calculadora de patrocinio, para clubes con y sin sesión (Rafael,
-  // 30/12/2026: solo se encontraba buscándola en Google). A una empresa
-  // con sesión no le sirve: es para que el club ponga precios.
-  if (hayCalculadoraEn(locale) && rol !== "empresa") {
-    enlaces.push({ href: "/calculadora-patrocinio", etiqueta: t("calculadora") });
-  }
+  // Las guías, aparte y destacadas en el menú (Rafael, 31/12/2026).
+  const guias = hayGuiasEn(locale) ? { href: "/guias", etiqueta: t("guias"), detalle: t("guiasSub") } : null;
+  // Las herramientas gratuitas, en cuadrados dentro del menú (Rafael,
+  // 31/12/2026): enganchan con una muestra y lo completo está dentro.
+  // Antes solo salía la calculadora de patrocinio. A una empresa con
+  // sesión solo le sirve la suya; las demás son para clubes.
+  const herramientas: Herramienta[] = !hayCalculadoraEn(locale)
+    ? []
+    : rol === "empresa"
+      ? [{ href: "/calculadora-rentabilidad-patrocinio", etiqueta: t("hRentabilidad"), icono: "rentabilidad" }]
+      : [
+          { href: "/calculadora-patrocinio", etiqueta: t("hCobrar"), icono: "cobrar" },
+          { href: "/generador-ideas-patrocinio", etiqueta: t("hIdeas"), icono: "ideas" },
+          { href: "/generador-carta-patrocinio", etiqueta: t("hCarta"), icono: "carta" },
+          { href: "/alcance-club-deportivo", etiqueta: t("hAlcance"), icono: "alcance" },
+          { href: "/calculadora-rentabilidad-patrocinio", etiqueta: t("hRentabilidad"), icono: "rentabilidad" },
+        ];
 
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white print:hidden">
@@ -167,7 +176,7 @@ export async function Header() {
                 buscarlo. */}
             <SelectorDeIdioma compacto />
 
-            <MenuDeLaCabecera enlaces={enlaces} accesoDirecto={accesoDirecto} />
+            <MenuDeLaCabecera enlaces={enlaces} guias={guias} herramientas={herramientas} accesoDirecto={accesoDirecto} />
           </div>
         </div>
       </div>

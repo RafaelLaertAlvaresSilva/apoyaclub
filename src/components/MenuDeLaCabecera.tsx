@@ -29,11 +29,70 @@ import { CerrarSesionBoton } from "@/components/CerrarSesionBoton";
 
 type Enlace = { href: string; etiqueta: string };
 
+export type IconoHerramienta = "cobrar" | "ideas" | "carta" | "alcance" | "rentabilidad";
+export type Herramienta = Enlace & { icono: IconoHerramienta };
+
+/** Cada herramienta con su icono y su color, como las tarjetas de la
+ * portada: así se distinguen de un vistazo dentro del menú. */
+const ICONOS: Record<IconoHerramienta, { color: string; trazos: React.ReactNode }> = {
+  cobrar: {
+    color: "bg-teal-100 text-teal-800",
+    trazos: (
+      <>
+        <rect x="4" y="2" width="16" height="20" rx="2" />
+        <path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4" />
+      </>
+    ),
+  },
+  ideas: {
+    color: "bg-amber-100 text-amber-800",
+    trazos: (
+      <>
+        <path d="M9 18h6M10 22h4" />
+        <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z" />
+      </>
+    ),
+  },
+  carta: {
+    color: "bg-violet-100 text-violet-800",
+    trazos: (
+      <>
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <path d="M3 7l9 6 9-6" />
+      </>
+    ),
+  },
+  alcance: {
+    color: "bg-sky-100 text-sky-800",
+    trazos: (
+      <>
+        <circle cx="9" cy="8" r="3" />
+        <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+        <circle cx="17" cy="9" r="2.5" />
+        <path d="M15.5 14.2A5 5 0 0 1 21 19" />
+      </>
+    ),
+  },
+  rentabilidad: {
+    color: "bg-orange-100 text-orange-800",
+    trazos: (
+      <>
+        <path d="M3 3v18h18" />
+        <path d="M7 15l4-4 3 3 5-6" />
+      </>
+    ),
+  },
+};
+
 export function MenuDeLaCabecera({
   enlaces,
+  guias = null,
+  herramientas = [],
   accesoDirecto,
 }: {
   enlaces: readonly Enlace[];
+  guias?: (Enlace & { detalle: string }) | null;
+  herramientas?: readonly Herramienta[];
   accesoDirecto: Enlace | null;
 }) {
   const t = useTranslations("common.cabecera");
@@ -156,12 +215,66 @@ export function MenuDeLaCabecera({
                 </Link>
               ))}
 
-              <Link href="/favoritos" className={CLASE_FILA}>
-                <span>{t("guardados")}</span>
-                <span aria-hidden="true" className="text-lg text-zinc-400">
-                  ♡
-                </span>
-              </Link>
+              {/* Por grupos, con separación (Rafael, 31/12/2026): primero
+                  navegar, luego aprender (las guías, destacadas) y las
+                  herramientas gratis en cuadrados, y lo guardado al final. */}
+              {guias && (
+                <div className="mt-3 border-t border-zinc-200 pt-5">
+                  <Link
+                    href={guias.href}
+                    className="flex items-center gap-3 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3.5 text-titular transition-colors hover:bg-teal-100"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-teal-dark text-sobre-color">
+                      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                        <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
+                      </svg>
+                    </span>
+                    <span className="min-w-0">
+                      <span className="block text-base font-bold leading-tight">{guias.etiqueta}</span>
+                      <span className="block text-sm leading-snug text-zinc-600">{guias.detalle}</span>
+                    </span>
+                  </Link>
+                </div>
+              )}
+
+              {herramientas.length > 0 && (
+                <div className={guias ? "mt-3" : "mt-3 border-t border-zinc-200 pt-5"}>
+                  <p className="mb-2.5 px-1 text-xs font-bold uppercase tracking-wider text-zinc-500">{t("herramientas")}</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    {herramientas.map((h, i) => {
+                      const icono = ICONOS[h.icono];
+                      // Si son impares, la última ocupa la fila entera.
+                      const entera = herramientas.length % 2 === 1 && i === herramientas.length - 1;
+                      return (
+                        <Link
+                          key={h.href}
+                          href={h.href}
+                          className={`flex rounded-xl border border-zinc-200 bg-white p-3 text-sm font-semibold leading-snug text-titular transition-colors hover:border-teal-300 hover:bg-zinc-50 ${
+                            entera ? "col-span-2 items-center gap-3" : "min-h-24 flex-col gap-2"
+                          }`}
+                        >
+                          <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${icono.color}`}>
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+                              {icono.trazos}
+                            </svg>
+                          </span>
+                          <span>{h.etiqueta}</span>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <div className="mt-3 border-t border-zinc-200 pt-5">
+                <Link href="/favoritos" className={CLASE_FILA}>
+                  <span>{t("guardados")}</span>
+                  <span aria-hidden="true" className="text-lg text-zinc-400">
+                    ♡
+                  </span>
+                </Link>
+              </div>
             </nav>
 
             {/* La cuenta, separada por una línea pero arriba, no pegada
