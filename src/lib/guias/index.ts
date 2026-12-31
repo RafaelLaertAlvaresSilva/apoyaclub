@@ -10,6 +10,7 @@ import { queElPatrocinadorRenueve } from "@/content/guias/que-el-patrocinador-re
 import { pedirPatrocinioPorCorreo } from "@/content/guias/pedir-patrocinio-por-correo";
 import { porQuePatrocinarUnClub, ventajasFiscalesDelPatrocinio } from "@/content/guias/para-empresas";
 import { retornoDelPatrocinio } from "@/content/guias/retorno-del-patrocinio";
+import { elegirClubParaPatrocinar } from "@/content/guias/elegir-club-para-patrocinar";
 import { tiposDePatrocinio } from "@/content/guias/tipos-de-patrocinio";
 import { promocionarUnClub } from "@/content/guias/promocionar-un-club";
 import { subvencionesParaClubes } from "@/content/guias/subvenciones-para-clubes";
@@ -26,6 +27,7 @@ export { TEXTOS_GUIAS, type IdiomaDeGuia } from "./textos";
 /** Las guías publicadas, de la más nueva a la más antigua. Una guía
  * nueva se añade aquí arriba. */
 export const GUIAS: Guia[] = [
+  elegirClubParaPatrocinar,
   organizarUnTorneo,
   crearUnClubDeportivo,
   subvencionesParaClubes,

@@ -38,7 +38,7 @@ export const porQuePatrocinarUnClub: Guia = {
   portada: "/guias/patrocinar-club-barrio.webp",
   portadaAlt: "Camiseta de un club con el cartel «Tu empresa aquí» junto a lo que recibe una empresa patrocinadora: visibilidad, valores, promoción, imagen y clientes locales",
   publicada: "2026-12-19",
-  actualizada: "2026-12-19",
+  actualizada: "2026-12-31",
   resumen: [
     "Un club de base te pone delante de las familias de tu zona cada semana, en un ambiente en el que la gente agradece a quien apoya a sus hijos.",
     "A cambio de tu apoyo puedes recibir tu logo en la equipación o en el campo, presencia en la web y las redes del club, un partido o un torneo con tu nombre y un informe de lo cumplido.",
@@ -126,6 +126,11 @@ export const porQuePatrocinarUnClub: Guia = {
       texto:
         "Dar el dinero sin saber qué recibes, sin contrato y sin que nadie te cuente qué se hizo. Al año siguiente no sabes si sirvió. Pide siempre la propuesta por escrito y el resumen final.",
     },
+    {
+      tipo: "parrafo",
+      texto:
+        "Si dudas entre varios clubes, en la guía [cómo elegir qué club patrocinar](/guias/como-elegir-que-club-patrocinar) tienes las preguntas que conviene hacer, las señales de alarma y una tabla para compararlos.",
+    },
     { tipo: "apartado", id: "como-empezar", antetitulo: "Primer paso", titulo: "Cómo encontrar un club para patrocinar" },
     {
       tipo: "lista",
@@ -166,7 +171,7 @@ export const porQuePatrocinarUnClub: Guia = {
         "En ApoyaClub puedes buscar clubes por deporte y por localidad, ver lo que ofrece cada uno y escribirles directamente, gratis y sin registrarte. También puedes preguntar en los clubes donde juegan los hijos de tus empleados o clientes.",
     },
   ],
-  relacionadas: ["ventajas-fiscales-del-patrocinio-deportivo", "retorno-del-patrocinio-deportivo", "ideas-de-patrocinio-para-clubes-deportivos"],
+  relacionadas: ["como-elegir-que-club-patrocinar", "ventajas-fiscales-del-patrocinio-deportivo", "retorno-del-patrocinio-deportivo"],
 };
 
 export const ventajasFiscalesDelPatrocinio: Guia = {

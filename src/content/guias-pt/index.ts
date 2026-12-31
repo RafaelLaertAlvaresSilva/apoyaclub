@@ -1,3 +1,4 @@
+import { escolherClubeParaPatrocinarPt } from "./escolher-clube-para-patrocinar";
 import type { Guia } from "@/lib/guias/tipos";
 import { comoConseguirPatrocinioPt } from "./como-conseguir-patrocinio";
 import { mecenatoDesportivo } from "./mecenato-desportivo";
@@ -10,4 +11,4 @@ import { ideiasDePatrocinioPt } from "./ideias-de-patrocinio";
  * Portugal y con las leyes portuguesas (Rafael, 27/12/2026). No son
  * traducciones de los de España ni de Brasil. El más nuevo, arriba.
  */
-export const GUIAS_PT: Guia[] = [ideiasDePatrocinioPt, quantoCobrarPorUmPatrocinio, dossierDePatrocinioPt, comoConseguirPatrocinioPt, mecenatoDesportivo];
+export const GUIAS_PT: Guia[] = [escolherClubeParaPatrocinarPt, ideiasDePatrocinioPt, quantoCobrarPorUmPatrocinio, dossierDePatrocinioPt, comoConseguirPatrocinioPt, mecenatoDesportivo];
