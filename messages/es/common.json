@@ -35,7 +35,8 @@
     "guias": "Guías",
     "calculadora": "Calculadora de patrocinio",
     "generadorIdeas": "Generador de ideas de patrocinio",
-    "generadorCarta": "Carta para pedir patrocinio"
+    "generadorCarta": "Carta para pedir patrocinio",
+    "alcanceClub": "¿A cuánta gente llega tu club?"
   },
   "componentes": {
     "aceptar": "Aceptar",

@@ -22,7 +22,7 @@ export const comoHacerUnDossierDePatrocinio: Guia = {
   portada: "/guias/dossier-de-patrocinio.webp",
   portadaAlt: "Una persona del club enseña un dossier de patrocinio impreso al dueño de un negocio, en el mostrador de su tienda",
   publicada: "2026-12-06",
-  actualizada: "2026-12-29",
+  actualizada: "2026-12-31",
   resumen: [
     "Un dossier de patrocinio deportivo es un documento corto que presenta tu club a una empresa y le explica qué recibe a cambio de patrocinarlo.",
     "Con cuatro o cinco páginas basta: quiénes sois, vuestros números reales, fotos, las oportunidades de patrocinio que encajan con esa empresa y un contacto claro.",
@@ -69,6 +69,11 @@ export const comoHacerUnDossierDePatrocinio: Guia = {
       titulo: "Descarga la plantilla en Word, gratis",
       texto:
         "[Descargar la plantilla de dossier de patrocinio deportivo (Word)](/descargas/plantilla-dossier-patrocinio-deportivo.docx). Tiene estas cinco páginas listas para rellenar, con recuadros de ayuda en cada una y una tabla para tus números que te recuerda de dónde sacar cada dato. Cuando la tengas, guárdala en PDF para enviarla. No hace falta registrarse.",
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "Para la página de los números, antes mira [a cuánta gente llega tu club](/alcance-club-deportivo): pones jugadores, familias, socios, público y seguidores, y te da las frases para contárselo a una empresa sin inflar nada, y qué cifras conviene destacar y cuáles todavía no.",
     },
     {
       tipo: "apartado",

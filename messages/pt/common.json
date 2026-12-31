@@ -35,7 +35,8 @@
     "guias": "Guias",
     "calculadora": "Calculadora de patrocínio",
     "generadorIdeas": "Gerador de ideias de patrocínio",
-    "generadorCarta": "Carta para pedir patrocínio"
+    "generadorCarta": "Carta para pedir patrocínio",
+    "alcanceClub": "A quantas pessoas chega o seu clube?"
   },
   "componentes": {
     "aceptar": "Aceitar",

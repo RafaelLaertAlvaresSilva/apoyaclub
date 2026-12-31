@@ -35,7 +35,8 @@
     "guias": "Guides",
     "calculadora": "Sponsorship calculator",
     "generadorIdeas": "Sponsorship ideas generator",
-    "generadorCarta": "Sponsorship request letter"
+    "generadorCarta": "Sponsorship request letter",
+    "alcanceClub": "How many people does your club reach?"
   },
   "componentes": {
     "aceptar": "Accept",

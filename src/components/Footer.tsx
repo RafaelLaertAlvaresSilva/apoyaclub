@@ -92,6 +92,11 @@ export function Footer() {
                 {t("generadorCarta")}
               </Link>
             )}
+            {hayCalculadoraEn(locale) && (
+              <Link href="/alcance-club-deportivo" className="flex min-h-11 items-center text-sm font-medium text-sobre-color/70 hover:text-sobre-color sm:min-h-9">
+                {t("alcanceClub")}
+              </Link>
+            )}
             <Link href="/para-clubes#contacto" className="flex min-h-11 items-center text-sm font-medium text-sobre-color/70 hover:text-sobre-color sm:min-h-9">
               {t("contacto")}
             </Link>

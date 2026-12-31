@@ -220,5 +220,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...estaticas, ...fichasDeClub, ...fichasDeEmpresa, ...paginasDePatrocinio, ...guias, ...calculadora, ...generador, ...carta, ...rentabilidad];
+  // «¿A cuánta gente llega tu club?» (31/12/2026).
+  const alcance: MetadataRoute.Sitemap = (["es", "pt", "br"] as const).map((locale) => ({
+    url: `${SITE_URL}/${locale}/alcance-club-deportivo`,
+    lastModified: ahora,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...estaticas, ...fichasDeClub, ...fichasDeEmpresa, ...paginasDePatrocinio, ...guias, ...calculadora, ...generador, ...carta, ...rentabilidad, ...alcance];
 }
