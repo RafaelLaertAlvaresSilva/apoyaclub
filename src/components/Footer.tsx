@@ -116,6 +116,12 @@ export function Footer() {
                   {t(`empresas.${enlace.clave}`)}
                 </Link>
               ))}
+              {/* La calculadora de rentabilidad en su página (30/12/2026). */}
+              {hayCalculadoraEn(locale) && (
+                <Link href="/calculadora-rentabilidad-patrocinio" className="inline-flex min-h-11 items-center text-sm text-sobre-color/55 hover:text-sobre-color sm:min-h-9">
+                  {t("empresas.calculadoraRentabilidad")}
+                </Link>
+              )}
             </div>
           </div>
 

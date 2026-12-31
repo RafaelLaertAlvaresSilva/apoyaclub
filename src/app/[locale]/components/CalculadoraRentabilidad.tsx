@@ -3,6 +3,9 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import { LOCALE_CONFIG } from "@/config/locales";
+import { Link } from "@/i18n/navigation";
+import { calcularRentabilidad } from "@/lib/calculadora-rentabilidad";
+import { hayRentabilidadEn } from "@/lib/calculadora-rentabilidad-textos";
 import type { AppLocale } from "@/i18n/routing";
 
 /**
@@ -35,37 +38,12 @@ function numero(texto: string): number {
   return Number.isFinite(valor) ? valor : NaN;
 }
 
-export type Resultado = {
-  porCompra: number;
-  compras: number;
-  clientesAlMes: number;
-  porcentajeFamilias: number | null;
-};
-
-/** La cuenta, aparte para poder probarla. */
-export function calcularRentabilidad(d: {
-  coste: number;
-  ticket: number;
-  margen: number;
-  descuento: number;
-  meses: number;
-  familias?: number | null;
-}): Resultado | null {
-  const { coste, ticket, margen, descuento, meses } = d;
-  if (![coste, ticket, margen, descuento, meses].every(Number.isFinite)) return null;
-  if (coste <= 0 || ticket <= 0 || margen <= 0 || margen > 100 || descuento < 0 || meses < 1) return null;
-  // Lo que deja una compra: el margen menos lo que se regala con el
-  // descuento (el descuento sale del precio, así que sale del margen).
-  const porCompra = ticket * (margen / 100) - ticket * (descuento / 100);
-  if (porCompra <= 0) return null;
-  const compras = Math.ceil(coste / porCompra);
-  const clientesAlMes = Math.ceil(compras / Math.round(meses));
-  const familias = d.familias && d.familias > 0 ? d.familias : null;
-  const porcentajeFamilias = familias ? (clientesAlMes / familias) * 100 : null;
-  return { porCompra, compras, clientesAlMes, porcentajeFamilias };
-}
-
-export function CalculadoraRentabilidad() {
+/**
+ * `enPagina`: en su propia página (/calculadora-rentabilidad-patrocinio,
+ * 30/12/2026) la página ya tiene su titular, así que no se repite. En
+ * /para-empresas, en cambio, lleva un enlace a esa página.
+ */
+export function CalculadoraRentabilidad({ enPagina = false }: { enPagina?: boolean } = {}) {
   const t = useTranslations("home.paraEmpresas.calculadora");
   const locale = useLocale() as AppLocale;
   const id = useId();
@@ -113,34 +91,54 @@ export function CalculadoraRentabilidad() {
 
   const simbolo = moneda === "BRL" ? "R$" : "€";
 
+  // Para quién y cómo usarla, pedido por Rafael.
+  const informacion = (
+    <div className="mt-8 grid gap-4 md:grid-cols-2">
+      <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
+        <p className="font-bold text-titular">{t("paraQuienTitulo")}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{t("paraQuien")}</p>
+      </div>
+      <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
+        <p className="font-bold text-titular">{t("comoTitulo")}</p>
+        <ol className="mt-1.5 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-zinc-600">
+          {(t.raw("comoPasos") as string[]).map((paso) => (
+            <li key={paso}>{paso}</li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+
   return (
-    <section id="calculadora" className="scroll-mt-32 border-b border-zinc-200 bg-white px-4 py-20 sm:px-6 sm:py-24">
+    <section
+      id="calculadora"
+      className={
+        enPagina
+          ? "scroll-mt-32"
+          : "scroll-mt-32 border-b border-zinc-200 bg-white px-4 py-20 sm:px-6 sm:py-24"
+      }
+    >
       <div className="mx-auto max-w-6xl">
-        <div className="max-w-2xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-accion-tinta">{t("eyebrow")}</p>
-          <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-titular sm:text-4xl">
-            {t("titulo")}
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-zinc-600">{t("texto")}</p>
-        </div>
-
-        {/* Para quién y cómo usarla, pedido por Rafael. */}
-        <div className="mt-8 grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
-            <p className="font-bold text-titular">{t("paraQuienTitulo")}</p>
-            <p className="mt-1.5 text-sm leading-relaxed text-zinc-600">{t("paraQuien")}</p>
+        {!enPagina && (
+          <div className="max-w-2xl">
+            <p className="text-xs font-bold uppercase tracking-wider text-accion-tinta">{t("eyebrow")}</p>
+            <h2 className="mt-3 text-3xl font-extrabold leading-tight tracking-tight text-titular sm:text-4xl">
+              {t("titulo")}
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-zinc-600">{t("texto")}</p>
+            {hayRentabilidadEn(locale) && (
+              <Link
+                href="/calculadora-rentabilidad-patrocinio"
+                className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-accion-tinta hover:underline"
+              >
+                {t("paginaAparte")} →
+              </Link>
+            )}
           </div>
-          <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5">
-            <p className="font-bold text-titular">{t("comoTitulo")}</p>
-            <ol className="mt-1.5 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-zinc-600">
-              {(t.raw("comoPasos") as string[]).map((paso) => (
-                <li key={paso}>{paso}</li>
-              ))}
-            </ol>
-          </div>
-        </div>
+        )}
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        {!enPagina && informacion}
+        <div className={enPagina ? "grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" : "mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"}>
           <div className="grid gap-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-6">
             {campo("coste", t("coste"), t("costeAyuda"), simbolo, "500")}
             {campo("ticket", t("ticket"), t("ticketAyuda"), simbolo, "30")}
@@ -190,6 +188,8 @@ export function CalculadoraRentabilidad() {
             <p className="mt-6 text-xs text-sobre-color/60">{t("aviso")}</p>
           </div>
         </div>
+        {/* En su propia página, la cuenta primero (en el móvil quedaba muy abajo). */}
+        {enPagina && informacion}
       </div>
     </section>
   );

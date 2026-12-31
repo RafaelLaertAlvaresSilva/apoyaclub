@@ -1009,7 +1009,8 @@
       "despues": "Everything after that is profit, before counting your brand's visibility.",
       "vacio": "Fill in the sponsorship cost, what a customer spends and what you keep, and the maths will appear here.",
       "descuentoDemasiado": "With that discount you keep nothing per purchase: try a smaller discount.",
-      "aviso": "This is an estimate based on your own figures. It doesn't guarantee those customers will come."
+      "aviso": "This is an estimate based on your own figures. It doesn't guarantee those customers will come.",
+      "paginaAparte": "Open the calculator on its own page"
     }
   },
   "video": {

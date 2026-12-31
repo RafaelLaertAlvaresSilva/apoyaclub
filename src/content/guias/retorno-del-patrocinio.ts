@@ -31,7 +31,7 @@ export const retornoDelPatrocinio: Guia = {
   portada: "/guias/retorno-del-patrocinio.webp",
   portadaAlt: "Gráfico de barras que sube junto a un balón: el retorno de un patrocinio deportivo",
   publicada: "2026-12-25",
-  actualizada: "2026-12-25",
+  actualizada: "2026-12-30",
   resumen: [
     "El retorno (ROI) de un patrocinio es lo que gana tu empresa gracias a él, menos lo que cuesta, dividido entre lo que cuesta.",
     "No todo se mide en ventas: también cuenta que te conozcan en tu zona, la imagen de tu empresa y los contactos. Por eso hay que decidir el objetivo antes de firmar.",
@@ -60,6 +60,11 @@ export const retornoDelPatrocinio: Guia = {
       tipo: "parrafo",
       texto:
         "Un retorno positivo quiere decir que el patrocinio se paga solo. Pero en un club de base **muchas veces el beneficio no llega en forma de ventas inmediatas**: llega como clientes que vuelven, vecinos que te conocen o una imagen de empresa comprometida con su zona. Por eso conviene mirar también lo que no se convierte en dinero el primer mes.",
+    },
+    {
+      tipo: "parrafo",
+      texto:
+        "Si quieres hacer la cuenta con tus números antes de firmar, usa la [calculadora de rentabilidad del patrocinio](/calculadora-rentabilidad-patrocinio): pones lo que cuesta, lo que gasta un cliente y tu margen, y te dice cuántos clientes del club necesitas al mes para que te salga gratis.",
     },
     {
       tipo: "consejo",

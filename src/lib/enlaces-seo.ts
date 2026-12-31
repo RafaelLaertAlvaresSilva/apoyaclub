@@ -36,7 +36,7 @@ export function cabeceraLinkSeo(siteUrl: string, pathname: string): string | nul
   // el sitemap, solo la canónica.
   if (resto[0] === "patrocinar") return enlaces.join(", ");
   // La calculadora existe en España, Portugal y Brasil (no en inglés).
-  if (resto[0] === "calculadora-patrocinio" || resto[0] === "generador-ideas-patrocinio" || resto[0] === "generador-carta-patrocinio") {
+  if (resto[0] === "calculadora-patrocinio" || resto[0] === "generador-ideas-patrocinio" || resto[0] === "generador-carta-patrocinio" || resto[0] === "calculadora-rentabilidad-patrocinio") {
     enlaces.push(`<${url("es")}>; rel="alternate"; hreflang="es"`);
     enlaces.push(`<${url("pt")}>; rel="alternate"; hreflang="${LANG_HTML.pt}"`);
     enlaces.push(`<${url("br")}>; rel="alternate"; hreflang="${LANG_HTML.br}"`);

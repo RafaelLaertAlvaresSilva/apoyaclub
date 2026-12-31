@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calcularRentabilidad } from "@/app/[locale]/components/CalculadoraRentabilidad";
+import { calcularRentabilidad } from "@/lib/calculadora-rentabilidad";
 
 describe("calculadora de rentabilidad para la empresa", () => {
   it("500 € de patrocinio, 30 € por compra, 40 % de margen y 10 % de descuento en 10 meses", () => {
