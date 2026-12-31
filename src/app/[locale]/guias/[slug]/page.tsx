@@ -157,10 +157,15 @@ export default async function PaginaDeGuia({ params }: Parametros) {
                 </span>
               </Link>
               <span className="hidden h-8 w-px bg-zinc-200 sm:block" aria-hidden="true" />
-              <span className="whitespace-nowrap">
-                {tx.actualizadaEl} <time dateTime={guia.actualizada}>{fechaLarga(guia.actualizada, idioma)}</time>
+              {/* Cada mitad sin partir, pero las dos pueden ir en líneas
+                  distintas: con «31 de diciembre», en un móvil de 375 px la
+                  línea entera no cabía y empujaba la página hacia un lado. */}
+              <span>
+                <span className="whitespace-nowrap">
+                  {tx.actualizadaEl} <time dateTime={guia.actualizada}>{fechaLarga(guia.actualizada, idioma)}</time>
+                </span>
                 <span aria-hidden="true"> · </span>
-                {tx.minLectura(minutos)}
+                <span className="whitespace-nowrap">{tx.minLectura(minutos)}</span>
               </span>
             </div>
           </div>
