@@ -179,6 +179,40 @@ export function MenuDeLaCabecera({
               </button>
             </div>
 
+            {/* La cuenta, arriba del todo (Rafael, 31/12/2026): con las guías
+                y las herramientas, al final del cajón quedaba muy abajo. En
+                el teléfono es lo primero que se ve al abrir el menú. Sigue
+                lejos del fondo, donde el banner de cookies la tapaba. */}
+            {accesoDirecto ? (
+              <div className="flex flex-col gap-2.5 border-b border-zinc-200 p-4 sm:hidden">
+                <Link
+                  href={accesoDirecto.href}
+                  className="rounded-xl bg-brand-teal-dark px-4 py-3.5 text-center text-base font-bold text-sobre-color transition-colors hover:bg-brand-navy"
+                >
+                  {accesoDirecto.etiqueta}
+                </Link>
+                <CerrarSesionBoton ancho />
+              </div>
+            ) : (
+              // `sm:hidden` y `md:hidden`: a partir de ahí cada botón vive
+              // fuera, en la barra, y tenerlo en los dos sitios es decir
+              // dos veces lo mismo. Entre 640 y 768 px solo queda «Entrar».
+              <div className="grid grid-cols-2 gap-2 border-b border-zinc-200 p-4 sm:grid-cols-1 md:hidden">
+                <Link
+                  href="/registro"
+                  className="flex min-h-12 items-center justify-center rounded-xl bg-brand-teal-dark px-3 text-center text-sm font-bold text-sobre-color transition-colors hover:bg-brand-navy sm:hidden"
+                >
+                  {t("creaTuPagina")}
+                </Link>
+                <Link
+                  href="/login"
+                  className="flex min-h-12 items-center justify-center rounded-xl border border-zinc-300 px-3 text-center text-sm font-semibold text-titular transition-colors hover:bg-zinc-50"
+                >
+                  {t("iniciarSesion")}
+                </Link>
+              </div>
+            )}
+
             <nav aria-label={t("secciones")} className="flex flex-col gap-2 p-4">
               {destacado && (
                 <Link
@@ -277,50 +311,6 @@ export function MenuDeLaCabecera({
               </div>
             </nav>
 
-            {/* La cuenta, separada por una línea pero arriba, no pegada
-                al fondo del cajón. Pegada abajo quedaba debajo del
-                banner de cookies, que también vive ahí y en la misma
-                capa: los botones estaban, pero no se veían. */}
-            <div className="flex flex-col gap-2.5 border-t border-zinc-200 p-4">
-              {/* `sm:hidden` en el botón verde: a partir de ahí vive
-                  fuera, en la barra, y tenerlo en los dos sitios a la
-                  vez es decirle dos veces lo mismo a quien abre el
-                  menú. Por debajo de 640 px fuera no cabe, y entonces
-                  este es el único. */}
-              {accesoDirecto ? (
-                <>
-                  <Link
-                    href={accesoDirecto.href}
-                    className="rounded-xl bg-brand-teal-dark px-4 py-3.5 text-center text-base font-bold text-sobre-color transition-colors hover:bg-brand-navy sm:hidden"
-                  >
-                    {accesoDirecto.etiqueta}
-                  </Link>
-
-                  {/* La salida, debajo de la entrada. En el teléfono el
-                      botón verde vive aquí dentro, así que esta va con
-                      él; a partir de `sm` los dos están fuera, en la
-                      barra. */}
-                  <span className="sm:hidden">
-                    <CerrarSesionBoton ancho />
-                  </span>
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/registro"
-                    className="rounded-xl bg-brand-teal-dark px-4 py-3.5 text-center text-base font-bold text-sobre-color transition-colors hover:bg-brand-navy sm:hidden"
-                  >
-                    {t("creaTuPagina")}
-                  </Link>
-                  <Link
-                    href="/login"
-                    className="rounded-xl border border-zinc-300 px-4 py-3.5 text-center text-base font-semibold text-titular transition-colors hover:bg-zinc-50"
-                  >
-                    {t("iniciarSesion")}
-                  </Link>
-                </>
-              )}
-            </div>
           </div>
         </div>
       )}

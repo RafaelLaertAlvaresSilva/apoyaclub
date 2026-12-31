@@ -162,6 +162,21 @@ export async function Header() {
               </span>
             )}
 
+            {/* Entrar, al lado de «Crea tu página» (Rafael, 31/12/2026): dentro
+                del menú había quedado muy abajo. Desde `md`, porque a 640 px
+                no cabe junto al logo, el botón verde y el idioma. Con borde y
+                no verde: el botón de color sigue siendo uno solo. */}
+            {!accesoDirecto && (
+              <span className="hidden md:block">
+                <Link
+                  href="/login"
+                  className="inline-flex min-h-9 items-center rounded-lg border border-zinc-300 px-3.5 text-sm font-semibold text-titular transition-colors hover:bg-zinc-50"
+                >
+                  {t("iniciarSesion")}
+                </Link>
+              </span>
+            )}
+
             <span className="hidden sm:block">
               <Button
                 href={accesoDirecto ? accesoDirecto.href : "/registro"}
