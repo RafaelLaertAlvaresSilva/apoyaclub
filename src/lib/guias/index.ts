@@ -14,6 +14,7 @@ import { elegirClubParaPatrocinar } from "@/content/guias/elegir-club-para-patro
 import { ideasParaTuNegocio } from "@/content/guias/ideas-para-tu-negocio";
 import { cuantoCuestaPatrocinar } from "@/content/guias/cuanto-cuesta-patrocinar";
 import { comoPatrocinarPasoAPaso } from "@/content/guias/como-patrocinar-paso-a-paso";
+import { patrocinarClubesEnCadaCiudad } from "@/content/guias/patrocinar-clubes-en-cada-ciudad";
 import { tiposDePatrocinio } from "@/content/guias/tipos-de-patrocinio";
 import { promocionarUnClub } from "@/content/guias/promocionar-un-club";
 import { subvencionesParaClubes } from "@/content/guias/subvenciones-para-clubes";
@@ -30,6 +31,7 @@ export { TEXTOS_GUIAS, type IdiomaDeGuia } from "./textos";
 /** Las guías publicadas, de la más nueva a la más antigua. Una guía
  * nueva se añade aquí arriba. */
 export const GUIAS: Guia[] = [
+  patrocinarClubesEnCadaCiudad,
   comoPatrocinarPasoAPaso,
   cuantoCuestaPatrocinar,
   ideasParaTuNegocio,

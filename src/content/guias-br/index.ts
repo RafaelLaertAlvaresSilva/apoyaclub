@@ -1,3 +1,4 @@
+import { patrocinarClubesEmCadaCidadeBr } from "./patrocinar-clubes-em-cada-cidade";
 import { comoPatrocinarPassoAPassoBr } from "./como-patrocinar-passo-a-passo";
 import { quantoCustaPatrocinarBr } from "./quanto-custa-patrocinar";
 import { ideiasParaOSeuNegocioBr } from "./ideias-para-o-seu-negocio";
@@ -14,4 +15,4 @@ import { ideiasDePatrocinio } from "./ideias-de-patrocinio";
  * brasileño con sus leyes y fuentes (Rafael, 27/12/2026). No son
  * traducciones de los de España. El más nuevo, arriba.
  */
-export const GUIAS_BR: Guia[] = [comoPatrocinarPassoAPassoBr, quantoCustaPatrocinarBr, ideiasParaOSeuNegocioBr, escolherClubeParaPatrocinarBr, ideiasDePatrocinio, quantoCobrarDePatrocinio, midiaKitClubeEsportivo, comoConseguirPatrocinio, leiDeIncentivoAoEsporte];
+export const GUIAS_BR: Guia[] = [patrocinarClubesEmCadaCidadeBr, comoPatrocinarPassoAPassoBr, quantoCustaPatrocinarBr, ideiasParaOSeuNegocioBr, escolherClubeParaPatrocinarBr, ideiasDePatrocinio, quantoCobrarDePatrocinio, midiaKitClubeEsportivo, comoConseguirPatrocinio, leiDeIncentivoAoEsporte];
