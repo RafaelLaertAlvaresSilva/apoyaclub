@@ -10,6 +10,7 @@ import { getTranslations } from "next-intl/server";
  */
 export type PaginaDelPanel =
   | "inicio"
+  | "herramientas"
   | "perfil"
   | "publico"
   | "alcance"

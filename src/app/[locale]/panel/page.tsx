@@ -25,6 +25,7 @@ import { Recomendaciones } from "./components/Recomendaciones";
 import { RecordatorioInforme } from "./tareas/components/RecordatorioInforme";
 import { TareasDeHoy } from "./components/TareasDeHoy";
 import { CabeceraDelInicio } from "./components/CabeceraDelInicio";
+import { TarjetaDeHerramientas } from "./components/TarjetaDeHerramientas";
 import { CifrasDelInicio } from "./components/CifrasDelInicio";
 import { tituloDelPanel } from "@/lib/titulo-del-panel";
 
@@ -145,6 +146,9 @@ export default async function PanelPage() {
         solicitudesSinAbrir={sinAbrir}
         tareasVencidas={tareasVencidas}
       />
+
+      {/* Todas las herramientas en un sitio (Rafael, 31/12/2026). */}
+      <TarjetaDeHerramientas />
 
       <div className={hayColumnaDerecha ? "grid items-start gap-6 lg:grid-cols-3" : "flex flex-col gap-6"}>
         {/* Lo que pide hacer algo, a la izquierda y arriba. */}

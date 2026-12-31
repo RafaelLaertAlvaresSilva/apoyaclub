@@ -42,6 +42,7 @@
     },
     "enlaces": {
       "inicio": "Home",
+      "herramientas": "Your tools",
       "perfil": "Club profile",
       "publico": "Attendance",
       "alcance": "Reach",
@@ -2181,5 +2182,101 @@
     "selloDonde": "Paste this code on the home page or the sponsors page of your website (WordPress, Wix, the town council site…). If someone else runs it, send them the code: it's copy and paste.",
     "selloAlt": "Sponsor {club} on ApoyaClub",
     "porQue": "The businesses that visit your website or your Instagram are the easiest to win as sponsors: they already know you. With the link in sight, they see what you can offer them and how to get in touch."
+  },
+  "herramientas": {
+    "titulo": "Your tools",
+    "info": "Everything you have in ApoyaClub to win sponsors and look after them, organised by stage. Open the one you need.",
+    "panelClub": "Club dashboard",
+    "abrir": "Open",
+    "total": "{n} tools",
+    "grupos": {
+      "prepara": "Get your club ready",
+      "consigue": "Win sponsors",
+      "cuida": "Look after your sponsors"
+    },
+    "gruposTexto": {
+      "prepara": "What a business sees of you and what you can offer.",
+      "consigue": "Who to write to, what to send and how they find you.",
+      "cuida": "Deliver what you promised so the sponsor renews."
+    },
+    "tarjeta": {
+      "titulo": "You have {n} tools",
+      "texto": "Page, opportunities, pack, ready-made emails, contract, renewals… Discover everything you can do.",
+      "boton": "See your tools"
+    },
+    "lista": {
+      "pagina": {
+        "nombre": "Your public page",
+        "texto": "Crest, photos, teams and history at one address to share."
+      },
+      "oportunidades": {
+        "nombre": "Sponsorship opportunities",
+        "texto": "What you offer a business, with price and places, and what you need."
+      },
+      "ideas": {
+        "nombre": "Over 100 ideas",
+        "texto": "Ready-written sponsorship ideas so you don't start from scratch."
+      },
+      "calculadora": {
+        "nombre": "Pricing calculator",
+        "texto": "A price you can stand behind in front of the business."
+      },
+      "publico": {
+        "nombre": "Match attendance",
+        "texto": "Log how many people come to each home match."
+      },
+      "alcance": {
+        "nombre": "Reach",
+        "texto": "Your numbers, ready to show a business."
+      },
+      "accionSocial": {
+        "nombre": "Community work",
+        "texto": "What you do off the pitch: schools, campaigns, donations."
+      },
+      "buscarEmpresas": {
+        "nombre": "Find nearby businesses",
+        "texto": "Local businesses by type, with phone and Excel download."
+      },
+      "objetivos": {
+        "nombre": "Who to write to",
+        "texto": "Your list of businesses, with when to write and when to follow up."
+      },
+      "correos": {
+        "nombre": "Ready-made emails and WhatsApp",
+        "texto": "Seven messages for each situation, with your club's details."
+      },
+      "dossier": {
+        "nombre": "PDF and Word pack",
+        "texto": "The document for each business, built from your data."
+      },
+      "solicitudes": {
+        "nombre": "Requests",
+        "texto": "What businesses send you from your page."
+      },
+      "enlazar": {
+        "nombre": "Link and badge",
+        "texto": "Your page in your Instagram bio and on the club website."
+      },
+      "patrocinadores": {
+        "nombre": "Your sponsors",
+        "texto": "Each with their logo and level, shown on your page."
+      },
+      "contrato": {
+        "nombre": "Sponsorship contract",
+        "texto": "A template filled with your details, in Word or PDF."
+      },
+      "tareas": {
+        "nombre": "Tasks",
+        "texto": "What you promised each business, with its date."
+      },
+      "informe": {
+        "nombre": "Sponsor report",
+        "texto": "A PDF of what you delivered, to send them."
+      },
+      "renovaciones": {
+        "nombre": "Renewals",
+        "texto": "When it's time to renew and the message to do it."
+      }
+    }
   }
 }

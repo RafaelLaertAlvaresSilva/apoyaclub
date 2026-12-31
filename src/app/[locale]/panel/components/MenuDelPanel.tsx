@@ -42,7 +42,11 @@ type Grupo = {
 const GRUPOS: Grupo[] = [
   {
     titulo: null,
-    enlaces: [{ id: "inicio", href: "/panel", etiqueta: "Inicio" }],
+    enlaces: [
+      { id: "inicio", href: "/panel", etiqueta: "Inicio" },
+      // Todas las herramientas en un sitio (Rafael, 31/12/2026).
+      { id: "herramientas", href: "/panel/herramientas", etiqueta: "Tus herramientas" },
+    ],
   },
   {
     titulo: "Mi club",

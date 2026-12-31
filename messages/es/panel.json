@@ -1503,6 +1503,7 @@
     },
     "enlaces": {
       "inicio": "Inicio",
+      "herramientas": "Tus herramientas",
       "perfil": "Perfil del club",
       "publico": "Público",
       "alcance": "Alcance",
@@ -2181,5 +2182,101 @@
     "selloDonde": "Pegad este código en la portada o en la página de patrocinadores de vuestra web (WordPress, Wix, la web del ayuntamiento…). Si os la lleva otra persona, mandadle el código: es copiar y pegar.",
     "selloAlt": "Patrocina a {club} en ApoyaClub",
     "porQue": "Las empresas que visitan vuestra web o vuestro Instagram son las que más fácil os patrocinan: ya os conocen. Con el enlace a la vista, saben qué podéis ofrecerles y cómo escribiros."
+  },
+  "herramientas": {
+    "titulo": "Tus herramientas",
+    "info": "Todo lo que tienes en ApoyaClub para conseguir patrocinadores y cuidarlos, ordenado por momentos. Entra en la que necesites.",
+    "panelClub": "Panel del club",
+    "abrir": "Abrir",
+    "total": "{n} herramientas",
+    "grupos": {
+      "prepara": "Prepara tu club",
+      "consigue": "Consigue patrocinadores",
+      "cuida": "Cuida a tus patrocinadores"
+    },
+    "gruposTexto": {
+      "prepara": "Lo que una empresa ve de vosotros y lo que le podéis ofrecer.",
+      "consigue": "A quién escribir, qué mandarle y cómo te encuentran.",
+      "cuida": "Cumplir lo prometido para que el patrocinador repita."
+    },
+    "tarjeta": {
+      "titulo": "Tienes {n} herramientas",
+      "texto": "Página, oportunidades, dossier, correos ya escritos, contrato, renovaciones… Descubre todo lo que puedes hacer.",
+      "boton": "Ver tus herramientas"
+    },
+    "lista": {
+      "pagina": {
+        "nombre": "Tu página pública",
+        "texto": "Escudo, fotos, equipos e historia en una dirección para compartir."
+      },
+      "oportunidades": {
+        "nombre": "Oportunidades de patrocinio",
+        "texto": "Lo que ofreces a una empresa, con precio y plazas, y lo que necesitáis."
+      },
+      "ideas": {
+        "nombre": "Más de 100 ideas",
+        "texto": "Ideas de patrocinio ya escritas para no empezar de cero."
+      },
+      "calculadora": {
+        "nombre": "Calculadora de cuánto cobrar",
+        "texto": "Un precio que puedas defender delante de la empresa."
+      },
+      "publico": {
+        "nombre": "Público de los partidos",
+        "texto": "Apunta cuánta gente va a cada partido en casa."
+      },
+      "alcance": {
+        "nombre": "Alcance",
+        "texto": "Vuestros números, listos para enseñar a una empresa."
+      },
+      "accionSocial": {
+        "nombre": "Acción social",
+        "texto": "Lo que hacéis fuera del campo: colegios, campañas, donaciones."
+      },
+      "buscarEmpresas": {
+        "nombre": "Buscar negocios cerca",
+        "texto": "Negocios de tu zona por tipo, con teléfono y descarga en Excel."
+      },
+      "objetivos": {
+        "nombre": "A quién escribir",
+        "texto": "Tu lista de empresas, con cuándo escribir y cuándo insistir."
+      },
+      "correos": {
+        "nombre": "Correos y WhatsApp ya escritos",
+        "texto": "Siete mensajes para cada situación, con los datos de tu club."
+      },
+      "dossier": {
+        "nombre": "Dossier en PDF y Word",
+        "texto": "El documento para cada empresa, hecho solo con tus datos."
+      },
+      "solicitudes": {
+        "nombre": "Solicitudes",
+        "texto": "Lo que te escriben las empresas desde tu página."
+      },
+      "enlazar": {
+        "nombre": "Enlace y sello",
+        "texto": "Tu página en la bio de Instagram y en la web del club."
+      },
+      "patrocinadores": {
+        "nombre": "Tus patrocinadores",
+        "texto": "Cada uno con su logo y su nivel, a la vista en tu página."
+      },
+      "contrato": {
+        "nombre": "Contrato de patrocinio",
+        "texto": "Un modelo rellenado con tus datos, en Word o PDF."
+      },
+      "tareas": {
+        "nombre": "Tareas",
+        "texto": "Lo prometido a cada empresa, con su fecha."
+      },
+      "informe": {
+        "nombre": "Informe para el patrocinador",
+        "texto": "Un PDF con lo cumplido, para mandárselo."
+      },
+      "renovaciones": {
+        "nombre": "Renovaciones",
+        "texto": "Cuándo toca renovar y el mensaje para hacerlo."
+      }
+    }
   }
 }
