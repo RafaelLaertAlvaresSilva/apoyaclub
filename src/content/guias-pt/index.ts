@@ -1,3 +1,4 @@
+import { patrocinioEmEspeciePt } from "./patrocinio-em-especie";
 import { patrocinarClubesEmCadaCidadePt } from "./patrocinar-clubes-em-cada-cidade";
 import { comoPatrocinarPassoAPassoPt } from "./como-patrocinar-passo-a-passo";
 import { quantoCustaPatrocinarPt } from "./quanto-custa-patrocinar";
@@ -15,4 +16,4 @@ import { ideiasDePatrocinioPt } from "./ideias-de-patrocinio";
  * Portugal y con las leyes portuguesas (Rafael, 27/12/2026). No son
  * traducciones de los de España ni de Brasil. El más nuevo, arriba.
  */
-export const GUIAS_PT: Guia[] = [patrocinarClubesEmCadaCidadePt, comoPatrocinarPassoAPassoPt, quantoCustaPatrocinarPt, ideiasParaOSeuNegocioPt, escolherClubeParaPatrocinarPt, ideiasDePatrocinioPt, quantoCobrarPorUmPatrocinio, dossierDePatrocinioPt, comoConseguirPatrocinioPt, mecenatoDesportivo];
+export const GUIAS_PT: Guia[] = [patrocinioEmEspeciePt, patrocinarClubesEmCadaCidadePt, comoPatrocinarPassoAPassoPt, quantoCustaPatrocinarPt, ideiasParaOSeuNegocioPt, escolherClubeParaPatrocinarPt, ideiasDePatrocinioPt, quantoCobrarPorUmPatrocinio, dossierDePatrocinioPt, comoConseguirPatrocinioPt, mecenatoDesportivo];

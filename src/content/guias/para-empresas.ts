@@ -101,7 +101,7 @@ export const porQuePatrocinarUnClub: Guia = {
         ["Mediano", "La equipación de un equipo de cantera, una lona, un partido patrocinado", "Negocios de la zona que quieren verse toda la temporada"],
         ["Grande", "El primer equipo, todo el club o un torneo con tu nombre", "Empresas que quieren ser «la empresa del club»"],
       ],
-      nota: "Pregunta siempre qué incluye cada propuesta. Dos propuestas al mismo precio pueden dar cosas muy distintas.",
+      nota: "Pregunta siempre qué incluye cada propuesta. Dos propuestas al mismo precio pueden dar cosas muy distintas. Si quieres aportar producto o servicio en vez de dinero, mira la guía del [patrocinio en especie](/guias/patrocinio-en-especie-productos-o-servicios).",
     },
     {
       tipo: "parrafo",

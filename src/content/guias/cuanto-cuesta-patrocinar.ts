@@ -115,7 +115,7 @@ export const cuantoCuestaPatrocinar: Guia = {
     {
       tipo: "parrafo",
       texto:
-        "No todo tiene que ser dinero. Muchos clubes aceptan **productos o servicios**: la tienda de deportes que pone el material, el bar que invita a la comida de fin de temporada, la imprenta que hace las lonas o el fisioterapeuta que da una charla. En la guía de [ideas de patrocinio según tu negocio](/guias/ideas-de-patrocinio-para-empresas-segun-tu-negocio) tienes ejemplos para nueve tipos de negocio.",
+        "No todo tiene que ser dinero. Muchos clubes aceptan **productos o servicios**: la tienda de deportes que pone el material, el bar que invita a la comida de fin de temporada, la imprenta que hace las lonas o el fisioterapeuta que da una charla. En la guía de [ideas de patrocinio según tu negocio](/guias/ideas-de-patrocinio-para-empresas-segun-tu-negocio) tienes ejemplos para nueve tipos de negocio. Cómo ponerle valor y qué poner por escrito lo tienes en la guía del [patrocinio en especie](/guias/patrocinio-en-especie-productos-o-servicios).",
     },
     { tipo: "apartado", id: "errores", antetitulo: "Cuidado", titulo: "Errores que salen caros" },
     {
