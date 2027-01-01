@@ -465,7 +465,7 @@ export const TUTORIALES_PT: Record<string, Tutorial> = {
       {
         titulo: "Acrescenta as tuas redes e guarda",
         texto:
-          "Em «Nas redes» põe os seguidores de cada rede (Instagram, Facebook, TikTok, X, YouTube) e carrega em «Guardar». Com «Ver como aparecem no seu dossier» vês como ficam.",
+          "Em «Nas redes» põe os seguidores de cada rede (Instagram, Facebook, TikTok, X, YouTube) e carrega em «Guardar». Com «Ver como aparecem no teu dossiê» vês como ficam.",
         imagen: "pt/alcance-3.webp",
         ancho: 1408,
         alto: 914,
