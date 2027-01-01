@@ -19,7 +19,7 @@ export const TUTORIALES_PT: Record<string, Tutorial> = {
           "No menu do painel, dentro de «O meu clube», carrega em «Perfil do clube» (no computador o menu está à esquerda; no telemóvel, abre-o com o botão «Menu do painel», em cima). Aparecem as suas seis partes: Identidade, Nível desportivo, Equipas, Instalações, História e Ação social. Podes preenchê-las pela ordem que quiseres.",
         imagen: "pt/pagina-1.webp",
         ancho: 1408,
-        alto: 720,
+        alto: 762,
         alt: "O painel do clube com «Perfil do clube» e as suas seis partes marcados no menu da esquerda.",
       },
       {
@@ -57,7 +57,7 @@ export const TUTORIALES_PT: Record<string, Tutorial> = {
           "Quando quiseres ver o resultado, carrega em «Ver a tua página pública», no mesmo menu do painel. Abre-se a tua página tal como a vê uma empresa.",
         imagen: "pt/pagina-5.webp",
         ancho: 1408,
-        alto: 914,
+        alto: 922,
         alt: "O botão «Ver a tua página pública» marcado no menu do painel.",
       },
       {
@@ -299,7 +299,7 @@ export const TUTORIALES_PT: Record<string, Tutorial> = {
           "No menu do painel, dentro de «Procurar patrocinadores», carrega em «A quem escrever». Em cima tens o resumo: a quantas tens de ligar hoje, quantas estão por contactar, contactadas, interessadas, com acordo fechado ou que disseram que não. Para registar uma empresa nova, carrega em «+ Adicionar empresa».",
         imagen: "pt/objetivos-1.webp",
         ancho: 1408,
-        alto: 914,
+        alto: 928,
         alt: "A página «A quem escrever» com o quadro para procurar negócios perto, o resumo da lista e o botão «+ Adicionar empresa» marcados. As empresas da lista estão desfocadas.",
         consejo:
           "Se não sabes a quem ligar, «Procurar negócios perto» mostra-te negócios da tua zona com o telefone, e guardas aqui com um clique.",
@@ -450,7 +450,7 @@ export const TUTORIALES_PT: Record<string, Tutorial> = {
           "No menu do painel, carrega em «Alcance». Em «O clube» escreve quantas equipas são e quantos jogadores, famílias e sócios têm.",
         imagen: "pt/alcance-1.webp",
         ancho: 1408,
-        alto: 914,
+        alto: 928,
         alt: "Os números do clube (equipas, jogadores, famílias e sócios) marcados.",
       },
       {
@@ -459,7 +459,7 @@ export const TUTORIALES_PT: Record<string, Tutorial> = {
           "O público médio em casa não se escreve aqui: sai dos jogos que registas em «Público». Com «Registar jogos» vais diretamente.",
         imagen: "pt/alcance-2.webp",
         ancho: 1408,
-        alto: 914,
+        alto: 928,
         alt: "O público médio em casa e a ligação «Registar jogos» marcados.",
       },
       {
@@ -468,7 +468,7 @@ export const TUTORIALES_PT: Record<string, Tutorial> = {
           "Em «Nas redes» põe os seguidores de cada rede (Instagram, Facebook, TikTok, X, YouTube) e carrega em «Guardar». Com «Ver como aparecem no teu dossiê» vês como ficam.",
         imagen: "pt/alcance-3.webp",
         ancho: 1408,
-        alto: 914,
+        alto: 928,
         alt: "Os seguidores nas redes, o botão «Guardar» e a ligação para o dossiê marcados.",
         consejo:
           "Põe números reais: a empresa pode confirmá-los a ver as vossas redes.",
