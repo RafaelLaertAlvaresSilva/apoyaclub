@@ -1,3 +1,5 @@
+import { esporteFemininoDeBaseBr } from "./esporte-feminino-de-base";
+import { responsabilidadeSocialEsporteDeBaseBr } from "./responsabilidade-social-esporte-de-base";
 import { patrocinioEmProdutosOuServicosBr } from "./patrocinio-em-produtos-ou-servicos";
 import { patrocinarClubesEmCadaCidadeBr } from "./patrocinar-clubes-em-cada-cidade";
 import { comoPatrocinarPassoAPassoBr } from "./como-patrocinar-passo-a-passo";
@@ -16,4 +18,4 @@ import { ideiasDePatrocinio } from "./ideias-de-patrocinio";
  * brasileño con sus leyes y fuentes (Rafael, 27/12/2026). No son
  * traducciones de los de España. El más nuevo, arriba.
  */
-export const GUIAS_BR: Guia[] = [patrocinioEmProdutosOuServicosBr, patrocinarClubesEmCadaCidadeBr, comoPatrocinarPassoAPassoBr, quantoCustaPatrocinarBr, ideiasParaOSeuNegocioBr, escolherClubeParaPatrocinarBr, ideiasDePatrocinio, quantoCobrarDePatrocinio, midiaKitClubeEsportivo, comoConseguirPatrocinio, leiDeIncentivoAoEsporte];
+export const GUIAS_BR: Guia[] = [esporteFemininoDeBaseBr, responsabilidadeSocialEsporteDeBaseBr, patrocinioEmProdutosOuServicosBr, patrocinarClubesEmCadaCidadeBr, comoPatrocinarPassoAPassoBr, quantoCustaPatrocinarBr, ideiasParaOSeuNegocioBr, escolherClubeParaPatrocinarBr, ideiasDePatrocinio, quantoCobrarDePatrocinio, midiaKitClubeEsportivo, comoConseguirPatrocinio, leiDeIncentivoAoEsporte];
