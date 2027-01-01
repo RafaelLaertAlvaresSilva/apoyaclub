@@ -1,5 +1,5 @@
 import type { Pais } from "@/lib/paises";
-import type { DatosDelClub, Traducir } from "@/lib/plantillas-correo-club";
+import { nombreParaSaludo, type DatosDelClub, type Traducir } from "@/lib/plantillas-correo-club";
 
 const PREFIJO_DEL_PAIS: Record<Pais, string> = { ES: "34", PT: "351", BR: "55" };
 
@@ -104,7 +104,8 @@ export function mensajeDeWhatsApp(
     enlace,
   };
 
-  const saludo = empresa.contactoNombre ? t("saludoNombre", { nombre: empresa.contactoNombre }) : t("saludo");
+  const nombreSaludo = nombreParaSaludo(empresa.contactoNombre);
+  const saludo = nombreSaludo ? t("saludoNombre", { nombre: nombreSaludo }) : t("saludo");
 
   if (insistir) {
     return [saludo + " " + t("insistir.texto", datos), t("insistir.enlace", datos), t("insistir.cierre", datos)].join("\n\n");

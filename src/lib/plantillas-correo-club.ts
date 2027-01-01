@@ -164,9 +164,8 @@ export function construirCorreo(
   };
   const frase = (clave: string) => t(`${plantilla}.${clave}`, datos);
 
-  const saludo = empresa.contactoNombre
-    ? t("comun.saludoNombre", { nombre: empresa.contactoNombre })
-    : t("comun.saludo");
+  const nombreSaludo = nombreParaSaludo(empresa.contactoNombre);
+  const saludo = nombreSaludo ? t("comun.saludoNombre", { nombre: nombreSaludo }) : t("comun.saludo");
 
   // Quién somos, en una línea: con deporte y localidad si los hay.
   const presentacion = t(
@@ -308,6 +307,20 @@ export function enlaceDeCorreo({
 }): string {
   const destinatario = para ? encodeURIComponent(para) : "";
   return `mailto:${destinatario}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+}
+
+/**
+ * El nombre para el saludo, sacado de «Con quién hablar», que es texto
+ * libre. Los clubes escriben cosas como «Marta, la madre de Iker» (es
+ * el ejemplo del propio formulario), y el correo salía «Hola Marta, la
+ * madre de Iker,». Lo que va detrás de la primera coma o del primer
+ * paréntesis es la explicación para el club, no el nombre (Rafael,
+ * 1/1/2027). Si no queda nada, `null`: se saluda sin nombre.
+ */
+export function nombreParaSaludo(contacto: string | null | undefined): string | null {
+  if (!contacto) return null;
+  const nombre = contacto.split(/[,(]/)[0].trim();
+  return nombre || null;
 }
 
 /**

@@ -320,8 +320,81 @@ const IDEAS_ES: Tutorial = {
   ],
 };
 
+const OBJETIVOS_ES: Tutorial = {
+  intro:
+    "Tu lista de empresas a las que ofrecer el patrocinio: con quién hablar, cuándo volver a llamar y cómo va cada una. Así no se te olvida ninguna y sabes siempre a quién toca insistir.",
+  pasos: [
+    {
+      titulo: "Mira cómo va tu lista",
+      texto:
+        "En el menú del panel, dentro de «Buscar patrocinadores», pulsa «A quién escribir». Arriba tienes el resumen: a cuántas toca llamar hoy, cuántas están por contactar, contactadas, interesadas, con acuerdo cerrado o que dijeron que no. Para apuntar una empresa nueva, pulsa «+ Añadir empresa».",
+      imagen: "objetivos-1.webp",
+      ancho: 1408,
+      alto: 928,
+      alt: "La página «A quién escribir» con el recuadro para buscar negocios cerca, el resumen de la lista y el botón «+ Añadir empresa» marcados. Las empresas de la lista están difuminadas.",
+      consejo:
+        "Si no sabes a quién llamar, «Buscar negocios cerca» te saca negocios de tu zona con su teléfono, y los apuntas aquí con un clic.",
+    },
+    {
+      titulo: "Apunta la empresa",
+      texto:
+        "Escribe el nombre de la empresa y, si quieres, a qué se dedica, de dónde sale (familia del club, comercio de la zona, contacto personal…), con quién hablar, su teléfono o correo, cuándo volver a llamar y una nota. Luego pulsa «Apuntar».",
+      imagen: "objetivos-2.webp",
+      ancho: 1408,
+      alto: 954,
+      alt: "El formulario «Apuntar una empresa» rellenado con una empresa inventada, Ferretería Martínez, marcado.",
+    },
+    {
+      titulo: "Lleva el seguimiento",
+      texto:
+        "Cada empresa sale en tu lista con sus datos. Cuando hables con ella, márcala como «Contactado», «Interesado», «Acuerdo cerrado» o «Dijo que no», y pon en «Volver a llamar el» la fecha en que te toca insistir. Con «Escribirle» tienes el correo ya escrito y, si tiene teléfono, «Enviar por WhatsApp».",
+      imagen: "objetivos-3.webp",
+      ancho: 1408,
+      alto: 954,
+      alt: "Una empresa de la lista con sus botones de estado y su fecha para volver a llamar, y el botón «Descargar en Excel», marcados. Las demás empresas están difuminadas.",
+      consejo: "Con «Descargar en Excel» te llevas toda la lista a una hoja de cálculo.",
+    },
+  ],
+};
+
+const CORREOS_ES: Tutorial = {
+  intro:
+    "Correos ya escritos para cada situación, con los datos de tu club y de la empresa puestos: para una empresa que ya os conoce, para una que no, para pedir un servicio en vez de dinero, para volver a intentarlo, para renovar o para cuando os dicen que no.",
+  pasos: [
+    {
+      titulo: "Pulsa «Escribirle»",
+      texto:
+        "Los correos están en «A quién escribir». En la empresa a la que quieras escribir, pulsa «Escribirle» y se abre el correo debajo.",
+      imagen: "correos-1.webp",
+      ancho: 1408,
+      alto: 954,
+      alt: "Una empresa de la lista «A quién escribir» con el botón «Escribirle» marcado. Las demás empresas están difuminadas.",
+    },
+    {
+      titulo: "Elige la situación y el asunto",
+      texto:
+        "En «Qué situación es» elige la que toca: una empresa que ya os conoce, una que no os conoce, pedir un servicio en vez de dinero, volver a intentarlo, contestar a quien ha preguntado, renovar con quien ya os apoya o cuando os dicen que no. El correo cambia solo. Después elige uno de los asuntos.",
+      imagen: "correos-2.webp",
+      ancho: 1408,
+      alto: 954,
+      alt: "El apartado «Escribir a Ferretería Martínez» con «Qué situación es» y los asuntos marcados.",
+    },
+    {
+      titulo: "Repásalo y mándalo",
+      texto:
+        "El correo ya lleva el nombre de la persona, tus cifras y el enlace a tu página. Cámbialo a tu manera y rellena lo que esté entre corchetes. Luego pulsa «Copiar el correo» para pegarlo donde quieras, o «Abrir en mi correo» para mandarlo desde tu correo.",
+      imagen: "correos-3.webp",
+      ancho: 1408,
+      alto: 840,
+      alt: "El correo ya escrito con los botones «Copiar el correo» y «Abrir en mi correo» marcados.",
+      consejo:
+        "Si te sale un aviso amarillo, te dice qué le falta al correo para quedar mejor, como el enlace a tu dossier.",
+    },
+  ],
+};
+
 const TUTORIALES: Partial<Record<AppLocale, Record<string, Tutorial>>> = {
-  es: { pagina: PAGINA_ES, oportunidades: OPORTUNIDADES_ES, dossier: DOSSIER_ES, buscarEmpresas: BUSCAR_EMPRESAS_ES, ideas: IDEAS_ES },
+  es: { pagina: PAGINA_ES, oportunidades: OPORTUNIDADES_ES, dossier: DOSSIER_ES, buscarEmpresas: BUSCAR_EMPRESAS_ES, ideas: IDEAS_ES, objetivos: OBJETIVOS_ES, correos: CORREOS_ES },
 };
 
 /** El tutorial de una herramienta en ese idioma, si lo hay. */

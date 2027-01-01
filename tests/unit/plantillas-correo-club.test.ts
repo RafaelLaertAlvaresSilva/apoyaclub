@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   PLANTILLAS,
+  nombreParaSaludo,
   cifrasEnTexto,
   construirCorreo,
   correoDe,
@@ -192,5 +193,19 @@ describe("los correos en portugués y en inglés", () => {
   it("la lista de cifras usa la conjunción de cada idioma", () => {
     expect(cifrasEnTexto(club(), traductorDePrueba("pt", "panel", "plantillas"), "pt-PT")).toContain(" e ");
     expect(cifrasEnTexto(club(), traductorDePrueba("en", "panel", "plantillas"), "en-GB")).toContain(" and ");
+  });
+});
+
+describe("nombreParaSaludo", () => {
+  it("se queda con el nombre y deja fuera la explicación", () => {
+    expect(nombreParaSaludo("Marta, la madre de Iker")).toBe("Marta");
+    expect(nombreParaSaludo("Luis (el dueño)")).toBe("Luis");
+    expect(nombreParaSaludo("  Ana López  ")).toBe("Ana López");
+  });
+
+  it("sin nombre, saluda sin nombre", () => {
+    expect(nombreParaSaludo(null)).toBeNull();
+    expect(nombreParaSaludo("")).toBeNull();
+    expect(nombreParaSaludo(", madre de Iker")).toBeNull();
   });
 });
