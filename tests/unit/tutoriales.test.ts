@@ -33,6 +33,16 @@ describe("tutoriales de las herramientas", () => {
     expect(tutorialesEn("es")).toContain("pagina");
   });
 
+  it("en portugués (PT y BR) están los mismos tutoriales que en español, con los mismos pasos", () => {
+    for (const idioma of ["pt", "br"]) {
+      expect(tutorialesEn(idioma).sort(), idioma).toEqual(tutorialesEn("es").sort());
+      for (const id of tutorialesEn("es")) {
+        expect(tutorialDe(idioma, id)?.pasos.length, `${idioma}/${id}`).toBe(tutorialDe("es", id)?.pasos.length);
+        for (const paso of tutorialDe(idioma, id)?.pasos ?? []) expect(paso.imagen.startsWith(`${idioma}/`), paso.imagen).toBe(true);
+      }
+    }
+  });
+
   it("cada uno es de una herramienta que existe", () => {
     const ids = HERRAMIENTAS_DEL_CLUB.map((h) => h.id);
     for (const { id } of todos) expect(ids).toContain(id);

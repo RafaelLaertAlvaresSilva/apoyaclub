@@ -8,13 +8,16 @@
  * el aviso amarillo del modo de pruebas, que un club normal no ve. Van
  * en `public/tutoriales/<herramienta>-<n>.webp`.
  *
- * De momento solo en español: las capturas son del panel en español y
- * a un club de Portugal o de Brasil le confundiría ver otro idioma.
- * Cuando haya capturas en portugués, se añade su idioma aquí.
+ * En español, portugués de Portugal y de Brasil (1/1/2027): cada idioma
+ * con capturas del panel en ese idioma. Los de portugués están en
+ * `tutoriales-pt.ts` y `tutoriales-br.ts`, con sus capturas en
+ * `public/tutoriales/pt/` y `public/tutoriales/br/`. En inglés no hay.
  *
  * La clave de cada tutorial es el `id` de `HERRAMIENTAS_DEL_CLUB`.
  */
 import type { AppLocale } from "@/i18n/routing";
+import { TUTORIALES_BR } from "./tutoriales-br";
+import { TUTORIALES_PT } from "./tutoriales-pt";
 
 export type PasoDeTutorial = {
   titulo: string;
@@ -816,6 +819,8 @@ const TUTORIALES: Partial<Record<AppLocale, Record<string, Tutorial>>> = {
     informe: INFORME_ES,
     calculadora: CALCULADORA_ES,
   },
+  pt: TUTORIALES_PT,
+  br: TUTORIALES_BR,
 };
 
 /** El tutorial de una herramienta en ese idioma, si lo hay. */
