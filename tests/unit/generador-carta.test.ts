@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { PROPUESTAS, escribirCarta } from "@/lib/generador-carta";
+import { PROPUESTAS, deLugar, escribirCarta } from "@/lib/generador-carta";
 
 const base = { club: "CD Ejemplo", deporte: "Balonmano", ciudad: "Benidorm", empresa: "Panadería La Espiga", propuesta: "lona" as const, personas: "150", nombre: "Laura Pérez" };
 
@@ -37,5 +37,16 @@ describe("generador de cartas para pedir patrocinio", () => {
 
   it("en el número de personas solo deja cifras", () => {
     expect(escribirCarta("es", { ...base, personas: "unas 200" }).cuerpo).toContain("unas 200 personas");
+  });
+});
+
+describe("deLugar", () => {
+  it("contrae «de el» en «del»", () => {
+    expect(deLugar("el barrio del Carmen")).toBe("del barrio del Carmen");
+    expect(deLugar("El Campello")).toBe("del Campello");
+  });
+  it("deja igual el resto", () => {
+    expect(deLugar("Alicante")).toBe("de Alicante");
+    expect(deLugar("Elche")).toBe("de Elche");
   });
 });

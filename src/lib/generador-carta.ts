@@ -14,6 +14,11 @@
  * Como en las plantillas del panel, no se deja ningún hueco: lo que el
  * club no rellena, desaparece de la frase.
  */
+/** «de el barrio del Carmen» → «del barrio del Carmen» (solo en español). */
+export function deLugar(lugar: string): string {
+  return /^el\s/i.test(lugar) ? `del ${lugar.slice(3)}` : `de ${lugar}`;
+}
+
 export type IdiomaCarta = "es" | "pt" | "br";
 
 export function hayCartaEn(idioma: string): idioma is IdiomaCarta {
@@ -55,12 +60,12 @@ export const PLANTILLAS_CARTA: Record<IdiomaCarta, Plantilla> = {
     presentacion: (d) => {
       const quien = d.nombre ? `Soy ${d.nombre}, del ${d.club}` : `Os escribimos desde el ${d.club}`;
       const que = d.deporte ? `, un club de ${d.deporte.toLowerCase()}` : "";
-      const donde = d.ciudad ? ` de ${d.ciudad}` : "";
+      const donde = d.ciudad ? ` ${deLugar(d.ciudad)}` : "";
       return `${quien}${que}${donde}.`;
     },
     porQue: (ciudad) =>
       ciudad
-        ? `Os escribo porque sois de ${ciudad} y creemos que os puede encajar: la publicidad en un club de la zona la ve la gente que luego entra por vuestra puerta.`
+        ? `Os escribo porque sois ${deLugar(ciudad)} y creemos que os puede encajar: la publicidad en un club de la zona la ve la gente que luego entra por vuestra puerta.`
         : "Os escribo porque sois de la zona y creemos que os puede encajar: la publicidad en un club cercano la ve la gente que luego entra por vuestra puerta.",
     personas: (n) => `Entre jugadores y familias somos unas ${n} personas.`,
     propuestas: {
