@@ -243,7 +243,7 @@ export const patrocinioBaloncesto = guiaDeDeporte({
   nombre: "baloncesto",
   deUnClub: "un club de baloncesto",
   titulo: "Patrocinio para clubes de baloncesto: ideas y cómo conseguirlo",
-  tituloSeo: "Patrocinio para clubes de baloncesto: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de baloncesto: ideas para la pista, equipos y campus",
   descripcion:
     "Ideas de patrocinio para un club de baloncesto: pista, equipaciones, tiempos muertos y campus. A qué empresas pedírselo, cuándo y cómo hacerlo bien.",
   entradilla:
@@ -315,7 +315,7 @@ export const patrocinioBalonmano = guiaDeDeporte({
   nombre: "balonmano",
   deUnClub: "un club de balonmano",
   titulo: "Patrocinio para clubes de balonmano: ideas y cómo conseguirlo",
-  tituloSeo: "Patrocinio para clubes de balonmano: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de balonmano: qué ofrecer y a qué empresas pedirlo",
   descripcion:
     "Cómo conseguir patrocinio para un club de balonmano: qué ofrecer en el pabellón y en redes, a qué empresas escribir y cómo lograr que renueven.",
   entradilla:
@@ -459,7 +459,7 @@ export const patrocinioRugby = guiaDeDeporte({
   nombre: "rugby",
   deUnClub: "un club de rugby",
   titulo: "Patrocinio para clubes de rugby: ideas y cómo conseguirlo",
-  tituloSeo: "Patrocinio para clubes de rugby: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de rugby: tercer tiempo, escuela y más ideas",
   descripcion:
     "Ideas de patrocinio para un club de rugby: el tercer tiempo, la equipación, la escuela y los valores. A qué empresas pedírselo y cómo conseguir que repitan.",
   entradilla:
@@ -676,7 +676,7 @@ export const patrocinioTenis = guiaDeDeporte({
   nombre: "tenis",
   deUnClub: "un club de tenis",
   titulo: "Patrocinio para clubes de tenis: ideas y cómo conseguirlo",
-  tituloSeo: "Patrocinio para clubes de tenis: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de tenis: ideas para torneos, escuela y cantera",
   descripcion:
     "Ideas de patrocinio para un club de tenis: escuela, torneos, cantera y redes. Qué ofrecer, a qué empresas escribir, cuándo hacerlo y cómo conseguir que repitan.",
   entradilla:
@@ -749,7 +749,7 @@ export const patrocinioRunning = guiaDeDeporte({
   nombre: "running",
   deUnClub: "un club de running",
   titulo: "Patrocinio para clubes de running: ideas y cómo conseguirlo",
-  tituloSeo: "Patrocinio para clubes de running y carreras populares",
+  tituloSeo: "Patrocinio para clubes de running y carreras populares: ideas y a quién",
   descripcion:
     "Ideas de patrocinio para un club de running: la carrera popular, las quedadas, la camiseta y las redes. A quién pedírselo y cómo conseguir que repitan.",
   entradilla:
@@ -822,7 +822,7 @@ export const patrocinioNatacion = guiaDeDeporte({
   nombre: "natación",
   deUnClub: "un club de natación",
   titulo: "Patrocinio para clubes de natación: ideas y cómo conseguirlo",
-  tituloSeo: "Patrocinio para clubes de natación: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de natación: gorros, trofeos y a quién pedirlo",
   descripcion:
     "Ideas de patrocinio para un club de natación: gorros, equipación, el trofeo del club, los desplazamientos y las redes. A qué empresas pedírselo y cuándo.",
   entradilla:
@@ -895,7 +895,7 @@ export const patrocinioBadminton = guiaDeDeporte({
   nombre: "bádminton",
   deUnClub: "un club de bádminton",
   titulo: "Patrocinio para clubes de bádminton: ideas y cómo conseguirlo",
-  tituloSeo: "Patrocinio para clubes de bádminton: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de bádminton: ideas para torneos, escuela y viajes",
   descripcion:
     "Ideas de patrocinio para un club de bádminton: escuela, torneos, volantes, viajes y redes. A qué empresas pedírselo, cuándo hacerlo y cómo conseguir que repitan.",
   entradilla:
@@ -968,7 +968,7 @@ export const patrocinioSpeedsoft = guiaDeDeporte({
   nombre: "speedsoft",
   deUnClub: "un equipo de speedsoft",
   titulo: "Patrocinio para equipos de speedsoft y airsoft: ideas y cómo conseguirlo",
-  tituloSeo: "Patrocinio para equipos de speedsoft y airsoft: ideas",
+  tituloSeo: "Patrocinio para equipos de speedsoft y airsoft: qué ofrecer y a quién",
   descripcion:
     "Ideas de patrocinio para un equipo de speedsoft o airsoft: jersey, réplicas, carpa, vídeos POV y material. A qué empresas pedírselo y cómo conseguir que repitan.",
   entradilla:
