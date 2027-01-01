@@ -172,8 +172,73 @@ const OPORTUNIDADES_ES: Tutorial = {
   ],
 };
 
+const DOSSIER_ES: Tutorial = {
+  intro:
+    "El dossier es el documento que le mandas a una empresa: tu club en un PDF, con vuestras cifras, vuestros patrocinadores y las oportunidades que tú elijas. Se hace solo con los datos de tu panel; tú decides qué sale y en qué orden.",
+  pasos: [
+    {
+      titulo: "Elige qué apartados salen y en qué orden",
+      texto:
+        "En el menú del panel, dentro de «Buscar patrocinadores», pulsa «Dossier». En «Secciones y orden» marca los apartados que quieres (identidad, historia, equipos, cantera…) y súbelos o bájalos con las flechas. Lo que no marques no sale.",
+      imagen: "dossier-1.webp",
+      ancho: 1130,
+      alto: 763,
+      alt: "La página «Dossier comercial en PDF» con la lista «Secciones y orden» marcada.",
+    },
+    {
+      titulo: "Decide cómo salen tus patrocinadores",
+      texto:
+        "En «Patrocinadores en el dossier» eliges qué categorías salen (principal, oficiales…) y cómo: con su logo o solo con el nombre, y separados por categoría o todos juntos. Enseñar a quién ya os apoya da confianza a la empresa nueva.",
+      imagen: "dossier-2.webp",
+      ancho: 1130,
+      alto: 515,
+      alt: "El apartado «Patrocinadores en el dossier» marcado, con las categorías y las opciones «Con su logo» y «Separados por categoría».",
+      consejo:
+        "Los patrocinadores y su categoría se cambian en «Patrocinadores», en el menú del panel.",
+    },
+    {
+      titulo: "Marca las oportunidades que le ofreces",
+      texto:
+        "En «Oportunidades a incluir» salen todas tus oportunidades con su precio, y también lo que necesitáis a cambio de visibilidad. Deja marcadas las que encajen con la empresa a la que se lo vas a mandar.",
+      imagen: "dossier-3.webp",
+      ancho: 1130,
+      alto: 565,
+      alt: "La lista «Oportunidades a incluir» marcada, con cada oportunidad y su precio.",
+    },
+    {
+      titulo: "Fotos y código QR",
+      texto:
+        "En «Fotos» eliges si salen las fotos de las oportunidades y las de los primeros equipos. En «Código QR» eliges a dónde lleva el QR del dossier: a tu página en ApoyaClub, a tu vídeo de presentación o a otro enlace.",
+      imagen: "dossier-4.webp",
+      ancho: 1130,
+      alto: 745,
+      alt: "Los apartados «Fotos» y «Código QR» marcados.",
+    },
+    {
+      titulo: "Descárgalo o compártelo con un enlace",
+      texto:
+        "Pulsa «Descargar PDF» para tenerlo con lo que tengas marcado en ese momento, sin guardar antes. El PDF es el que se manda a la empresa; el Word es para ti, por si quieres cambiar textos. Si prefieres mandar un enlace, marca «Activar enlace público» y pulsa «Guardar selección»: te sale la dirección con el botón «Copiar enlace».",
+      imagen: "dossier-5.webp",
+      ancho: 1130,
+      alto: 670,
+      alt: "Los botones «Descargar PDF» y «Descargar Word» y el apartado «Compartir con un enlace público» marcados.",
+      consejo:
+        "Antes de mandarlo, descárgalo y míralo entero. Con «Caducidad» puedes hacer que el enlace deje de funcionar en una fecha.",
+    },
+    {
+      titulo: "Así queda tu dossier",
+      texto:
+        "La primera página lleva tu portada y tu escudo, las cifras del club (público, jugadores, familias, socios) y desde cuánto se puede colaborar. Detrás van los apartados que marcaste, en tu orden. Las cifras salen de lo que tengas rellenado en el panel: cuanto más completo, mejor dossier.",
+      imagen: "dossier-6.webp",
+      ancho: 762,
+      alto: 708,
+      alt: "La primera página del dossier en PDF del club, con la portada, el escudo, las cifras del club y el precio desde el que se puede colaborar.",
+    },
+  ],
+};
+
 const TUTORIALES: Partial<Record<AppLocale, Record<string, Tutorial>>> = {
-  es: { pagina: PAGINA_ES, oportunidades: OPORTUNIDADES_ES },
+  es: { pagina: PAGINA_ES, oportunidades: OPORTUNIDADES_ES, dossier: DOSSIER_ES },
 };
 
 /** El tutorial de una herramienta en ese idioma, si lo hay. */
