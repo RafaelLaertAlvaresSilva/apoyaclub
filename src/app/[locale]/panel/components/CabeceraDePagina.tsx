@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { BotonInformacion } from "@/components/BotonInformacion";
+import { BotonComoSeUsa } from "./BotonComoSeUsa";
 import { TRAZOS_DEL_MENU } from "./iconos-del-panel";
 
 /**
@@ -16,6 +17,7 @@ export function CabeceraDePagina({
   titulo,
   texto,
   accion,
+  tutorial,
 }: {
   /** La clave del apartado en `TRAZOS_DEL_MENU`. */
   icono: string;
@@ -28,6 +30,11 @@ export function CabeceraDePagina({
   texto?: string;
   /** Un botón a la derecha (por ejemplo, "Nueva oportunidad"). */
   accion?: ReactNode;
+  /**
+   * El `id` de la herramienta en `HERRAMIENTAS_DEL_CLUB`. Si tiene
+   * tutorial en el idioma del panel, sale «Cómo se usa» bajo el título.
+   */
+  tutorial?: string;
 }) {
   const trazo = TRAZOS_DEL_MENU[icono];
   return (
@@ -60,6 +67,11 @@ export function CabeceraDePagina({
               </>
             )}
           </h1>
+          {tutorial && (
+            <div className="mt-2">
+              <BotonComoSeUsa id={tutorial} />
+            </div>
+          )}
         </div>
       </div>
       {accion && <div className="flex-none">{accion}</div>}

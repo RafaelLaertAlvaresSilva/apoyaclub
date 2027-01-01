@@ -44,7 +44,7 @@ export default async function EnlazarPage() {
 
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
-      <CabeceraDePagina icono="enlazar" etiqueta={t("panelClub")} titulo={t("titulo")} texto={t("info")} />
+      <CabeceraDePagina tutorial="enlazar" icono="enlazar" etiqueta={t("panelClub")} titulo={t("titulo")} texto={t("info")} />
       {url ? (
         <EnlazarTuPagina
           url={url}

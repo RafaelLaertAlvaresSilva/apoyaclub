@@ -55,6 +55,7 @@ export default async function ContratoPage() {
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
       <CabeceraDePagina
+        tutorial="contrato"
         icono="patrocinadores"
         etiqueta={t("cabecera.panel")}
         titulo={t("cabecera.titulo")}

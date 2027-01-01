@@ -95,7 +95,7 @@ export default async function PerfilDelClubPage() {
 
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
-      <CabeceraDePagina icono="perfil" etiqueta={t("panelDelClub")} titulo={t("perfilClub")} texto={t("todoEmpresaVeTi")} />
+      <CabeceraDePagina tutorial="pagina" icono="perfil" etiqueta={t("panelDelClub")} titulo={t("perfilClub")} texto={t("todoEmpresaVeTi")} />
 
       {/* Lo que falta, arriba del formulario: es lo único que hay que
           hacer en esta página, y antes quedaba enterrado entre las

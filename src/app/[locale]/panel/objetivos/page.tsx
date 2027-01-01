@@ -88,7 +88,7 @@ export default async function ObjetivosPage() {
 
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
-      <CabeceraDePagina icono="objetivos" etiqueta={t("cabecera.panel")} titulo={t("cabecera.titulo")} texto={t("cabecera.texto")} />
+      <CabeceraDePagina tutorial="objetivos" icono="objetivos" etiqueta={t("cabecera.panel")} titulo={t("cabecera.titulo")} texto={t("cabecera.texto")} />
 
       {/* Buscar negocios cerca (Rafael, 3/12/2026): para el club que no
           sabe a quién llamar, una lista de su zona sacada de Google. */}

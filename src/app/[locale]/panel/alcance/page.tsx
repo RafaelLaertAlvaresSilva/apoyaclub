@@ -42,7 +42,7 @@ export default async function AlcancePage() {
   );
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
-      <CabeceraDePagina icono="alcance" etiqueta={t("panelClub")} titulo={t("alcanceClub")} texto={t("cuantaGenteLlegasDicho")} />
+      <CabeceraDePagina tutorial="alcance" icono="alcance" etiqueta={t("panelClub")} titulo={t("alcanceClub")} texto={t("cuantaGenteLlegasDicho")} />
       <TusNumeros valores={valoresTusNumeros(informe, datos.perfil)} />
     </div>
   );

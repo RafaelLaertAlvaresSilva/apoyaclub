@@ -57,7 +57,7 @@ export default async function PatrocinadoresPage() {
 
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
-      <CabeceraDePagina icono="patrocinadores" etiqueta={t("panelClub")} titulo={t("patrocinadores")} texto={t("empresasYaColaboranContigo")} />
+      <CabeceraDePagina tutorial="patrocinadores" icono="patrocinadores" etiqueta={t("panelClub")} titulo={t("patrocinadores")} texto={t("empresasYaColaboranContigo")} />
 
 
       {/* Sin club creado no hay a qué colgar un patrocinador: la fila

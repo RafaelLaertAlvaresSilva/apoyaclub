@@ -77,7 +77,7 @@ export default async function DossierPage() {
 
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
-      <CabeceraDePagina icono="dossier" etiqueta={t("panelDelClub")} titulo={t("dossierComercialEnPdf")} texto={t("documentoLePasasEmpresa")} />
+      <CabeceraDePagina tutorial="dossier" icono="dossier" etiqueta={t("panelDelClub")} titulo={t("dossierComercialEnPdf")} texto={t("documentoLePasasEmpresa")} />
 
 
       {!perfil ? (

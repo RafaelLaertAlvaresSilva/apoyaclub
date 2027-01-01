@@ -63,7 +63,7 @@ export default async function PublicoPage() {
 
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
-      <CabeceraDePagina icono="publico" etiqueta={t("panelClub")} titulo={t("publicoPartidos")} texto={t("apuntaCuantaGenteHubo")} />
+      <CabeceraDePagina tutorial="publico" icono="publico" etiqueta={t("panelClub")} titulo={t("publicoPartidos")} texto={t("apuntaCuantaGenteHubo")} />
 
 
       <RegistroDePublico

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { HERRAMIENTAS_DEL_CLUB } from "@/lib/herramientas-del-club";
 import { TUTORIALES, tutorialDe, tutorialesEn } from "@/lib/tutoriales";
@@ -68,5 +68,14 @@ describe("tutoriales de las herramientas", () => {
         expect(h[clave], `${idioma}: ${clave}`).toBeTruthy();
       }
     }
+  });
+
+  it("cada tutorial tiene su botón arriba en la página de la herramienta", () => {
+    const panel = join(RAIZ, "src/app/[locale]/panel");
+    const paginas = (readdirSync(panel, { recursive: true }) as string[])
+      .filter((f) => f.endsWith("page.tsx"))
+      .map((f) => readFileSync(join(panel, f), "utf8"))
+      .join("\n");
+    for (const { id } of todos) expect(paginas, id).toContain(`tutorial="${id}"`);
   });
 });

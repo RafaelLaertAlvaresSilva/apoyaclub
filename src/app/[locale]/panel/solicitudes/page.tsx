@@ -47,7 +47,7 @@ export default async function SolicitudesPage() {
 
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
-      <CabeceraDePagina icono="solicitudes" etiqueta={t("panelDelClub")} titulo={t("solicitudesDeContacto")} texto={t("empresasHanEscritoDesde")} />
+      <CabeceraDePagina tutorial="solicitudes" icono="solicitudes" etiqueta={t("panelDelClub")} titulo={t("solicitudesDeContacto")} texto={t("empresasHanEscritoDesde")} />
 
 
       {solicitudes.length === 0 ? (

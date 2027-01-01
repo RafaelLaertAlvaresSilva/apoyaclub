@@ -79,7 +79,7 @@ export default async function RenovacionesPage() {
 
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
-      <CabeceraDePagina icono="renovaciones" etiqueta={t("cabecera.panel")} titulo={t("cabecera.titulo")} texto={t("cabecera.texto")} />
+      <CabeceraDePagina tutorial="renovaciones" icono="renovaciones" etiqueta={t("cabecera.panel")} titulo={t("cabecera.titulo")} texto={t("cabecera.texto")} />
 
       {avisan > 0 && (
         /* Mismo molde que `AvisoError` y `AvisoExito`

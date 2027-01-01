@@ -98,8 +98,82 @@ const PAGINA_ES: Tutorial = {
   ],
 };
 
+const OPORTUNIDADES_ES: Tutorial = {
+  intro:
+    "Una oportunidad es lo que ofreces a una empresa a cambio de su patrocinio, con su precio: un reel, un entrenamiento abierto, una lona en el pabellón… Es lo que la empresa mira y elige en tu página.",
+  pasos: [
+    {
+      titulo: "Entra en «Oportunidades»",
+      texto:
+        "En el menú del panel, dentro de «Buscar patrocinadores», pulsa «Oportunidades». Para crear una, pulsa «+ Nueva oportunidad».",
+      imagen: "oportunidades-1.webp",
+      ancho: 1130,
+      alto: 707,
+      alt: "La página «Oportunidades de patrocinio» con el recuadro «Generar mis oportunidades» y el botón «+ Nueva oportunidad» marcados.",
+      consejo:
+        "Si no sabes qué ofrecer, pulsa «Generar mis oportunidades»: te propone varias con los datos de tu ficha y solo tienes que revisarlas y publicarlas.",
+    },
+    {
+      titulo: "Elige una idea",
+      texto:
+        "En el paso 1 tienes las ideas ordenadas por temas: equipos, redes sociales, eventos, cantera, tienda del club… Pulsa el tema que te interese para ver sus ideas. Si prefieres escribirla tú desde cero, baja directamente al paso 2.",
+      imagen: "oportunidades-2.webp",
+      ancho: 1130,
+      alto: 760,
+      alt: "El paso 1 de «Nueva oportunidad» con los temas de ideas marcados.",
+    },
+    {
+      titulo: "Pulsa «Usar esta idea»",
+      texto:
+        "Cada idea explica qué es, qué se lleva la empresa y cuánto dura. Cuando veas una que encaje con tu club, pulsa «Usar esta idea» y el formulario de abajo se rellena casi entero.",
+      imagen: "oportunidades-3.webp",
+      ancho: 1130,
+      alto: 718,
+      alt: "Varias ideas de patrocinio con la primera marcada, con su botón «Usar esta idea».",
+    },
+    {
+      titulo: "Revisa lo básico y pon el precio",
+      texto:
+        "En el paso 2 marca si ofreces patrocinio o si necesitas un servicio o producto (un fisio, un autobús, material…), y revisa el nombre y el tipo. En el paso 3 escribe el valor en euros y cuánto dura.",
+      imagen: "oportunidades-4.webp",
+      ancho: 1130,
+      alto: 682,
+      alt: "Los pasos «Lo básico» y «Precio y duración» con «¿Qué es esto?» y el valor marcados.",
+      consejo:
+        "El precio lo fijas tú. Si no sabes cuánto pedir, arriba de la página tienes la «Calculadora de patrocinio».",
+    },
+    {
+      titulo: "Añade una foto y publica",
+      texto:
+        "En el paso 4 puedes añadir hasta tres fotos: ver dónde irá su lona o su logo convence más que cualquier descripción. El paso 5 es opcional. Cuando los pasos con * estén rellenos, pulsa «Publicar oportunidad».",
+      imagen: "oportunidades-5.webp",
+      ancho: 1130,
+      alto: 760,
+      alt: "Los pasos «Fotos» y «Para convencer más» con los botones «Añadir una foto» y «Publicar oportunidad» marcados.",
+    },
+    {
+      titulo: "Llévala al día",
+      texto:
+        "Tus oportunidades salen en la lista. Cuando la estés hablando con una empresa, márcala como «Reservada», y como «Cerrada» cuando ya no esté disponible. Con «Editar» la cambias, y en «Más» puedes duplicarla o archivarla.",
+      imagen: "oportunidades-6.webp",
+      ancho: 1130,
+      alto: 595,
+      alt: "Una oportunidad de la lista con los botones «Disponible», «Reservada», «Cerrada», «Visualizar», «Editar» y «Más» marcados.",
+    },
+    {
+      titulo: "Mira cómo la ve una empresa",
+      texto:
+        "Pulsa «Visualizar» para ver la oportunidad tal como le sale a una empresa: la foto, el precio y lo que recibe. Repasa que se entienda bien y que no haya erratas.",
+      imagen: "oportunidades-7.webp",
+      ancho: 880,
+      alto: 761,
+      alt: "La oportunidad «Entrenamiento abierto patrocinado» vista como la ve una empresa, con el precio y lo que recibe marcados.",
+    },
+  ],
+};
+
 const TUTORIALES: Partial<Record<AppLocale, Record<string, Tutorial>>> = {
-  es: { pagina: PAGINA_ES },
+  es: { pagina: PAGINA_ES, oportunidades: OPORTUNIDADES_ES },
 };
 
 /** El tutorial de una herramienta en ese idioma, si lo hay. */

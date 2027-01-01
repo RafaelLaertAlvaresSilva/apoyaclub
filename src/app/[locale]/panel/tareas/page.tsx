@@ -60,7 +60,7 @@ export default async function TareasPage({
 
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
-      <CabeceraDePagina icono="tareas" etiqueta={t("panel")} titulo={t("titulo")} texto={t("texto")} />
+      <CabeceraDePagina tutorial="tareas" icono="tareas" etiqueta={t("panel")} titulo={t("titulo")} texto={t("texto")} />
 
 
       <TareasDeHoy tareas={tareas} />

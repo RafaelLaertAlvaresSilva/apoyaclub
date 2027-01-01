@@ -80,7 +80,7 @@ export default async function OportunidadesPage() {
 
   return (
     <div className="flex w-full flex-1 flex-col gap-6 py-6">
-      <CabeceraDePagina icono="oportunidades" etiqueta={t("panelDelClub")} titulo={t("oportunidadesDePatrocinio")} texto={t("introPagina")} />
+      <CabeceraDePagina tutorial="oportunidades" icono="oportunidades" etiqueta={t("panelDelClub")} titulo={t("oportunidadesDePatrocinio")} texto={t("introPagina")} />
 
       {!perfil ? (
         <div className="tonal tonal-auto rounded-xl border border-(--tono-borde) border-l-[6px] border-l-(--tono-fuerte) bg-white shadow-sm p-6 text-sm text-zinc-600">
