@@ -673,7 +673,7 @@ export function MenuDelPanel({
             aria-expanded={false}
             aria-label={t("mostrarMenu")}
             title={t("mostrarMenu")}
-            className="sticky top-6 flex w-12 flex-col items-center gap-3 rounded-xl border border-zinc-200 bg-white px-1 py-3 text-titular transition-colors hover:border-zinc-300 hover:bg-zinc-100"
+            className="sticky top-[5.75rem] flex w-12 flex-col items-center gap-3 rounded-xl border border-zinc-200 bg-white px-1 py-3 text-titular transition-colors hover:border-zinc-300 hover:bg-zinc-100"
           >
             <IconoPlegar haciaLaDerecha />
             <span className="text-xs font-bold uppercase tracking-wider [writing-mode:vertical-rl]">
@@ -697,11 +697,14 @@ export function MenuDelPanel({
             "Cerrar sesión"— no había forma de alcanzarlas. Ahora el
             propio menú se desplaza por dentro.
             *
-            * El 3rem son los `top-6` de arriba más el mismo hueco
-            * abajo, para que no acabe pegado al borde de la ventana. */}
+            * Se pega a 5,75rem de arriba: los 4,3rem de la barra del
+            * logo, que ahora también se queda fija (`BarraLogo fija`),
+            * más 1,5rem de aire. El 7,25rem del alto son ese hueco de
+            * arriba más 1,5rem abajo, para que no acabe pegado al borde
+            * de la ventana. */}
         <div
           ref={columna}
-          className="sticky top-6 max-h-[calc(100vh-3rem)] overflow-y-auto overscroll-contain rounded-xl border border-zinc-200 bg-white p-2"
+          className="sticky top-[5.75rem] max-h-[calc(100vh-7.25rem)] overflow-y-auto overscroll-contain rounded-xl border border-zinc-200 bg-white p-2"
         >
           <button
             type="button"

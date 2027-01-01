@@ -310,6 +310,15 @@ h1[class*="text-lg"] {
   }
 }
 
+/* La barra del logo del panel se queda fija arriba (`BarraLogo fija`).
+ * Sin este hueco, al saltar a una sección (#identidad, #equipos…) o al
+ * desplazarse hasta un formulario, el título quedaba escondido debajo
+ * de la barra. 5rem: la barra (unos 4,3rem en ordenador) y un poco de
+ * aire. Solo en el panel, que es donde la barra es fija. */
+html:has(.tema-panel) {
+  scroll-padding-top: 5rem;
+}
+
 /* =====================================================================
  * EL MODO OSCURO DEL PANEL
  * =====================================================================

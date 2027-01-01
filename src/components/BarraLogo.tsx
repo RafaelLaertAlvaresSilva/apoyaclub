@@ -24,13 +24,26 @@ import { Link } from "@/i18n/navigation";
  * `extra` es para el panel, que mete ahí su interruptor de modo
  * oscuro. Las demás zonas que usan esta barra (empresa, administración,
  * acceso) no tienen modo oscuro y no le pasan nada.
+ *
+ * `fija` la deja pegada arriba al bajar por la página. La usa el panel
+ * del club (lo pidió Rafael el 1-1-2027): las páginas del panel son
+ * largas y, al bajar, el club perdía el logo, el modo oscuro y la
+ * salida a la portada. Como tapa lo de arriba, el panel le reserva su
+ * hueco a las anclas (`scroll-padding-top` en `globals.css`) y al menú
+ * de la izquierda (`MenuDelPanel`, que se pega justo debajo).
  */
-export function BarraLogo({ extra }: { extra?: ReactNode }) {
+export function BarraLogo({ extra, fija = false }: { extra?: ReactNode; fija?: boolean }) {
   const t = useTranslations("common.cabecera");
   // Cada idioma con su eslogan (`lib/logos.ts`).
   const logos = logosDelIdioma(useLocale());
   return (
-    <div className="border-b border-zinc-200 bg-white">
+    <div
+      className={
+        fija
+          ? "sticky top-0 z-40 border-b border-zinc-200 bg-white print:static"
+          : "border-b border-zinc-200 bg-white"
+      }
+    >
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-2.5 sm:px-6">
         <Link
           href="/"

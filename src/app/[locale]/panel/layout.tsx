@@ -122,7 +122,7 @@ export default async function PanelLayout({
      */
     <NextIntlClientProvider messages={elegirMensajes(await getMessages(), GRUPOS_DEL_PANEL)}>
     <div translate="no" className="tema-panel flex min-h-dvh flex-1 flex-col bg-zinc-50">
-      <BarraLogo extra={<InterruptorDeTema />} />
+      <BarraLogo fija extra={<InterruptorDeTema />} />
       {idiomaSugerido && tIdioma && (
         <AvisoIdiomaDelPais idioma={idiomaSugerido} texto={tIdioma("texto")} boton={tIdioma("boton")} />
       )}
