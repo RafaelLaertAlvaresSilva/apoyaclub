@@ -178,9 +178,9 @@ export const ventajasFiscalesDelPatrocinio: Guia = {
   slug: "ventajas-fiscales-del-patrocinio-deportivo",
   categoria: "empresas",
   titulo: "Ventajas fiscales del patrocinio deportivo: lo que tu empresa debe saber",
-  tituloSeo: "Ventajas fiscales del patrocinio deportivo para empresas (2026)",
+  tituloSeo: "Ventajas fiscales del patrocinio deportivo: IVA, gasto y deducciones",
   descripcion:
-    "Patrocinio, donación o convenio: cómo tributa el apoyo de una empresa a un club deportivo, cuándo lleva IVA, qué se deduce en 2026 y con qué clubes.",
+    "¿Desgrava patrocinar un club deportivo? Cuándo es gasto de publicidad, cuándo lleva IVA y cuándo donar da deducción, con la ley y las consultas de Hacienda.",
   entradilla:
     "Hay tres formas de apoyar a un club deportivo, y cada una tributa de forma distinta. Lo más habitual es el patrocinio publicitario, que vale con cualquier club. Las deducciones por donativos solo existen con algunos clubes y entidades. Te lo explicamos con los datos vigentes.",
   portada: "/guias/ventajas-fiscales-patrocinio.webp",

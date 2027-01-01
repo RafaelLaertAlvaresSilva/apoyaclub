@@ -14,9 +14,9 @@ export const comoHacerUnDossierDePatrocinio: Guia = {
   slug: "como-hacer-un-dossier-de-patrocinio-deportivo",
   categoria: "clubes",
   titulo: "Cómo hacer un dossier de patrocinio deportivo para tu club (con ejemplo)",
-  tituloSeo: "Dossier de patrocinio deportivo: plantilla Word gratis y ejemplo",
+  tituloSeo: "Dossier de patrocinio deportivo: plantilla Word gratis (para enviar en PDF)",
   descripcion:
-    "Plantilla de dossier de patrocinio deportivo en Word, gratis, y qué debe llevar página a página, con un ejemplo para un club de fútbol y los errores más comunes.",
+    "Plantilla gratis de dossier de patrocinio deportivo en Word para guardar en PDF, qué debe llevar página a página, un ejemplo de club de fútbol y errores comunes.",
   entradilla:
     "El dossier de patrocinio es lo que la empresa se queda cuando te vas: lo lee con calma y se lo enseña a quien decide. No hace falta que sea largo ni que lo haga un diseñador. Hace falta que responda a una pregunta: qué recibe la empresa si apoya a tu club.",
   portada: "/guias/dossier-de-patrocinio.webp",
@@ -192,6 +192,11 @@ export const comoHacerUnDossierDePatrocinio: Guia = {
     },
   ],
   preguntas: [
+    {
+      pregunta: "¿Hay un ejemplo de dossier de patrocinio para un club de fútbol?",
+      respuesta:
+        "Sí: en esta guía tienes un ejemplo de dossier de un club de fútbol, con datos inventados, y la plantilla en Word para hacer el tuyo y guardarlo en PDF.",
+    },
     {
       pregunta: "¿Hay una plantilla de dossier de patrocinio deportivo gratis?",
       respuesta:

@@ -28,7 +28,7 @@ export const tiposDePatrocinio: Guia = {
   slug: "tipos-de-patrocinio-deportivo",
   categoria: "clubes",
   titulo: "Tipos de patrocinio deportivo: cuáles hay y cuáles ofrecer en tu club",
-  tituloSeo: "Tipos de patrocinio deportivo: cuáles hay y cómo elegir",
+  tituloSeo: "Tipos de patrocinio deportivo: cuáles hay, con ejemplos para tu club",
   descripcion:
     "Los tipos de patrocinio deportivo con ejemplos: en dinero o en especie, según dónde sale la marca, por niveles y a quién se patrocina. Y qué marcas tienen límites.",
   entradilla:

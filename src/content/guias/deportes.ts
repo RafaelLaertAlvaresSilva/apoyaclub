@@ -166,9 +166,9 @@ export const patrocinioFutbol = guiaDeDeporte({
   nombre: "fútbol",
   deUnClub: "un club de fútbol",
   titulo: "Patrocinio para clubes de fútbol: ideas y cómo conseguirlo",
-  tituloSeo: "Patrocinio para clubes de fútbol: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de fútbol base: qué ofrecer y a quién pedirlo",
   descripcion:
-    "Qué puede ofrecer un club de fútbol a una empresa, a qué negocios pedir patrocinio, cuándo hacerlo y cómo conseguir que el patrocinador repita.",
+    "Cómo conseguir patrocinadores para un club de fútbol base: qué ofrecer a una empresa, a qué negocios pedírselo, cuándo hacerlo y cómo lograr que repitan.",
   entradilla:
     "El fútbol es el deporte con más clubes y más familias detrás, y también el que más compite por los mismos patrocinadores. La diferencia la marca el club que ofrece algo concreto y lo cumple.",
   portadaAlt: "Jugadores juveniles de fútbol disputando el balón en un campo de tierra",
@@ -214,6 +214,11 @@ export const patrocinioFutbol = guiaDeDeporte({
       "Es lo más caro y lo que más empresas rechazan. Ofrece también cosas pequeñas y de cantera: muchos negocios prefieren empezar con algo modesto y subir al año siguiente.",
   },
   preguntas: [
+    {
+      pregunta: "¿Cómo hago el dossier de patrocinio de un club de fútbol?",
+      respuesta:
+        "Con cinco páginas: portada, quiénes sois, vuestros números reales (jugadores, familias, público y redes), las propuestas para esa empresa y el contacto. En la guía [cómo hacer un dossier de patrocinio](/guias/como-hacer-un-dossier-de-patrocinio-deportivo) tienes una plantilla gratis en Word y un ejemplo completo de un club de fútbol.",
+    },
     {
       pregunta: "¿Qué puede ofrecer un club de fútbol base a un patrocinador?",
       respuesta:
@@ -382,7 +387,7 @@ export const patrocinioVoleibol = guiaDeDeporte({
   nombre: "voleibol",
   deUnClub: "un club de voleibol",
   titulo: "Patrocinio para clubes de voleibol: ideas y cómo conseguirlo",
-  tituloSeo: "Patrocinio para clubes de voleibol: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de voleibol: ideas, empresas y cuándo pedirlo",
   descripcion:
     "Ideas de patrocinio para un club de voleibol, en pista y en vóley playa. Qué ofrecer, a qué empresas escribir, cuándo hacerlo y cómo conseguir que repitan.",
   entradilla:
@@ -526,7 +531,7 @@ export const patrocinioFutbolSala = guiaDeDeporte({
   nombre: "fútbol sala",
   deUnClub: "un club de fútbol sala",
   titulo: "Patrocinio para clubes de fútbol sala: ideas y cómo conseguirlo",
-  tituloSeo: "Patrocinio para clubes de fútbol sala: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de fútbol sala: ideas y a qué negocios pedirlo",
   descripcion:
     "Cómo conseguir patrocinio para un club de fútbol sala: qué ofrecer en el pabellón y en redes, a qué negocios escribir, cuándo hacerlo y cómo lograr que repitan.",
   entradilla:
@@ -598,7 +603,7 @@ export const patrocinioPadel = guiaDeDeporte({
   nombre: "pádel",
   deUnClub: "un club de pádel",
   titulo: "Patrocinio para clubes de pádel: ideas y cómo conseguirlo",
-  tituloSeo: "Patrocinio para clubes de pádel: ideas y cómo conseguirlo",
+  tituloSeo: "Patrocinio para clubes de pádel: ideas para torneos, pistas y escuela",
   descripcion:
     "Ideas de patrocinio para un club de pádel: torneos, ligas internas, pistas, escuela y redes. A qué empresas pedírselo, cuándo hacerlo y cómo conseguir que repitan.",
   entradilla:
