@@ -237,8 +237,46 @@ const DOSSIER_ES: Tutorial = {
   ],
 };
 
+const BUSCAR_EMPRESAS_ES: Tutorial = {
+  intro:
+    "Te saca los negocios que hay cerca de tu club, por tipo (cafeterías, gimnasios, inmobiliarias…), con su teléfono y a cuántos kilómetros están. Así sabes a quién ofrecerle el patrocinio sin buscar uno por uno.",
+  pasos: [
+    {
+      titulo: "Elige qué negocios buscar",
+      texto:
+        "En el menú del panel, dentro de «Buscar patrocinadores», pulsa «Buscar empresas». Marca hasta cuatro tipos de negocio y elige hasta qué distancia (5, 15, 30 o 50 km), o escribe otra localidad. Luego pulsa «Buscar cerca de mi club».",
+      imagen: "buscar-empresas-1.webp",
+      ancho: 1130,
+      alto: 560,
+      alt: "La página «Buscar negocios cerca de tu club» con tres tipos de negocio marcados y la distancia y el botón de buscar marcados.",
+      consejo:
+        "Tienes 12 búsquedas al mes y cada tipo cuenta como una. Si no sabes por dónde empezar, «Mezcla recomendada» te marca unos cuantos tipos de golpe.",
+    },
+    {
+      titulo: "Mira los negocios que salen",
+      texto:
+        "Salen agrupados por tipo. De cada negocio ves su nombre, su valoración en Google, a cuántos kilómetros está, su dirección y su teléfono, y con «Ver en Google Maps» lo ves en el mapa. Debajo de cada tipo, «Ver más» enseña el resto.",
+      imagen: "buscar-empresas-2.webp",
+      ancho: 1130,
+      alto: 771,
+      alt: "Los resultados de inmobiliarias cerca del club, con una tarjeta de negocio marcada. Los datos de los negocios están difuminados.",
+    },
+    {
+      titulo: "Apunta los que te interesan",
+      texto:
+        "Pulsa «Apuntar en A quién escribir» en los negocios a los que quieras ofrecer el patrocinio: el botón cambia a «Apuntado» y el negocio pasa a tu lista de «A quién escribir», donde llevas el seguimiento. Si ya estaba en tu lista, te lo avisa.",
+      imagen: "buscar-empresas-3.webp",
+      ancho: 1130,
+      alto: 755,
+      alt: "Un negocio ya apuntado, con el botón «Apuntado», y el recuadro «Cómo hacer el primer contacto» marcados. Los datos de los negocios están difuminados.",
+      consejo:
+        "Para el primer contacto, mejor una llamada corta o pasarte por el local que un correo sin avisar: di quién eres, de qué club, y pregunta si te dejan enseñarle el dossier en dos minutos.",
+    },
+  ],
+};
+
 const TUTORIALES: Partial<Record<AppLocale, Record<string, Tutorial>>> = {
-  es: { pagina: PAGINA_ES, oportunidades: OPORTUNIDADES_ES, dossier: DOSSIER_ES },
+  es: { pagina: PAGINA_ES, oportunidades: OPORTUNIDADES_ES, dossier: DOSSIER_ES, buscarEmpresas: BUSCAR_EMPRESAS_ES },
 };
 
 /** El tutorial de una herramienta en ese idioma, si lo hay. */
