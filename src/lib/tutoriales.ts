@@ -275,8 +275,53 @@ const BUSCAR_EMPRESAS_ES: Tutorial = {
   ],
 };
 
+const IDEAS_ES: Tutorial = {
+  intro:
+    "Más de 100 ideas de patrocinio ya escritas, ordenadas por temas: qué es cada una, qué se lleva la empresa y cuánto dura. Sirven para no empezar de cero y para descubrir huecos que tu club puede vender y no se te habían ocurrido.",
+  pasos: [
+    {
+      titulo: "Abre «+ Nueva oportunidad»",
+      texto:
+        "Las ideas están dentro de «Oportunidades», en el menú del panel. Pulsa «+ Nueva oportunidad» y se abre el formulario con las ideas arriba.",
+      imagen: "ideas-1.webp",
+      ancho: 1400,
+      alto: 914,
+      alt: "La página «Oportunidades de patrocinio» con el botón «+ Nueva oportunidad» marcado.",
+    },
+    {
+      titulo: "Elige un tema",
+      texto:
+        "En el paso 1 las ideas están agrupadas por temas: equipos, equipaciones, instalaciones, redes sociales, cantera, eventos, familias y socios… Pulsa un tema y debajo salen sus ideas.",
+      imagen: "ideas-2.webp",
+      ancho: 1400,
+      alto: 954,
+      alt: "Los temas de ideas del paso 1 marcados.",
+    },
+    {
+      titulo: "Lee la idea y úsala",
+      texto:
+        "Cada idea dice qué es, qué se lleva la empresa y cuánto dura. Por ejemplo, en «Equipaciones» cada hueco de la ropa se vende por separado: el pecho, la espalda, la manga, el pantalón… Cuando veas una que encaje, pulsa «Usar esta idea».",
+      imagen: "ideas-3.webp",
+      ancho: 1400,
+      alto: 954,
+      alt: "Las ideas del tema «Equipaciones», con la idea «Pecho de la camiseta de juego» y su botón «Usar esta idea» marcados.",
+    },
+    {
+      titulo: "Hazla tuya antes de publicarla",
+      texto:
+        "El formulario de abajo se rellena casi entero con la idea. Antes de publicarla, añade algo vuestro: cuánta gente va a vuestros partidos, cuántos equipos sois, cuántos seguidores tenéis. Si todos los clubes publican el mismo texto, la empresa no sabrá por qué elegiros a vosotros.",
+      imagen: "ideas-4.webp",
+      ancho: 1400,
+      alto: 920,
+      alt: "El aviso «Añade algo tuyo antes de publicarla» y el nombre de la oportunidad ya rellenado, marcados.",
+      consejo:
+        "El resto (precio, fotos, publicar) se hace igual que en cualquier oportunidad: lo tienes en el tutorial de «Oportunidades de patrocinio».",
+    },
+  ],
+};
+
 const TUTORIALES: Partial<Record<AppLocale, Record<string, Tutorial>>> = {
-  es: { pagina: PAGINA_ES, oportunidades: OPORTUNIDADES_ES, dossier: DOSSIER_ES, buscarEmpresas: BUSCAR_EMPRESAS_ES },
+  es: { pagina: PAGINA_ES, oportunidades: OPORTUNIDADES_ES, dossier: DOSSIER_ES, buscarEmpresas: BUSCAR_EMPRESAS_ES, ideas: IDEAS_ES },
 };
 
 /** El tutorial de una herramienta en ese idioma, si lo hay. */

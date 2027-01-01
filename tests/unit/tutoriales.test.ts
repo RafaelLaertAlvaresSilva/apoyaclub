@@ -76,6 +76,12 @@ describe("tutoriales de las herramientas", () => {
       .filter((f) => f.endsWith("page.tsx"))
       .map((f) => readFileSync(join(panel, f), "utf8"))
       .join("\n");
-    for (const { id } of todos) expect(paginas, id).toContain(`tutorial="${id}"`);
+    // Algunas herramientas viven en la página de otra (las ideas, dentro de
+    // Oportunidades): ahí basta con que esa página tenga su botón.
+    for (const { id } of todos) {
+      const href = HERRAMIENTAS_DEL_CLUB.find((h) => h.id === id)?.href;
+      const companeras = HERRAMIENTAS_DEL_CLUB.filter((h) => h.href === href).map((h) => h.id);
+      expect(companeras.some((c) => paginas.includes(`tutorial="${c}"`)), id).toBe(true);
+    }
   });
 });
