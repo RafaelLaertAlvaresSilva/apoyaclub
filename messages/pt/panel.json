@@ -1341,7 +1341,7 @@
       "descartado": "Disseram que não",
       "viendo": "{filtro}: {n, plural, one {# empresa} other {# empresas}} de {total}",
       "verTodas": "Ver todas",
-      "ninguna": "Nenhuma empresa neste grupo. Carregue em «Ver todas» para voltar à lista completa."
+      "ninguna": "Nenhuma empresa neste grupo. Carrega em «Ver todas» para voltar à lista completa."
     },
     "repetida": {
       "aviso": "«{nombre}» já está na tua lista ({estado}). Procura-a abaixo para não lhe escreveres duas vezes."
@@ -2185,7 +2185,7 @@
   },
   "herramientas": {
     "titulo": "As tuas ferramentas",
-    "info": "Tudo o que tem na ApoyaClub para conseguir patrocinadores e cuidar deles, organizado por momentos. Entre na que precisar.",
+    "info": "Tudo o que tens no ApoyaClub para conseguir patrocinadores e cuidar deles, organizado por momentos. Entra na que precisares.",
     "panelClub": "Painel do clube",
     "abrir": "Abrir",
     "comoSeUsa": "Como se usa",
@@ -2196,7 +2196,7 @@
     "total": "{n} ferramentas",
     "grupos": {
       "prepara": "Prepara o teu clube",
-      "consigue": "Consiga patrocinadores",
+      "consigue": "Consegue patrocinadores",
       "cuida": "Cuida dos teus patrocinadores"
     },
     "gruposTexto": {
@@ -2205,8 +2205,8 @@
       "cuida": "Cumprir o prometido para que o patrocinador repita."
     },
     "tarjeta": {
-      "titulo": "Tem {n} ferramentas",
-      "texto": "Página, oportunidades, dossier, emails já escritos, contrato, renovações… Descubra tudo o que pode fazer.",
+      "titulo": "Tens {n} ferramentas",
+      "texto": "Página, oportunidades, dossier, emails já escritos, contrato, renovações… Descobre tudo o que podes fazer.",
       "boton": "Ver as tuas ferramentas"
     },
     "lista": {
@@ -2216,19 +2216,19 @@
       },
       "oportunidades": {
         "nombre": "Oportunidades de patrocínio",
-        "texto": "O que oferece a uma empresa, com preço e vagas, e o que precisam."
+        "texto": "O que ofereces a uma empresa, com preço e vagas, e o que precisam."
       },
       "ideas": {
         "nombre": "Mais de 100 ideias",
-        "texto": "Ideias de patrocínio já escritas para não começar do zero."
+        "texto": "Ideias de patrocínio já escritas para não começares do zero."
       },
       "calculadora": {
         "nombre": "Calculadora de quanto cobrar",
-        "texto": "Um preço que consiga defender perante a empresa."
+        "texto": "Um preço que consigas defender perante a empresa."
       },
       "publico": {
         "nombre": "Público dos jogos",
-        "texto": "Registe quantas pessoas vão a cada jogo em casa."
+        "texto": "Regista quantas pessoas vão a cada jogo em casa."
       },
       "alcance": {
         "nombre": "Alcance",
@@ -2251,7 +2251,7 @@
         "texto": "Sete mensagens para cada situação, com os dados do teu clube."
       },
       "dossier": {
-        "nombre": "Dossier em PDF e Word",
+        "nombre": "Dossiê em PDF e Word",
         "texto": "O documento para cada empresa, feito sozinho com os teus dados."
       },
       "solicitudes": {
@@ -2276,7 +2276,7 @@
       },
       "informe": {
         "nombre": "Relatório para o patrocinador",
-        "texto": "Um PDF com o que foi cumprido, para lhe enviar."
+        "texto": "Um PDF com o que foi cumprido, para lhe enviares."
       },
       "renovaciones": {
         "nombre": "Renovações",
