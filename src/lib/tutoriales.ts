@@ -765,6 +765,44 @@ const INFORME_ES: Tutorial = {
   ],
 };
 
+const CALCULADORA_ES: Tutorial = {
+  intro:
+    "Te dice cuánto pedir a cada patrocinador a partir de vuestros números: lo que cuesta la temporada menos lo que ya entra. Aquí tienes un ejemplo entero y qué hacer después con el resultado.",
+  pasos: [
+    {
+      titulo: "Pon lo que cuesta la temporada",
+      texto:
+        "En el ejemplo, un club con 12.000 euros de gastos: 1.500 de fichas, 3.000 de equipaciones, 4.000 de desplazamientos, 2.000 de arbitrajes y 1.500 de alquiler. Deja en blanco lo que no tengáis.",
+      imagen: "calculadora-1.webp",
+      ancho: 1264,
+      alto: 874,
+      alt: "El apartado «Lo que cuesta la temporada» con los gastos del ejemplo, marcado.",
+      consejo:
+        "Si no sabes las cifras exactas, parte de las cuentas de la temporada pasada. Mejor un número redondo y real que uno bonito.",
+    },
+    {
+      titulo: "Resta lo que ya entra",
+      texto:
+        "Con 5.000 euros de cuotas y 2.000 de subvenciones, faltan 5.000. La calculadora lo reparte así: un principal a 2.000 euros, tres oficiales a 600 y seis colaboradores a 210. Suma algo más de 5.000 porque redondea hacia arriba, para que los precios sean fáciles de decir.",
+      imagen: "calculadora-2.webp",
+      ancho: 1264,
+      alto: 874,
+      alt: "Lo que ya entra y el resultado con lo que se pide a cada nivel de patrocinador, marcados.",
+    },
+    {
+      titulo: "Ajusta el reparto a tu zona",
+      texto:
+        "En «Cómo lo queréis repartir» cambias cuántos patrocinadores quieres de cada tipo y qué parte pone cada nivel. Si en tu zona hay pocas empresas grandes, baja la parte del principal y sube la de los colaboradores. Con la barra de arriba eliges si todo lo que falta sale del patrocinio o solo una parte.",
+      imagen: "calculadora-3.webp",
+      ancho: 1264,
+      alto: 874,
+      alt: "El apartado «Cómo lo queréis repartir» con la barra y el patrocinador principal, marcado.",
+      consejo:
+        "Después, convierte cada nivel en una oportunidad en «Oportunidades»: una para el principal, otra para los oficiales con «¿La reparten varias empresas?» en 3 y otra para los colaboradores con 6. Así cada empresa ve qué se le pide y qué recibe.",
+    },
+  ],
+};
+
 const TUTORIALES: Partial<Record<AppLocale, Record<string, Tutorial>>> = {
   es: { pagina: PAGINA_ES, oportunidades: OPORTUNIDADES_ES, dossier: DOSSIER_ES, buscarEmpresas: BUSCAR_EMPRESAS_ES, ideas: IDEAS_ES, objetivos: OBJETIVOS_ES, correos: CORREOS_ES, tareas: TAREAS_ES,
     publico: PUBLICO_ES,
@@ -776,6 +814,7 @@ const TUTORIALES: Partial<Record<AppLocale, Record<string, Tutorial>>> = {
     renovaciones: RENOVACIONES_ES,
     accionSocial: ACCION_SOCIAL_ES,
     informe: INFORME_ES,
+    calculadora: CALCULADORA_ES,
   },
 };
 

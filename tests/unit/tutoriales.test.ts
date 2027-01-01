@@ -79,6 +79,9 @@ describe("tutoriales de las herramientas", () => {
     // Algunas herramientas viven en la página de otra (las ideas, dentro de
     // Oportunidades): ahí basta con que esa página tenga su botón.
     for (const { id } of todos) {
+      // La calculadora es una página pública, fuera del panel: su tutorial
+      // se abre desde «Tus herramientas».
+      if (!HERRAMIENTAS_DEL_CLUB.find((h) => h.id === id)?.href.startsWith("/panel")) continue;
       const pagina = (href?: string) => href?.split("#")[0];
       const href = pagina(HERRAMIENTAS_DEL_CLUB.find((h) => h.id === id)?.href);
       const companeras = HERRAMIENTAS_DEL_CLUB.filter((h) => pagina(h.href) === href).map((h) => h.id);
